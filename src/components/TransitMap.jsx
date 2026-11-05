@@ -1,0 +1,1396 @@
+
+import { useEffect, useMemo, useState } from 'react'
+import {
+  MapContainer,
+  TileLayer,
+  GeoJSON,
+  Marker,
+  Pane,
+  useMap,
+  useMapEvents,
+} from 'react-leaflet'
+import L from 'leaflet'
+import 'leaflet/dist/leaflet.css'
+
+// ==========================================
+// 기본 설정
+// ==========================================
+
+const MAP_CENTER = [36.3504, 127.3845]
+
+const MAP_BOUNDS = [
+  [36.15, 127.15],
+  [36.55, 127.63],
+]
+
+const MAP_DATA_URL = '/data/daejeon_map.geojson'
+
+const OFFICIAL_SIGNAL_URL =
+  '/data/daejeon_official_signals.geojson'
+
+const DRIVABLE_ROADS = new Set([
+  'motorway',
+  'motorway_link',
+  'trunk',
+  'trunk_link',
+  'primary',
+  'primary_link',
+  'secondary',
+  'secondary_link',
+  'tertiary',
+  'tertiary_link',
+  'unclassified',
+  'residential',
+  'living_street',
+  'service',
+  'road',
+  'busway',
+])
+
+// ==========================================
+// 레이어 목록
+// ==========================================
+
+const LAYER_ITEMS = [
+  { id: 'motorway', label: '고속도로', color: '#e34b4b' },
+  { id: 'majorRoad', label: '주요도로', color: '#ed8546' },
+  { id: 'secondaryRoad', label: '보조간선도로', color: '#f2b84b' },
+  { id: 'localRoad', label: '일반도로', color: '#b8c2cc' },
+  { id: 'footway', label: '보행로', color: '#e6a4a4' },
+  { id: 'cycleway', label: '자전거도로', color: '#43c77a' },
+  { id: 'busway', label: '버스전용도로', color: '#00a9a0' },
+  { id: 'subway', label: '지하철', color: '#2684ff' },
+  { id: 'tram', label: '트램', color: '#00d9c0' },
+  { id: 'railway', label: '철도', color: '#a855f7' },
+  { id: 'signals', label: '교통 신호등', color: '#ff2020' },
+  { id: 'busStops', label: '버스 정류장', color: '#2684ff' },
+  { id: 'buildings', label: '건물', color: '#aab2bd' },
+  { id: 'waterways', label: '하천', color: '#39a9db' },
+  { id: 'cars', label: '시뮬레이션 차량', color: '#ffffff' },
+]
+
+const INITIAL_LAYER_STATE = Object.fromEntries(
+  LAYER_ITEMS.map((item) => [item.id, true])
+)
+
+// ==========================================
+// 객체 판별
+// ==========================================
+
+function isSignal(feature) {
+  const p = feature.properties || {}
+
+  return (
+    p.highway === 'traffic_signals' ||
+    Boolean(p.traffic_signals) ||
+    p.crossing === 'signals'
+  )
+}
+
+function isTram(p = {}) {
+  return (
+    p.railway === 'tram' ||
+    p.railway === 'light_rail' ||
+    p.tram === 'yes' ||
+    p.route === 'tram' ||
+    p.construction === 'tram' ||
+    p['construction:railway'] === 'tram' ||
+    p.proposed === 'tram' ||
+    p['proposed:railway'] === 'tram'
+  )
+}
+
+function isSubway(p = {}) {
+  return (
+    p.railway === 'subway' ||
+    p.subway === 'yes'
+  )
+}
+
+function isRailway(p = {}) {
+  return [
+    'rail',
+    'narrow_gauge',
+    'preserved',
+    'funicular',
+    'monorail',
+  ].includes(p.railway)
+}
+
+function isLineFeature(feature) {
+  const type = feature.geometry?.type
+
+  return (
+    type === 'LineString' ||
+    type === 'MultiLineString'
+  )
+}
+
+function getRoadCategory(p = {}) {
+  const h = p.highway
+
+  if (!h) return null
+
+  if (['motorway', 'motorway_link'].includes(h)) {
+    return 'motorway'
+  }
+
+  if (['trunk', 'trunk_link', 'primary', 'primary_link'].includes(h)) {
+    return 'majorRoad'
+  }
+
+  if (['secondary', 'secondary_link'].includes(h)) {
+    return 'secondaryRoad'
+  }
+
+  if (['footway', 'pedestrian', 'path', 'steps', 'bridleway'].includes(h)) {
+    return 'footway'
+  }
+
+  if (h === 'cycleway') {
+    return 'cycleway'
+  }
+
+  if (h === 'busway') {
+    return 'busway'
+  }
+
+  if ([
+    'tertiary',
+    'tertiary_link',
+    'unclassified',
+    'residential',
+    'living_street',
+    'service',
+    'road',
+  ].includes(h)) {
+    return 'localRoad'
+  }
+
+  return null
+}
+
+// ==========================================
+// 레이어별 필터
+// ==========================================
+
+function shouldDisplayRoad(feature, category) {
+  const p = feature.properties || {}
+
+  if (!isLineFeature(feature)) return false
+  if (isSignal(feature)) return false
+  if (isTram(p) || isSubway(p) || isRailway(p)) return false
+
+  return getRoadCategory(p) === category
+}
+
+function shouldDisplayTram(feature) {
+  return isLineFeature(feature) &&
+    isTram(feature.properties || {})
+}
+
+function shouldDisplaySubway(feature) {
+  return isLineFeature(feature) &&
+    isSubway(feature.properties || {})
+}
+
+function shouldDisplayRailway(feature) {
+  const p = feature.properties || {}
+
+  return (
+    isLineFeature(feature) &&
+    isRailway(p) &&
+    !isTram(p) &&
+    !isSubway(p)
+  )
+}
+
+function shouldDisplayWaterway(feature) {
+  return (
+    isLineFeature(feature) &&
+    Boolean(feature.properties?.waterway)
+  )
+}
+
+function shouldDisplayBuildings(feature) {
+  const type = feature.geometry?.type
+
+  return (
+    (type === 'Polygon' || type === 'MultiPolygon') &&
+    Boolean(feature.properties?.building)
+  )
+}
+
+function shouldDisplayBusStops(feature) {
+  const p = feature.properties || {}
+
+  if (feature.geometry?.type !== 'Point') return false
+  if (isSignal(feature)) return false
+
+  return (
+    p.highway === 'bus_stop' ||
+    p.amenity === 'bus_station' ||
+    p.railway === 'tram_stop' ||
+    p.railway === 'station' ||
+    p.railway === 'halt' ||
+    p.public_transport === 'platform' ||
+    p.highway === 'crossing' ||
+    p.highway === 'traffic_calming' ||
+    p.highway === 'street_lamp'
+  )
+}
+
+// ==========================================
+// 지도 스타일
+// ==========================================
+
+function getRoadStyle(feature) {
+  const p = feature.properties || {}
+  const h = p.highway
+
+  const roadStyles = {
+    motorway: ['#e34b4b', 5],
+    motorway_link: ['#e77a65', 3],
+    trunk: ['#ed8546', 4],
+    trunk_link: ['#ed9a67', 3],
+    primary: ['#f2b84b', 4],
+    primary_link: ['#f2c56b', 3],
+    secondary: ['#e8d36b', 3],
+    secondary_link: ['#e8d98e', 2],
+    tertiary: ['#d6d6d6', 2.5],
+    tertiary_link: ['#c5c5c5', 2],
+    residential: ['#b8c2cc', 2],
+    living_street: ['#9ca3af', 2],
+    unclassified: ['#aeb7c2', 1.8],
+    service: ['#8b95a1', 1.3],
+    road: ['#9ca3af', 1.5],
+    footway: ['#e6a4a4', 1.8],
+    pedestrian: ['#e6a4a4', 2],
+    path: ['#b6a28a', 1.5],
+    cycleway: ['#43c77a', 2.5],
+    steps: ['#bd9b75', 2],
+    busway: ['#00a9a0', 3],
+  }
+
+  const [color, weight] =
+    roadStyles[h] || ['#9ca3af', 1.5]
+
+  return {
+    color,
+    weight,
+    opacity: 0.9,
+    lineCap: 'round',
+    lineJoin: 'round',
+    dashArray: [
+      'footway',
+      'pedestrian',
+      'path',
+      'cycleway',
+      'steps',
+    ].includes(h)
+      ? '4 4'
+      : undefined,
+  }
+}
+
+function getTramStyle() {
+  return {
+    color: '#00d9c0',
+    weight: 6,
+    opacity: 1,
+    lineCap: 'round',
+    lineJoin: 'round',
+    className: 'tram-route-line',
+  }
+}
+
+function getSubwayStyle() {
+  return {
+    color: '#2684ff',
+    weight: 5,
+    opacity: 0.95,
+    lineCap: 'round',
+    lineJoin: 'round',
+  }
+}
+
+function getRailwayStyle() {
+  return {
+    color: '#a855f7',
+    weight: 4,
+    opacity: 0.95,
+    dashArray: '8 5',
+  }
+}
+
+function getWaterwayStyle() {
+  return {
+    color: '#39a9db',
+    weight: 2,
+    opacity: 0.85,
+  }
+}
+
+function getBuildingStyle() {
+  return {
+    color: '#777f89',
+    weight: 0.6,
+    fillColor: '#aab2bd',
+    fillOpacity: 0.55,
+  }
+}
+
+// ==========================================
+// 일반 점 객체
+// ==========================================
+
+function createGeneralPoint(feature, latlng) {
+  const p = feature.properties || {}
+
+  let color = '#aab2bd'
+  let radius = 3
+
+  if (
+    p.highway === 'bus_stop' ||
+    p.amenity === 'bus_station'
+  ) {
+    color = '#2684ff'
+    radius = 5
+  } else if (p.railway === 'tram_stop') {
+    color = '#00d9c0'
+    radius = 6
+  } else if (
+    p.railway === 'station' ||
+    p.railway === 'halt'
+  ) {
+    color = '#a855f7'
+    radius = 6
+  } else if (p.highway === 'crossing') {
+    color = '#43c77a'
+    radius = 3
+  }
+
+  return L.circleMarker(latlng, {
+    radius,
+    color: '#ffffff',
+    weight: 1.5,
+    fillColor: color,
+    fillOpacity: 1,
+  })
+}
+
+// ==========================================
+// 신호등 마커
+// ==========================================
+
+function createSignalMarker(feature, latlng) {
+  return L.circleMarker(latlng, {
+    radius: 5,
+    color: '#ffffff',
+    weight: 1,
+    fillColor: '#ff2020',
+    fillOpacity: 0.95,
+  })
+}
+
+// ==========================================
+// 신호등 좌표 중복 제거
+// ==========================================
+
+function coordinateKey(lng, lat) {
+  return `${Number(lng).toFixed(6)},${Number(lat).toFixed(6)}`
+}
+
+function isInsideMap(lng, lat) {
+  return (
+    lat >= MAP_BOUNDS[0][0] &&
+    lat <= MAP_BOUNDS[1][0] &&
+    lng >= MAP_BOUNDS[0][1] &&
+    lng <= MAP_BOUNDS[1][1]
+  )
+}
+
+function combineSignalData(osmData, officialData) {
+  const result = []
+  const seen = new Set()
+
+  function addFeature(feature, source) {
+    if (feature.geometry?.type !== 'Point') {
+      return
+    }
+
+    const coordinates = feature.geometry.coordinates
+
+    if (!Array.isArray(coordinates) || coordinates.length < 2) {
+      return
+    }
+
+    const lng = Number(coordinates[0])
+    const lat = Number(coordinates[1])
+
+    if (
+      !Number.isFinite(lng) ||
+      !Number.isFinite(lat) ||
+      !isInsideMap(lng, lat)
+    ) {
+      return
+    }
+
+    const key = coordinateKey(lng, lat)
+
+    if (seen.has(key)) return
+
+    seen.add(key)
+
+    result.push({
+      type: 'Feature',
+      geometry: {
+        type: 'Point',
+        coordinates: [lng, lat],
+      },
+      properties: {
+        ...(feature.properties || {}),
+        signalSource: source,
+      },
+    })
+  }
+
+  for (const feature of officialData.features || []) {
+    addFeature(feature, '대전광역시 공식 데이터')
+  }
+
+  for (const feature of osmData.features || []) {
+    if (isSignal(feature)) {
+      addFeature(feature, 'OpenStreetMap')
+    }
+  }
+
+  return {
+    type: 'FeatureCollection',
+    name: 'daejeon_combined_signals',
+    features: result,
+  }
+}
+
+// ==========================================
+// 차량 아이콘
+// ==========================================
+
+const carIcon = L.divIcon({
+  className: 'traffic-car-container',
+  html: '<div class="traffic-car">🚗</div>',
+  iconSize: [20, 20],
+  iconAnchor: [10, 10],
+})
+
+// ==========================================
+// 차량 경로 추출
+// ==========================================
+
+function getRoadPaths(data) {
+  const paths = []
+
+  for (const feature of data.features || []) {
+    const p = feature.properties || {}
+
+    if (!DRIVABLE_ROADS.has(p.highway)) {
+      continue
+    }
+
+    const geometry = feature.geometry
+
+    if (!geometry) continue
+
+    if (
+      geometry.type === 'LineString' &&
+      geometry.coordinates.length >= 2
+    ) {
+      paths.push(geometry.coordinates)
+    }
+
+    if (geometry.type === 'MultiLineString') {
+      for (const line of geometry.coordinates) {
+        if (line.length >= 2) {
+          paths.push(line)
+        }
+      }
+    }
+  }
+
+  return paths
+}
+
+// ==========================================
+// 차량 위치 계산
+// ==========================================
+
+function getPositionOnPath(path, progress) {
+  if (!path || path.length < 2) {
+    return null
+  }
+
+  const segmentCount = path.length - 1
+  const position = progress * segmentCount
+
+  const index = Math.min(
+    Math.floor(position),
+    segmentCount - 1
+  )
+
+  const ratio = position - index
+
+  const start = path[index]
+  const end = path[index + 1]
+
+  const lng =
+    start[0] + (end[0] - start[0]) * ratio
+
+  const lat =
+    start[1] + (end[1] - start[1]) * ratio
+
+  return [lat, lng]
+}
+
+// ==========================================
+// 차량 시뮬레이션
+// ==========================================
+
+function RoadTrafficSimulation({ data, visible }) {
+  const [tick, setTick] = useState(0)
+
+  const paths = useMemo(() => {
+    return getRoadPaths(data)
+      .filter((path) => path.length >= 3)
+      .slice(0, 1200)
+  }, [data])
+
+  const cars = useMemo(() => {
+    if (paths.length === 0) return []
+
+    return Array.from({ length: 45 }, (_, index) => ({
+      id: index,
+      pathIndex: (index * 17) % paths.length,
+      phase: ((index * 37) % 100) / 100,
+      speed: 0.0008 + (index % 5) * 0.00012,
+    }))
+  }, [paths])
+
+  useEffect(() => {
+    if (!visible) return undefined
+
+    const timer = setInterval(() => {
+      setTick((value) => value + 1)
+    }, 100)
+
+    return () => clearInterval(timer)
+  }, [visible])
+
+  if (!visible) return null
+
+  return (
+    <>
+      {cars.map((car) => {
+        const path = paths[car.pathIndex]
+
+        const progress =
+          (car.phase + tick * car.speed) % 1
+
+        const position =
+          getPositionOnPath(path, progress)
+
+        if (!position) return null
+
+        return (
+          <Marker
+            key={car.id}
+            position={position}
+            icon={carIcon}
+            interactive={false}
+            pane="carPane"
+          />
+        )
+      })}
+    </>
+  )
+}
+
+// ==========================================
+// 현재 화면 신호등 개수
+// ==========================================
+
+function VisibleSignalCounter({
+  signalFeatures,
+  onVisibleChange,
+  onZoomChange,
+}) {
+  const map = useMap()
+
+  const updateCount = () => {
+    const bounds = map.getBounds()
+
+    let count = 0
+
+    for (const feature of signalFeatures) {
+      const [lng, lat] = feature.geometry.coordinates
+
+      if (bounds.contains([lat, lng])) {
+        count++
+      }
+    }
+
+    onVisibleChange(count)
+    onZoomChange(map.getZoom())
+  }
+
+  useMapEvents({
+    moveend: updateCount,
+    zoomend: updateCount,
+  })
+
+  useEffect(() => {
+    updateCount()
+  }, [signalFeatures])
+
+  return null
+}
+
+// ==========================================
+// 레이어 조작 패널
+// ==========================================
+
+function MapLegend({
+  layers,
+  onToggle,
+  onAllOn,
+  onAllOff,
+  totalSignals,
+  visibleSignals,
+  zoom,
+}) {
+  return (
+    <div className="map-legend">
+      <div className="legend-header">
+        <div>
+          <div className="legend-title">
+            MAP LAYERS
+          </div>
+          <div className="legend-subtitle">
+            지도 레이어 제어
+          </div>
+        </div>
+
+        <div className="layer-count">
+          {Object.values(layers).filter(Boolean).length}
+          /{LAYER_ITEMS.length}
+        </div>
+      </div>
+
+      <div className="legend-actions">
+        <button type="button" onClick={onAllOn}>
+          전체 켜기
+        </button>
+
+        <button type="button" onClick={onAllOff}>
+          전체 끄기
+        </button>
+      </div>
+
+      <div className="legend-list">
+        {LAYER_ITEMS.map((item) => (
+          <label
+            className={`legend-item ${layers[item.id] ? 'active' : 'inactive'}`}
+            key={item.id}
+          >
+            <input
+              type="checkbox"
+              checked={Boolean(layers[item.id])}
+              onChange={() => onToggle(item.id)}
+            />
+
+            <span
+              className={`legend-symbol ${item.id === 'signals' || item.id === 'busStops' ? 'dot-symbol' : 'line-symbol'}`}
+              style={{
+                backgroundColor: item.color,
+              }}
+            />
+
+            <span className="legend-label">
+              {item.label}
+            </span>
+          </label>
+        ))}
+      </div>
+
+      <div className="legend-divider" />
+
+      <div className="legend-info">
+        <div>
+          현재 화면 신호등
+          <strong>{visibleSignals.toLocaleString()}개</strong>
+        </div>
+
+        <div>
+          전체 신호등
+          <strong>{totalSignals.toLocaleString()}개</strong>
+        </div>
+
+        <div>
+          확대 레벨
+          <strong>{zoom}</strong>
+        </div>
+
+        <div className="legend-note">
+          건물은 확대 레벨 15부터 표시됩니다.
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ==========================================
+// 메인 지도
+// ==========================================
+
+export default function TransitMap() {
+  const [mapData, setMapData] = useState(null)
+  const [signalData, setSignalData] = useState(null)
+
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  const [zoom, setZoom] = useState(12)
+  const [visibleSignals, setVisibleSignals] = useState(0)
+
+  const [layers, setLayers] = useState(INITIAL_LAYER_STATE)
+
+  // ========================================
+  // 레이어 제어
+  // ========================================
+
+  const toggleLayer = (id) => {
+    setLayers((previous) => ({
+      ...previous,
+      [id]: !previous[id],
+    }))
+  }
+
+  const turnAllLayersOn = () => {
+    setLayers(
+      Object.fromEntries(
+        LAYER_ITEMS.map((item) => [item.id, true])
+      )
+    )
+  }
+
+  const turnAllLayersOff = () => {
+    setLayers(
+      Object.fromEntries(
+        LAYER_ITEMS.map((item) => [item.id, false])
+      )
+    )
+  }
+
+  // ========================================
+  // 지도 데이터 및 공식 신호등 데이터 로딩
+  // ========================================
+
+  useEffect(() => {
+    let cancelled = false
+
+    async function loadData() {
+      try {
+        setLoading(true)
+        setError('')
+
+        const [mapResponse, signalResponse] =
+          await Promise.all([
+            fetch(MAP_DATA_URL),
+            fetch(OFFICIAL_SIGNAL_URL),
+          ])
+
+        if (!mapResponse.ok) {
+          throw new Error(
+            `기존 지도 데이터 오류: HTTP ${mapResponse.status}`
+          )
+        }
+
+        if (!signalResponse.ok) {
+          throw new Error(
+            `공식 신호등 데이터 오류: HTTP ${signalResponse.status}`
+          )
+        }
+
+        const [mapJson, signalJson] =
+          await Promise.all([
+            mapResponse.json(),
+            signalResponse.json(),
+          ])
+
+        if (
+          !mapJson.features ||
+          !signalJson.features
+        ) {
+          throw new Error(
+            'GeoJSON 파일 형식이 올바르지 않습니다.'
+          )
+        }
+
+        if (!cancelled) {
+          setMapData(mapJson)
+          setSignalData(signalJson)
+          setLoading(false)
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(err.message)
+          setLoading(false)
+        }
+      }
+    }
+
+    loadData()
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  // ========================================
+  // 기존 OSM + 공식 신호등 통합
+  // ========================================
+
+  const combinedSignals = useMemo(() => {
+    if (!mapData || !signalData) {
+      return {
+        type: 'FeatureCollection',
+        features: [],
+      }
+    }
+
+    return combineSignalData(
+      mapData,
+      signalData
+    )
+  }, [mapData, signalData])
+
+  const totalSignals =
+    combinedSignals.features.length
+
+  // ========================================
+  // 메인 화면
+  // ========================================
+
+  return (
+    <div className="transit-map-wrapper">
+
+      <style>{`
+        .transit-map-wrapper {
+          width: 100%;
+          height: 100%;
+          min-height: 600px;
+          position: relative;
+          background: #111827;
+          overflow: hidden;
+        }
+
+        .transit-map {
+          width: 100%;
+          height: 100%;
+          min-height: 600px;
+          background: #dce3e8;
+        }
+
+        .map-status {
+          position: absolute;
+          z-index: 1200;
+          top: 14px;
+          left: 60px;
+          padding: 10px 14px;
+          border-radius: 8px;
+          background: rgba(15, 23, 42, 0.94);
+          color: white;
+          font-size: 12px;
+          line-height: 1.7;
+          box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+          pointer-events: none;
+        }
+
+        .map-status strong {
+          color: #4ade80;
+        }
+
+        .map-legend {
+          position: absolute;
+          z-index: 1200;
+          right: 14px;
+          bottom: 25px;
+          width: 220px;
+          max-height: calc(100% - 50px);
+          display: flex;
+          flex-direction: column;
+          padding: 14px;
+          border-radius: 10px;
+          background: rgba(15, 23, 42, 0.96);
+          color: #f8fafc;
+          font-size: 12px;
+          box-shadow: 0 3px 15px rgba(0,0,0,0.3);
+          pointer-events: auto;
+          overflow: hidden;
+        }
+
+        .legend-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-shrink: 0;
+          margin-bottom: 12px;
+        }
+
+        .legend-title {
+          font-size: 14px;
+          font-weight: 800;
+          color: #93c5fd;
+        }
+
+        .legend-subtitle {
+          margin-top: 3px;
+          color: #94a3b8;
+          font-size: 10px;
+        }
+
+        .layer-count {
+          color: #4ade80;
+          font-size: 12px;
+          font-weight: 800;
+        }
+
+        .legend-actions {
+          display: flex;
+          gap: 6px;
+          margin-bottom: 10px;
+          flex-shrink: 0;
+        }
+
+        .legend-actions button {
+          flex: 1;
+          padding: 7px 4px;
+          border: 1px solid #475569;
+          border-radius: 5px;
+          background: #1e293b;
+          color: #e2e8f0;
+          font-size: 11px;
+          cursor: pointer;
+        }
+
+        .legend-actions button:hover {
+          background: #334155;
+          border-color: #60a5fa;
+        }
+
+        .legend-list {
+          overflow-y: auto;
+          min-height: 0;
+          padding-right: 3px;
+        }
+
+        .legend-list::-webkit-scrollbar {
+          width: 5px;
+        }
+
+        .legend-list::-webkit-scrollbar-thumb {
+          background: #475569;
+          border-radius: 5px;
+        }
+
+        .legend-item {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          min-height: 30px;
+          margin: 2px 0;
+          padding: 3px 5px;
+          border-radius: 5px;
+          cursor: pointer;
+          user-select: none;
+        }
+
+        .legend-item:hover {
+          background: rgba(148, 163, 184, 0.12);
+        }
+
+        .legend-item input {
+          width: 14px;
+          height: 14px;
+          margin: 0;
+          accent-color: #38bdf8;
+          cursor: pointer;
+          flex-shrink: 0;
+        }
+
+        .legend-item.inactive {
+          color: #64748b;
+        }
+
+        .legend-symbol {
+          display: inline-block;
+          flex-shrink: 0;
+        }
+
+        .line-symbol {
+          width: 22px;
+          height: 4px;
+          border-radius: 4px;
+        }
+
+        .dot-symbol {
+          width: 11px;
+          height: 11px;
+          border-radius: 50%;
+          border: 1px solid white;
+          margin-left: 5px;
+          margin-right: 6px;
+        }
+
+        .legend-label {
+          flex: 1;
+        }
+
+        .legend-divider {
+          height: 1px;
+          flex-shrink: 0;
+          background: #475569;
+          margin: 10px 0;
+        }
+
+        .legend-info {
+          flex-shrink: 0;
+          color: #cbd5e1;
+          font-size: 10px;
+          line-height: 1.8;
+        }
+
+        .legend-info > div:not(.legend-note) {
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+        }
+
+        .legend-info strong {
+          color: #fca5a5;
+          font-variant-numeric: tabular-nums;
+        }
+
+        .legend-note {
+          margin-top: 6px;
+          padding-top: 6px;
+          border-top: 1px solid #475569;
+          color: #94a3b8;
+          font-size: 10px;
+        }
+
+        .traffic-car-container {
+          background: transparent;
+          border: none;
+        }
+
+        .traffic-car {
+          font-size: 16px;
+          line-height: 20px;
+          filter: drop-shadow(
+            0 1px 2px rgba(0,0,0,0.7)
+          );
+        }
+
+        .tram-route-line {
+          filter: drop-shadow(0 0 2px rgba(0, 80, 70, 0.9));
+        }
+
+        .map-error {
+          position: absolute;
+          z-index: 1500;
+          top: 15px;
+          left: 15px;
+          right: 15px;
+          padding: 20px;
+          color: #fecaca;
+          background: #450a0a;
+          font-size: 14px;
+        }
+
+        .leaflet-container {
+          font-family: Arial, sans-serif;
+        }
+
+        @media (max-width: 600px) {
+          .map-legend {
+            width: 190px;
+            right: 8px;
+            bottom: 8px;
+            max-height: 65%;
+            padding: 10px;
+          }
+
+          .map-status {
+            top: 8px;
+            left: 50px;
+            font-size: 10px;
+          }
+        }
+      `}</style>
+
+      {loading && (
+        <div className="map-status">
+          <strong>LOADING</strong>
+          <br />
+          대전 교통 데이터 불러오는 중...
+        </div>
+      )}
+
+      {error && (
+        <div className="map-error">
+          지도 데이터 로딩 실패: {error}
+          <br />
+          public/data 폴더의 두 GeoJSON 파일을 확인하세요.
+          <br />
+          {error}
+        </div>
+      )}
+
+      {mapData && signalData && (
+        <>
+          <div className="map-status">
+            <strong>DAEJEON TRANSIT CONTROL</strong>
+            <br />
+            공식 신호등: {signalData.features.length.toLocaleString()}개
+            <br />
+            통합 신호등: {totalSignals.toLocaleString()}개
+            <br />
+            현재 화면: {visibleSignals.toLocaleString()}개
+            <br />
+            시뮬레이션 차량: {layers.cars ? '45대' : '숨김'}
+            <br />
+            확대 레벨: {zoom}
+          </div>
+
+          <MapContainer
+            center={MAP_CENTER}
+            zoom={12}
+            minZoom={10}
+            maxZoom={19}
+            maxBounds={MAP_BOUNDS}
+            maxBoundsViscosity={0.8}
+            className="transit-map"
+            zoomControl={true}
+            preferCanvas={true}
+          >
+            <VisibleSignalCounter
+              signalFeatures={combinedSignals.features}
+              onVisibleChange={setVisibleSignals}
+              onZoomChange={setZoom}
+            />
+
+            <TileLayer
+              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              maxZoom={19}
+            />
+
+            {/* 지도 레이어별 표시 순서 지정 */}
+
+            <Pane name="roadPane" style={{ zIndex: 410 }}>
+              {layers.motorway && (
+                <GeoJSON
+                  key="motorway-layer"
+                  data={mapData}
+                  filter={(feature) =>
+                    shouldDisplayRoad(feature, 'motorway')
+                  }
+                  style={getRoadStyle}
+                />
+              )}
+
+              {layers.majorRoad && (
+                <GeoJSON
+                  key="major-road-layer"
+                  data={mapData}
+                  filter={(feature) =>
+                    shouldDisplayRoad(feature, 'majorRoad')
+                  }
+                  style={getRoadStyle}
+                />
+              )}
+
+              {layers.secondaryRoad && (
+                <GeoJSON
+                  key="secondary-road-layer"
+                  data={mapData}
+                  filter={(feature) =>
+                    shouldDisplayRoad(feature, 'secondaryRoad')
+                  }
+                  style={getRoadStyle}
+                />
+              )}
+
+              {layers.localRoad && (
+                <GeoJSON
+                  key="local-road-layer"
+                  data={mapData}
+                  filter={(feature) =>
+                    shouldDisplayRoad(feature, 'localRoad')
+                  }
+                  style={getRoadStyle}
+                />
+              )}
+
+              {layers.footway && (
+                <GeoJSON
+                  key="footway-layer"
+                  data={mapData}
+                  filter={(feature) =>
+                    shouldDisplayRoad(feature, 'footway')
+                  }
+                  style={getRoadStyle}
+                />
+              )}
+
+              {layers.cycleway && (
+                <GeoJSON
+                  key="cycleway-layer"
+                  data={mapData}
+                  filter={(feature) =>
+                    shouldDisplayRoad(feature, 'cycleway')
+                  }
+                  style={getRoadStyle}
+                />
+              )}
+
+              {layers.busway && (
+                <GeoJSON
+                  key="busway-layer"
+                  data={mapData}
+                  filter={(feature) =>
+                    shouldDisplayRoad(feature, 'busway')
+                  }
+                  style={getRoadStyle}
+                />
+              )}
+            </Pane>
+
+            <Pane name="waterPane" style={{ zIndex: 420 }}>
+              {layers.waterways && (
+                <GeoJSON
+                  key="waterway-layer"
+                  data={mapData}
+                  filter={shouldDisplayWaterway}
+                  style={getWaterwayStyle}
+                />
+              )}
+            </Pane>
+
+            <Pane name="railwayPane" style={{ zIndex: 430 }}>
+              {layers.railway && (
+                <GeoJSON
+                  key="railway-layer"
+                  data={mapData}
+                  filter={shouldDisplayRailway}
+                  style={getRailwayStyle}
+                />
+              )}
+            </Pane>
+
+            <Pane name="subwayPane" style={{ zIndex: 440 }}>
+              {layers.subway && (
+                <GeoJSON
+                  key="subway-layer"
+                  data={mapData}
+                  filter={shouldDisplaySubway}
+                  style={getSubwayStyle}
+                />
+              )}
+            </Pane>
+
+            {/* 트램은 도로보다 위에 표시 */}
+
+            <Pane name="tramGlowPane" style={{ zIndex: 449 }}>
+              {layers.tram && (
+                <GeoJSON
+                  key="tram-glow-layer"
+                  data={mapData}
+                  filter={shouldDisplayTram}
+                  style={() => ({
+                    color: '#075e55',
+                    weight: 11,
+                    opacity: 0.85,
+                    lineCap: 'round',
+                    lineJoin: 'round',
+                  })}
+                />
+              )}
+            </Pane>
+
+            <Pane name="tramPane" style={{ zIndex: 450 }}>
+              {layers.tram && (
+                <GeoJSON
+                  key="tram-main-layer"
+                  data={mapData}
+                  filter={shouldDisplayTram}
+                  style={getTramStyle}
+                />
+              )}
+            </Pane>
+
+            <Pane name="buildingPane" style={{ zIndex: 455 }}>
+              {layers.buildings && zoom >= 15 && (
+                <GeoJSON
+                  key="building-layer"
+                  data={mapData}
+                  filter={shouldDisplayBuildings}
+                  style={getBuildingStyle}
+                />
+              )}
+            </Pane>
+
+            <Pane name="pointPane" style={{ zIndex: 460 }}>
+              {layers.busStops && (
+                <GeoJSON
+                  key="bus-stop-layer"
+                  data={mapData}
+                  filter={shouldDisplayBusStops}
+                  pointToLayer={createGeneralPoint}
+                />
+              )}
+            </Pane>
+
+            <Pane name="signalPane" style={{ zIndex: 650 }}>
+              {layers.signals && (
+                <GeoJSON
+                  key="combined-traffic-signals"
+                  data={combinedSignals}
+                  pointToLayer={createSignalMarker}
+                />
+              )}
+            </Pane>
+
+            <Pane name="carPane" style={{ zIndex: 700 }}>
+              <RoadTrafficSimulation
+                data={mapData}
+                visible={layers.cars}
+              />
+            </Pane>
+
+          </MapContainer>
+
+          <MapLegend
+            layers={layers}
+            onToggle={toggleLayer}
+            onAllOn={turnAllLayersOn}
+            onAllOff={turnAllLayersOff}
+            totalSignals={totalSignals}
+            visibleSignals={visibleSignals}
+            zoom={zoom}
+          />
+        </>
+      )}
+    </div>
+  )
+}
