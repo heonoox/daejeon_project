@@ -81,7 +81,7 @@ const parser = new XMLParser({
   ignoreAttributes: true,
   parseTagValue: true,
   trimValues: true,
-  isArray: (name) => name === "item",
+  isArray: (name) => name === "itemList",
 });
 
 async function main() {
@@ -129,7 +129,7 @@ async function main() {
     );
   }
 
-  const items = result.msgBody?.itemList?.item || [];
+  const items = result.msgBody?.itemList || [];
 
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 

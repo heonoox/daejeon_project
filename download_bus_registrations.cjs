@@ -78,7 +78,7 @@ const parser = new XMLParser({
   ignoreAttributes: true,
   parseTagValue: true,
   trimValues: true,
-  isArray: (name) => name === "item",
+  isArray: (name) => name === "itemList",
 });
 
 function sleep(ms) {
@@ -139,7 +139,7 @@ async function requestPage(pageNo) {
         );
       }
 
-      const items = result.msgBody?.itemList?.item || [];
+      const items = result.msgBody?.itemList || [];
 
       if (pageNo === 1) {
         fs.mkdirSync(OUTPUT_DIR, { recursive: true });
