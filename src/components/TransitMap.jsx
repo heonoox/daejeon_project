@@ -337,18 +337,18 @@ function getWaterwayStyle() {
 }
 
 // congestion 코드(1/2/3)는 공식 정의를 확인하지 못했고, 국내 교통 API에서
-// 흔히 쓰는 원활/서행/정체 관행을 추정 적용한 색상이다 (업데이트 15장 참고).
+// 흔히 쓰는 원활/서행/정체 관행을 추정 적용한 것이다 (업데이트 15장 참고).
+const CONGESTION_META = {
+  1: { color: '#4ade80', label: '원활(추정)' },
+  2: { color: '#f59e0b', label: '서행(추정)' },
+  3: { color: '#e34b4b', label: '정체(추정)' },
+}
+
 function getTrafficLinkStyle(feature) {
   const congestion = feature.properties?.congestion
 
-  const colors = {
-    1: '#4ade80',
-    2: '#f59e0b',
-    3: '#e34b4b',
-  }
-
   return {
-    color: colors[congestion] || '#64748b',
+    color: CONGESTION_META[congestion]?.color || '#64748b',
     weight: 3,
     opacity: congestion ? 0.95 : 0.4,
     lineCap: 'round',
@@ -356,22 +356,12 @@ function getTrafficLinkStyle(feature) {
   }
 }
 
-function describeCongestion(congestion) {
-  const labels = {
-    1: '원활(추정)',
-    2: '서행(추정)',
-    3: '정체(추정)',
-  }
-
-  return labels[congestion] || '정보 없음'
-}
-
 function bindTrafficLinkPopup(feature, layer) {
   const p = feature.properties || {}
 
   layer.bindPopup(
     `<strong>${p.roadName || '도로명 미상'}</strong><br/>` +
-      `소통 상태: ${describeCongestion(p.congestion)}<br/>` +
+      `소통 상태: ${CONGESTION_META[p.congestion]?.label || '정보 없음'}<br/>` +
       `속도: ${p.speed != null ? `${p.speed}km/h` : '정보 없음'}<br/>` +
       `통행시간: ${p.travelT != null ? `${p.travelT}초` : '정보 없음'}<br/>` +
       `linkID: ${p.linkId}`
