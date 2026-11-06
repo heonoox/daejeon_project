@@ -5,12 +5,20 @@ import {
   TileLayer,
   GeoJSON,
   Marker,
+  Polyline,
   Pane,
   useMap,
   useMapEvents,
 } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
+import {
+  buildAdjacency,
+  findNearestNode,
+  findShortestPath,
+  pathToLatLngs,
+  assertPathIsValid,
+} from '../lib/roadGraph'
 
 // ==========================================
 // 기본 설정
@@ -39,6 +47,8 @@ const BUS_ROUTE_LINES_URL = '/data/bus/bus_route_lines.geojson'
 const BUS_ROUTE_LIST_URL = '/data/bus/bus_route_list.json'
 
 const BUS_ROUTE_STOPS_URL = '/data/bus/bus_route_stops.json'
+
+const ROAD_GRAPH_URL = '/data/road_graph.json'
 
 const DRIVABLE_ROADS = new Set([
   'motorway',
@@ -732,6 +742,40 @@ function VisibleSignalCounter({
 }
 
 // ==========================================
+// 경로탐색 테스트 (클릭 두 번 -> 최단경로)
+// ==========================================
+
+function RouteTestClickHandler({ graph, adjacency, onResult }) {
+  const [startId, setStartId] = useState(null)
+
+  useMapEvents({
+    click(e) {
+      if (!graph) return
+
+      const nodeId = findNearestNode(graph, e.latlng.lat, e.latlng.lng)
+
+      if (!startId) {
+        setStartId(nodeId)
+        onResult({ path: null, lengthM: null })
+        return
+      }
+
+      const result = findShortestPath(graph, adjacency, startId, nodeId)
+      assertPathIsValid(graph, adjacency, result)
+
+      onResult({
+        path: result ? pathToLatLngs(graph, result.nodeIds) : null,
+        lengthM: result ? result.totalLength : null,
+      })
+
+      setStartId(null)
+    },
+  })
+
+  return null
+}
+
+// ==========================================
 // 레이어 조작 패널
 // ==========================================
 
@@ -1004,6 +1048,13 @@ export default function TransitMap() {
   const [busPanelOpen, setBusPanelOpen] = useState(false)
   const [selectedRouteId, setSelectedRouteId] = useState(null)
 
+  const [roadGraph, setRoadGraph] = useState(null)
+  const [routeTestMode, setRouteTestMode] = useState(false)
+  const [routeTestResult, setRouteTestResult] = useState({
+    path: null,
+    lengthM: null,
+  })
+
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -1113,6 +1164,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(BUS_ROUTE_LINES_URL, '버스 노선', setBusRouteLines)
   useOptionalGeoJSON(BUS_ROUTE_LIST_URL, '버스 노선 목록', setBusRouteListRaw)
   useOptionalGeoJSON(BUS_ROUTE_STOPS_URL, '버스 노선별 정류소', setBusRouteStops)
+  useOptionalGeoJSON(ROAD_GRAPH_URL, '도로 그래프', setRoadGraph)
 
   // ========================================
   // 기존 OSM + 공식 신호등 통합
@@ -1136,6 +1188,10 @@ export default function TransitMap() {
     combinedSignals.features.length
 
   const busRouteList = busRouteListRaw?.routes || []
+
+  const roadAdjacency = useMemo(() => {
+    return roadGraph ? buildAdjacency(roadGraph) : null
+  }, [roadGraph])
 
   // ========================================
   // 메인 화면
@@ -1197,6 +1253,39 @@ export default function TransitMap() {
           box-shadow: 0 3px 15px rgba(0,0,0,0.3);
           pointer-events: auto;
           overflow: hidden;
+        }
+
+        .route-test-toggle {
+          position: absolute;
+          z-index: 1200;
+          top: 14px;
+          right: 14px;
+          padding: 8px 12px;
+          border-radius: 8px;
+          border: 1px solid #475569;
+          background: rgba(15, 23, 42, 0.96);
+          color: #f8fafc;
+          font-size: 12px;
+          font-weight: 700;
+          cursor: pointer;
+        }
+
+        .route-test-toggle:hover {
+          background: #1e293b;
+          border-color: #60a5fa;
+        }
+
+        .route-test-info {
+          position: absolute;
+          z-index: 1200;
+          top: 56px;
+          right: 14px;
+          padding: 8px 12px;
+          border-radius: 8px;
+          background: rgba(15, 23, 42, 0.96);
+          color: #f472b6;
+          font-size: 12px;
+          font-weight: 700;
         }
 
         .bus-panel-toggle {
@@ -1599,6 +1688,14 @@ export default function TransitMap() {
               routeLines={busRouteLines}
             />
 
+            {routeTestMode && roadGraph && (
+              <RouteTestClickHandler
+                graph={roadGraph}
+                adjacency={roadAdjacency}
+                onResult={setRouteTestResult}
+              />
+            )}
+
             <TileLayer
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -1830,6 +1927,20 @@ export default function TransitMap() {
               )}
             </Pane>
 
+            <Pane name="routeTestPane" style={{ zIndex: 665 }}>
+              {routeTestResult.path && (
+                <Polyline
+                  positions={routeTestResult.path}
+                  pathOptions={{
+                    color: '#f472b6',
+                    weight: 5,
+                    opacity: 0.95,
+                    dashArray: '2 8',
+                  }}
+                />
+              )}
+            </Pane>
+
             <Pane name="carPane" style={{ zIndex: 700 }}>
               <RoadTrafficSimulation
                 data={mapData}
@@ -1860,6 +1971,26 @@ export default function TransitMap() {
             selectedRouteId={selectedRouteId}
             onSelectRoute={setSelectedRouteId}
           />
+
+          <button
+            type="button"
+            className="route-test-toggle"
+            onClick={() => {
+              setRouteTestMode((value) => !value)
+              setRouteTestResult({ path: null, lengthM: null })
+            }}
+          >
+            🧭 경로탐색 테스트: {routeTestMode ? 'ON' : 'OFF'}
+          </button>
+
+          {routeTestMode && (
+            <div className="route-test-info">
+              {!roadGraph && '도로 그래프 로딩 중...'}
+              {roadGraph && routeTestResult.lengthM == null && '지도 두 지점을 순서대로 클릭'}
+              {roadGraph && routeTestResult.lengthM != null &&
+                `거리: ${(routeTestResult.lengthM / 1000).toFixed(2)}km`}
+            </div>
+          )}
         </>
       )}
     </div>
