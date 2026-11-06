@@ -36,6 +36,10 @@ const BUS_STOPS_URL = '/data/bus/bus_stops.geojson'
 
 const BUS_ROUTE_LINES_URL = '/data/bus/bus_route_lines.geojson'
 
+const BUS_ROUTE_LIST_URL = '/data/bus/bus_route_list.json'
+
+const BUS_ROUTE_STOPS_URL = '/data/bus/bus_route_stops.json'
+
 const DRIVABLE_ROADS = new Set([
   'motorway',
   'motorway_link',
@@ -824,6 +828,138 @@ function MapLegend({
 }
 
 // ==========================================
+// 버스 노선 목록 / 상세 패널
+// ==========================================
+
+function BusRoutePanel({
+  open,
+  onToggle,
+  routeList,
+  routeStops,
+  selectedRouteId,
+  onSelectRoute,
+}) {
+  if (!open) {
+    return (
+      <button
+        type="button"
+        className="bus-panel-toggle"
+        onClick={onToggle}
+      >
+        🚌 버스 노선
+      </button>
+    )
+  }
+
+  const selectedRoute = routeList.find(
+    (route) => route.routeId === selectedRouteId
+  )
+
+  const selectedStops = selectedRouteId
+    ? routeStops[selectedRouteId] || []
+    : []
+
+  return (
+    <div className="bus-panel">
+      <div className="bus-panel-header">
+        <div className="bus-panel-title">
+          {selectedRoute ? `${selectedRoute.routeNo}번` : '버스 노선 목록'}
+        </div>
+
+        <button
+          type="button"
+          className="bus-panel-close"
+          onClick={onToggle}
+        >
+          ✕
+        </button>
+      </div>
+
+      {selectedRoute ? (
+        <>
+          <button
+            type="button"
+            className="bus-detail-back"
+            onClick={() => onSelectRoute(null)}
+          >
+            ← 목록으로
+          </button>
+
+          <div className="bus-detail-stats">
+            정류소 {selectedRoute.busStopCount}개 · 편도{' '}
+            {selectedRoute.runDistKm ?? '?'}km · 약{' '}
+            {selectedRoute.runTimeMin ?? '?'}분
+            <br />
+            첫차 {selectedRoute.firstBus || '?'} · 막차{' '}
+            {selectedRoute.lastBus || '?'}
+          </div>
+
+          <ol className="bus-stop-list">
+            {selectedStops.map((stop, index) => (
+              <li className="bus-stop-row" key={`${stop.stopId}-${index}`}>
+                <span className="bus-stop-seq">{index + 1}</span>
+                <span>{stop.name || '(이름 없음)'}</span>
+              </li>
+            ))}
+          </ol>
+        </>
+      ) : (
+        <div className="bus-route-list">
+          {routeList.map((route) => (
+            <div
+              className="bus-route-item"
+              key={route.routeId}
+              onClick={() => onSelectRoute(route.routeId)}
+            >
+              <span className="bus-route-no">{route.routeNo}번</span>
+              <span className="bus-route-meta">
+                정류소 {route.busStopCount}개
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+// ==========================================
+// 선택한 버스 노선으로 지도 이동
+// ==========================================
+
+function FitBoundsOnRouteSelect({ routeId, routeLines }) {
+  const map = useMap()
+
+  useEffect(() => {
+    if (!routeId || !routeLines) return
+
+    const feature = routeLines.features.find(
+      (f) => f.properties?.routeId === routeId
+    )
+
+    if (!feature) return
+
+    const latLngs = feature.geometry.coordinates.map(
+      ([lng, lat]) => [lat, lng]
+    )
+
+    map.fitBounds(latLngs, { padding: [40, 40] })
+  }, [routeId, routeLines, map])
+
+  return null
+}
+
+function getSelectedRouteLine(routeLines, routeId) {
+  if (!routeLines || !routeId) return null
+
+  return (
+    routeLines.features.find(
+      (f) => f.properties?.routeId === routeId
+    ) || null
+  )
+}
+
+// ==========================================
 // 보조 GeoJSON 레이어 로딩 훅
 // ==========================================
 //
@@ -863,6 +999,10 @@ export default function TransitMap() {
   const [trafficLinkData, setTrafficLinkData] = useState(null)
   const [officialBusStops, setOfficialBusStops] = useState(null)
   const [busRouteLines, setBusRouteLines] = useState(null)
+  const [busRouteListRaw, setBusRouteListRaw] = useState(null)
+  const [busRouteStops, setBusRouteStops] = useState({})
+  const [busPanelOpen, setBusPanelOpen] = useState(false)
+  const [selectedRouteId, setSelectedRouteId] = useState(null)
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -971,6 +1111,8 @@ export default function TransitMap() {
   useOptionalGeoJSON(TRAFFIC_LINK_URL, '소통정보', setTrafficLinkData)
   useOptionalGeoJSON(BUS_STOPS_URL, '공식 버스정류소', setOfficialBusStops)
   useOptionalGeoJSON(BUS_ROUTE_LINES_URL, '버스 노선', setBusRouteLines)
+  useOptionalGeoJSON(BUS_ROUTE_LIST_URL, '버스 노선 목록', setBusRouteListRaw)
+  useOptionalGeoJSON(BUS_ROUTE_STOPS_URL, '버스 노선별 정류소', setBusRouteStops)
 
   // ========================================
   // 기존 OSM + 공식 신호등 통합
@@ -992,6 +1134,8 @@ export default function TransitMap() {
 
   const totalSignals =
     combinedSignals.features.length
+
+  const busRouteList = busRouteListRaw?.routes || []
 
   // ========================================
   // 메인 화면
@@ -1053,6 +1197,137 @@ export default function TransitMap() {
           box-shadow: 0 3px 15px rgba(0,0,0,0.3);
           pointer-events: auto;
           overflow: hidden;
+        }
+
+        .bus-panel-toggle {
+          position: absolute;
+          z-index: 1200;
+          left: 14px;
+          bottom: 25px;
+          padding: 10px 14px;
+          border-radius: 8px;
+          border: 1px solid #475569;
+          background: rgba(15, 23, 42, 0.96);
+          color: #f8fafc;
+          font-size: 13px;
+          font-weight: 700;
+          cursor: pointer;
+        }
+
+        .bus-panel-toggle:hover {
+          background: #1e293b;
+          border-color: #60a5fa;
+        }
+
+        .bus-panel {
+          position: absolute;
+          z-index: 1200;
+          left: 14px;
+          bottom: 25px;
+          width: 280px;
+          max-height: calc(100% - 50px);
+          display: flex;
+          flex-direction: column;
+          padding: 14px;
+          border-radius: 10px;
+          background: rgba(15, 23, 42, 0.96);
+          color: #f8fafc;
+          font-size: 12px;
+          box-shadow: 0 3px 15px rgba(0,0,0,0.3);
+          overflow: hidden;
+        }
+
+        .bus-panel-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-shrink: 0;
+          margin-bottom: 10px;
+        }
+
+        .bus-panel-title {
+          font-size: 14px;
+          font-weight: 800;
+          color: #93c5fd;
+        }
+
+        .bus-panel-close {
+          background: none;
+          border: none;
+          color: #94a3b8;
+          font-size: 16px;
+          cursor: pointer;
+        }
+
+        .bus-route-list {
+          overflow-y: auto;
+          min-height: 0;
+        }
+
+        .bus-route-item {
+          display: flex;
+          justify-content: space-between;
+          padding: 7px 8px;
+          border-radius: 6px;
+          cursor: pointer;
+          margin: 2px 0;
+        }
+
+        .bus-route-item:hover {
+          background: rgba(148, 163, 184, 0.12);
+        }
+
+        .bus-route-no {
+          font-weight: 700;
+          color: #38bdf8;
+        }
+
+        .bus-route-meta {
+          color: #94a3b8;
+          font-size: 11px;
+        }
+
+        .bus-detail-back {
+          flex-shrink: 0;
+          align-self: flex-start;
+          background: #1e293b;
+          border: 1px solid #475569;
+          color: #e2e8f0;
+          border-radius: 5px;
+          padding: 5px 9px;
+          font-size: 11px;
+          cursor: pointer;
+          margin-bottom: 10px;
+        }
+
+        .bus-detail-stats {
+          flex-shrink: 0;
+          color: #cbd5e1;
+          font-size: 11px;
+          line-height: 1.8;
+          margin-bottom: 8px;
+        }
+
+        .bus-stop-list {
+          overflow-y: auto;
+          min-height: 0;
+          list-style: none;
+          margin: 0;
+          padding: 0;
+        }
+
+        .bus-stop-row {
+          display: flex;
+          gap: 8px;
+          padding: 4px 2px;
+          border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+        }
+
+        .bus-stop-seq {
+          color: #64748b;
+          width: 20px;
+          flex-shrink: 0;
+          text-align: right;
         }
 
         .legend-header {
@@ -1252,6 +1527,19 @@ export default function TransitMap() {
             left: 50px;
             font-size: 10px;
           }
+
+          .bus-panel {
+            width: 190px;
+            left: 8px;
+            bottom: 8px;
+            max-height: 65%;
+            padding: 10px;
+          }
+
+          .bus-panel-toggle {
+            left: 8px;
+            bottom: 8px;
+          }
         }
       `}</style>
 
@@ -1304,6 +1592,11 @@ export default function TransitMap() {
               signalFeatures={combinedSignals.features}
               onVisibleChange={setVisibleSignals}
               onZoomChange={setZoom}
+            />
+
+            <FitBoundsOnRouteSelect
+              routeId={selectedRouteId}
+              routeLines={busRouteLines}
             />
 
             <TileLayer
@@ -1521,6 +1814,22 @@ export default function TransitMap() {
               )}
             </Pane>
 
+            <Pane name="selectedRoutePane" style={{ zIndex: 660 }}>
+              {getSelectedRouteLine(busRouteLines, selectedRouteId) && (
+                <GeoJSON
+                  key={`selected-route-${selectedRouteId}`}
+                  data={getSelectedRouteLine(busRouteLines, selectedRouteId)}
+                  style={() => ({
+                    color: '#ffffff',
+                    weight: 5,
+                    opacity: 1,
+                    lineCap: 'round',
+                    lineJoin: 'round',
+                  })}
+                />
+              )}
+            </Pane>
+
             <Pane name="carPane" style={{ zIndex: 700 }}>
               <RoadTrafficSimulation
                 data={mapData}
@@ -1538,6 +1847,18 @@ export default function TransitMap() {
             totalSignals={totalSignals}
             visibleSignals={visibleSignals}
             zoom={zoom}
+          />
+
+          <BusRoutePanel
+            open={busPanelOpen}
+            onToggle={() => {
+              setBusPanelOpen((value) => !value)
+              setSelectedRouteId(null)
+            }}
+            routeList={busRouteList}
+            routeStops={busRouteStops}
+            selectedRouteId={selectedRouteId}
+            onSelectRoute={setSelectedRouteId}
           />
         </>
       )}
