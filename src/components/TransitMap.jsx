@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   MapContainer,
   TileLayer,
@@ -629,11 +629,124 @@ function getPositionOnPath(path, progress) {
 }
 
 // ==========================================
+// 신호등 매칭 및 추정 주기
+// ==========================================
+//
+// shortcut: 실제 신호 현시(주기) 데이터는 공개되지 않아서 구할 수 없었다.
+// 좌표 기반으로 녹색/적색을 16초 주기로 임의 반복시키는 연출용 추정치다.
+// 실제 신호 주기를 나중에 확보하면 isSignalGreen만 교체하면 됨.
+
+const SIGNAL_CYCLE_MS = 16000
+const SIGNAL_MATCH_RADIUS_M = 20
+
+function approxMetersBetween(lat1, lng1, lat2, lng2) {
+  const latRad = (lat1 * Math.PI) / 180
+  const dLat = (lat2 - lat1) * 111320
+  const dLng = (lng2 - lng1) * 111320 * Math.cos(latRad)
+
+  return Math.sqrt(dLat * dLat + dLng * dLng)
+}
+
+function buildSignalGrid(signalFeatures) {
+  const cellSize = 0.0005 // 약 50m
+  const grid = new Map()
+
+  for (const feature of signalFeatures) {
+    const [lng, lat] = feature.geometry.coordinates
+    const key = `${Math.round(lng / cellSize)},${Math.round(lat / cellSize)}`
+
+    if (!grid.has(key)) grid.set(key, [])
+    grid.get(key).push({ lng, lat })
+  }
+
+  return { grid, cellSize }
+}
+
+function findNearestSignal(index, lng, lat) {
+  const { grid, cellSize } = index
+  const cx = Math.round(lng / cellSize)
+  const cy = Math.round(lat / cellSize)
+
+  let nearest = null
+  let nearestDist = Infinity
+
+  for (let dx = -1; dx <= 1; dx++) {
+    for (let dy = -1; dy <= 1; dy++) {
+      const bucket = grid.get(`${cx + dx},${cy + dy}`)
+      if (!bucket) continue
+
+      for (const signal of bucket) {
+        const dist = approxMetersBetween(lat, lng, signal.lat, signal.lng)
+
+        if (dist < nearestDist) {
+          nearestDist = dist
+          nearest = signal
+        }
+      }
+    }
+  }
+
+  return nearest ? { ...nearest, distance: nearestDist } : null
+}
+
+function signalPhaseSeedMs(lng, lat) {
+  const seed = Math.abs(
+    Math.round(lng * 1e5) * 31 + Math.round(lat * 1e5)
+  )
+  return seed % SIGNAL_CYCLE_MS
+}
+
+function isSignalGreen(lng, lat, nowMs) {
+  const phase = (nowMs + signalPhaseSeedMs(lng, lat)) % SIGNAL_CYCLE_MS
+  return phase < SIGNAL_CYCLE_MS / 2
+}
+
+// 경로 위에서 신호등과 가까운 지점을 progress(0~1) 값으로 기록
+function computePathCheckpoints(path, signalIndex) {
+  if (!path || path.length < 2) return []
+
+  const segmentCount = path.length - 1
+  const checkpoints = []
+  let lastKey = null
+
+  for (let i = 0; i < path.length; i++) {
+    const [lng, lat] = path[i]
+    const match = findNearestSignal(signalIndex, lng, lat)
+
+    if (match && match.distance <= SIGNAL_MATCH_RADIUS_M) {
+      const key = `${match.lng.toFixed(6)},${match.lat.toFixed(6)}`
+
+      if (key !== lastKey) {
+        checkpoints.push({
+          progress: i / segmentCount,
+          lng: match.lng,
+          lat: match.lat,
+        })
+        lastKey = key
+      }
+    } else {
+      lastKey = null
+    }
+  }
+
+  return checkpoints
+}
+
+// start->end 구간(순환 포함)에 value가 들어가는지
+function isBetweenWrapped(start, end, value) {
+  if (start <= end) {
+    return value > start && value <= end
+  }
+  return value > start || value <= end
+}
+
+// ==========================================
 // 차량 시뮬레이션
 // ==========================================
 
-function RoadTrafficSimulation({ data, visible }) {
+function RoadTrafficSimulation({ data, visible, signals }) {
   const [tick, setTick] = useState(0)
+  const progressRef = useRef([])
 
   const paths = useMemo(() => {
     return getRoadPaths(data)
@@ -652,25 +765,71 @@ function RoadTrafficSimulation({ data, visible }) {
     }))
   }, [paths])
 
+  const signalIndex = useMemo(
+    () => buildSignalGrid(signals || []),
+    [signals]
+  )
+
+  const carCheckpoints = useMemo(() => {
+    return cars.map((car) =>
+      computePathCheckpoints(paths[car.pathIndex], signalIndex)
+    )
+  }, [cars, paths, signalIndex])
+
+  useEffect(() => {
+    progressRef.current = cars.map((car) => car.phase)
+  }, [cars])
+
   useEffect(() => {
     if (!visible) return undefined
 
     const timer = setInterval(() => {
+      const now = Date.now()
+
+      cars.forEach((car, i) => {
+        const current = progressRef.current[i] ?? car.phase
+        const next = (current + car.speed) % 1
+        const checkpoints = carCheckpoints[i] || []
+
+        let blockedAt = null
+
+        for (const checkpoint of checkpoints) {
+          if (!isBetweenWrapped(current, next, checkpoint.progress)) {
+            continue
+          }
+
+          if (isSignalGreen(checkpoint.lng, checkpoint.lat, now)) {
+            continue
+          }
+
+          blockedAt = checkpoint.progress
+          break
+        }
+
+        progressRef.current[i] =
+          blockedAt !== null
+            ? (blockedAt - 0.0005 + 1) % 1
+            : next
+
+        console.assert(
+          progressRef.current[i] >= 0 && progressRef.current[i] < 1,
+          'car progress out of range'
+        )
+      })
+
       setTick((value) => value + 1)
     }, 100)
 
     return () => clearInterval(timer)
-  }, [visible])
+  }, [visible, cars, carCheckpoints])
 
   if (!visible) return null
 
   return (
     <>
-      {cars.map((car) => {
+      {cars.map((car, i) => {
         const path = paths[car.pathIndex]
-
-        const progress =
-          (car.phase + tick * car.speed) % 1
+        const progress = progressRef.current[i] ?? car.phase
 
         const position =
           getPositionOnPath(path, progress)
@@ -1834,6 +1993,7 @@ export default function TransitMap() {
               <RoadTrafficSimulation
                 data={mapData}
                 visible={layers.cars}
+                signals={combinedSignals.features}
               />
             </Pane>
 
