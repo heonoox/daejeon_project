@@ -14,7 +14,6 @@ const { XMLParser } = require("fast-xml-parser");
 const BASE_URL =
   "https://apis.data.go.kr/6300000/busRouteInfo/getStaionByRouteAll";
 
-const PAGE_SIZE = 500;
 const DELAY_MS = 200;
 const MAX_RETRIES = 3;
 
@@ -90,10 +89,11 @@ function sleep(ms) {
 // ========================================
 
 async function requestPage(pageNo) {
+  // busreginfo/busRouteInfo 계열은 pageNo/numOfRows가 아니라 reqPage만
+  // 받는다 (download_bus_registrations.cjs에서 실제로 동작 확인됨).
   const params = new URLSearchParams({
     serviceKey: SERVICE_KEY,
-    pageNo: String(pageNo),
-    numOfRows: String(PAGE_SIZE),
+    reqPage: String(pageNo),
   });
 
   const url = `${BASE_URL}?${params.toString()}`;
