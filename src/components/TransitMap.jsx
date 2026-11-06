@@ -18,9 +18,10 @@ import 'leaflet/dist/leaflet.css'
 
 const MAP_CENTER = [36.3504, 127.3845]
 
+// 다운로드한 OSM 데이터 범위(127.161,36.161 ~ 127.618,36.534)에서 약 3km만 더 보이게 확장
 const MAP_BOUNDS = [
-  [36.15, 127.15],
-  [36.55, 127.63],
+  [36.134, 127.1276],
+  [36.561, 127.6514],
 ]
 
 const MAP_DATA_URL = '/data/daejeon_map.geojson'
