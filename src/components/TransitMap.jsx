@@ -244,10 +244,7 @@ function shouldDisplayBusStops(feature) {
     p.railway === 'tram_stop' ||
     p.railway === 'station' ||
     p.railway === 'halt' ||
-    p.public_transport === 'platform' ||
-    p.highway === 'crossing' ||
-    p.highway === 'traffic_calming' ||
-    p.highway === 'street_lamp'
+    p.public_transport === 'platform'
   )
 }
 
