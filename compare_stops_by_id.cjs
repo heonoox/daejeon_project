@@ -21,6 +21,7 @@ const MISSING_FROM_OFFICIAL_CSV = path.join(OUT_DIR, "missing_from_official_by_i
 
 function toCsv(headers, rows) {
   return (
+    "﻿" + // 엑셀이 UTF-8로 인식하도록 BOM 추가 (없으면 한글 깨짐)
     headers.join(",") +
     "\n" +
     rows

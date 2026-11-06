@@ -1,4 +1,4 @@
-stopId,nodeId,name,lat,lng,nearestOsmDistanceM
+﻿stopId,nodeId,name,lat,lng,nearestOsmDistanceM
 42740,8002736,충대농대종점,36.365704,127.352036,49
 41350,8002961,온천교,36.357758,127.3426,49
 82020,8005756,아리랑보쌈앞,36.394287,127.35275,44
