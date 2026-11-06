@@ -1,225 +1,445 @@
 
 const fs = require("fs");
 const path = require("path");
-const { XMLParser } = require("fast-xml-parser");
+const crypto = require("crypto");
 
 // ========================================
 // 설정
 // ========================================
-//
-// 데이터명: 대전광역시_노선정보조회 (getRouteInfoAll)
-// 주의: 이 세션에서 테스트했을 때 "전체 조회" 계열 함수가 대전시 쪽에서
-// HTTP_ERROR(gateway 04)를 반환했다. routeId 단건 조회(getRouteInfo)는
-// 정상 동작했으니, 이 함수가 계속 실패하면 대전시/데이터포털 쪽 문제다.
 
-const BASE_URL =
-  "https://apis.data.go.kr/6300000/busRouteInfo/getRouteInfoAll";
+// 공공데이터포털에서 재발급받은 인증키 입력
+const API_KEY = "087a0a1eea67a9c7be442eefa11e09d09185f792e894b0c740aeda804055f643";
 
-const PAGE_SIZE = 500;
-const DELAY_MS = 200;
-const MAX_RETRIES = 3;
+const BASE_URL = "https://apis.data.go.kr/6300000/busRouteInfo";
 
-const ROOT_DIR = __dirname;
-const ENV_PATH = path.join(ROOT_DIR, ".env");
+const OUTPUT_DIR = path.join(__dirname, "data");
 
-const OUTPUT_DIR = path.join(ROOT_DIR, "public", "data", "bus");
-const OUTPUT_JSON = path.join(OUTPUT_DIR, "bus_routes.json");
-const RAW_SAMPLE_JSON = path.join(OUTPUT_DIR, "bus_routes_raw_sample.json");
+const DELAY_MS = 150;
+const MAX_PAGES = 1000;
 
-// ========================================
-// .env 읽기
-// ========================================
+// API 목록
+const API = {
+    routeInfoAll: "getRouteInfoAll",
+    stationByRouteAll: "getStaionByRouteAll",
+    routeInfo: "getRouteInfo",
+    stationByRoute: "getStaionByRoute"
+};
 
-function loadEnv() {
-  if (!fs.existsSync(ENV_PATH)) {
-    throw new Error(".env 파일을 찾을 수 없습니다.");
-  }
-
-  const content = fs.readFileSync(ENV_PATH, "utf8");
-  const env = {};
-
-  for (const line of content.split(/\r?\n/)) {
-    const trimmed = line.trim();
-
-    if (!trimmed || trimmed.startsWith("#")) {
-      continue;
-    }
-
-    const separator = trimmed.indexOf("=");
-
-    if (separator === -1) {
-      continue;
-    }
-
-    const key = trimmed.slice(0, separator).trim();
-    let value = trimmed.slice(separator + 1).trim();
-    value = value.replace(/^["']|["']$/g, "");
-
-    env[key] = value;
-  }
-
-  return env;
-}
-
-const env = loadEnv();
-const SERVICE_KEY = env.DATA_GO_KR_SERVICE_KEY;
-
-if (!SERVICE_KEY) {
-  throw new Error(".env에 DATA_GO_KR_SERVICE_KEY를 설정해 주세요.");
-}
 
 // ========================================
-// XML 파서
+// 공통 함수
 // ========================================
-
-const parser = new XMLParser({
-  ignoreAttributes: true,
-  parseTagValue: true,
-  trimValues: true,
-  isArray: (name) => name === "itemList",
-});
 
 function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+    return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-// ========================================
-// API 요청
-// ========================================
-//
-// 응답 포맷은 data.go.kr의 ServiceResult/msgHeader/headerCd 스타일로
-// 가정했다 (같은 계정의 다른 함수에서 확인됨). headerCd가 "0"이 아니면
-// 오류, 전체 게이트웨이 장애면 OpenAPI_ServiceResponse 형태로 온다.
+function saveXML(folder, filename, xml) {
+    const dir = path.join(OUTPUT_DIR, folder);
 
-async function requestPage(pageNo) {
-  const params = new URLSearchParams({
-    serviceKey: SERVICE_KEY,
-    pageNo: String(pageNo),
-    numOfRows: String(PAGE_SIZE),
-  });
+    fs.mkdirSync(dir, { recursive: true });
 
-  const url = `${BASE_URL}?${params.toString()}`;
+    fs.writeFileSync(
+        path.join(dir, filename),
+        xml,
+        "utf8"
+    );
+}
 
-  for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
-    try {
-      console.log(`페이지 ${pageNo} 요청 중... (${attempt}/${MAX_RETRIES})`);
+function getHash(value) {
+    return crypto
+        .createHash("sha256")
+        .update(value)
+        .digest("hex");
+}
 
-      const response = await fetch(url, {
-        method: "GET",
-        headers: { Accept: "application/xml, text/xml" },
-      });
+function getTagValues(xml, tagName) {
+    const escaped = tagName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-      const xml = await response.text();
+    const regex = new RegExp(
+        `<${escaped}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${escaped}\\s*>`,
+        "gi"
+    );
 
-      if (!response.ok) {
-        throw new Error(`HTTP 오류: ${response.status} ${response.statusText}`);
-      }
+    return [...xml.matchAll(regex)].map(match =>
+        match[1]
+            .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+            .replace(/<[^>]+>/g, "")
+            .trim()
+    );
+}
 
-      const parsed = parser.parse(xml);
+function getFirstTagValue(xml, names) {
+    for (const name of names) {
+        const values = getTagValues(xml, name);
 
-      if (parsed.OpenAPI_ServiceResponse) {
-        const header = parsed.OpenAPI_ServiceResponse.cmmMsgHeader || {};
-
-        throw new Error(
-          `게이트웨이 오류(${header.returnReasonCode}): ${header.returnAuthMsg}. ` +
-            "대전시 쪽 '전체 조회' 함수 자체가 막혀있을 가능성이 높음."
-        );
-      }
-
-      const result = parsed.ServiceResult;
-
-      if (!result) {
-        throw new Error("응답에서 ServiceResult를 찾을 수 없습니다.");
-      }
-
-      const header = result.msgHeader || {};
-      const headerCd = String(header.headerCd ?? "");
-
-      if (headerCd !== "0") {
-        throw new Error(
-          `API 오류(headerCd=${headerCd}): ${header.headerMsg || "메시지 없음"}`
-        );
-      }
-
-      const items = result.msgBody?.itemList || [];
-
-      if (pageNo === 1) {
-        fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-        fs.writeFileSync(
-          RAW_SAMPLE_JSON,
-          JSON.stringify(result, null, 2),
-          "utf8"
-        );
-      }
-
-      return {
-        items,
-        currentPage: Number(header.currentPage) || pageNo,
-        totalPages: Number(header.itemPageCnt) || 1,
-        itemCnt: Number(header.itemCnt) || items.length,
-      };
-    } catch (error) {
-      console.error(`페이지 ${pageNo} 요청 실패: ${error.message}`);
-
-      if (attempt === MAX_RETRIES) throw error;
-
-      await sleep(1000 * attempt);
+        if (values.length > 0 && values[0] !== "") {
+            return values[0];
+        }
     }
-  }
+
+    return null;
 }
 
+function getRecordCount(xml) {
+    const tags = [
+        "item",
+        "itemList",
+        "row",
+        "record"
+    ];
+
+    let count = 0;
+
+    for (const tag of tags) {
+        count += getTagValues(xml, tag).length;
+    }
+
+    return count;
+}
+
+
 // ========================================
-// 메인
+// API 호출
+// ========================================
+
+async function requestAPI(endpoint, params = {}) {
+    const url = new URL(`${BASE_URL}/${endpoint}`);
+
+    url.searchParams.set("serviceKey", API_KEY);
+
+    for (const [key, value] of Object.entries(params)) {
+        url.searchParams.set(key, value);
+    }
+
+    const response = await fetch(url, {
+        method: "GET",
+        headers: {
+            "Accept": "application/xml"
+        },
+        signal: AbortSignal.timeout(30000)
+    });
+
+    const xml = await response.text();
+
+    if (!response.ok) {
+        throw new Error(
+            `HTTP ${response.status}: ${xml.slice(0, 500)}`
+        );
+    }
+
+    if (!xml.trim()) {
+        throw new Error("빈 응답이 반환되었습니다.");
+    }
+
+    return xml;
+}
+
+
+// ========================================
+// 페이지 수 확인
+// ========================================
+
+function getTotalPages(xml) {
+    const pageValue = getFirstTagValue(xml, [
+        "totalPage",
+        "totalPages",
+        "totalPageCount",
+        "itemPageCnt"
+    ]);
+
+    if (pageValue && /^\d+$/.test(pageValue)) {
+        return Number(pageValue);
+    }
+
+    const totalCount = getFirstTagValue(xml, [
+        "totalCount",
+        "totalCnt",
+        "total_count"
+    ]);
+
+    const pageSize = getFirstTagValue(xml, [
+        "numOfRows",
+        "pageSize",
+        "itemCount"
+    ]);
+
+    if (
+        totalCount &&
+        pageSize &&
+        Number(pageSize) > 0
+    ) {
+        return Math.ceil(
+            Number(totalCount) / Number(pageSize)
+        );
+    }
+
+    return null;
+}
+
+
+// ========================================
+// 전체 페이지 다운로드
+// ========================================
+
+async function downloadAllPages(endpoint, folder) {
+    console.log(`\n[${endpoint}] 다운로드 시작`);
+
+    const seenHashes = new Set();
+
+    let page = 1;
+    let totalPages = null;
+    let downloaded = 0;
+
+    while (page <= MAX_PAGES) {
+        let xml;
+
+        try {
+            xml = await requestAPI(endpoint, {
+                reqPage: page
+            });
+        } catch (error) {
+            if (page === 1) {
+                throw error;
+            }
+
+            console.log(`페이지 ${page}에서 종료: ${error.message}`);
+            break;
+        }
+
+        const hash = getHash(xml);
+
+        // 이전 페이지와 동일한 응답이면 종료
+        if (seenHashes.has(hash)) {
+            console.log("중복 응답 감지: 다운로드 종료");
+            break;
+        }
+
+        seenHashes.add(hash);
+
+        if (page === 1) {
+            totalPages = getTotalPages(xml);
+
+            if (totalPages !== null) {
+                console.log(`전체 페이지: ${totalPages}`);
+            } else {
+                console.log("전체 페이지 수 확인 불가: 응답을 확인하며 다운로드");
+            }
+        }
+
+        const recordCount = getRecordCount(xml);
+
+        // 데이터가 없는 페이지면 종료
+        if (recordCount === 0) {
+            if (page === 1) {
+                saveXML(folder, "page_001.xml", xml);
+                console.log("데이터가 없는 응답입니다. XML 원본을 저장했습니다.");
+            }
+            break;
+        }
+
+        saveXML(
+            folder,
+            `page_${String(page).padStart(3, "0")}.xml`,
+            xml
+        );
+
+        downloaded++;
+
+        console.log(
+            `페이지 ${page}${totalPages ? `/${totalPages}` : ""} 저장 (${recordCount}개 항목)`
+        );
+
+        if (totalPages !== null && page >= totalPages) {
+            break;
+        }
+
+        page++;
+
+        await sleep(DELAY_MS);
+    }
+
+    console.log(`[${endpoint}] 다운로드 완료: ${downloaded}페이지`);
+
+    return downloaded;
+}
+
+
+// ========================================
+// 노선 ID 추출
+// ========================================
+
+function extractRouteIds() {
+    const folder = path.join(OUTPUT_DIR, "route_info_all");
+
+    if (!fs.existsSync(folder)) {
+        throw new Error("전체 노선 기본정보 폴더가 없습니다.");
+    }
+
+    const files = fs.readdirSync(folder)
+        .filter(file => file.endsWith(".xml"));
+
+    const routeIds = new Set();
+
+    // 노선 ID로 사용될 수 있는 XML 태그
+    const possibleTags = [
+        "ROUTE_CD",
+        "ROUTE_ID",
+        "BUS_ROUTE_ID",
+        "busRouteId",
+        "routeId"
+    ];
+
+    for (const filename of files) {
+        const xml = fs.readFileSync(
+            path.join(folder, filename),
+            "utf8"
+        );
+
+        for (const tag of possibleTags) {
+            const values = getTagValues(xml, tag);
+
+            for (const value of values) {
+                if (value) {
+                    routeIds.add(value);
+                }
+            }
+        }
+    }
+
+    return [...routeIds].sort();
+}
+
+
+// ========================================
+// 노선별 API 다운로드
+// ========================================
+
+async function downloadByRoute(endpoint, folder, routeIds) {
+    console.log(`\n[${endpoint}] 다운로드 시작`);
+    console.log(`대상 노선: ${routeIds.length}개`);
+
+    let success = 0;
+    let failed = [];
+
+    for (let i = 0; i < routeIds.length; i++) {
+        const routeId = routeIds[i];
+
+        try {
+            const xml = await requestAPI(endpoint, {
+                busRouteId: routeId
+            });
+
+            const filename = `${routeId.replace(/[^a-zA-Z0-9_-]/g, "_")}.xml`;
+
+            saveXML(folder, filename, xml);
+
+            success++;
+
+        } catch (error) {
+            failed.push({
+                routeId,
+                error: error.message
+            });
+
+            console.error(
+                `실패: ${routeId} - ${error.message}`
+            );
+        }
+
+        console.log(
+            `[${i + 1}/${routeIds.length}] ${routeId}`
+        );
+
+        await sleep(DELAY_MS);
+    }
+
+    if (failed.length > 0) {
+        const errorText = failed
+            .map(item => `${item.routeId}: ${item.error}`)
+            .join("\n");
+
+        saveXML(
+            folder,
+            "failed_routes.txt",
+            errorText
+        );
+    }
+
+    console.log(`\n[${endpoint}] 결과`);
+    console.log(`성공: ${success}`);
+    console.log(`실패: ${failed.length}`);
+}
+
+
+// ========================================
+// 전체 실행
 // ========================================
 
 async function main() {
-  console.log("대전 버스 노선정보 수집 시작");
+    if (
+        !API_KEY ||
+        API_KEY === "여기에_재발급받은_인증키"
+    ) {
+        throw new Error("코드 상단에 API 인증키를 입력하세요.");
+    }
 
-  const allItems = [];
-  let pageNo = 1;
-  let totalPages = 1;
+    if (typeof fetch !== "function") {
+        throw new Error("Node.js 18 이상 버전이 필요합니다.");
+    }
 
-  do {
-    const page = await requestPage(pageNo);
+    fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
-    allItems.push(...page.items);
-    totalPages = page.totalPages;
+    console.log("====================================");
+    console.log("대전광역시 버스 노선정보 전체 다운로드");
+    console.log("====================================");
 
-    console.log(
-      `페이지 ${page.currentPage}/${totalPages} 완료, 누적 ${allItems.length}건`
+    // 1. 전체 노선 기본정보
+    await downloadAllPages(
+        API.routeInfoAll,
+        "route_info_all"
     );
 
-    pageNo++;
+    // 2. 전체 노선 경유 정류소
+    await downloadAllPages(
+        API.stationByRouteAll,
+        "station_by_route_all"
+    );
 
-    if (pageNo <= totalPages) await sleep(DELAY_MS);
-  } while (pageNo <= totalPages);
+    // 3. 전체 노선 기본정보에서 노선 ID 추출
+    const routeIds = extractRouteIds();
 
-  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+    console.log(`\n추출된 노선 ID: ${routeIds.length}개`);
 
-  fs.writeFileSync(
-    OUTPUT_JSON,
-    JSON.stringify(
-      {
-        collectedAt: new Date().toISOString(),
-        totalCount: allItems.length,
-        records: allItems,
-      },
-      null,
-      2
-    ),
-    "utf8"
-  );
+    if (routeIds.length === 0) {
+        throw new Error(
+            "노선 ID를 추출하지 못했습니다. route_info_all 폴더의 XML 태그를 확인하세요."
+        );
+    }
 
-  console.log(`\n수집 완료: ${allItems.length}건`);
-  console.log(`저장 위치: ${OUTPUT_JSON}`);
-  console.log(
-    `\n필드명이 예상과 다르면 ${RAW_SAMPLE_JSON}의 1페이지 원본 구조를 확인하세요.`
-  );
+    // 4. 노선별 기본정보
+    await downloadByRoute(
+        API.routeInfo,
+        "route_info",
+        routeIds
+    );
+
+    // 5. 노선별 경유 정류소
+    await downloadByRoute(
+        API.stationByRoute,
+        "station_by_route",
+        routeIds
+    );
+
+    console.log("\n====================================");
+    console.log("전체 다운로드 작업 종료");
+    console.log(`저장 위치: ${OUTPUT_DIR}`);
+    console.log("====================================");
 }
 
-main().catch((error) => {
-  console.error("\n수집 실패:");
-  console.error(error);
 
-  process.exitCode = 1;
+main().catch(error => {
+    console.error("\n다운로드 오류:");
+    console.error(error);
+    process.exitCode = 1;
 });
