@@ -32,6 +32,10 @@ const OFFICIAL_SIGNAL_URL =
 const TRAFFIC_LINK_URL =
   '/data/traffic/traffic_links.geojson'
 
+const BUS_STOPS_URL = '/data/bus/bus_stops.geojson'
+
+const BUS_ROUTE_LINES_URL = '/data/bus/bus_route_lines.geojson'
+
 const DRIVABLE_ROADS = new Set([
   'motorway',
   'motorway_link',
@@ -68,7 +72,9 @@ const LAYER_ITEMS = [
   { id: 'tram', label: '트램', color: '#00d9c0' },
   { id: 'railway', label: '철도', color: '#a855f7' },
   { id: 'signals', label: '교통 신호등', color: '#ff2020' },
-  { id: 'busStops', label: '버스 정류장', color: '#2684ff' },
+  { id: 'busStops', label: '버스 정류장(OSM)', color: '#2684ff' },
+  { id: 'officialBusStops', label: '버스정류소(공식)', color: '#ffb020' },
+  { id: 'busRouteLines', label: '버스 노선(공식)', color: '#22d3ee' },
   { id: 'buildings', label: '건물', color: '#aab2bd' },
   { id: 'waterways', label: '하천', color: '#39a9db' },
   { id: 'cars', label: '시뮬레이션 차량', color: '#ffffff' },
@@ -366,6 +372,39 @@ function bindTrafficLinkPopup(feature, layer) {
       `통행시간: ${p.travelT != null ? `${p.travelT}초` : '정보 없음'}<br/>` +
       `linkID: ${p.linkId}`
   )
+}
+
+// 대전시 공식 노선정보 API(getStaionByRouteAll)에서 받은 실제 좌표 기반 정류소
+function createOfficialBusStopMarker(feature, latlng) {
+  return L.circleMarker(latlng, {
+    radius: 4,
+    color: '#ffffff',
+    weight: 1,
+    fillColor: '#ffb020',
+    fillOpacity: 1,
+  })
+}
+
+function bindOfficialBusStopPopup(feature, layer) {
+  const p = feature.properties || {}
+
+  layer.bindPopup(
+    `<strong>${p.name || '정류소명 미상'}</strong><br/>` +
+      `경유 노선 수: ${p.routeCount ?? 0}개<br/>` +
+      `정류소ID: ${p.stopId}`
+  )
+}
+
+function getBusRouteLineStyle() {
+  return {
+    color: '#22d3ee',
+    weight: 2,
+    opacity: 0.5,
+  }
+}
+
+function bindBusRouteLinePopup(feature, layer) {
+  layer.bindPopup(`노선ID: ${feature.properties?.routeId}`)
 }
 
 function getBuildingStyle() {
@@ -788,6 +827,36 @@ function MapLegend({
 }
 
 // ==========================================
+// 보조 GeoJSON 레이어 로딩 훅
+// ==========================================
+//
+// 실패해도 throw하지 않고 콘솔 경고만 남긴다 - 기본 지도 표시를 막으면 안 됨.
+
+function useOptionalGeoJSON(url, label, setData) {
+  useEffect(() => {
+    let cancelled = false
+
+    fetch(url)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`)
+        }
+        return response.json()
+      })
+      .then((json) => {
+        if (!cancelled) setData(json)
+      })
+      .catch((err) => {
+        console.warn(`${label} 레이어 로딩 실패:`, err)
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [url, label, setData])
+}
+
+// ==========================================
 // 메인 지도
 // ==========================================
 
@@ -795,6 +864,8 @@ export default function TransitMap() {
   const [mapData, setMapData] = useState(null)
   const [signalData, setSignalData] = useState(null)
   const [trafficLinkData, setTrafficLinkData] = useState(null)
+  const [officialBusStops, setOfficialBusStops] = useState(null)
+  const [busRouteLines, setBusRouteLines] = useState(null)
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -897,30 +968,12 @@ export default function TransitMap() {
   }, [])
 
   // ========================================
-  // 표준노드링크 소통정보 로딩 (실패해도 지도는 계속 표시)
+  // 보조 레이어 로딩 (실패해도 기본 지도는 계속 표시)
   // ========================================
 
-  useEffect(() => {
-    let cancelled = false
-
-    fetch(TRAFFIC_LINK_URL)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`)
-        }
-        return response.json()
-      })
-      .then((json) => {
-        if (!cancelled) setTrafficLinkData(json)
-      })
-      .catch((err) => {
-        console.warn('소통정보 레이어 로딩 실패:', err)
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [])
+  useOptionalGeoJSON(TRAFFIC_LINK_URL, '소통정보', setTrafficLinkData)
+  useOptionalGeoJSON(BUS_STOPS_URL, '공식 버스정류소', setOfficialBusStops)
+  useOptionalGeoJSON(BUS_ROUTE_LINES_URL, '버스 노선', setBusRouteLines)
 
   // ========================================
   // 기존 OSM + 공식 신호등 통합
@@ -1354,6 +1407,17 @@ export default function TransitMap() {
               )}
             </Pane>
 
+            <Pane name="busRouteLinePane" style={{ zIndex: 416 }}>
+              {layers.busRouteLines && busRouteLines && (
+                <GeoJSON
+                  key="bus-route-line-layer"
+                  data={busRouteLines}
+                  style={getBusRouteLineStyle}
+                  onEachFeature={bindBusRouteLinePopup}
+                />
+              )}
+            </Pane>
+
             <Pane name="waterPane" style={{ zIndex: 420 }}>
               {layers.waterways && (
                 <GeoJSON
@@ -1435,6 +1499,17 @@ export default function TransitMap() {
                   data={mapData}
                   filter={shouldDisplayBusStops}
                   pointToLayer={createGeneralPoint}
+                />
+              )}
+            </Pane>
+
+            <Pane name="officialBusStopPane" style={{ zIndex: 461 }}>
+              {layers.officialBusStops && officialBusStops && (
+                <GeoJSON
+                  key="official-bus-stop-layer"
+                  data={officialBusStops}
+                  pointToLayer={createOfficialBusStopMarker}
+                  onEachFeature={bindOfficialBusStopPopup}
                 />
               )}
             </Pane>

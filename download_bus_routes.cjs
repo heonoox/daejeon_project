@@ -7,12 +7,35 @@ const crypto = require("crypto");
 // 설정
 // ========================================
 
-// 공공데이터포털에서 재발급받은 인증키 입력
-const API_KEY = "087a0a1eea67a9c7be442eefa11e09d09185f792e894b0c740aeda804055f643";
+// .env의 DATA_GO_KR_SERVICE_KEY를 읽는다 - 절대 키를 직접 코드에 넣지 말 것
+function loadServiceKey() {
+    const envPath = path.join(__dirname, ".env");
+
+    if (!fs.existsSync(envPath)) {
+        throw new Error(".env 파일을 찾을 수 없습니다.");
+    }
+
+    for (const line of fs.readFileSync(envPath, "utf8").split(/\r?\n/)) {
+        const trimmed = line.trim();
+        const separator = trimmed.indexOf("=");
+
+        if (!trimmed || trimmed.startsWith("#") || separator === -1) {
+            continue;
+        }
+
+        if (trimmed.slice(0, separator).trim() === "DATA_GO_KR_SERVICE_KEY") {
+            return trimmed.slice(separator + 1).trim().replace(/^["']|["']$/g, "");
+        }
+    }
+
+    throw new Error(".env에 DATA_GO_KR_SERVICE_KEY가 없습니다.");
+}
+
+const API_KEY = loadServiceKey();
 
 const BASE_URL = "https://apis.data.go.kr/6300000/busRouteInfo";
 
-const OUTPUT_DIR = path.join(__dirname, "data");
+const OUTPUT_DIR = path.join(__dirname, "public", "data");
 
 const DELAY_MS = 150;
 const MAX_PAGES = 1000;
@@ -377,13 +400,6 @@ async function downloadByRoute(endpoint, folder, routeIds) {
 // ========================================
 
 async function main() {
-    if (
-        !API_KEY ||
-        API_KEY === "여기에_재발급받은_인증키"
-    ) {
-        throw new Error("코드 상단에 API 인증키를 입력하세요.");
-    }
-
     if (typeof fetch !== "function") {
         throw new Error("Node.js 18 이상 버전이 필요합니다.");
     }
