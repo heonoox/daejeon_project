@@ -12,13 +12,10 @@ const { XMLParser } = require("fast-xml-parser");
 // 정류소ID 하나를 인자로 받아 그 시점의 스냅샷만 찍어서 확인용으로 저장한다.
 // 실제 서비스에 쓰려면 Vercel 서버리스 프록시에서 그때그때 호출해야 한다.
 //
-// 사용법: node fetch_bus_arrival.cjs <정류소ID 7자리>
+// 사용법: node fetch_bus_arrival.cjs <정류소ID 7자리, 예: 8001378>
 //
-// shortcut: 파라미터명을 "stopId"로 가정했는데, stopId/stId/stationId/stopID
-// 전부 "필수 요청 Parameter가 존재하지 않습니다" 오류만 나서 실제 이름을
-// 확인 못 했다. data.go.kr 해당 API 페이지의 상세기능정보 표에서
-// "getArrInfoByStopID"의 "미리보기" 버튼을 눌러 정확한 파라미터명을 확인한
-// 뒤, 아래 params의 stopId 키를 그 이름으로 바꿔서 실행할 것.
+// 파라미터명은 data.go.kr 요청변수 안내에서 확인: BusStopID (응답의
+// BUS_NODE_ID 필드와 같은 값). 응답의 BUS_STOP_ID는 별개의 내부 코드다.
 
 const stopId = process.argv[2];
 
@@ -87,7 +84,7 @@ const parser = new XMLParser({
 async function main() {
   const params = new URLSearchParams({
     serviceKey: SERVICE_KEY,
-    stopId,
+    BusStopID: stopId,
   });
 
   const url = `${BASE_URL}?${params.toString()}`;
