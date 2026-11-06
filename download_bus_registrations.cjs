@@ -2,222 +2,270 @@
 const fs = require("fs");
 const path = require("path");
 const { XMLParser } = require("fast-xml-parser");
+require("dotenv").config();
 
-// ========================================
-// 설정
-// ========================================
-//
-// 데이터명: 대전광역시_차량등록정보 조회 (getBusRegInfoAll)
-// 전체 차량 등록정보. 이 세션에서는 HTTP_ERROR(gateway 04)로 실패했다.
-// download_bus_routes.cjs 상단 설명 참고.
+const SERVICE_KEY = process.env.DATA_GO_KR_BUSREG_SERVICE_KEY;
 
-const BASE_URL =
-  "https://apis.data.go.kr/6300000/busreginfo/getBusRegInfoAll";
+const BASE_URL = "https://apis.data.go.kr/6300000/busreginfo";
 
-const PAGE_SIZE = 500;
-const DELAY_MS = 200;
-const MAX_RETRIES = 3;
-
-const ROOT_DIR = __dirname;
-const ENV_PATH = path.join(ROOT_DIR, ".env");
-
-const OUTPUT_DIR = path.join(ROOT_DIR, "public", "data", "bus");
-const OUTPUT_JSON = path.join(OUTPUT_DIR, "bus_registrations.json");
-const RAW_SAMPLE_JSON = path.join(
-  OUTPUT_DIR,
-  "bus_registrations_raw_sample.json"
+const OUTPUT_DIR = path.join(
+  __dirname,
+  "public",
+  "data",
+  "traffic"
 );
 
-// ========================================
-// .env 읽기
-// ========================================
-
-function loadEnv() {
-  if (!fs.existsSync(ENV_PATH)) {
-    throw new Error(".env 파일을 찾을 수 없습니다.");
-  }
-
-  const content = fs.readFileSync(ENV_PATH, "utf8");
-  const env = {};
-
-  for (const line of content.split(/\r?\n/)) {
-    const trimmed = line.trim();
-
-    if (!trimmed || trimmed.startsWith("#")) {
-      continue;
-    }
-
-    const separator = trimmed.indexOf("=");
-
-    if (separator === -1) {
-      continue;
-    }
-
-    const key = trimmed.slice(0, separator).trim();
-    let value = trimmed.slice(separator + 1).trim();
-    value = value.replace(/^["']|["']$/g, "");
-
-    env[key] = value;
-  }
-
-  return env;
-}
-
-const env = loadEnv();
-const SERVICE_KEY = env.DATA_GO_KR_SERVICE_KEY;
-
-if (!SERVICE_KEY) {
-  throw new Error(".env에 DATA_GO_KR_SERVICE_KEY를 설정해 주세요.");
-}
-
-// ========================================
-// XML 파서
-// ========================================
+const OUTPUT_FILE = path.join(
+  OUTPUT_DIR,
+  "bus_registration.json"
+);
 
 const parser = new XMLParser({
-  ignoreAttributes: true,
-  parseTagValue: true,
+  ignoreAttributes: false,
   trimValues: true,
-  isArray: (name) => name === "itemList",
+  parseTagValue: false,
+  parseAttributeValue: false,
 });
 
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+const sleep = (ms) =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+
+function getKey(obj, name) {
+  if (!obj || typeof obj !== "object") return undefined;
+
+  const key = Object.keys(obj).find(
+    (k) => k.toLowerCase() === name.toLowerCase()
+  );
+
+  return key ? obj[key] : undefined;
 }
 
-// ========================================
-// API 요청
-// ========================================
+function collectRecords(node, records = []) {
+  if (!node || typeof node !== "object") return records;
 
-async function requestPage(pageNo) {
-  const params = new URLSearchParams({
-    serviceKey: SERVICE_KEY,
-    pageNo: String(pageNo),
-    numOfRows: String(PAGE_SIZE),
-  });
+  if (Array.isArray(node)) {
+    for (const item of node) {
+      collectRecords(item, records);
+    }
+    return records;
+  }
 
-  const url = `${BASE_URL}?${params.toString()}`;
+  const keys = Object.keys(node).map((key) => key.toLowerCase());
 
-  for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
-    try {
-      console.log(`페이지 ${pageNo} 요청 중... (${attempt}/${MAX_RETRIES})`);
+  if (
+    keys.includes("car_reg_no") ||
+    keys.includes("bus_type") ||
+    keys.includes("comp_cd")
+  ) {
+    records.push(node);
+    return records;
+  }
 
-      const response = await fetch(url, {
-        method: "GET",
-        headers: { Accept: "application/xml, text/xml" },
-      });
-
-      const xml = await response.text();
-
-      if (!response.ok) {
-        throw new Error(`HTTP 오류: ${response.status} ${response.statusText}`);
-      }
-
-      const parsed = parser.parse(xml);
-
-      if (parsed.OpenAPI_ServiceResponse) {
-        const header = parsed.OpenAPI_ServiceResponse.cmmMsgHeader || {};
-
-        throw new Error(
-          `게이트웨이 오류(${header.returnReasonCode}): ${header.returnAuthMsg}. ` +
-            "대전시 쪽 '전체 조회' 함수 자체가 막혀있을 가능성이 높음."
-        );
-      }
-
-      const result = parsed.ServiceResult;
-
-      if (!result) {
-        throw new Error("응답에서 ServiceResult를 찾을 수 없습니다.");
-      }
-
-      const header = result.msgHeader || {};
-      const headerCd = String(header.headerCd ?? "");
-
-      if (headerCd !== "0") {
-        throw new Error(
-          `API 오류(headerCd=${headerCd}): ${header.headerMsg || "메시지 없음"}`
-        );
-      }
-
-      const items = result.msgBody?.itemList || [];
-
-      if (pageNo === 1) {
-        fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-        fs.writeFileSync(
-          RAW_SAMPLE_JSON,
-          JSON.stringify(result, null, 2),
-          "utf8"
-        );
-      }
-
-      return {
-        items,
-        currentPage: Number(header.currentPage) || pageNo,
-        totalPages: Number(header.itemPageCnt) || 1,
-        itemCnt: Number(header.itemCnt) || items.length,
-      };
-    } catch (error) {
-      console.error(`페이지 ${pageNo} 요청 실패: ${error.message}`);
-
-      if (attempt === MAX_RETRIES) throw error;
-
-      await sleep(1000 * attempt);
+  for (const value of Object.values(node)) {
+    if (value && typeof value === "object") {
+      collectRecords(value, records);
     }
   }
+
+  return records;
 }
 
-// ========================================
-// 메인
-// ========================================
+function getField(record, name) {
+  const value = getKey(record, name);
 
-async function main() {
-  console.log("대전 버스 차량등록정보 수집 시작");
+  return value === undefined || value === null
+    ? null
+    : String(value).trim();
+}
 
-  const allItems = [];
-  let pageNo = 1;
-  let totalPages = 1;
+async function requestPage(page) {
+  const url = new URL(`${BASE_URL}/getBusRegInfoAll`);
 
-  do {
-    const page = await requestPage(pageNo);
+  url.searchParams.set("serviceKey", SERVICE_KEY);
+  url.searchParams.set("reqPage", String(page));
 
-    allItems.push(...page.items);
-    totalPages = page.totalPages;
+  console.log(`요청 URL: ${BASE_URL}/getBusRegInfoAll?reqPage=${page}`);
 
-    console.log(
-      `페이지 ${page.currentPage}/${totalPages} 완료, 누적 ${allItems.length}건`
+  const response = await fetch(url);
+
+  const xml = await response.text();
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}: ${xml}`);
+  }
+
+  const parsed = parser.parse(xml);
+
+  const result =
+    getKey(parsed, "ServiceResult") || parsed;
+
+  const header = getKey(result, "msgHeader") || {};
+  const body = getKey(result, "msgBody") || {};
+
+  const headerCode = String(
+    getKey(header, "headerCd") ?? ""
+  );
+
+  const headerMessage =
+    getKey(header, "headerMsg") || "";
+
+  if (headerCode !== "0") {
+    const debugFile = path.join(
+      OUTPUT_DIR,
+      `bus_registration_error_page_${page}.xml`
     );
 
-    pageNo++;
+    fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+    fs.writeFileSync(debugFile, xml, "utf8");
 
-    if (pageNo <= totalPages) await sleep(DELAY_MS);
-  } while (pageNo <= totalPages);
+    throw new Error(
+      `API 오류 코드: ${headerCode}\n` +
+      `메시지: ${headerMessage}\n` +
+      `원본 XML: ${debugFile}`
+    );
+  }
+
+  const itemCount = Number(
+    getKey(header, "itemCnt") || 0
+  );
+
+  const pageCount = Number(
+    getKey(header, "itemPageCnt") || 0
+  );
+
+  const itemList =
+    getKey(body, "itemList") ||
+    getKey(body, "item") ||
+    body;
+
+  const records = collectRecords(itemList);
+
+  return {
+    records,
+    itemCount,
+    pageCount,
+    raw: xml,
+  };
+}
+
+async function main() {
+  if (!SERVICE_KEY) {
+    throw new Error(
+      ".env에 DATA_GO_KR_BUSREG_SERVICE_KEY가 없습니다."
+    );
+  }
 
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
+  console.log("==================================");
+  console.log(" 대전광역시 차량 등록정보 수집");
+  console.log("==================================");
+
+  // 중요: 0페이지가 아닌 1페이지부터 시작
+  console.log("\n[1/3] 첫 페이지 조회");
+
+  const firstPage = await requestPage(1);
+
+  console.log(`첫 페이지 데이터: ${firstPage.records.length}건`);
+  console.log(`전체 데이터: ${firstPage.itemCount}건`);
+  console.log(`전체 페이지: ${firstPage.pageCount}페이지`);
+
+  if (firstPage.pageCount <= 0) {
+    throw new Error("전체 페이지 수가 올바르지 않습니다.");
+  }
+
+  if (firstPage.records.length === 0) {
+    const debugFile = path.join(
+      OUTPUT_DIR,
+      "bus_registration_empty_page_1.xml"
+    );
+
+    fs.writeFileSync(debugFile, firstPage.raw, "utf8");
+
+    throw new Error(
+      `1페이지 데이터가 없습니다. XML 확인: ${debugFile}`
+    );
+  }
+
+  const allRecords = [...firstPage.records];
+
+  console.log("\n[2/3] 나머지 페이지 다운로드");
+
+  for (
+    let page = 2;
+    page <= firstPage.pageCount;
+    page++
+  ) {
+    const result = await requestPage(page);
+
+    if (result.records.length === 0) {
+      const debugFile = path.join(
+        OUTPUT_DIR,
+        `bus_registration_empty_page_${page}.xml`
+      );
+
+      fs.writeFileSync(debugFile, result.raw, "utf8");
+
+      throw new Error(
+        `${page}페이지 데이터가 없습니다. XML 확인: ${debugFile}`
+      );
+    }
+
+    allRecords.push(...result.records);
+
+    console.log(
+      `페이지 ${page}/${firstPage.pageCount}: ` +
+      `${result.records.length}건 ` +
+      `(누적 ${allRecords.length}건)`
+    );
+
+    await sleep(100);
+  }
+
+  console.log("\n[3/3] 데이터 저장");
+
+  const records = allRecords.map((item) => ({
+    busType: getField(item, "BUS_TYPE"),
+    character: getField(item, "CHARACTER"),
+    companyCode: getField(item, "COMP_CD"),
+    routeId: getField(item, "ROUTE_CD"),
+    vehicleNumber: getField(item, "CAR_REG_NO"),
+  }));
+
+  const uniqueVehicleNumbers = new Set(
+    records
+      .map((item) => item.vehicleNumber)
+      .filter(Boolean)
+  );
+
+  const output = {
+    metadata: {
+      source: "대전광역시 차량등록정보 조회",
+      downloadedAt: new Date().toISOString(),
+      apiTotalCount: firstPage.itemCount,
+      totalPages: firstPage.pageCount,
+      downloadedCount: records.length,
+      uniqueVehicleNumberCount: uniqueVehicleNumbers.size,
+    },
+    records,
+  };
+
   fs.writeFileSync(
-    OUTPUT_JSON,
-    JSON.stringify(
-      {
-        collectedAt: new Date().toISOString(),
-        totalCount: allItems.length,
-        records: allItems,
-      },
-      null,
-      2
-    ),
+    OUTPUT_FILE,
+    JSON.stringify(output, null, 2),
     "utf8"
   );
 
-  console.log(`\n수집 완료: ${allItems.length}건`);
-  console.log(`저장 위치: ${OUTPUT_JSON}`);
-  console.log(
-    `\n필드명이 예상과 다르면 ${RAW_SAMPLE_JSON}의 1페이지 원본 구조를 확인하세요.`
-  );
+  console.log("\n==================================");
+  console.log(" 다운로드 완료");
+  console.log("==================================");
+  console.log(`전체 건수: ${records.length}`);
+  console.log(`고유 차량번호: ${uniqueVehicleNumbers.size}`);
+  console.log(`저장 위치: ${OUTPUT_FILE}`);
 }
 
 main().catch((error) => {
-  console.error("\n수집 실패:");
-  console.error(error);
-
+  console.error("\n다운로드 실패:");
+  console.error(error.message);
   process.exitCode = 1;
 });
