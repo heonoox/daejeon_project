@@ -29,6 +29,9 @@ const MAP_DATA_URL = '/data/daejeon_map.geojson'
 const OFFICIAL_SIGNAL_URL =
   '/data/daejeon_official_signals.geojson'
 
+const TRAFFIC_LINK_URL =
+  '/data/traffic/traffic_links.geojson'
+
 const DRIVABLE_ROADS = new Set([
   'motorway',
   'motorway_link',
@@ -60,6 +63,7 @@ const LAYER_ITEMS = [
   { id: 'footway', label: '보행로', color: '#e6a4a4' },
   { id: 'cycleway', label: '자전거도로', color: '#43c77a' },
   { id: 'busway', label: '버스전용도로', color: '#00a9a0' },
+  { id: 'trafficLinks', label: '소통정보(추정)', color: '#f59e0b' },
   { id: 'subway', label: '지하철', color: '#2684ff' },
   { id: 'tram', label: '트램', color: '#00d9c0' },
   { id: 'railway', label: '철도', color: '#a855f7' },
@@ -330,6 +334,48 @@ function getWaterwayStyle() {
     weight: 2,
     opacity: 0.85,
   }
+}
+
+// congestion 코드(1/2/3)는 공식 정의를 확인하지 못했고, 국내 교통 API에서
+// 흔히 쓰는 원활/서행/정체 관행을 추정 적용한 색상이다 (업데이트 15장 참고).
+function getTrafficLinkStyle(feature) {
+  const congestion = feature.properties?.congestion
+
+  const colors = {
+    1: '#4ade80',
+    2: '#f59e0b',
+    3: '#e34b4b',
+  }
+
+  return {
+    color: colors[congestion] || '#64748b',
+    weight: 3,
+    opacity: congestion ? 0.95 : 0.4,
+    lineCap: 'round',
+    lineJoin: 'round',
+  }
+}
+
+function describeCongestion(congestion) {
+  const labels = {
+    1: '원활(추정)',
+    2: '서행(추정)',
+    3: '정체(추정)',
+  }
+
+  return labels[congestion] || '정보 없음'
+}
+
+function bindTrafficLinkPopup(feature, layer) {
+  const p = feature.properties || {}
+
+  layer.bindPopup(
+    `<strong>${p.roadName || '도로명 미상'}</strong><br/>` +
+      `소통 상태: ${describeCongestion(p.congestion)}<br/>` +
+      `속도: ${p.speed != null ? `${p.speed}km/h` : '정보 없음'}<br/>` +
+      `통행시간: ${p.travelT != null ? `${p.travelT}초` : '정보 없음'}<br/>` +
+      `linkID: ${p.linkId}`
+  )
 }
 
 function getBuildingStyle() {
@@ -742,6 +788,9 @@ function MapLegend({
 
         <div className="legend-note">
           건물은 확대 레벨 15부터 표시됩니다.
+          <br />
+          소통정보 색상(원활/서행/정체)은 업계 관행을 추정 적용한 것으로,
+          공식 코드 정의가 확인되지 않았습니다.
         </div>
       </div>
     </div>
@@ -755,6 +804,7 @@ function MapLegend({
 export default function TransitMap() {
   const [mapData, setMapData] = useState(null)
   const [signalData, setSignalData] = useState(null)
+  const [trafficLinkData, setTrafficLinkData] = useState(null)
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -850,6 +900,32 @@ export default function TransitMap() {
     }
 
     loadData()
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  // ========================================
+  // 표준노드링크 소통정보 로딩 (실패해도 지도는 계속 표시)
+  // ========================================
+
+  useEffect(() => {
+    let cancelled = false
+
+    fetch(TRAFFIC_LINK_URL)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`)
+        }
+        return response.json()
+      })
+      .then((json) => {
+        if (!cancelled) setTrafficLinkData(json)
+      })
+      .catch((err) => {
+        console.warn('소통정보 레이어 로딩 실패:', err)
+      })
 
     return () => {
       cancelled = true
@@ -1273,6 +1349,17 @@ export default function TransitMap() {
                     shouldDisplayRoad(feature, 'busway')
                   }
                   style={getRoadStyle}
+                />
+              )}
+            </Pane>
+
+            <Pane name="trafficLinkPane" style={{ zIndex: 415 }}>
+              {layers.trafficLinks && trafficLinkData && (
+                <GeoJSON
+                  key="traffic-link-layer"
+                  data={trafficLinkData}
+                  style={getTrafficLinkStyle}
+                  onEachFeature={bindTrafficLinkPopup}
                 />
               )}
             </Pane>
