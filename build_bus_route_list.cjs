@@ -60,6 +60,9 @@ function main() {
         runTimeMin: Number(item.RUN_TM) || null,
         firstBus: String(item.ORIGIN_START ?? "").trim(),
         lastBus: String(item.ORIGIN_END ?? "").trim(),
+        intervalMin: Number(item.ALLO_INTERVAL) || null,
+        intervalMinSat: Number(item.ALLO_INTERVAL_SAT) || null,
+        intervalMinSun: Number(item.ALLO_INTERVAL_SUN) || null,
       });
     }
   }
