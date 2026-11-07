@@ -80,7 +80,6 @@ const LAYER_ITEMS = [
   { id: 'tram', label: '트램', color: '#00d9c0' },
   { id: 'railway', label: '철도', color: '#a855f7' },
   { id: 'signals', label: '교통 신호등', color: '#ff2020' },
-  { id: 'busStops', label: '버스 정류장(OSM)', color: '#2684ff' },
   { id: 'officialBusStops', label: '버스정류소(공식)', color: '#ffb020' },
   { id: 'busRouteLines', label: '버스 노선(공식)', color: '#22d3ee' },
   { id: 'population', label: '고령인구 비율', color: '#fb7185' },
@@ -240,22 +239,6 @@ function shouldDisplayBuildings(feature) {
   return (
     (type === 'Polygon' || type === 'MultiPolygon') &&
     Boolean(feature.properties?.building)
-  )
-}
-
-function shouldDisplayBusStops(feature) {
-  const p = feature.properties || {}
-
-  if (feature.geometry?.type !== 'Point') return false
-  if (isSignal(feature)) return false
-
-  return (
-    p.highway === 'bus_stop' ||
-    p.amenity === 'bus_station' ||
-    p.railway === 'tram_stop' ||
-    p.railway === 'station' ||
-    p.railway === 'halt' ||
-    p.public_transport === 'platform'
   )
 }
 
@@ -504,45 +487,6 @@ function getBuildingStyle() {
     fillColor: '#aab2bd',
     fillOpacity: 0.55,
   }
-}
-
-// ==========================================
-// 일반 점 객체
-// ==========================================
-
-function createGeneralPoint(feature, latlng) {
-  const p = feature.properties || {}
-
-  let color = '#aab2bd'
-  let radius = 3
-
-  if (
-    p.highway === 'bus_stop' ||
-    p.amenity === 'bus_station'
-  ) {
-    color = '#2684ff'
-    radius = 5
-  } else if (p.railway === 'tram_stop') {
-    color = '#00d9c0'
-    radius = 6
-  } else if (
-    p.railway === 'station' ||
-    p.railway === 'halt'
-  ) {
-    color = '#a855f7'
-    radius = 6
-  } else if (p.highway === 'crossing') {
-    color = '#43c77a'
-    radius = 3
-  }
-
-  return L.circleMarker(latlng, {
-    radius,
-    color: '#ffffff',
-    weight: 1.5,
-    fillColor: color,
-    fillOpacity: 1,
-  })
 }
 
 // ==========================================
@@ -874,7 +818,7 @@ function MapLegend({
             />
 
             <span
-              className={`legend-symbol ${item.id === 'signals' || item.id === 'busStops' ? 'dot-symbol' : 'line-symbol'}`}
+              className={`legend-symbol ${item.id === 'signals' ? 'dot-symbol' : 'line-symbol'}`}
               style={{
                 backgroundColor: item.color,
               }}
@@ -1885,17 +1829,6 @@ export default function TransitMap() {
                   data={mapData}
                   filter={shouldDisplayBuildings}
                   style={getBuildingStyle}
-                />
-              )}
-            </Pane>
-
-            <Pane name="pointPane" style={{ zIndex: 460 }}>
-              {layers.busStops && (
-                <GeoJSON
-                  key="bus-stop-layer"
-                  data={mapData}
-                  filter={shouldDisplayBusStops}
-                  pointToLayer={createGeneralPoint}
                 />
               )}
             </Pane>
