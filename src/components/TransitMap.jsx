@@ -84,7 +84,8 @@ const LAYER_ITEMS = [
   { id: 'officialBusStops', label: '버스정류소(공식)', color: '#ffb020' },
   { id: 'busRouteLines', label: '버스 노선(공식)', color: '#22d3ee' },
   { id: 'population', label: '고령인구 비율', color: '#fb7185' },
-  { id: 'stopCentrality', label: '정류장 중심성', color: '#a3e635' },
+  { id: 'stopCentrality', label: '정류장 중심성(연결)', color: '#a3e635' },
+  { id: 'stopBetweenness', label: '정류장 중심성(매개)', color: '#dc2626' },
   { id: 'buildings', label: '건물', color: '#aab2bd' },
   { id: 'waterways', label: '하천', color: '#39a9db' },
   { id: 'cars', label: '시뮬레이션 차량', color: '#ffffff' },
@@ -445,6 +446,32 @@ function createStopCentralityMarker(feature, latlng) {
     fillColor: '#a3e635',
     fillOpacity: Math.min(0.3 + degree * 0.06, 0.9),
   })
+}
+
+// 매개중심성은 분포가 심하게 치우쳐 있어서 백분위수 기준으로 색칠한다
+// (build_stop_network.cjs가 저장한 betweennessPercentiles 사용)
+function createBetweennessMarkerFactory(percentiles) {
+  return (feature, latlng) => {
+    const value = feature.properties?.betweenness || 0
+    const p = percentiles || {}
+
+    const [color, radius] =
+      value === 0 ? ['#64748b', 3] :
+      value < p.p50 ? ['#60a5fa', 4] :
+      value < p.p75 ? ['#3b82f6', 6] :
+      value < p.p90 ? ['#f59e0b', 8] :
+      value < p.p95 ? ['#f97316', 11] :
+      value < p.p99 ? ['#ef4444', 14] :
+      ['#991b1b', 18]
+
+    return L.circleMarker(latlng, {
+      radius,
+      color: '#1e293b',
+      weight: 1,
+      fillColor: color,
+      fillOpacity: 0.8,
+    })
+  }
 }
 
 function bindStopCentralityPopup(feature, layer) {
@@ -1890,6 +1917,19 @@ export default function TransitMap() {
                   key="stop-centrality-layer"
                   data={stopCentrality}
                   pointToLayer={createStopCentralityMarker}
+                  onEachFeature={bindStopCentralityPopup}
+                />
+              )}
+            </Pane>
+
+            <Pane name="stopBetweennessPane" style={{ zIndex: 463 }}>
+              {layers.stopBetweenness && stopCentrality && (
+                <GeoJSON
+                  key="stop-betweenness-layer"
+                  data={stopCentrality}
+                  pointToLayer={createBetweennessMarkerFactory(
+                    stopCentrality.betweennessPercentiles
+                  )}
                   onEachFeature={bindStopCentralityPopup}
                 />
               )}

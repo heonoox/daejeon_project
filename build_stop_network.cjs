@@ -237,12 +237,26 @@ function main() {
       console.log(`${stopInfo.get(id)?.properties.name || id}: ${v.toFixed(2)}`)
     );
 
+  // 매개중심성은 분포가 심하게 치우쳐 있어서(상위 1%가 대부분 차지)
+  // 지도 색칠은 백분위수 기준으로 나눈다. 재생성해도 값이 안 굳어있게
+  // 분위값을 파일에 같이 저장한다.
+  const sortedBetweenness = [...betweenness.values()].sort((a, b) => a - b);
+  const percentile = (p) =>
+    sortedBetweenness[Math.floor(sortedBetweenness.length * p)];
+
   fs.writeFileSync(
     OUTPUT_PATH,
     JSON.stringify({
       type: "FeatureCollection",
       name: "daejeon_stop_centrality",
       generatedAt: new Date().toISOString(),
+      betweennessPercentiles: {
+        p50: percentile(0.5),
+        p75: percentile(0.75),
+        p90: percentile(0.9),
+        p95: percentile(0.95),
+        p99: percentile(0.99),
+      },
       features,
     }),
     "utf8"
