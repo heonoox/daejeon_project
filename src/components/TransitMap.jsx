@@ -46,6 +46,7 @@ const STOP_CENTRALITY_URL = '/data/bus/stop_centrality.geojson'
 
 const SUBWAY_STATIONS_URL = '/data/subway/daejeon_subway_stations.geojson'
 
+// 선형 자체는 지도에 안 그리고 배차간격 메타데이터만 꺼내 쓴다
 const SUBWAY_ROUTE_URL = '/data/subway/daejeon_subway_route.geojson'
 
 const TRAM_STATIONS_URL = '/data/tram/daejeon_tram_stations.geojson'
@@ -83,7 +84,6 @@ const LAYER_ITEMS = [
   { id: 'busway', label: '버스전용도로', color: '#00a9a0' },
   { id: 'trafficLinks', label: '소통정보(추정)', color: '#f59e0b' },
   { id: 'subway', label: '지하철(OSM 추정)', color: '#2684ff' },
-  { id: 'subwayOfficial', label: '지하철 노선(공식)', color: '#60a5fa' },
   { id: 'subwayStationsOfficial', label: '지하철역(공식)', color: '#93c5fd' },
   { id: 'tram', label: '트램(OSM 태그 기반)', color: '#00d9c0' },
   { id: 'tramStationsOfficial', label: '트램 정거장(OSM 추정, 직접 제작)', color: '#fdba74' },
@@ -489,43 +489,30 @@ function createSubwayStationMarker(feature, latlng) {
   })
 }
 
-function bindSubwayStationPopup(feature, layer) {
-  const p = feature.properties || {}
+// 요일별 배차간격(KRIC 시각표 기반, 반석/판암 전 구간 운행 기준)을
+// 역 팝업에 같이 보여준다 - 노선 선형 자체는 정류장을 직선으로 이은
+// 것뿐이라 지도에 안 그림, OSM 선형이 더 정확해서 그쪽을 믿는다
+function createSubwayStationPopupBinder(headway) {
+  return (feature, layer) => {
+    const p = feature.properties || {}
 
-  layer.bindPopup(
-    `<strong>${p.name}</strong> (${p.stationNo})<br/>` +
-      `${p.nameEn || ''}<br/>` +
-      `개통일: ${p.openedAt || '정보 없음'}`
-  )
-}
+    const headwayRows = headway
+      ? Object.entries(headway)
+          .map(([day, directions]) => {
+            const d = directions['반석(칠성대)'] || Object.values(directions)[0]
+            return d ? `${day} 평균 ${d.avgHeadwayMin}분` : ''
+          })
+          .filter(Boolean)
+          .join('<br/>')
+      : ''
 
-function getSubwayRouteOfficialStyle() {
-  return {
-    color: '#60a5fa',
-    weight: 5,
-    opacity: 0.9,
+    layer.bindPopup(
+      `<strong>${p.name}</strong> (${p.stationNo})<br/>` +
+        `${p.nameEn || ''}<br/>` +
+        `개통일: ${p.openedAt || '정보 없음'}` +
+        (headwayRows ? `<br/>${headwayRows}` : '')
+    )
   }
-}
-
-// 열차 시각표(KRIC)에서 계산한 요일별 배차간격 - 반석/판암 전 구간 운행만 기준
-// (정부청사·서대전네거리·구암발 단거리 운행은 제외)
-function bindSubwayRouteOfficialPopup(feature, layer) {
-  const headway = feature.properties?.headway
-
-  if (!headway) {
-    layer.bindPopup('지하철 1호선')
-    return
-  }
-
-  const rows = Object.entries(headway)
-    .map(([day, directions]) => {
-      const d = directions['반석(칠성대)'] || Object.values(directions)[0]
-      if (!d) return ''
-      return `${day}: 평균 ${d.avgHeadwayMin}분 (${d.firstDeparture}~${d.lastDeparture})`
-    })
-    .join('<br/>')
-
-  layer.bindPopup(`<strong>지하철 1호선</strong><br/>${rows}`)
 }
 
 function createTramStationMarker(feature, latlng) {
@@ -1873,24 +1860,15 @@ export default function TransitMap() {
               )}
             </Pane>
 
-            <Pane name="subwayRouteOfficialPane" style={{ zIndex: 441 }}>
-              {layers.subwayOfficial && subwayRouteOfficial && (
-                <GeoJSON
-                  key="subway-route-official-layer"
-                  data={subwayRouteOfficial}
-                  style={getSubwayRouteOfficialStyle}
-                  onEachFeature={bindSubwayRouteOfficialPopup}
-                />
-              )}
-            </Pane>
-
             <Pane name="subwayStationsOfficialPane" style={{ zIndex: 442 }}>
               {layers.subwayStationsOfficial && subwayStationsOfficial && (
                 <GeoJSON
                   key="subway-stations-official-layer"
                   data={subwayStationsOfficial}
                   pointToLayer={createSubwayStationMarker}
-                  onEachFeature={bindSubwayStationPopup}
+                  onEachFeature={createSubwayStationPopupBinder(
+                    subwayRouteOfficial?.features?.[0]?.properties?.headway
+                  )}
                 />
               )}
             </Pane>
