@@ -57,6 +57,8 @@ const PHARMACIES_URL = '/data/medical/daejeon_pharmacies.geojson'
 
 const WELFARE_FACILITIES_URL = '/data/welfare/daejeon_welfare_facilities.geojson'
 
+const WELFARE_CENTERS_URL = '/data/welfare/daejeon_welfare_centers.geojson'
+
 const DRIVABLE_ROADS = new Set([
   'motorway',
   'motorway_link',
@@ -103,6 +105,7 @@ const LAYER_ITEMS = [
   { id: 'hospitals', label: '병원·의원(공식)', color: '#60a5fa' },
   { id: 'pharmacies', label: '약국(공식)', color: '#4ade80' },
   { id: 'welfareFacilities', label: '장애인 편의시설(공식)', color: '#c084fc' },
+  { id: 'welfareCenters', label: '복지시설(공식)', color: '#f472b6' },
   { id: 'buildings', label: '건물', color: '#aab2bd' },
   { id: 'waterways', label: '하천', color: '#39a9db' },
   { id: 'cars', label: '시뮬레이션 차량', color: '#ffffff' },
@@ -564,6 +567,28 @@ function bindWelfareFacilityPopup(feature, layer) {
       `${p.address || ''}<br/>` +
       `${p.phone || '전화번호 정보 없음'}` +
       (amenities ? `<br/>편의시설: ${amenities}` : '')
+  )
+}
+
+// 대전장애인단체총연합회 정보드림(djid.or.kr) 복지시설 목록 - 공식 데이터
+// (편의시설 레이어와 같은 이유로 좌표 없어서 카카오 로컬 API로 지오코딩,
+// 517건 중 512건 성공)
+function createWelfareCenterMarker(feature, latlng) {
+  return L.circleMarker(latlng, {
+    radius: 4,
+    color: '#1e293b',
+    weight: 1,
+    fillColor: '#f472b6',
+    fillOpacity: 0.9,
+  })
+}
+
+function bindWelfareCenterPopup(feature, layer) {
+  const p = feature.properties || {}
+  layer.bindPopup(
+    `<strong>${p.name}</strong> (${p.orgType})<br/>` +
+      `${p.address || ''}<br/>` +
+      `${p.phone || '전화번호 정보 없음'}`
   )
 }
 
@@ -1177,6 +1202,7 @@ export default function TransitMap() {
   const [hospitals, setHospitals] = useState(null)
   const [pharmacies, setPharmacies] = useState(null)
   const [welfareFacilities, setWelfareFacilities] = useState(null)
+  const [welfareCenters, setWelfareCenters] = useState(null)
   const [busRouteStops, setBusRouteStops] = useState({})
   const [busPanelOpen, setBusPanelOpen] = useState(false)
   const [selectedRouteId, setSelectedRouteId] = useState(null)
@@ -1298,6 +1324,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(HOSPITALS_URL, '병원·의원(공식)', setHospitals)
   useOptionalGeoJSON(PHARMACIES_URL, '약국(공식)', setPharmacies)
   useOptionalGeoJSON(WELFARE_FACILITIES_URL, '장애인 편의시설(공식)', setWelfareFacilities)
+  useOptionalGeoJSON(WELFARE_CENTERS_URL, '복지시설(공식)', setWelfareCenters)
 
   // ========================================
   // 기존 OSM + 공식 신호등 통합
@@ -2020,6 +2047,17 @@ export default function TransitMap() {
                   data={welfareFacilities}
                   pointToLayer={createWelfareFacilityMarker}
                   onEachFeature={bindWelfareFacilityPopup}
+                />
+              )}
+            </Pane>
+
+            <Pane name="welfareCentersPane" style={{ zIndex: 457 }}>
+              {layers.welfareCenters && welfareCenters && (
+                <GeoJSON
+                  key="welfare-centers-layer"
+                  data={welfareCenters}
+                  pointToLayer={createWelfareCenterMarker}
+                  onEachFeature={bindWelfareCenterPopup}
                 />
               )}
             </Pane>
