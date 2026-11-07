@@ -55,6 +55,8 @@ const HOSPITALS_URL = '/data/medical/daejeon_hospitals.geojson'
 
 const PHARMACIES_URL = '/data/medical/daejeon_pharmacies.geojson'
 
+const WELFARE_FACILITIES_URL = '/data/welfare/daejeon_welfare_facilities.geojson'
+
 const DRIVABLE_ROADS = new Set([
   'motorway',
   'motorway_link',
@@ -100,6 +102,7 @@ const LAYER_ITEMS = [
   { id: 'stopBetweenness', label: '정류장 중심성(매개)', color: '#dc2626' },
   { id: 'hospitals', label: '병원·의원(공식)', color: '#60a5fa' },
   { id: 'pharmacies', label: '약국(공식)', color: '#4ade80' },
+  { id: 'welfareFacilities', label: '장애인 편의시설(공식)', color: '#c084fc' },
   { id: 'buildings', label: '건물', color: '#aab2bd' },
   { id: 'waterways', label: '하천', color: '#39a9db' },
   { id: 'cars', label: '시뮬레이션 차량', color: '#ffffff' },
@@ -538,6 +541,29 @@ function bindHospitalPopup(feature, layer) {
     `<strong>${p.name}</strong> (${p.type})<br/>` +
       `${p.address || ''}<br/>` +
       `${p.phone || '전화번호 정보 없음'}`
+  )
+}
+
+// 대전장애인단체총연합회 정보드림(djid.or.kr) 편의시설 목록 - 공식 데이터
+// (좌표는 원본에 없어서 카카오 로컬 API로 지오코딩함, 882건 중 874건 성공)
+function createWelfareFacilityMarker(feature, latlng) {
+  return L.circleMarker(latlng, {
+    radius: 4,
+    color: '#1e293b',
+    weight: 1,
+    fillColor: '#c084fc',
+    fillOpacity: 0.9,
+  })
+}
+
+function bindWelfareFacilityPopup(feature, layer) {
+  const p = feature.properties || {}
+  const amenities = (p.amenities || []).join(', ')
+  layer.bindPopup(
+    `<strong>${p.name}</strong> (${p.facilityType})<br/>` +
+      `${p.address || ''}<br/>` +
+      `${p.phone || '전화번호 정보 없음'}` +
+      (amenities ? `<br/>편의시설: ${amenities}` : '')
   )
 }
 
@@ -1150,6 +1176,7 @@ export default function TransitMap() {
   const [tramStationsOfficial, setTramStationsOfficial] = useState(null)
   const [hospitals, setHospitals] = useState(null)
   const [pharmacies, setPharmacies] = useState(null)
+  const [welfareFacilities, setWelfareFacilities] = useState(null)
   const [busRouteStops, setBusRouteStops] = useState({})
   const [busPanelOpen, setBusPanelOpen] = useState(false)
   const [selectedRouteId, setSelectedRouteId] = useState(null)
@@ -1270,6 +1297,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(TRAM_STATIONS_URL, '트램 정거장(계획)', setTramStationsOfficial)
   useOptionalGeoJSON(HOSPITALS_URL, '병원·의원(공식)', setHospitals)
   useOptionalGeoJSON(PHARMACIES_URL, '약국(공식)', setPharmacies)
+  useOptionalGeoJSON(WELFARE_FACILITIES_URL, '장애인 편의시설(공식)', setWelfareFacilities)
 
   // ========================================
   // 기존 OSM + 공식 신호등 통합
@@ -1981,6 +2009,17 @@ export default function TransitMap() {
                   data={pharmacies}
                   pointToLayer={createPharmacyMarker}
                   onEachFeature={bindPharmacyPopup}
+                />
+              )}
+            </Pane>
+
+            <Pane name="welfareFacilitiesPane" style={{ zIndex: 456 }}>
+              {layers.welfareFacilities && welfareFacilities && (
+                <GeoJSON
+                  key="welfare-facilities-layer"
+                  data={welfareFacilities}
+                  pointToLayer={createWelfareFacilityMarker}
+                  onEachFeature={bindWelfareFacilityPopup}
                 />
               )}
             </Pane>
