@@ -42,6 +42,8 @@ const BUS_ROUTE_STOPS_URL = '/data/bus/bus_route_stops.json'
 
 const POPULATION_URL = '/data/population/daejeon_population_oa.geojson'
 
+const STOP_CENTRALITY_URL = '/data/bus/stop_centrality.geojson'
+
 const DRIVABLE_ROADS = new Set([
   'motorway',
   'motorway_link',
@@ -82,6 +84,7 @@ const LAYER_ITEMS = [
   { id: 'officialBusStops', label: '버스정류소(공식)', color: '#ffb020' },
   { id: 'busRouteLines', label: '버스 노선(공식)', color: '#22d3ee' },
   { id: 'population', label: '고령인구 비율', color: '#fb7185' },
+  { id: 'stopCentrality', label: '정류장 중심성', color: '#a3e635' },
   { id: 'buildings', label: '건물', color: '#aab2bd' },
   { id: 'waterways', label: '하천', color: '#39a9db' },
   { id: 'cars', label: '시뮬레이션 차량', color: '#ffffff' },
@@ -427,6 +430,31 @@ function bindPopulationPopup(feature, layer) {
       `총인구: ${p.totalPop != null ? p.totalPop.toLocaleString() : '정보 없음'}명<br/>` +
       `65세 이상: ${p.elderlyPop != null ? p.elderlyPop.toLocaleString() : '정보 없음'}명<br/>` +
       `고령인구 비율: ${p.elderlyRatio != null ? `${p.elderlyRatio}%` : '정보 없음'}`
+  )
+}
+
+// 연결 중심성(이 정류장과 바로 연결된 정류장 수) 기준 크기/색 - 값이 클수록
+// 여러 노선이 모이는 교통 거점. 매개/고유벡터 중심성은 팝업에서 확인
+function createStopCentralityMarker(feature, latlng) {
+  const degree = feature.properties?.degree || 0
+
+  return L.circleMarker(latlng, {
+    radius: Math.min(4 + degree, 16),
+    color: '#1a2e05',
+    weight: 1,
+    fillColor: '#a3e635',
+    fillOpacity: Math.min(0.3 + degree * 0.06, 0.9),
+  })
+}
+
+function bindStopCentralityPopup(feature, layer) {
+  const p = feature.properties || {}
+
+  layer.bindPopup(
+    `<strong>${p.name || '정류소명 미상'}</strong><br/>` +
+      `연결 중심성: ${p.degree}<br/>` +
+      `매개 중심성: ${p.betweenness}<br/>` +
+      `고유벡터 중심성: ${p.eigenvector}`
   )
 }
 
@@ -1038,6 +1066,7 @@ export default function TransitMap() {
   const [busRouteLines, setBusRouteLines] = useState(null)
   const [busRouteListRaw, setBusRouteListRaw] = useState(null)
   const [populationData, setPopulationData] = useState(null)
+  const [stopCentrality, setStopCentrality] = useState(null)
   const [busRouteStops, setBusRouteStops] = useState({})
   const [busPanelOpen, setBusPanelOpen] = useState(false)
   const [selectedRouteId, setSelectedRouteId] = useState(null)
@@ -1152,6 +1181,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(BUS_ROUTE_LIST_URL, '버스 노선 목록', setBusRouteListRaw)
   useOptionalGeoJSON(BUS_ROUTE_STOPS_URL, '버스 노선별 정류소', setBusRouteStops)
   useOptionalGeoJSON(POPULATION_URL, '고령인구 분포', setPopulationData)
+  useOptionalGeoJSON(STOP_CENTRALITY_URL, '정류장 중심성', setStopCentrality)
 
   // ========================================
   // 기존 OSM + 공식 신호등 통합
@@ -1850,6 +1880,17 @@ export default function TransitMap() {
                   data={officialBusStops}
                   pointToLayer={createOfficialBusStopMarker}
                   onEachFeature={bindOfficialBusStopPopup}
+                />
+              )}
+            </Pane>
+
+            <Pane name="stopCentralityPane" style={{ zIndex: 462 }}>
+              {layers.stopCentrality && stopCentrality && (
+                <GeoJSON
+                  key="stop-centrality-layer"
+                  data={stopCentrality}
+                  pointToLayer={createStopCentralityMarker}
+                  onEachFeature={bindStopCentralityPopup}
                 />
               )}
             </Pane>
