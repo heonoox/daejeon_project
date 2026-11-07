@@ -44,6 +44,10 @@ const POPULATION_URL = '/data/population/daejeon_population_oa.geojson'
 
 const STOP_CENTRALITY_URL = '/data/bus/stop_centrality.geojson'
 
+const SUBWAY_STATIONS_URL = '/data/subway/daejeon_subway_stations.geojson'
+
+const SUBWAY_ROUTE_URL = '/data/subway/daejeon_subway_route.geojson'
+
 const TRAM_STATIONS_URL = '/data/tram/daejeon_tram_stations.geojson'
 
 const DRIVABLE_ROADS = new Set([
@@ -78,7 +82,9 @@ const LAYER_ITEMS = [
   { id: 'cycleway', label: '자전거도로', color: '#43c77a' },
   { id: 'busway', label: '버스전용도로', color: '#00a9a0' },
   { id: 'trafficLinks', label: '소통정보(추정)', color: '#f59e0b' },
-  { id: 'subway', label: '지하철', color: '#2684ff' },
+  { id: 'subway', label: '지하철(OSM 추정)', color: '#2684ff' },
+  { id: 'subwayOfficial', label: '지하철 노선(공식)', color: '#60a5fa' },
+  { id: 'subwayStationsOfficial', label: '지하철역(공식)', color: '#93c5fd' },
   { id: 'tram', label: '트램(OSM 태그 기반)', color: '#00d9c0' },
   { id: 'tramStationsOfficial', label: '트램 정거장(OSM 추정, 직접 제작)', color: '#fdba74' },
   { id: 'railway', label: '철도', color: '#a855f7' },
@@ -472,6 +478,35 @@ function bindStopCentralityPopup(feature, layer) {
 }
 
 // 사용자가 OSM 지도를 보고 직접 좌표를 찍어 만든 추정 데이터 (공식 데이터 아님)
+// KRIC 레일포털 "역 편의정보 자료 조사서" 기준 - 공식 데이터
+function createSubwayStationMarker(feature, latlng) {
+  return L.circleMarker(latlng, {
+    radius: 5,
+    color: '#1e293b',
+    weight: 1,
+    fillColor: '#93c5fd',
+    fillOpacity: 1,
+  })
+}
+
+function bindSubwayStationPopup(feature, layer) {
+  const p = feature.properties || {}
+
+  layer.bindPopup(
+    `<strong>${p.name}</strong> (${p.stationNo})<br/>` +
+      `${p.nameEn || ''}<br/>` +
+      `개통일: ${p.openedAt || '정보 없음'}`
+  )
+}
+
+function getSubwayRouteOfficialStyle() {
+  return {
+    color: '#60a5fa',
+    weight: 5,
+    opacity: 0.9,
+  }
+}
+
 function createTramStationMarker(feature, latlng) {
   return L.circleMarker(latlng, {
     radius: 5,
@@ -1057,6 +1092,8 @@ export default function TransitMap() {
   const [busRouteListRaw, setBusRouteListRaw] = useState(null)
   const [populationData, setPopulationData] = useState(null)
   const [stopCentrality, setStopCentrality] = useState(null)
+  const [subwayStationsOfficial, setSubwayStationsOfficial] = useState(null)
+  const [subwayRouteOfficial, setSubwayRouteOfficial] = useState(null)
   const [tramStationsOfficial, setTramStationsOfficial] = useState(null)
   const [busRouteStops, setBusRouteStops] = useState({})
   const [busPanelOpen, setBusPanelOpen] = useState(false)
@@ -1173,6 +1210,8 @@ export default function TransitMap() {
   useOptionalGeoJSON(BUS_ROUTE_STOPS_URL, '버스 노선별 정류소', setBusRouteStops)
   useOptionalGeoJSON(POPULATION_URL, '고령인구 분포', setPopulationData)
   useOptionalGeoJSON(STOP_CENTRALITY_URL, '정류장 중심성', setStopCentrality)
+  useOptionalGeoJSON(SUBWAY_STATIONS_URL, '지하철역(공식)', setSubwayStationsOfficial)
+  useOptionalGeoJSON(SUBWAY_ROUTE_URL, '지하철 노선(공식)', setSubwayRouteOfficial)
   useOptionalGeoJSON(TRAM_STATIONS_URL, '트램 정거장(계획)', setTramStationsOfficial)
 
   // ========================================
@@ -1809,6 +1848,27 @@ export default function TransitMap() {
                   data={mapData}
                   filter={shouldDisplaySubway}
                   style={getSubwayStyle}
+                />
+              )}
+            </Pane>
+
+            <Pane name="subwayRouteOfficialPane" style={{ zIndex: 441 }}>
+              {layers.subwayOfficial && subwayRouteOfficial && (
+                <GeoJSON
+                  key="subway-route-official-layer"
+                  data={subwayRouteOfficial}
+                  style={getSubwayRouteOfficialStyle}
+                />
+              )}
+            </Pane>
+
+            <Pane name="subwayStationsOfficialPane" style={{ zIndex: 442 }}>
+              {layers.subwayStationsOfficial && subwayStationsOfficial && (
+                <GeoJSON
+                  key="subway-stations-official-layer"
+                  data={subwayStationsOfficial}
+                  pointToLayer={createSubwayStationMarker}
+                  onEachFeature={bindSubwayStationPopup}
                 />
               )}
             </Pane>
