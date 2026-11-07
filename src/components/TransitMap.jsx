@@ -40,6 +40,8 @@ const BUS_ROUTE_LIST_URL = '/data/bus/bus_route_list.json'
 
 const BUS_ROUTE_STOPS_URL = '/data/bus/bus_route_stops.json'
 
+const POPULATION_URL = '/data/population/daejeon_population_oa.geojson'
+
 const DRIVABLE_ROADS = new Set([
   'motorway',
   'motorway_link',
@@ -79,6 +81,7 @@ const LAYER_ITEMS = [
   { id: 'busStops', label: '버스 정류장(OSM)', color: '#2684ff' },
   { id: 'officialBusStops', label: '버스정류소(공식)', color: '#ffb020' },
   { id: 'busRouteLines', label: '버스 노선(공식)', color: '#22d3ee' },
+  { id: 'population', label: '고령인구 비율', color: '#fb7185' },
   { id: 'buildings', label: '건물', color: '#aab2bd' },
   { id: 'waterways', label: '하천', color: '#39a9db' },
   { id: 'cars', label: '시뮬레이션 차량', color: '#ffffff' },
@@ -393,6 +396,37 @@ function bindOfficialBusStopPopup(feature, layer) {
     `<strong>${p.name || '정류소명 미상'}</strong><br/>` +
       `경유 노선 수: ${p.routeCount ?? 0}개<br/>` +
       `정류소ID: ${p.stopId}`
+  )
+}
+
+// SGIS 집계구 성연령별인구 기반. N/A(소규모 비공개)는 0 처리라 일부 과소집계될 수 있음
+function getPopulationStyle(feature) {
+  const ratio = feature.properties?.elderlyRatio
+
+  const color =
+    ratio == null ? '#334155' :
+    ratio < 10 ? '#1e3a8a' :
+    ratio < 15 ? '#2563eb' :
+    ratio < 20 ? '#f59e0b' :
+    ratio < 25 ? '#f97316' :
+    '#dc2626'
+
+  return {
+    color: '#1e293b',
+    weight: 0.5,
+    fillColor: color,
+    fillOpacity: 0.55,
+  }
+}
+
+function bindPopulationPopup(feature, layer) {
+  const p = feature.properties || {}
+
+  layer.bindPopup(
+    `집계구 ${p.oaCode}<br/>` +
+      `총인구: ${p.totalPop != null ? p.totalPop.toLocaleString() : '정보 없음'}명<br/>` +
+      `65세 이상: ${p.elderlyPop != null ? p.elderlyPop.toLocaleString() : '정보 없음'}명<br/>` +
+      `고령인구 비율: ${p.elderlyRatio != null ? `${p.elderlyRatio}%` : '정보 없음'}`
   )
 }
 
@@ -1003,6 +1037,7 @@ export default function TransitMap() {
   const [officialBusStops, setOfficialBusStops] = useState(null)
   const [busRouteLines, setBusRouteLines] = useState(null)
   const [busRouteListRaw, setBusRouteListRaw] = useState(null)
+  const [populationData, setPopulationData] = useState(null)
   const [busRouteStops, setBusRouteStops] = useState({})
   const [busPanelOpen, setBusPanelOpen] = useState(false)
   const [selectedRouteId, setSelectedRouteId] = useState(null)
@@ -1116,6 +1151,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(BUS_ROUTE_LINES_URL, '버스 노선', setBusRouteLines)
   useOptionalGeoJSON(BUS_ROUTE_LIST_URL, '버스 노선 목록', setBusRouteListRaw)
   useOptionalGeoJSON(BUS_ROUTE_STOPS_URL, '버스 노선별 정류소', setBusRouteStops)
+  useOptionalGeoJSON(POPULATION_URL, '고령인구 분포', setPopulationData)
 
   // ========================================
   // 기존 OSM + 공식 신호등 통합
@@ -1609,6 +1645,17 @@ export default function TransitMap() {
             />
 
             {/* 지도 레이어별 표시 순서 지정 */}
+
+            <Pane name="populationPane" style={{ zIndex: 405 }}>
+              {layers.population && populationData && (
+                <GeoJSON
+                  key="population-layer"
+                  data={populationData}
+                  style={getPopulationStyle}
+                  onEachFeature={bindPopulationPopup}
+                />
+              )}
+            </Pane>
 
             <Pane name="roadPane" style={{ zIndex: 410 }}>
               {layers.motorway && (
