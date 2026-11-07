@@ -81,9 +81,9 @@ const LAYER_ITEMS = [
   { id: 'busway', label: '버스전용도로', color: '#00a9a0' },
   { id: 'trafficLinks', label: '소통정보(추정)', color: '#f59e0b' },
   { id: 'subway', label: '지하철', color: '#2684ff' },
-  { id: 'tram', label: '트램(OSM 추정)', color: '#00d9c0' },
-  { id: 'tramRouteOfficial', label: '트램 노선(2호선 계획)', color: '#fb923c' },
-  { id: 'tramStationsOfficial', label: '트램 정거장(2호선 계획)', color: '#fdba74' },
+  { id: 'tram', label: '트램(OSM 태그 기반)', color: '#00d9c0' },
+  { id: 'tramRouteOfficial', label: '트램 노선(OSM 추정, 직접 제작)', color: '#fb923c' },
+  { id: 'tramStationsOfficial', label: '트램 정거장(OSM 추정, 직접 제작)', color: '#fdba74' },
   { id: 'railway', label: '철도', color: '#a855f7' },
   { id: 'signals', label: '교통 신호등', color: '#ff2020' },
   { id: 'officialBusStops', label: '버스정류소(공식)', color: '#ffb020' },
@@ -474,7 +474,7 @@ function bindStopCentralityPopup(feature, layer) {
   )
 }
 
-// 사용자가 직접 구축한 트램 2호선 계획 데이터 (공식 운행 데이터 아님 - 아직 미개통)
+// 사용자가 OSM 지도를 보고 직접 좌표를 찍어 만든 추정 데이터 (공식 데이터 아님)
 function createTramStationMarker(feature, latlng) {
   return L.circleMarker(latlng, {
     radius: 5,
