@@ -46,8 +46,6 @@ const STOP_CENTRALITY_URL = '/data/bus/stop_centrality.geojson'
 
 const TRAM_STATIONS_URL = '/data/tram/daejeon_tram_stations.geojson'
 
-const TRAM_ROUTE_URL = '/data/tram/daejeon_tram_route.geojson'
-
 const DRIVABLE_ROADS = new Set([
   'motorway',
   'motorway_link',
@@ -82,7 +80,6 @@ const LAYER_ITEMS = [
   { id: 'trafficLinks', label: '소통정보(추정)', color: '#f59e0b' },
   { id: 'subway', label: '지하철', color: '#2684ff' },
   { id: 'tram', label: '트램(OSM 태그 기반)', color: '#00d9c0' },
-  { id: 'tramRouteOfficial', label: '트램 노선(OSM 추정, 직접 제작)', color: '#fb923c' },
   { id: 'tramStationsOfficial', label: '트램 정거장(OSM 추정, 직접 제작)', color: '#fdba74' },
   { id: 'railway', label: '철도', color: '#a855f7' },
   { id: 'signals', label: '교통 신호등', color: '#ff2020' },
@@ -488,21 +485,6 @@ function createTramStationMarker(feature, latlng) {
 function bindTramStationPopup(feature, layer) {
   const p = feature.properties || {}
   layer.bindPopup(`<strong>${p.name}</strong><br/>${p.lineType || ''}`)
-}
-
-function getTramRouteOfficialStyle(feature) {
-  const isMain = feature.properties?.routeType === '본선'
-
-  return {
-    color: '#fb923c',
-    weight: isMain ? 5 : 3,
-    opacity: 0.9,
-    dashArray: isMain ? undefined : '6 4',
-  }
-}
-
-function bindTramRouteOfficialPopup(feature, layer) {
-  layer.bindPopup(feature.properties?.routeName || '트램 노선')
 }
 
 function getBusRouteLineStyle() {
@@ -1076,7 +1058,6 @@ export default function TransitMap() {
   const [populationData, setPopulationData] = useState(null)
   const [stopCentrality, setStopCentrality] = useState(null)
   const [tramStationsOfficial, setTramStationsOfficial] = useState(null)
-  const [tramRouteOfficial, setTramRouteOfficial] = useState(null)
   const [busRouteStops, setBusRouteStops] = useState({})
   const [busPanelOpen, setBusPanelOpen] = useState(false)
   const [selectedRouteId, setSelectedRouteId] = useState(null)
@@ -1193,7 +1174,6 @@ export default function TransitMap() {
   useOptionalGeoJSON(POPULATION_URL, '고령인구 분포', setPopulationData)
   useOptionalGeoJSON(STOP_CENTRALITY_URL, '정류장 중심성', setStopCentrality)
   useOptionalGeoJSON(TRAM_STATIONS_URL, '트램 정거장(계획)', setTramStationsOfficial)
-  useOptionalGeoJSON(TRAM_ROUTE_URL, '트램 노선(계획)', setTramRouteOfficial)
 
   // ========================================
   // 기존 OSM + 공식 신호등 통합
@@ -1859,17 +1839,6 @@ export default function TransitMap() {
                   data={mapData}
                   filter={shouldDisplayTram}
                   style={getTramStyle}
-                />
-              )}
-            </Pane>
-
-            <Pane name="tramRouteOfficialPane" style={{ zIndex: 451 }}>
-              {layers.tramRouteOfficial && tramRouteOfficial && (
-                <GeoJSON
-                  key="tram-route-official-layer"
-                  data={tramRouteOfficial}
-                  style={getTramRouteOfficialStyle}
-                  onEachFeature={bindTramRouteOfficialPopup}
                 />
               )}
             </Pane>

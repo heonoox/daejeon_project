@@ -25,14 +25,6 @@ const STATIONS_OUTPUT = path.join(
   "daejeon_tram_stations.geojson"
 );
 
-const ROUTE_OUTPUT = path.join(
-  ROOT_DIR,
-  "public",
-  "data",
-  "tram",
-  "daejeon_tram_route.geojson"
-);
-
 // EPSG:5186 - KGD2002 / Central Belt 2010
 const EPSG_5186 =
   "+proj=tmerc +lat_0=38 +lon_0=127 +k=1 +x_0=200000 +y_0=600000 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs";
@@ -93,18 +85,6 @@ function parseGpkgGeometry(rawBlob) {
     return { type: "Point", coordinates: project([x, y]) };
   }
 
-  if (geomType === 2) {
-    // LineString
-    const numPoints = readUInt32();
-    const coords = [];
-    for (let i = 0; i < numPoints; i++) {
-      const x = readDouble();
-      const y = readDouble();
-      coords.push(project([x, y]));
-    }
-    return { type: "LineString", coordinates: coords };
-  }
-
   throw new Error(`지원하지 않는 지오메트리 타입: ${geomType}`);
 }
 
@@ -118,9 +98,8 @@ function main() {
   const db = new DatabaseSync(GPKG_PATH, { readOnly: true });
 
   const stations = db.prepare("SELECT * FROM tram_stations").all();
-  const routes = db.prepare("SELECT * FROM tram_route").all();
 
-  console.log(`정거장: ${stations.length}개, 노선: ${routes.length}개`);
+  console.log(`정거장: ${stations.length}개`);
 
   const stationFeatures = stations.map((row) => ({
     type: "Feature",
@@ -129,15 +108,6 @@ function main() {
       stationId: row.stationm_id,
       name: row.station_name,
       lineType: row.line_type,
-    },
-  }));
-
-  const routeFeatures = routes.map((row) => ({
-    type: "Feature",
-    geometry: parseGpkgGeometry(row.geometry),
-    properties: {
-      routeName: row.route_name,
-      routeType: row.route_type,
     },
   }));
 
@@ -153,19 +123,8 @@ function main() {
     "utf8"
   );
 
-  fs.writeFileSync(
-    ROUTE_OUTPUT,
-    JSON.stringify({
-      type: "FeatureCollection",
-      name: "daejeon_tram_route",
-      features: routeFeatures,
-    }),
-    "utf8"
-  );
-
   console.log("샘플 정거장:", JSON.stringify(stationFeatures[0], null, 2));
   console.log(`저장: ${STATIONS_OUTPUT}`);
-  console.log(`저장: ${ROUTE_OUTPUT}`);
 }
 
 main();
