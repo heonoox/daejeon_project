@@ -51,6 +51,10 @@ const SUBWAY_ROUTE_URL = '/data/subway/daejeon_subway_route.geojson'
 
 const TRAM_STATIONS_URL = '/data/tram/daejeon_tram_stations.geojson'
 
+const HOSPITALS_URL = '/data/medical/daejeon_hospitals.geojson'
+
+const PHARMACIES_URL = '/data/medical/daejeon_pharmacies.geojson'
+
 const DRIVABLE_ROADS = new Set([
   'motorway',
   'motorway_link',
@@ -94,6 +98,8 @@ const LAYER_ITEMS = [
   { id: 'population', label: '고령인구 비율', color: '#fb7185' },
   { id: 'stopCentrality', label: '정류장 중심성(연결)', color: '#a3e635' },
   { id: 'stopBetweenness', label: '정류장 중심성(매개)', color: '#dc2626' },
+  { id: 'hospitals', label: '병원·의원(공식)', color: '#60a5fa' },
+  { id: 'pharmacies', label: '약국(공식)', color: '#4ade80' },
   { id: 'buildings', label: '건물', color: '#aab2bd' },
   { id: 'waterways', label: '하천', color: '#39a9db' },
   { id: 'cars', label: '시뮬레이션 차량', color: '#ffffff' },
@@ -513,6 +519,45 @@ function createSubwayStationPopupBinder(headway) {
         (headwayRows ? `<br/>${headwayRows}` : '')
     )
   }
+}
+
+// 건강보험심사평가원 병원정보서비스/약국정보서비스 - 공식 데이터
+function createHospitalMarker(feature, latlng) {
+  return L.circleMarker(latlng, {
+    radius: 4,
+    color: '#1e293b',
+    weight: 1,
+    fillColor: '#60a5fa',
+    fillOpacity: 0.9,
+  })
+}
+
+function bindHospitalPopup(feature, layer) {
+  const p = feature.properties || {}
+  layer.bindPopup(
+    `<strong>${p.name}</strong> (${p.type})<br/>` +
+      `${p.address || ''}<br/>` +
+      `${p.phone || '전화번호 정보 없음'}`
+  )
+}
+
+function createPharmacyMarker(feature, latlng) {
+  return L.circleMarker(latlng, {
+    radius: 4,
+    color: '#1e293b',
+    weight: 1,
+    fillColor: '#4ade80',
+    fillOpacity: 0.9,
+  })
+}
+
+function bindPharmacyPopup(feature, layer) {
+  const p = feature.properties || {}
+  layer.bindPopup(
+    `<strong>${p.name}</strong><br/>` +
+      `${p.address || ''}<br/>` +
+      `${p.phone || '전화번호 정보 없음'}`
+  )
 }
 
 function createTramStationMarker(feature, latlng) {
@@ -1103,6 +1148,8 @@ export default function TransitMap() {
   const [subwayStationsOfficial, setSubwayStationsOfficial] = useState(null)
   const [subwayRouteOfficial, setSubwayRouteOfficial] = useState(null)
   const [tramStationsOfficial, setTramStationsOfficial] = useState(null)
+  const [hospitals, setHospitals] = useState(null)
+  const [pharmacies, setPharmacies] = useState(null)
   const [busRouteStops, setBusRouteStops] = useState({})
   const [busPanelOpen, setBusPanelOpen] = useState(false)
   const [selectedRouteId, setSelectedRouteId] = useState(null)
@@ -1221,6 +1268,8 @@ export default function TransitMap() {
   useOptionalGeoJSON(SUBWAY_STATIONS_URL, '지하철역(공식)', setSubwayStationsOfficial)
   useOptionalGeoJSON(SUBWAY_ROUTE_URL, '지하철 노선(공식)', setSubwayRouteOfficial)
   useOptionalGeoJSON(TRAM_STATIONS_URL, '트램 정거장(계획)', setTramStationsOfficial)
+  useOptionalGeoJSON(HOSPITALS_URL, '병원·의원(공식)', setHospitals)
+  useOptionalGeoJSON(PHARMACIES_URL, '약국(공식)', setPharmacies)
 
   // ========================================
   // 기존 OSM + 공식 신호등 통합
@@ -1910,6 +1959,28 @@ export default function TransitMap() {
                   data={tramStationsOfficial}
                   pointToLayer={createTramStationMarker}
                   onEachFeature={bindTramStationPopup}
+                />
+              )}
+            </Pane>
+
+            <Pane name="hospitalsPane" style={{ zIndex: 453 }}>
+              {layers.hospitals && hospitals && (
+                <GeoJSON
+                  key="hospitals-layer"
+                  data={hospitals}
+                  pointToLayer={createHospitalMarker}
+                  onEachFeature={bindHospitalPopup}
+                />
+              )}
+            </Pane>
+
+            <Pane name="pharmaciesPane" style={{ zIndex: 454 }}>
+              {layers.pharmacies && pharmacies && (
+                <GeoJSON
+                  key="pharmacies-layer"
+                  data={pharmacies}
+                  pointToLayer={createPharmacyMarker}
+                  onEachFeature={bindPharmacyPopup}
                 />
               )}
             </Pane>
