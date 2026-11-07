@@ -507,6 +507,27 @@ function getSubwayRouteOfficialStyle() {
   }
 }
 
+// 열차 시각표(KRIC)에서 계산한 요일별 배차간격 - 반석/판암 전 구간 운행만 기준
+// (정부청사·서대전네거리·구암발 단거리 운행은 제외)
+function bindSubwayRouteOfficialPopup(feature, layer) {
+  const headway = feature.properties?.headway
+
+  if (!headway) {
+    layer.bindPopup('지하철 1호선')
+    return
+  }
+
+  const rows = Object.entries(headway)
+    .map(([day, directions]) => {
+      const d = directions['반석(칠성대)'] || Object.values(directions)[0]
+      if (!d) return ''
+      return `${day}: 평균 ${d.avgHeadwayMin}분 (${d.firstDeparture}~${d.lastDeparture})`
+    })
+    .join('<br/>')
+
+  layer.bindPopup(`<strong>지하철 1호선</strong><br/>${rows}`)
+}
+
 function createTramStationMarker(feature, latlng) {
   return L.circleMarker(latlng, {
     radius: 5,
@@ -1858,6 +1879,7 @@ export default function TransitMap() {
                   key="subway-route-official-layer"
                   data={subwayRouteOfficial}
                   style={getSubwayRouteOfficialStyle}
+                  onEachFeature={bindSubwayRouteOfficialPopup}
                 />
               )}
             </Pane>
