@@ -1284,12 +1284,15 @@ function getBusHeadwayMin(route, day) {
 
 // 지하철/트램의 interpolateAlongStations와 같은 구조지만, 정류소를
 // 이름이 아니라 stopId로 구분(왕복이라 같은 이름이 양쪽에 다 나올 수 있음).
+// shape.stopIndex/stopOffsetMin은 정류소 ID가 아니라 "몇 번째 정류소인지"
+// (배열 위치)로 나란히 저장돼 있음 - build_bus_line_shape.cjs 설명 참고
+// (왕복 중 같은 정류소를 두 번 지나는 구간이 있어서 ID로는 구분이 안 됨).
 function getBusPosition(lineCoords, shape, elapsedMin) {
-  const order = shape.stopOrder
+  const { stopIndex, stopOffsetMin } = shape
 
-  for (let i = 0; i < order.length - 1; i++) {
-    const offsetA = shape.stopOffsetMin[order[i]]
-    const offsetB = shape.stopOffsetMin[order[i + 1]]
+  for (let i = 0; i < stopOffsetMin.length - 1; i++) {
+    const offsetA = stopOffsetMin[i]
+    const offsetB = stopOffsetMin[i + 1]
     if (elapsedMin < offsetA || elapsedMin > offsetB) continue
 
     const span = offsetB - offsetA
@@ -1297,14 +1300,14 @@ function getBusPosition(lineCoords, shape, elapsedMin) {
     const tInSegment = elapsedMin - offsetA
 
     if (tInSegment < dwell) {
-      const [lng, lat] = lineCoords[shape.stopIndex[order[i]]]
+      const [lng, lat] = lineCoords[stopIndex[i]]
       return [lat, lng]
     }
 
     const travelSpan = span - dwell
     const frac = travelSpan > 0 ? (tInSegment - dwell) / travelSpan : 1
-    const idxA = shape.stopIndex[order[i]]
-    const idxB = shape.stopIndex[order[i + 1]]
+    const idxA = stopIndex[i]
+    const idxB = stopIndex[i + 1]
     const lo = Math.min(idxA, idxB)
     const hi = Math.max(idxA, idxB)
     let segment = lineCoords.slice(lo, hi + 1)

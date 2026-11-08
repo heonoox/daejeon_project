@@ -3,17 +3,17 @@
  *
  * bus_route_lines.geojson(노선 1개 = 왕복 전체 선형, OSRM 도로 스냅 완료)과
  * bus_route_stops.json(같은 왕복 전체 정류소 순서 - 기점에서 종점 갔다가
- * 같은 이름의 기점으로 복귀)은 이미 있어서 다시 안 만듦 - 여기선 그 둘을
- * 정류소 ID 기준으로 이어주는 얇은 인덱스만 만든다.
+ * 같은 기점으로 복귀)은 이미 있어서 다시 안 만듦 - 여기선 그 둘을 이어주는
+ * 얇은 인덱스만 만든다.
  *
  * 공식 runDistKm/runTimeMin이 "RUN_DIST_HALF"(편도) 필드라서 실제 선형
  * 길이가 그 2배 정도로 나옴(확인 완료, 비율 2.0~2.2) - 그래서 왕복 전체
  * 소요시간은 runTimeMin*2로 추정.
  *
- * 정류소는 왕복이라 같은 이름이 왕복 양쪽에 다 나올 수 있어서(예: 같은
- * 정류소가 가는 길/오는 길에 각각) 이름이 아니라 stopId로 구분하고,
- * 직전 정류소 위치부터 앞쪽만 탐색해서 왕복 반대쪽 구간에 잘못 스냅되는
- * 걸 막는다(지하철 선형 스크립트와 같은 원리).
+ * 인덱스를 stopId가 아니라 "몇 번째 정류소인지"(배열 위치)로 저장한다 -
+ * 왕복 중 막다른 지선 구간은 같은 정류소(같은 stopId)를 가는 길/오는 길에
+ * 두 번 지나는데, stopId를 키로 쓰면 두 번째 방문이 첫 번째 방문의 결과를
+ * 덮어써서 그 구간이 통째로 틀어지는 버그가 있었음(실측 확인).
  */
 
 const fs = require("fs");
@@ -46,20 +46,46 @@ function pathLengthMeters(points) {
   return total;
 }
 
-// from 이후(포함)에서만 찾아서, 왕복 반대쪽 구간의 더 가까운 점으로
-// 잘못 스냅되는 걸 막는다.
-function nearestIndexFrom(line, pt, from) {
-  let best = from;
-  let bestDist = Infinity;
-  for (let i = from; i < line.length; i++) {
-    const [lng, lat] = line[i];
-    const d = haversineMeters(pt[1], pt[0], lat, lng);
-    if (d < bestDist) {
-      bestDist = d;
-      best = i;
+// 정류소들을 선형 위에 순서대로 스냅해서, "몇 번째 정류소"(배열 위치) ->
+// "선 위 몇 번째 점"인 배열을 만든다. stopId로 안 쓰는 이유: 왕복 노선 중
+// 일부(막다른 지선 구간)는 같은 정류소(같은 stopId)를 가는 길/오는 길에
+// 두 번 지나는데, stopId를 키로 쓰면 두 번째 방문이 첫 번째 방문의 인덱스를
+// 덮어써서 그 구간이 통째로 틀어지는 버그가 있었음(실측 확인 - route
+// 30300014의 "목달동/송곡가든" 정류소가 그 경우).
+//
+// "남은 정류소 수 대비 남은 거리를 균등 배분한 예상 위치" 근처의 좁은
+// 창 안에서만 최근접점을 찾는다 - 왕복 노선이라 선형이 자기 자신 근처
+// (반대쪽 구간, 특히 기점 근처)를 다시 지나가는데, 창 없이 남은 구간
+// 전체를 뒤지면 초반 정류소가 한참 뒤(노선 끝, 역시 기점 근처라 가까움)
+// 점으로 잘못 튀는 문제도 있었음. 매 정류소마다 실제로 찾은 위치로
+// 배분을 재계산해서(적응형) 정류소 간격이 들쭉날쭉해도 버틴다.
+function buildStopIndexByPosition(line, stops) {
+  const stopIndex = new Array(stops.length);
+  let from = 0;
+
+  for (let i = 0; i < stops.length; i++) {
+    const stopsRemaining = stops.length - i;
+    const pointsRemaining = line.length - from;
+    const avgRemainingGap = pointsRemaining / stopsRemaining;
+    const windowEnd = Math.min(line.length, Math.ceil(from + avgRemainingGap + Math.max(80, avgRemainingGap * 6)));
+
+    const [lng, lat] = [stops[i].lng, stops[i].lat];
+    let best = from;
+    let bestDist = Infinity;
+    for (let j = from; j < windowEnd; j++) {
+      const [jLng, jLat] = line[j];
+      const d = haversineMeters(lat, lng, jLat, jLng);
+      if (d < bestDist) {
+        bestDist = d;
+        best = j;
+      }
     }
+
+    stopIndex[i] = best;
+    from = best;
   }
-  return best;
+
+  return stopIndex;
 }
 
 function main() {
@@ -82,25 +108,20 @@ function main() {
       continue;
     }
 
-    const stopIndex = {};
-    let cursor = 0;
-    for (const stop of stops) {
-      cursor = nearestIndexFrom(line, [stop.lng, stop.lat], cursor);
-      stopIndex[stop.stopId] = cursor;
-    }
+    const stopIndex = buildStopIndexByPosition(line, stops);
 
     const totalDistM = pathLengthMeters(line);
     const totalMin = info.runTimeMin * 2; // RUN_TM은 편도 - 왕복 전체 선형이라 2배
 
-    const stopOffsetMin = {};
-    for (const stop of stops) {
-      const idx = stopIndex[stop.stopId];
+    // 정류소 "몇 번째인지"(배열 위치) 기준으로 나란히 저장 - stopId를 키로
+    // 쓰면 왕복 중 같은 정류소를 두 번 지나는 구간에서 덮어써짐(위 설명 참고)
+    const stopOffsetMin = stopIndex.map((idx) => {
       const distSoFar = pathLengthMeters(line.slice(0, idx + 1));
-      stopOffsetMin[stop.stopId] = Math.round((distSoFar / totalDistM) * totalMin * 10) / 10;
-    }
+      return Math.round((distSoFar / totalDistM) * totalMin * 10) / 10;
+    });
 
     result[routeId] = {
-      stopOrder: stops.map((s) => s.stopId),
+      stopIds: stops.map((s) => s.stopId),
       stopIndex,
       stopOffsetMin,
       totalMin: Math.round(totalMin * 10) / 10,
