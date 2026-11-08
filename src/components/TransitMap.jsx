@@ -93,7 +93,7 @@ const LAYER_ITEMS = [
   { id: 'footway', label: '보행로', color: '#e6a4a4' },
   { id: 'cycleway', label: '자전거도로', color: '#43c77a' },
   { id: 'busway', label: '버스전용도로', color: '#00a9a0' },
-  { id: 'trafficLinks', label: '소통정보(추정)', color: '#f59e0b' },
+  { id: 'trafficLinks', label: '소통정보', color: '#f59e0b' },
   { id: 'subway', label: '지하철(OSM 추정)', color: '#2684ff' },
   { id: 'subwayStationsOfficial', label: '지하철역(공식)', color: '#93c5fd' },
   { id: 'tram', label: '트램(OSM 태그 기반)', color: '#00d9c0' },
@@ -357,12 +357,12 @@ function getWaterwayStyle() {
   }
 }
 
-// congestion 코드(1/2/3)는 공식 정의를 확인하지 못했고, 국내 교통 API에서
-// 흔히 쓰는 원활/서행/정체 관행을 추정 적용한 것이다 (업데이트 15장 참고).
+// 혼잡코드 정의 - data.go.kr "대전광역시_대전교통정보"(getTrafficInfoAll) API 문서 기준
+// (0:정보없음 1:소통원활 2:지체 3:정체)
 const CONGESTION_META = {
-  1: { color: '#4ade80', label: '원활(추정)' },
-  2: { color: '#f59e0b', label: '서행(추정)' },
-  3: { color: '#e34b4b', label: '정체(추정)' },
+  1: { color: '#4ade80', label: '소통원활' },
+  2: { color: '#f59e0b', label: '지체' },
+  3: { color: '#e34b4b', label: '정체' },
 }
 
 function getTrafficLinkStyle(feature) {
@@ -1035,9 +1035,6 @@ function MapLegend({
 
         <div className="legend-note">
           건물은 확대 레벨 15부터 표시됩니다.
-          <br />
-          소통정보 색상(원활/서행/정체)은 업계 관행을 추정 적용한 것으로,
-          공식 코드 정의가 확인되지 않았습니다.
         </div>
       </div>
     </div>
