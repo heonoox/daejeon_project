@@ -1101,6 +1101,11 @@ const TRAM_SERVICE_END_MIN = 1470 // 다음날 00:30
 const TRAM_MAINLINE_PEAK_HEADWAY = 8
 const TRAM_MAINLINE_OFFPEAK_HEADWAY = 10.67
 const TRAM_BRANCH_HEADWAY = 10.67
+// OSM에 "service":"yard"로 잡힌 차량기지가 정부청사역에서 65m 거리(가장
+// 가까운 역) - 본선 순환 열차는 전부 거기서 출고한다고 보고 그 역을
+// 기준점으로 삼음. 지선은 차량기지에서 바로 이어지는 선형이 없어서
+// (본선 경유 회송은 모델링 안 함) 기존대로 지선 첫 역을 기준점으로 둠.
+const TRAM_MAINLINE_DEPOT_STATION = '정부청사(서구청·둔산경찰서·을지대병원)'
 
 function isTramMainlinePeak(clockMin) {
   const m = ((clockMin % 1440) + 1440) % 1440
@@ -1125,8 +1130,16 @@ function getTramTrainPosition(branch, elapsedMin, reverse) {
 // 본선은 루프라 한 바퀴 돌면 그대로 다음 바퀴로 이어짐(절대 안 사라짐).
 // 지선은 루프가 아니라서 끝까지 갔다가 똑같이 거꾸로 돌아오는 왕복
 // 셔틀로 돈다 - 그래서 "주기"가 루프는 totalMin, 지선은 totalMin*2(왕복).
+// 루프(본선)는 cycleElapsed=0이 차량기지(정부청사역)가 되도록 기준점을
+// 옮겨서, 열차가 서대전역이 아니라 실제 차고지에서 출고하는 것으로 봄.
 function positionInCycle(branch, cycleElapsed, isLoop, reverse) {
-  if (isLoop) return getTramTrainPosition(branch, cycleElapsed, reverse)
+  if (isLoop) {
+    const depotOffset = reverse
+      ? branch.totalMin - branch.stationOffsetMin[TRAM_MAINLINE_DEPOT_STATION]
+      : branch.stationOffsetMin[TRAM_MAINLINE_DEPOT_STATION]
+    const elapsedFromLoopZero = (cycleElapsed + depotOffset) % branch.totalMin
+    return getTramTrainPosition(branch, elapsedFromLoopZero, reverse)
+  }
   if (cycleElapsed <= branch.totalMin) return getTramTrainPosition(branch, cycleElapsed, false)
   return getTramTrainPosition(branch, cycleElapsed - branch.totalMin, true)
 }
