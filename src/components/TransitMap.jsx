@@ -112,6 +112,7 @@ const LAYER_ITEMS = [
   { id: 'buildings', label: '건물', color: '#aab2bd' },
   { id: 'waterways', label: '하천', color: '#39a9db' },
   { id: 'cars', label: '시뮬레이션 차량', color: '#ffffff' },
+  { id: 'subwayTrains', label: '지하철 운행 시뮬레이션', color: '#60a5fa' },
 ]
 
 const INITIAL_LAYER_STATE = Object.fromEntries(
@@ -909,6 +910,119 @@ function RoadTrafficSimulation({ data, visible }) {
 }
 
 // ==========================================
+// 지하철 운행 시뮬레이션
+// ==========================================
+
+const subwayTrainIcon = L.divIcon({
+  className: 'traffic-car-container',
+  html: '<div class="traffic-car">🚇</div>',
+  iconSize: [20, 20],
+  iconAnchor: [10, 10],
+})
+
+const SUBWAY_DIRECTIONS = ['반석(칠성대)', '판암(대전대)']
+
+const DAYS_OF_WEEK = ['월', '화', '수', '목', '금', '토', '일']
+
+// 헤드웨이 데이터엔 평일/토요일/휴일 3종만 있어서 공휴일은 못 따짐
+function dayToHeadwayType(day) {
+  if (day === '토') return '토요일'
+  if (day === '일') return '휴일'
+  return '평일'
+}
+
+function toMinutes(hhmm) {
+  const [h, m] = hhmm.split(':').map(Number)
+  return h * 60 + m
+}
+
+// 배차간격 통계(firstDeparture~lastDeparture, tripCount)로 출발시각을
+// 균등 생성 - 실제 매 열차 출발시각 원본은 안 쓰고 근사함.
+function synthesizeDepartures(direction) {
+  const firstMin = toMinutes(direction.firstDeparture)
+  const lastMin = toMinutes(direction.lastDeparture)
+  const n = direction.tripCount
+
+  if (!n || n <= 1) return [firstMin]
+
+  const step = (lastMin - firstMin) / (n - 1)
+  return Array.from({ length: n }, (_, i) => Math.round(firstMin + i * step))
+}
+
+// orderedStations: 열차가 지나는 순서대로 정렬된 역 배열
+// offsets: 같은 길이, 0부터 시작해 증가하는 출발 후 경과(분)
+function interpolateAlongStations(orderedStations, offsets, elapsedMin) {
+  for (let i = 0; i < orderedStations.length - 1; i++) {
+    if (elapsedMin >= offsets[i] && elapsedMin <= offsets[i + 1]) {
+      const span = offsets[i + 1] - offsets[i]
+      const frac = span > 0 ? (elapsedMin - offsets[i]) / span : 0
+      const [lng1, lat1] = orderedStations[i].geometry.coordinates
+      const [lng2, lat2] = orderedStations[i + 1].geometry.coordinates
+      return [lat1 + (lat2 - lat1) * frac, lng1 + (lng2 - lng1) * frac]
+    }
+  }
+  return null
+}
+
+function getSubwayTrainPosition(stationsSorted, elapsedMin, direction) {
+  if (direction === '반석(칠성대)') {
+    const offsets = stationsSorted.map((s) => s.properties.offsetFromPanamMin)
+    return interpolateAlongStations(stationsSorted, offsets, elapsedMin)
+  }
+
+  const reversed = [...stationsSorted].reverse()
+  const offsets = reversed.map((s) => s.properties.offsetFromBanseokMin)
+  return interpolateAlongStations(reversed, offsets, elapsedMin)
+}
+
+function SubwayTrainSimulation({ stations, headway, dayType, clockMin, visible }) {
+  const stationsSorted = useMemo(() => {
+    if (!stations) return []
+    return [...stations.features].sort(
+      (a, b) => Number(a.properties.stationNo) - Number(b.properties.stationNo)
+    )
+  }, [stations])
+
+  const schedules = useMemo(() => {
+    const dayHeadway = headway?.[dayType]
+    if (!dayHeadway) return {}
+
+    const result = {}
+    for (const dir of SUBWAY_DIRECTIONS) {
+      const d = dayHeadway[dir]
+      if (d) result[dir] = synthesizeDepartures(d)
+    }
+    return result
+  }, [headway, dayType])
+
+  if (!visible || stationsSorted.length === 0) return null
+
+  const trains = []
+  for (const dir of SUBWAY_DIRECTIONS) {
+    for (const dep of schedules[dir] || []) {
+      const elapsed = clockMin - dep
+      if (elapsed < 0 || elapsed > 40) continue
+      const position = getSubwayTrainPosition(stationsSorted, elapsed, dir)
+      if (position) trains.push({ key: `${dir}-${dep}`, position })
+    }
+  }
+
+  return (
+    <>
+      {trains.map((t) => (
+        <Marker
+          key={t.key}
+          position={t.position}
+          icon={subwayTrainIcon}
+          interactive={false}
+          pane="subwayTrainPane"
+        />
+      ))}
+    </>
+  )
+}
+
+// ==========================================
 // 현재 화면 신호등 개수
 // ==========================================
 
@@ -1227,6 +1341,8 @@ export default function TransitMap() {
   const [welfareFacilities, setWelfareFacilities] = useState(null)
   const [welfareCenters, setWelfareCenters] = useState(null)
   const [buswayOfficial, setBuswayOfficial] = useState(null)
+  const [subwayDay, setSubwayDay] = useState('월')
+  const [subwayClockMin, setSubwayClockMin] = useState(8 * 60)
   const [busRouteStops, setBusRouteStops] = useState({})
   const [busPanelOpen, setBusPanelOpen] = useState(false)
   const [selectedRouteId, setSelectedRouteId] = useState(null)
@@ -1350,6 +1466,17 @@ export default function TransitMap() {
   useOptionalGeoJSON(WELFARE_FACILITIES_URL, '장애인 편의시설(공식)', setWelfareFacilities)
   useOptionalGeoJSON(WELFARE_CENTERS_URL, '복지시설(공식)', setWelfareCenters)
   useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용도로(공식 구간)', setBuswayOfficial)
+
+  // 지하철 시뮬레이션 시계 - 150ms마다 1분씩 흘러서 하루(1440분)가 216초에 한 바퀴
+  useEffect(() => {
+    if (!layers.subwayTrains) return undefined
+
+    const timer = setInterval(() => {
+      setSubwayClockMin((m) => (m + 1) % 1440)
+    }, 150)
+
+    return () => clearInterval(timer)
+  }, [layers.subwayTrains])
 
   // ========================================
   // 기존 OSM + 공식 신호등 통합
@@ -1620,6 +1747,29 @@ export default function TransitMap() {
           border-color: #60a5fa;
         }
 
+        .day-select {
+          display: flex;
+          gap: 3px;
+          margin: 4px 0;
+        }
+
+        .day-select button {
+          padding: 2px 5px;
+          border: 1px solid #475569;
+          border-radius: 4px;
+          background: #1e293b;
+          color: #cbd5e1;
+          font-size: 10px;
+          cursor: pointer;
+        }
+
+        .day-select button.active {
+          background: #60a5fa;
+          border-color: #60a5fa;
+          color: #0f172a;
+          font-weight: 700;
+        }
+
         .legend-list {
           overflow-y: auto;
           min-height: 0;
@@ -1816,6 +1966,25 @@ export default function TransitMap() {
             시뮬레이션 차량: {layers.cars ? '45대' : '숨김'}
             <br />
             확대 레벨: {zoom}
+            {layers.subwayTrains && (
+              <>
+                <br />
+                <div className="day-select">
+                  {DAYS_OF_WEEK.map((day) => (
+                    <button
+                      key={day}
+                      className={day === subwayDay ? 'active' : ''}
+                      onClick={() => setSubwayDay(day)}
+                    >
+                      {day}
+                    </button>
+                  ))}
+                </div>
+                지하철 시각: {String(Math.floor(subwayClockMin / 60)).padStart(2, '0')}:
+                {String(subwayClockMin % 60).padStart(2, '0')} (
+                {dayToHeadwayType(subwayDay)})
+              </>
+            )}
           </div>
 
           <MapContainer
@@ -2205,6 +2374,16 @@ export default function TransitMap() {
               <RoadTrafficSimulation
                 data={mapData}
                 visible={layers.cars}
+              />
+            </Pane>
+
+            <Pane name="subwayTrainPane" style={{ zIndex: 701 }}>
+              <SubwayTrainSimulation
+                stations={subwayStationsOfficial}
+                headway={subwayRouteOfficial?.features?.[0]?.properties?.headway}
+                dayType={dayToHeadwayType(subwayDay)}
+                clockMin={subwayClockMin}
+                visible={layers.subwayTrains}
               />
             </Pane>
 
