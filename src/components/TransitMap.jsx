@@ -992,11 +992,22 @@ function pointAtDistanceAlong(points, targetDist) {
 // offsets: 같은 길이, 0부터 시작해 증가하는 출발 후 경과(분)
 // lineShape: build_subway_line_shape.cjs가 만든 {line, stationIndex} -
 // 역과 역 사이를 직선이 아니라 실제 OSM 선로 모양대로 이동시키려고 씀
+const SUBWAY_DWELL_MIN = 0.3 // 역마다 약 18초 정차(승하차 시간), 공식 역간 소요시간 안에서 나눠씀
+
 function interpolateAlongStations(orderedStations, offsets, elapsedMin, lineShape) {
   for (let i = 0; i < orderedStations.length - 1; i++) {
     if (elapsedMin >= offsets[i] && elapsedMin <= offsets[i + 1]) {
       const span = offsets[i + 1] - offsets[i]
-      const frac = span > 0 ? (elapsedMin - offsets[i]) / span : 0
+      const dwell = Math.min(SUBWAY_DWELL_MIN, span * 0.4)
+      const tInSegment = elapsedMin - offsets[i]
+
+      if (tInSegment < dwell) {
+        const [lng, lat] = orderedStations[i].geometry.coordinates
+        return [lat, lng]
+      }
+
+      const travelSpan = span - dwell
+      const frac = travelSpan > 0 ? (tInSegment - dwell) / travelSpan : 1
 
       const idxA = lineShape.stationIndex[orderedStations[i].properties.name]
       const idxB = lineShape.stationIndex[orderedStations[i + 1].properties.name]
