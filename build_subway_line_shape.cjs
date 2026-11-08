@@ -1,12 +1,13 @@
 /**
- * 지하철 열차 마커가 "지하철(OSM 추정)" 선형 위를 실제로 따라가도록,
- * OSM에 있는 1호선 선로(이름 "대전 도시철도 1호선")를 판암->반석
- * 순서로 이어붙이고 각 역이 이 선 위 몇 번째 점에 가장 가까운지 계산.
+ * 지하철 열차 마커가 "지하철(OSM 추정)" 실제 선로 위를 따라가도록,
+ * OSM 1호선 선로(이름 "대전 도시철도 1호선")를 판암<->반석 순서로
+ * 이어붙이고 각 역이 이 선 위 몇 번째 점에 가장 가까운지 계산.
  *
- * OSM엔 같은 이름의 way가 3개 있는데, 그중 2개(101점+56점)는 끝점이
- * 정확히 맞닿아 있어서 이어붙이면 판암~반석 전체가 되고, 나머지 1개
- * (183점)는 양 끝이 그 전체 구간과 거의 겹쳐서 반대쪽 선로(복선의
- * 다른 쪽 레일)로 보여 안 씀.
+ * 같은 이름의 way가 3개 있는데, 복선이라 실제로 서로 다른 두 선로다:
+ * - 2개(56점+101점, 끝점이 정확히 맞닿음)를 이어붙이면 판암->반석 한쪽 선로
+ * - 나머지 1개(183점)는 역 순서와 반대로(반석->판암) 단조증가하게 스냅돼서
+ *   그게 반대쪽(판암행) 선로임을 확인함
+ * 그래서 반석행/판암행을 서로 다른 선 위에서 움직이게 만든다.
  */
 
 const fs = require("fs");
@@ -41,6 +42,22 @@ function nearestIndex(path, pt) {
   return { index: best, dist: bestDist };
 }
 
+// stations는 열차가 지나는 순서(line과 같은 방향)여야 함
+function snapStations(line, stations, label) {
+  let prevIndex = -1;
+  const stationIndex = {};
+  for (const f of stations) {
+    const { index, dist } = nearestIndex(line, f.geometry.coordinates);
+    if (index <= prevIndex) {
+      throw new Error(`[${label}] ${f.properties.name}의 스냅 위치가 역 순서랑 안 맞음`);
+    }
+    stationIndex[f.properties.name] = index;
+    console.log(`[${label}] ${f.properties.name}: 선 위 ${index}번째 점 (${dist.toFixed(1)}m)`);
+    prevIndex = index;
+  }
+  return stationIndex;
+}
+
 function main() {
   const mapData = JSON.parse(fs.readFileSync(MAP_PATH, "utf-8"));
   const named = mapData.features.filter((f) => f.properties?.name === "대전 도시철도 1호선");
@@ -52,7 +69,7 @@ function main() {
   const byLength = [...named].sort(
     (a, b) => a.geometry.coordinates.length - b.geometry.coordinates.length
   );
-  const [panamSide, banseokSide] = byLength; // 56점(판암쪽), 101점(반석쪽) - 183점짜리는 반대쪽 선로
+  const [panamSide, banseokSide, otherTrack] = byLength; // 56점, 101점, 183점(반대쪽 선로)
 
   const joinEnd = panamSide.geometry.coordinates[panamSide.geometry.coordinates.length - 1];
   const joinStart = banseokSide.geometry.coordinates[0];
@@ -61,33 +78,32 @@ function main() {
     throw new Error(`두 way가 안 이어짐 (간격 ${joinGapM.toFixed(1)}m) - 순서/방향 재확인 필요`);
   }
 
-  // 판암쪽(56점) + 반석쪽(101점) 순서로 이어붙임
-  const line = panamSide.geometry.coordinates.concat(
+  // 판암쪽(56점) + 반석쪽(101점) = 반석행 선로 (판암->반석 순서)
+  const toBanseok = panamSide.geometry.coordinates.concat(
     banseokSide.geometry.coordinates.slice(1)
   );
+  // 183점짜리는 그 자체로 이미 반석->판암 순서인 반대쪽 선로
+  const toPanam = otherTrack.geometry.coordinates;
 
   const stationsData = JSON.parse(fs.readFileSync(STATIONS_PATH, "utf-8"));
   const stationsSorted = [...stationsData.features].sort(
     (a, b) => Number(a.properties.stationNo) - Number(b.properties.stationNo)
   );
+  const stationsReversed = [...stationsSorted].reverse();
 
-  let prevIndex = -1;
-  const stationIndex = {};
-  for (const f of stationsSorted) {
-    const { index, dist } = nearestIndex(line, f.geometry.coordinates);
-    if (index <= prevIndex) {
-      throw new Error(`${f.properties.name}의 스냅 위치가 역 순서랑 안 맞음 (선형 확인 필요)`);
-    }
-    stationIndex[f.properties.name] = index;
-    console.log(`${f.properties.name}: 선 위 ${index}번째 점 (${dist.toFixed(1)}m)`);
-    prevIndex = index;
-  }
+  const output = {
+    toBanseok: {
+      line: toBanseok,
+      stationIndex: snapStations(toBanseok, stationsSorted, "반석행"),
+    },
+    toPanam: {
+      line: toPanam,
+      stationIndex: snapStations(toPanam, stationsReversed, "판암행"),
+    },
+  };
 
-  fs.writeFileSync(
-    OUTPUT_PATH,
-    JSON.stringify({ line, stationIndex })
-  );
-  console.log(`저장: ${OUTPUT_PATH} (선 위 점 ${line.length}개)`);
+  fs.writeFileSync(OUTPUT_PATH, JSON.stringify(output));
+  console.log(`저장: ${OUTPUT_PATH}`);
 }
 
 main();

@@ -1025,12 +1025,12 @@ function interpolateAlongStations(orderedStations, offsets, elapsedMin, lineShap
 function getSubwayTrainPosition(stationsSorted, elapsedMin, direction, lineShape) {
   if (direction === '반석(칠성대)') {
     const offsets = stationsSorted.map((s) => s.properties.offsetFromPanamMin)
-    return interpolateAlongStations(stationsSorted, offsets, elapsedMin, lineShape)
+    return interpolateAlongStations(stationsSorted, offsets, elapsedMin, lineShape.toBanseok)
   }
 
   const reversed = [...stationsSorted].reverse()
   const offsets = reversed.map((s) => s.properties.offsetFromBanseokMin)
-  return interpolateAlongStations(reversed, offsets, elapsedMin, lineShape)
+  return interpolateAlongStations(reversed, offsets, elapsedMin, lineShape.toPanam)
 }
 
 function SubwayTrainSimulation({ stations, lineShape, headway, dayType, clockMin, visible }) {
