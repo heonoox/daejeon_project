@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import {
   MapContainer,
   TileLayer,
+  LayersControl,
   GeoJSON,
   Marker,
   Pane,
@@ -1411,6 +1412,10 @@ export default function TransitMap() {
           overflow: hidden;
         }
 
+        .leaflet-top.leaflet-left {
+          z-index: 1300;
+        }
+
         .bus-panel-toggle {
           position: absolute;
           z-index: 1200;
@@ -1811,11 +1816,36 @@ export default function TransitMap() {
               routeLines={busRouteLines}
             />
 
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-              maxZoom={19}
-            />
+            <LayersControl position="topleft">
+              <LayersControl.BaseLayer checked name="기본(OSM)">
+                <TileLayer
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                  maxZoom={19}
+                />
+              </LayersControl.BaseLayer>
+              <LayersControl.BaseLayer name="밝은 테마">
+                <TileLayer
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+                  url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+                  maxZoom={19}
+                />
+              </LayersControl.BaseLayer>
+              <LayersControl.BaseLayer name="어두운 테마">
+                <TileLayer
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+                  url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+                  maxZoom={19}
+                />
+              </LayersControl.BaseLayer>
+              <LayersControl.BaseLayer name="위성">
+                <TileLayer
+                  attribution="Tiles &copy; Esri"
+                  url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                  maxZoom={19}
+                />
+              </LayersControl.BaseLayer>
+            </LayersControl>
 
             {/* 지도 레이어별 표시 순서 지정 */}
 
