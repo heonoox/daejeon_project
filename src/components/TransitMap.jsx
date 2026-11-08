@@ -98,8 +98,7 @@ const LAYER_ITEMS = [
   { id: 'cycleway', label: '자전거도로', color: '#43c77a' },
   { id: 'busway', label: '버스전용도로', color: '#00a9a0' },
   { id: 'trafficLinks', label: '소통정보', color: '#f59e0b' },
-  { id: 'subway', label: '지하철(OSM 추정)', color: '#2684ff' },
-  { id: 'subwayStationsOfficial', label: '지하철역(공식)', color: '#93c5fd' },
+  { id: 'subway', label: '지하철(OSM 추정, 역 정보 포함)', color: '#2684ff' },
   { id: 'tram', label: '트램(OSM 태그 기반)', color: '#00d9c0' },
   { id: 'tramStationsOfficial', label: '트램 정거장(OSM 추정, 직접 제작)', color: '#fdba74' },
   { id: 'tramTrains', label: '트램 운행 시뮬레이션(OSM 공사중 선형 기반)', color: '#fdba74' },
@@ -498,16 +497,33 @@ function bindStopCentralityPopup(feature, layer) {
   )
 }
 
-// 사용자가 OSM 지도를 보고 직접 좌표를 찍어 만든 추정 데이터 (공식 데이터 아님)
-// KRIC 레일포털 "역 편의정보 자료 조사서" 기준 - 공식 데이터
-function createSubwayStationMarker(feature, latlng) {
-  return L.circleMarker(latlng, {
-    radius: 5,
-    color: '#1e293b',
-    weight: 1,
-    fillColor: '#93c5fd',
-    fillOpacity: 1,
-  })
+// KRIC 레일포털 "역 편의정보 자료 조사서" 기준 공식 역 좌표는 OSM
+// 선로(지하철 OSM 추정 레이어)랑 최대 140m씩 떨어져 있어서, 그대로
+// 찍으면 역이 선 옆에 따로 떨어져 보임 - lineShape로 선 위 가장 가까운
+// 점으로 스냅해서 찍는다(열차 시뮬레이션이 쓰는 좌표랑 동일).
+function createSubwayStationMarker(lineShape, showLabel) {
+  return (feature, latlng) => {
+    const name = feature.properties?.name
+    const idx = lineShape?.toBanseok?.stationIndex?.[name]
+    const snapped =
+      idx !== undefined
+        ? L.latLng(lineShape.toBanseok.line[idx][1], lineShape.toBanseok.line[idx][0])
+        : latlng
+
+    const marker = L.circleMarker(snapped, {
+      radius: 5,
+      color: '#1e293b',
+      weight: 1,
+      fillColor: '#93c5fd',
+      fillOpacity: 1,
+    })
+
+    if (showLabel) {
+      marker.bindTooltip(name, { permanent: true, direction: 'top', className: 'subway-station-label' })
+    }
+
+    return marker
+  }
 }
 
 // 요일별 배차간격(KRIC 시각표 기반, 반석/판암 전 구간 운행 기준)을
@@ -1005,7 +1021,11 @@ function interpolateAlongStations(orderedStations, offsets, elapsedMin, lineShap
       const tInSegment = elapsedMin - offsets[i]
 
       if (tInSegment < dwell) {
-        const [lng, lat] = orderedStations[i].geometry.coordinates
+        // 역의 공식 좌표가 아니라 선 위로 스냅된 좌표를 써야 함 - 공식
+        // 좌표는 OSM 선로랑 최대 140m씩 떨어져 있어서, 그대로 쓰면
+        // 정차할 때마다 열차가 선 밖으로 튀었다가 돌아오는 것처럼 보임
+        const idx = lineShape.stationIndex[orderedStations[i].properties.name]
+        const [lng, lat] = lineShape.line[idx]
         return [lat, lng]
       }
 
@@ -2474,11 +2494,11 @@ export default function TransitMap() {
             </Pane>
 
             <Pane name="subwayStationsOfficialPane" style={{ zIndex: 442 }}>
-              {layers.subwayStationsOfficial && subwayStationsOfficial && (
+              {layers.subway && subwayStationsOfficial && subwayLineShape && (
                 <GeoJSON
-                  key="subway-stations-official-layer"
+                  key={`subway-stations-official-layer-${zoom >= 13}`}
                   data={subwayStationsOfficial}
-                  pointToLayer={createSubwayStationMarker}
+                  pointToLayer={createSubwayStationMarker(subwayLineShape, zoom >= 13)}
                   onEachFeature={createSubwayStationPopupBinder(
                     subwayRouteOfficial?.features?.[0]?.properties?.headway
                   )}
