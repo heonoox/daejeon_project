@@ -1343,6 +1343,9 @@ export default function TransitMap() {
   const [buswayOfficial, setBuswayOfficial] = useState(null)
   const [subwayDay, setSubwayDay] = useState('월')
   const [subwayClockMin, setSubwayClockMin] = useState(8 * 60)
+  const [subwaySpeed, setSubwaySpeed] = useState(60)
+  const [subwayStartTime, setSubwayStartTime] = useState('08:00')
+  const [subwayRunning, setSubwayRunning] = useState(false)
   const [busRouteStops, setBusRouteStops] = useState({})
   const [busPanelOpen, setBusPanelOpen] = useState(false)
   const [selectedRouteId, setSelectedRouteId] = useState(null)
@@ -1467,16 +1470,19 @@ export default function TransitMap() {
   useOptionalGeoJSON(WELFARE_CENTERS_URL, '복지시설(공식)', setWelfareCenters)
   useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용도로(공식 구간)', setBuswayOfficial)
 
-  // 지하철 시뮬레이션 시계 - 150ms마다 1분씩 흘러서 하루(1440분)가 216초에 한 바퀴
+  // 지하철 시뮬레이션 시계 - speed=1이면 실제 시간과 똑같이(1분/분),
+  // speed=240이면 240배 빠르게. 100ms마다 (speed/600)분씩 전진.
   useEffect(() => {
-    if (!layers.subwayTrains) return undefined
+    if (!layers.subwayTrains || !subwayRunning) return undefined
+
+    const minutesPerTick = subwaySpeed / 600
 
     const timer = setInterval(() => {
-      setSubwayClockMin((m) => (m + 1) % 1440)
-    }, 150)
+      setSubwayClockMin((m) => (m + minutesPerTick) % 1440)
+    }, 100)
 
     return () => clearInterval(timer)
-  }, [layers.subwayTrains])
+  }, [layers.subwayTrains, subwayRunning, subwaySpeed])
 
   // ========================================
   // 기존 OSM + 공식 신호등 통합
@@ -1770,6 +1776,42 @@ export default function TransitMap() {
           font-weight: 700;
         }
 
+        .subway-sim-controls {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          margin: 4px 0;
+          font-size: 11px;
+        }
+
+        .subway-sim-controls input[type='time'] {
+          font-size: 11px;
+          padding: 1px 3px;
+          background: #1e293b;
+          color: #e2e8f0;
+          border: 1px solid #475569;
+          border-radius: 4px;
+        }
+
+        .subway-sim-controls input[type='range'] {
+          width: 90px;
+        }
+
+        .subway-sim-toggle {
+          padding: 3px 7px;
+          border: 1px solid #475569;
+          border-radius: 4px;
+          background: #1e293b;
+          color: #4ade80;
+          font-size: 11px;
+          cursor: pointer;
+        }
+
+        .subway-sim-toggle:hover {
+          background: #334155;
+          border-color: #60a5fa;
+        }
+
         .legend-list {
           overflow-y: auto;
           min-height: 0;
@@ -1980,8 +2022,40 @@ export default function TransitMap() {
                     </button>
                   ))}
                 </div>
+                <div className="subway-sim-controls">
+                  <input
+                    type="time"
+                    value={subwayStartTime}
+                    onChange={(e) => setSubwayStartTime(e.target.value)}
+                  />
+                  <button
+                    className="subway-sim-toggle"
+                    onClick={() => {
+                      if (subwayRunning) {
+                        setSubwayRunning(false)
+                      } else {
+                        const [h, m] = subwayStartTime.split(':').map(Number)
+                        setSubwayClockMin(h * 60 + m)
+                        setSubwayRunning(true)
+                      }
+                    }}
+                  >
+                    {subwayRunning ? '정지' : '시뮬레이션 시작'}
+                  </button>
+                </div>
+                <div className="subway-sim-controls">
+                  배속
+                  <input
+                    type="range"
+                    min="1"
+                    max="240"
+                    value={subwaySpeed}
+                    onChange={(e) => setSubwaySpeed(Number(e.target.value))}
+                  />
+                  {subwaySpeed}x
+                </div>
                 지하철 시각: {String(Math.floor(subwayClockMin / 60)).padStart(2, '0')}:
-                {String(subwayClockMin % 60).padStart(2, '0')} (
+                {String(Math.floor(subwayClockMin) % 60).padStart(2, '0')} (
                 {dayToHeadwayType(subwayDay)})
               </>
             )}
