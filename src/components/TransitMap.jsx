@@ -93,7 +93,6 @@ const LAYER_ITEMS = [
   { id: 'footway', label: '보행로', color: '#e6a4a4' },
   { id: 'cycleway', label: '자전거도로', color: '#43c77a' },
   { id: 'busway', label: '버스전용도로', color: '#00a9a0' },
-  { id: 'buswayOfficial', label: '버스전용차로(공식, 일부)', color: '#fde047' },
   { id: 'trafficLinks', label: '소통정보(추정)', color: '#f59e0b' },
   { id: 'subway', label: '지하철(OSM 추정)', color: '#2684ff' },
   { id: 'subwayStationsOfficial', label: '지하철역(공식)', color: '#93c5fd' },
@@ -642,14 +641,14 @@ function bindBusRouteLinePopup(feature, layer) {
   layer.bindPopup(`노선ID: ${feature.properties?.routeId}`)
 }
 
-// data.go.kr 대전광역시_버스전용차로 현황(15081423) 공식 구간표 기반 -
+// data.go.kr 대전광역시_버스전용차로 현황(15081423) 공식 구간표 기반(가로변만) -
 // 좌표가 없어서 교차로명을 지오코딩 후 같은 도로명 OSM 선형으로 추적.
-// 15개 구간 중 추적 거리가 공식 거리와 5% 넘게 다르거나 아예 경로를
-// 못 찾은 9개는 뺐음(build_busway_official.cjs 참고) - 일부만 있음.
-function getBuswayOfficialStyle(feature) {
-  const category = feature.properties?.category
+// 추적 거리가 공식 거리와 5% 넘게 다르거나 경로를 못 찾은 건 뺐음
+// (build_busway_official.cjs 참고) - 일부만 있음. 버스전용도로(OSM)
+// 레이어와 같은 토글로 묶어서 보여줌.
+function getBuswayOfficialStyle() {
   return {
-    color: category === '중앙' ? '#f97316' : '#fde047',
+    color: '#fde047',
     weight: 4,
     opacity: 0.8,
   }
@@ -1353,7 +1352,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(PHARMACIES_URL, '약국(공식)', setPharmacies)
   useOptionalGeoJSON(WELFARE_FACILITIES_URL, '장애인 편의시설(공식)', setWelfareFacilities)
   useOptionalGeoJSON(WELFARE_CENTERS_URL, '복지시설(공식)', setWelfareCenters)
-  useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용차로(공식, 일부)', setBuswayOfficial)
+  useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용도로(공식 구간)', setBuswayOfficial)
 
   // ========================================
   // 기존 OSM + 공식 신호등 통합
@@ -1970,7 +1969,7 @@ export default function TransitMap() {
             </Pane>
 
             <Pane name="buswayOfficialPane" style={{ zIndex: 417 }}>
-              {layers.buswayOfficial && buswayOfficial && (
+              {layers.busway && buswayOfficial && (
                 <GeoJSON
                   key="busway-official-layer"
                   data={buswayOfficial}

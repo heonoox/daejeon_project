@@ -172,12 +172,8 @@ const SEGMENTS = [
   { category: "가로변", roadName: "한밭대로", waypoints: ["중리네거리", "재뜰네거리", "충대정문오거리"], officialKm: 7.7, section: "중리4~재뜰4, 재뜰4~충대정문5", note: "시간제 07~09시, 18~20시 / 토요일, 공휴일 제외" },
   { category: "가로변", roadName: "대덕대로", waypoints: ["큰마을네거리", "연구단지네거리"], officialKm: 4.2, section: "큰마을4~연구단지4", note: "시간제 07~09시, 18~20시 / 토요일, 공휴일 제외" },
   { category: "가로변", roadName: "계족로", waypoints: ["중리네거리", "읍내네거리"], officialKm: 2.4, section: "중리4~읍내3", note: "시간제 07~09시, 18~20시 / 토요일, 공휴일 제외" },
-  { category: "중앙", roadName: "도안대로", waypoints: ["유성네거리", "용계동"], officialKm: 3, section: "유성4~용계동", note: "전일제 24시간" },
-  { category: "중앙", roadName: "도안동로", waypoints: ["만년교", "가수원네거리"], officialKm: 5.1, section: "만년교~가수원4", note: "전일제 24시간" },
-  { category: "중앙", roadName: "북유성대로", waypoints: ["시경계(안산동)", "외삼네거리"], officialKm: 3.4, section: "시경계(안산동)~외삼4", note: "전일제 24시간" },
-  { category: "중앙", roadName: "오정로", waypoints: ["오정농수산물도매시장", "한남오거리"], officialKm: 1.3, section: "농수산5~한남5", note: "전일제 24시간" },
-  { category: "중앙", roadName: "대전로", waypoints: ["한남오거리", "삼성네거리"], officialKm: 1.4, section: "한남5~삼성4", note: "전일제 24시간" },
-  { category: "중앙", roadName: "구즉세종로", waypoints: ["문평대교", "시경계(둔곡동)"], officialKm: 4.7, section: "문평대교~시경계(둔곡동)", note: "전일제 24시간" },
+  // 중앙차로(24시간)는 전부 빼고 가로변(시간제)만 씀 - 버스전용도로(OSM) 레이어와
+  // 합쳐서 하나의 토글로 보여주기로 해서, 색이 다른 중앙차로 묶음은 제외.
 ];
 
 function main() {
