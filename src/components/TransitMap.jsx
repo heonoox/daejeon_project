@@ -101,8 +101,7 @@ const LAYER_ITEMS = [
   { id: 'busway', label: '버스전용도로', color: '#00a9a0' },
   { id: 'trafficLinks', label: '소통정보', color: '#f59e0b' },
   { id: 'subway', label: '지하철(OSM 추정, 역 정보 포함)', color: '#2684ff' },
-  { id: 'tram', label: '트램(OSM 태그 기반)', color: '#00d9c0' },
-  { id: 'tramStationsOfficial', label: '트램 정거장(OSM 추정, 직접 제작)', color: '#fdba74' },
+  { id: 'tram', label: '트램(OSM 태그 기반, 정거장 포함)', color: '#00d9c0' },
   { id: 'tramTrains', label: '트램 운행 시뮬레이션(OSM 공사중 선형 기반)', color: '#fdba74' },
   { id: 'railway', label: '철도', color: '#a855f7' },
   { id: 'signals', label: '교통 신호등', color: '#ff2020' },
@@ -629,14 +628,31 @@ function bindPharmacyPopup(feature, layer) {
   )
 }
 
-function createTramStationMarker(feature, latlng) {
-  return L.circleMarker(latlng, {
-    radius: 5,
-    color: '#1e293b',
-    weight: 1,
-    fillColor: '#fdba74',
-    fillOpacity: 1,
-  })
+// 트램 역도 지하철과 같은 문제: 직접 제작한 역 좌표가 OSM 선형이랑 최대
+// 50m 떨어져 있어서, lineShape로 선 위 가장 가까운 점으로 스냅해서 찍는다.
+const TRAM_LINE_TYPE_TO_BRANCH = { 본선: 'mainline', 연축지선: 'yeonchuk', 진잠지선: 'jinjam' }
+
+function createTramStationMarker(lineShape, showLabel) {
+  return (feature, latlng) => {
+    const p = feature.properties || {}
+    const branch = lineShape?.[TRAM_LINE_TYPE_TO_BRANCH[p.lineType]]
+    const idx = branch?.stationIndex?.[p.name]
+    const snapped = idx !== undefined ? L.latLng(branch.line[idx][1], branch.line[idx][0]) : latlng
+
+    const marker = L.circleMarker(snapped, {
+      radius: 5,
+      color: '#1e293b',
+      weight: 1,
+      fillColor: '#fdba74',
+      fillOpacity: 1,
+    })
+
+    if (showLabel) {
+      marker.bindTooltip(p.name, { permanent: true, direction: 'top', className: 'subway-station-label' })
+    }
+
+    return marker
+  }
 }
 
 function bindTramStationPopup(feature, layer) {
@@ -2532,11 +2548,11 @@ export default function TransitMap() {
             </Pane>
 
             <Pane name="tramStationsOfficialPane" style={{ zIndex: 452 }}>
-              {layers.tramStationsOfficial && tramStationsOfficial && (
+              {layers.tram && tramStationsOfficial && tramLineShape && (
                 <GeoJSON
-                  key="tram-stations-official-layer"
+                  key={`tram-stations-official-layer-${zoom >= 13}`}
                   data={tramStationsOfficial}
-                  pointToLayer={createTramStationMarker}
+                  pointToLayer={createTramStationMarker(tramLineShape, zoom >= 13)}
                   onEachFeature={bindTramStationPopup}
                 />
               )}
