@@ -1828,14 +1828,16 @@ export default function TransitMap() {
                 <TileLayer
                   attribution="Tiles &copy; Esri"
                   url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
-                  maxZoom={16}
+                  maxZoom={19}
+                  maxNativeZoom={13}
                 />
               </LayersControl.BaseLayer>
               <LayersControl.BaseLayer name="어두운 테마">
                 <TileLayer
                   attribution="Tiles &copy; Esri"
                   url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
-                  maxZoom={16}
+                  maxZoom={19}
+                  maxNativeZoom={16}
                 />
               </LayersControl.BaseLayer>
               <LayersControl.BaseLayer name="위성">
