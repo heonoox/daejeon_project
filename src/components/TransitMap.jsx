@@ -64,6 +64,8 @@ const BUSWAY_OFFICIAL_URL = '/data/bus/busway_official.geojson'
 
 const SUBWAY_LINE_SHAPE_URL = '/data/subway/daejeon_subway_line_shape.json'
 
+const TRAM_LINE_SHAPE_URL = '/data/tram/daejeon_tram_line_shape.json'
+
 const DRIVABLE_ROADS = new Set([
   'motorway',
   'motorway_link',
@@ -100,6 +102,7 @@ const LAYER_ITEMS = [
   { id: 'subwayStationsOfficial', label: '지하철역(공식)', color: '#93c5fd' },
   { id: 'tram', label: '트램(OSM 태그 기반)', color: '#00d9c0' },
   { id: 'tramStationsOfficial', label: '트램 정거장(OSM 추정, 직접 제작)', color: '#fdba74' },
+  { id: 'tramTrains', label: '트램 운행 시뮬레이션(도로 스냅 추정)', color: '#fdba74' },
   { id: 'railway', label: '철도', color: '#a855f7' },
   { id: 'signals', label: '교통 신호등', color: '#ff2020' },
   { id: 'officialBusStops', label: '버스정류소(공식)', color: '#ffb020' },
@@ -1081,6 +1084,105 @@ function SubwayTrainSimulation({ stations, lineShape, headway, dayType, clockMin
 }
 
 // ==========================================
+// 트램 운행 시뮬레이션 (2호선, 아직 미개통 - 역 순서/분기점은 공식
+// 자료로 확인했지만 선형은 OSRM 도로 스냅 추정, 역간 소요시간은
+// 표정속도를 거리비례로 배분한 추정치)
+// ==========================================
+
+const tramTrainIcon = L.divIcon({
+  className: 'traffic-car-container',
+  html: '<div class="traffic-car">🚊</div>',
+  iconSize: [20, 20],
+  iconAnchor: [10, 10],
+})
+
+const TRAM_SERVICE_START_MIN = 330 // 05:30
+const TRAM_SERVICE_END_MIN = 1470 // 다음날 00:30
+const TRAM_MAINLINE_PEAK_HEADWAY = 8
+const TRAM_MAINLINE_OFFPEAK_HEADWAY = 10.67
+const TRAM_BRANCH_HEADWAY = 10.67
+
+function isTramMainlinePeak(clockMin) {
+  const m = ((clockMin % 1440) + 1440) % 1440
+  return (m >= 420 && m < 540) || (m >= 1080 && m < 1200) // 07-09시, 18-20시
+}
+
+function synthesizeTramDepartures(headwayAt) {
+  const departures = []
+  let t = TRAM_SERVICE_START_MIN
+  while (t <= TRAM_SERVICE_END_MIN) {
+    departures.push(t)
+    t += headwayAt(t)
+  }
+  return departures
+}
+
+function tramOrderedStations(names, branch) {
+  return names.map((name) => ({
+    properties: { name },
+    geometry: { coordinates: branch.line[branch.stationIndex[name]] },
+  }))
+}
+
+function getTramTrainPosition(branch, elapsedMin, reverse) {
+  const order = reverse ? [...branch.stationOrder].reverse() : branch.stationOrder
+  const offsets = order.map((name) =>
+    reverse ? branch.totalMin - branch.stationOffsetMin[name] : branch.stationOffsetMin[name]
+  )
+  return interpolateAlongStations(tramOrderedStations(order, branch), offsets, elapsedMin, branch)
+}
+
+function TramTrainSimulation({ lineShape, clockMin, visible }) {
+  const schedules = useMemo(() => {
+    if (!lineShape) return null
+    // 자정을 넘어가는 운행시간이라 시계가 00:00~05:30 사이일 땐 전날에서
+    // 이어지는 걸로 보고 1440을 더해서 같은 축 위에서 비교함
+    return {
+      mainline: synthesizeTramDepartures((t) =>
+        isTramMainlinePeak(t) ? TRAM_MAINLINE_PEAK_HEADWAY : TRAM_MAINLINE_OFFPEAK_HEADWAY
+      ),
+      yeonchuk: synthesizeTramDepartures(() => TRAM_BRANCH_HEADWAY),
+      jinjam: synthesizeTramDepartures(() => TRAM_BRANCH_HEADWAY),
+    }
+  }, [lineShape])
+
+  if (!visible || !lineShape || !schedules) return null
+
+  const effectiveClock = clockMin < TRAM_SERVICE_START_MIN ? clockMin + 1440 : clockMin
+
+  const trains = []
+  for (const [branchName, directions] of [
+    ['mainline', [false]],
+    ['yeonchuk', [false, true]],
+    ['jinjam', [false, true]],
+  ]) {
+    const branch = lineShape[branchName]
+    for (const reverse of directions) {
+      for (const dep of schedules[branchName]) {
+        const elapsed = effectiveClock - dep
+        if (elapsed < 0 || elapsed > branch.totalMin) continue
+        const position = getTramTrainPosition(branch, elapsed, reverse)
+        if (position) trains.push({ key: `${branchName}-${reverse}-${dep}`, position })
+      }
+    }
+  }
+
+  return (
+    <>
+      {trains.map((t) => (
+        <Marker
+          key={t.key}
+          position={t.position}
+          icon={tramTrainIcon}
+          interactive={false}
+          pane="subwayTrainPane"
+        />
+      ))}
+    </>
+  )
+}
+
+// ==========================================
 // 현재 화면 신호등 개수
 // ==========================================
 
@@ -1402,6 +1504,7 @@ export default function TransitMap() {
   const [subwayDay, setSubwayDay] = useState('월')
   const [subwayClockMin, setSubwayClockMin] = useState(8 * 60)
   const [subwayLineShape, setSubwayLineShape] = useState(null)
+  const [tramLineShape, setTramLineShape] = useState(null)
   const [subwaySpeed, setSubwaySpeed] = useState(60)
   const [subwayStartTime, setSubwayStartTime] = useState('08:00')
   const [subwayRunning, setSubwayRunning] = useState(false)
@@ -1529,11 +1632,12 @@ export default function TransitMap() {
   useOptionalGeoJSON(WELFARE_CENTERS_URL, '복지시설(공식)', setWelfareCenters)
   useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용도로(공식 구간)', setBuswayOfficial)
   useOptionalGeoJSON(SUBWAY_LINE_SHAPE_URL, '지하철 선형', setSubwayLineShape)
+  useOptionalGeoJSON(TRAM_LINE_SHAPE_URL, '트램 선형', setTramLineShape)
 
-  // 지하철 시뮬레이션 시계 - speed=1이면 실제 시간과 똑같이(1분/분),
+  // 지하철/트램 공용 시뮬레이션 시계 - speed=1이면 실제 시간과 똑같이(1분/분),
   // speed=240이면 240배 빠르게. 100ms마다 (speed/600)분씩 전진.
   useEffect(() => {
-    if (!layers.subwayTrains || !subwayRunning) return undefined
+    if ((!layers.subwayTrains && !layers.tramTrains) || !subwayRunning) return undefined
 
     const minutesPerTick = subwaySpeed / 600
 
@@ -2070,7 +2174,7 @@ export default function TransitMap() {
             시뮬레이션 차량: {layers.cars ? '45대' : '숨김'}
             <br />
             확대 레벨: {zoom}
-            {layers.subwayTrains && (
+            {(layers.subwayTrains || layers.tramTrains) && (
               <>
                 <br />
                 <div className="day-select">
@@ -2520,6 +2624,11 @@ export default function TransitMap() {
                 dayType={dayToHeadwayType(subwayDay)}
                 clockMin={subwayClockMin}
                 visible={layers.subwayTrains}
+              />
+              <TramTrainSimulation
+                lineShape={tramLineShape}
+                clockMin={subwayClockMin}
+                visible={layers.tramTrains}
               />
             </Pane>
 
