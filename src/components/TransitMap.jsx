@@ -110,6 +110,7 @@ const LAYER_ITEMS = [
   { id: 'officialBusStops', label: '버스정류소(공식)', color: '#ffb020' },
   { id: 'busRouteLines', label: '버스 노선(공식)', color: '#22d3ee' },
   { id: 'busTrains', label: '버스 운행 시뮬레이션(선택한 노선)', color: '#facc15' },
+  { id: 'busTrainsAll', label: '버스 운행 시뮬레이션(전체 노선)', color: '#facc15' },
   { id: 'population', label: '고령인구 비율', color: '#fb7185' },
   { id: 'stopCentrality', label: '정류장 중심성(연결)', color: '#a3e635' },
   { id: 'stopBetweenness', label: '정류장 중심성(매개)', color: '#dc2626' },
@@ -1335,17 +1336,17 @@ function getCirculatingBuses(lineCoords, shape, effectiveClock, firstBusMin, las
   return positions
 }
 
-function BusSimulation({ routeLine, route, shape, day, clockMin, visible }) {
-  if (!visible || !routeLine || !route || !shape) return null
+function getBusPositionsForRoute(routeLine, route, shape, day, clockMin) {
+  if (!routeLine || !route || !shape) return []
 
   const headwayMin = getBusHeadwayMin(route, day)
-  if (!headwayMin) return null // 그 요일엔 운행 없음(예: 주말 운행 없는 광역노선)
+  if (!headwayMin) return [] // 그 요일엔 운행 없음(예: 주말 운행 없는 광역노선)
 
   const firstBusMin = parseBusClockMin(route.firstBus)
   const lastBusMin = parseBusClockMin(route.lastBus)
   const effectiveClock = clockMin < firstBusMin ? clockMin + 1440 : clockMin
 
-  const positions = getCirculatingBuses(
+  return getCirculatingBuses(
     routeLine.geometry.coordinates,
     shape,
     effectiveClock,
@@ -1353,6 +1354,12 @@ function BusSimulation({ routeLine, route, shape, day, clockMin, visible }) {
     lastBusMin,
     headwayMin
   )
+}
+
+function BusSimulation({ routeLine, route, shape, day, clockMin, visible }) {
+  if (!visible) return null
+
+  const positions = getBusPositionsForRoute(routeLine, route, shape, day, clockMin)
 
   return (
     <>
@@ -1360,6 +1367,41 @@ function BusSimulation({ routeLine, route, shape, day, clockMin, visible }) {
         <Marker
           key={`bus-${i}`}
           position={position}
+          icon={busTrainIcon}
+          interactive={false}
+          pane="subwayTrainPane"
+        />
+      ))}
+    </>
+  )
+}
+
+// 전체 노선(141개) 동시 운행 - 노선마다 배차간격이 다 달라서 몇 대가
+// 뜰진 미리 알 수 없음(배차 짧은 노선은 많이, 긴 노선은 적게).
+function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, visible }) {
+  if (!visible || !routeLines || !lineShapeMap) return null
+
+  const lineById = new Map(routeLines.features.map((f) => [f.properties.routeId, f]))
+  const routeById = new Map(routeList.map((r) => [r.routeId, r]))
+
+  const buses = []
+  for (const routeId of Object.keys(lineShapeMap)) {
+    const positions = getBusPositionsForRoute(
+      lineById.get(routeId),
+      routeById.get(routeId),
+      lineShapeMap[routeId],
+      day,
+      clockMin
+    )
+    positions.forEach((position, i) => buses.push({ key: `${routeId}-${i}`, position }))
+  }
+
+  return (
+    <>
+      {buses.map((b) => (
+        <Marker
+          key={b.key}
+          position={b.position}
           icon={busTrainIcon}
           interactive={false}
           pane="subwayTrainPane"
@@ -1830,7 +1872,9 @@ export default function TransitMap() {
   // 지하철/트램/버스 공용 시뮬레이션 시계 - speed=1이면 실제 시간과
   // 똑같이(1분/분), speed=240이면 240배 빠르게. 100ms마다 (speed/600)분씩 전진.
   useEffect(() => {
-    if ((!layers.subwayTrains && !layers.tramTrains && !layers.busTrains) || !subwayRunning) {
+    const anyTrainLayer =
+      layers.subwayTrains || layers.tramTrains || layers.busTrains || layers.busTrainsAll
+    if (!anyTrainLayer || !subwayRunning) {
       return undefined
     }
 
@@ -1841,7 +1885,7 @@ export default function TransitMap() {
     }, 100)
 
     return () => clearInterval(timer)
-  }, [layers.subwayTrains, layers.tramTrains, layers.busTrains, subwayRunning, subwaySpeed])
+  }, [layers.subwayTrains, layers.tramTrains, layers.busTrains, layers.busTrainsAll, subwayRunning, subwaySpeed])
 
   // ========================================
   // 기존 OSM + 공식 신호등 통합
@@ -2369,7 +2413,7 @@ export default function TransitMap() {
             시뮬레이션 차량: {layers.cars ? '45대' : '숨김'}
             <br />
             확대 레벨: {zoom}
-            {(layers.subwayTrains || layers.tramTrains || layers.busTrains) && (
+            {(layers.subwayTrains || layers.tramTrains || layers.busTrains || layers.busTrainsAll) && (
               <>
                 <br />
                 <div className="day-select">
@@ -2827,6 +2871,14 @@ export default function TransitMap() {
                 day={subwayDay}
                 clockMin={subwayClockMin}
                 visible={layers.busTrains}
+              />
+              <AllBusSimulation
+                routeLines={busRouteLines}
+                routeList={busRouteList}
+                lineShapeMap={busLineShape}
+                day={subwayDay}
+                clockMin={subwayClockMin}
+                visible={layers.busTrainsAll}
               />
             </Pane>
 
