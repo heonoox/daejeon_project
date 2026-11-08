@@ -1107,16 +1107,6 @@ function isTramMainlinePeak(clockMin) {
   return (m >= 420 && m < 540) || (m >= 1080 && m < 1200) // 07-09시, 18-20시
 }
 
-function synthesizeTramDepartures(headwayAt) {
-  const departures = []
-  let t = TRAM_SERVICE_START_MIN
-  while (t <= TRAM_SERVICE_END_MIN) {
-    departures.push(t)
-    t += headwayAt(t)
-  }
-  return departures
-}
-
 function tramOrderedStations(names, branch) {
   return names.map((name) => ({
     properties: { name },
@@ -1132,38 +1122,65 @@ function getTramTrainPosition(branch, elapsedMin, reverse) {
   return interpolateAlongStations(tramOrderedStations(order, branch), offsets, elapsedMin, branch)
 }
 
-function TramTrainSimulation({ lineShape, clockMin, visible }) {
-  const schedules = useMemo(() => {
-    if (!lineShape) return null
-    // 자정을 넘어가는 운행시간이라 시계가 00:00~05:30 사이일 땐 전날에서
-    // 이어지는 걸로 보고 1440을 더해서 같은 축 위에서 비교함
-    return {
-      mainline: synthesizeTramDepartures((t) =>
-        isTramMainlinePeak(t) ? TRAM_MAINLINE_PEAK_HEADWAY : TRAM_MAINLINE_OFFPEAK_HEADWAY
-      ),
-      yeonchuk: synthesizeTramDepartures(() => TRAM_BRANCH_HEADWAY),
-      jinjam: synthesizeTramDepartures(() => TRAM_BRANCH_HEADWAY),
-    }
-  }, [lineShape])
+// 본선은 루프라 한 바퀴 돌면 그대로 다음 바퀴로 이어짐(절대 안 사라짐).
+// 지선은 루프가 아니라서 끝까지 갔다가 똑같이 거꾸로 돌아오는 왕복
+// 셔틀로 돈다 - 그래서 "주기"가 루프는 totalMin, 지선은 totalMin*2(왕복).
+function positionInCycle(branch, cycleElapsed, isLoop, reverse) {
+  if (isLoop) return getTramTrainPosition(branch, cycleElapsed, reverse)
+  if (cycleElapsed <= branch.totalMin) return getTramTrainPosition(branch, cycleElapsed, false)
+  return getTramTrainPosition(branch, cycleElapsed - branch.totalMin, true)
+}
 
-  if (!visible || !lineShape || !schedules) return null
+// headway만큼 간격을 두고 도는 열차 여러 대를 한 번에 계산. 서비스
+// 시작 이후부터는 절대 사라지지 않고 계속 순환/왕복함. 루프(본선)는
+// 상행/하행이 각자 따로 도니까 reverse로 방향을 고정해서 넘김, 왕복
+// 지선은 한 열차가 방향을 번갈아가며 왕복하는 거라 reverse 의미 없음.
+function getCirculatingTrains(branch, effectiveClock, headwayMin, isLoop, reverse) {
+  if (effectiveClock < TRAM_SERVICE_START_MIN) return []
+  const period = isLoop ? branch.totalMin : branch.totalMin * 2
+  const numTrains = Math.max(1, Math.round(period / headwayMin))
+  const spacing = period / numTrains
+  const positions = []
+  for (let k = 0; k < numTrains; k++) {
+    const sinceStart = effectiveClock - TRAM_SERVICE_START_MIN - k * spacing
+    const cycleElapsed = ((sinceStart % period) + period) % period
+    const position = positionInCycle(branch, cycleElapsed, isLoop, reverse)
+    if (position) positions.push(position)
+  }
+  return positions
+}
+
+function TramTrainSimulation({ lineShape, clockMin, visible }) {
+  if (!visible || !lineShape) return null
 
   const effectiveClock = clockMin < TRAM_SERVICE_START_MIN ? clockMin + 1440 : clockMin
+  if (effectiveClock > TRAM_SERVICE_END_MIN) return null
+
+  const mainlineHeadway = isTramMainlinePeak(effectiveClock)
+    ? TRAM_MAINLINE_PEAK_HEADWAY
+    : TRAM_MAINLINE_OFFPEAK_HEADWAY
 
   const trains = []
-  for (const [branchName, directions] of [
-    ['mainline', [false]],
-    ['yeonchuk', [false, true]],
-    ['jinjam', [false, true]],
-  ]) {
-    const branch = lineShape[branchName]
-    for (const reverse of directions) {
-      for (const dep of schedules[branchName]) {
-        const elapsed = effectiveClock - dep
-        if (elapsed < 0 || elapsed > branch.totalMin) continue
-        const position = getTramTrainPosition(branch, elapsed, reverse)
-        if (position) trains.push({ key: `${branchName}-${reverse}-${dep}`, position })
-      }
+  for (const reverse of [false, true]) {
+    for (const position of getCirculatingTrains(
+      lineShape.mainline,
+      effectiveClock,
+      mainlineHeadway,
+      true,
+      reverse
+    )) {
+      trains.push({ key: `mainline-${reverse}-${trains.length}`, position })
+    }
+  }
+  for (const branchName of ['yeonchuk', 'jinjam']) {
+    for (const position of getCirculatingTrains(
+      lineShape[branchName],
+      effectiveClock,
+      TRAM_BRANCH_HEADWAY,
+      false,
+      false
+    )) {
+      trains.push({ key: `${branchName}-${trains.length}`, position })
     }
   }
 
