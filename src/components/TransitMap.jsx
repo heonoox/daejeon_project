@@ -68,6 +68,8 @@ const SUBWAY_LINE_SHAPE_URL = '/data/subway/daejeon_subway_line_shape.json'
 
 const TRAM_LINE_SHAPE_URL = '/data/tram/daejeon_tram_line_shape.json'
 
+const BUS_LINE_SHAPE_URL = '/data/bus/bus_route_line_shape.json'
+
 const DRIVABLE_ROADS = new Set([
   'motorway',
   'motorway_link',
@@ -107,6 +109,7 @@ const LAYER_ITEMS = [
   { id: 'signals', label: '교통 신호등', color: '#ff2020' },
   { id: 'officialBusStops', label: '버스정류소(공식)', color: '#ffb020' },
   { id: 'busRouteLines', label: '버스 노선(공식)', color: '#22d3ee' },
+  { id: 'busTrains', label: '버스 운행 시뮬레이션(선택한 노선)', color: '#facc15' },
   { id: 'population', label: '고령인구 비율', color: '#fb7185' },
   { id: 'stopCentrality', label: '정류장 중심성(연결)', color: '#a3e635' },
   { id: 'stopBetweenness', label: '정류장 중심성(매개)', color: '#dc2626' },
@@ -1246,6 +1249,127 @@ function TramTrainSimulation({ lineShape, clockMin, visible }) {
 }
 
 // ==========================================
+// 버스 운행 시뮬레이션 (선택한 노선 1개만 - 173개 노선 전부 동시에
+// 띄우면 너무 많아서, 버스 패널에서 고른 노선만 움직이게 함)
+//
+// bus_route_lines.geojson(노선 선형)/bus_route_stops.json(정류소 순서)은
+// 이미 로드돼있는 걸 재사용하고, bus_route_line_shape.json(이 두 파일을
+// 정류소ID 기준으로 이어주는 인덱스+소요시간 배분만 담은 작은 파일)만
+// 추가로 받아온다. 노선 하나는 "기점→종점→기점" 왕복 전체가 한 선형/
+// 정류소목록으로 돼있어서(같은 이름 정류소가 왕복 양쪽에 다 나올 수
+// 있어 stopId로 구분) 트램 본선 루프와 같은 방식(영구 순환)으로 돈다.
+// ==========================================
+
+const busTrainIcon = L.divIcon({
+  className: 'traffic-car-container',
+  html: '<div class="traffic-car">🚌</div>',
+  iconSize: [20, 20],
+  iconAnchor: [10, 10],
+})
+
+const BUS_DWELL_MIN = 0.3
+
+// "600"/"2230" 같은 HHMM 숫자문자열(공식 API 원본 포맷)을 분으로 변환
+function parseBusClockMin(raw) {
+  const s = String(raw).padStart(4, '0')
+  return Number(s.slice(0, 2)) * 60 + Number(s.slice(2))
+}
+
+function getBusHeadwayMin(route, day) {
+  if (day === '토') return route.intervalMinSat
+  if (day === '일') return route.intervalMinSun
+  return route.intervalMin
+}
+
+// 지하철/트램의 interpolateAlongStations와 같은 구조지만, 정류소를
+// 이름이 아니라 stopId로 구분(왕복이라 같은 이름이 양쪽에 다 나올 수 있음).
+function getBusPosition(lineCoords, shape, elapsedMin) {
+  const order = shape.stopOrder
+
+  for (let i = 0; i < order.length - 1; i++) {
+    const offsetA = shape.stopOffsetMin[order[i]]
+    const offsetB = shape.stopOffsetMin[order[i + 1]]
+    if (elapsedMin < offsetA || elapsedMin > offsetB) continue
+
+    const span = offsetB - offsetA
+    const dwell = Math.min(BUS_DWELL_MIN, span * 0.4)
+    const tInSegment = elapsedMin - offsetA
+
+    if (tInSegment < dwell) {
+      const [lng, lat] = lineCoords[shape.stopIndex[order[i]]]
+      return [lat, lng]
+    }
+
+    const travelSpan = span - dwell
+    const frac = travelSpan > 0 ? (tInSegment - dwell) / travelSpan : 1
+    const idxA = shape.stopIndex[order[i]]
+    const idxB = shape.stopIndex[order[i + 1]]
+    const lo = Math.min(idxA, idxB)
+    const hi = Math.max(idxA, idxB)
+    let segment = lineCoords.slice(lo, hi + 1)
+    if (idxA > idxB) segment = [...segment].reverse()
+
+    return pointAtDistanceAlong(segment, pathLengthMeters(segment) * frac)
+  }
+  return null
+}
+
+// 트램 본선 루프와 같은 영구 순환 모델: 첫차 시각에 1대만 출발, 이후
+// 배차간격만큼씩 순서대로 출발해서 막차 시각까지 계속 왕복(기점→종점→
+// 기점이 이미 한 선형 안에 다 들어있어서 그대로 한 바퀴 = totalMin).
+function getCirculatingBuses(lineCoords, shape, effectiveClock, firstBusMin, lastBusMin, headwayMin) {
+  if (effectiveClock < firstBusMin || effectiveClock > lastBusMin) return []
+
+  const period = shape.totalMin
+  const numBuses = Math.max(1, Math.round(period / headwayMin))
+  const spacing = period / numBuses
+  const positions = []
+
+  for (let k = 0; k < numBuses; k++) {
+    const entryTime = firstBusMin + k * spacing
+    if (effectiveClock < entryTime) continue
+    const cycleElapsed = (effectiveClock - entryTime) % period
+    const position = getBusPosition(lineCoords, shape, cycleElapsed)
+    if (position) positions.push(position)
+  }
+  return positions
+}
+
+function BusSimulation({ routeLine, route, shape, day, clockMin, visible }) {
+  if (!visible || !routeLine || !route || !shape) return null
+
+  const headwayMin = getBusHeadwayMin(route, day)
+  if (!headwayMin) return null // 그 요일엔 운행 없음(예: 주말 운행 없는 광역노선)
+
+  const firstBusMin = parseBusClockMin(route.firstBus)
+  const lastBusMin = parseBusClockMin(route.lastBus)
+  const effectiveClock = clockMin < firstBusMin ? clockMin + 1440 : clockMin
+
+  const positions = getCirculatingBuses(
+    routeLine.geometry.coordinates,
+    shape,
+    effectiveClock,
+    firstBusMin,
+    lastBusMin,
+    headwayMin
+  )
+
+  return (
+    <>
+      {positions.map((position, i) => (
+        <Marker
+          key={`bus-${i}`}
+          position={position}
+          icon={busTrainIcon}
+          interactive={false}
+          pane="subwayTrainPane"
+        />
+      ))}
+    </>
+  )
+}
+
+// ==========================================
 // 현재 화면 신호등 개수
 // ==========================================
 
@@ -1571,6 +1695,7 @@ export default function TransitMap() {
   const [subwayClockMin, setSubwayClockMin] = useState(8 * 60)
   const [subwayLineShape, setSubwayLineShape] = useState(null)
   const [tramLineShape, setTramLineShape] = useState(null)
+  const [busLineShape, setBusLineShape] = useState(null)
   const [subwaySpeed, setSubwaySpeed] = useState(60)
   const [subwayStartTime, setSubwayStartTime] = useState('08:00')
   const [subwayRunning, setSubwayRunning] = useState(false)
@@ -1700,11 +1825,14 @@ export default function TransitMap() {
   useOptionalGeoJSON(BUILDINGS_URL, '건물(공식)', setBuildingsOfficial)
   useOptionalGeoJSON(SUBWAY_LINE_SHAPE_URL, '지하철 선형', setSubwayLineShape)
   useOptionalGeoJSON(TRAM_LINE_SHAPE_URL, '트램 선형', setTramLineShape)
+  useOptionalGeoJSON(BUS_LINE_SHAPE_URL, '버스 노선 선형 인덱스', setBusLineShape)
 
-  // 지하철/트램 공용 시뮬레이션 시계 - speed=1이면 실제 시간과 똑같이(1분/분),
-  // speed=240이면 240배 빠르게. 100ms마다 (speed/600)분씩 전진.
+  // 지하철/트램/버스 공용 시뮬레이션 시계 - speed=1이면 실제 시간과
+  // 똑같이(1분/분), speed=240이면 240배 빠르게. 100ms마다 (speed/600)분씩 전진.
   useEffect(() => {
-    if ((!layers.subwayTrains && !layers.tramTrains) || !subwayRunning) return undefined
+    if ((!layers.subwayTrains && !layers.tramTrains && !layers.busTrains) || !subwayRunning) {
+      return undefined
+    }
 
     const minutesPerTick = subwaySpeed / 600
 
@@ -1713,7 +1841,7 @@ export default function TransitMap() {
     }, 100)
 
     return () => clearInterval(timer)
-  }, [layers.subwayTrains, subwayRunning, subwaySpeed])
+  }, [layers.subwayTrains, layers.tramTrains, layers.busTrains, subwayRunning, subwaySpeed])
 
   // ========================================
   // 기존 OSM + 공식 신호등 통합
@@ -2241,7 +2369,7 @@ export default function TransitMap() {
             시뮬레이션 차량: {layers.cars ? '45대' : '숨김'}
             <br />
             확대 레벨: {zoom}
-            {(layers.subwayTrains || layers.tramTrains) && (
+            {(layers.subwayTrains || layers.tramTrains || layers.busTrains) && (
               <>
                 <br />
                 <div className="day-select">
@@ -2692,6 +2820,14 @@ export default function TransitMap() {
                 clockMin={subwayClockMin}
                 visible={layers.tramTrains}
               />
+              <BusSimulation
+                routeLine={getSelectedRouteLine(busRouteLines, selectedRouteId)}
+                route={busRouteList.find((r) => r.routeId === selectedRouteId)}
+                shape={busLineShape?.[selectedRouteId]}
+                day={subwayDay}
+                clockMin={subwayClockMin}
+                visible={layers.busTrains}
+              />
             </Pane>
 
           </MapContainer>
@@ -2708,10 +2844,7 @@ export default function TransitMap() {
 
           <BusRoutePanel
             open={busPanelOpen}
-            onToggle={() => {
-              setBusPanelOpen((value) => !value)
-              setSelectedRouteId(null)
-            }}
+            onToggle={() => setBusPanelOpen((value) => !value)}
             routeList={busRouteList}
             routeStops={busRouteStops}
             selectedRouteId={selectedRouteId}
