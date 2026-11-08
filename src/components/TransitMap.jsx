@@ -1131,10 +1131,13 @@ function positionInCycle(branch, cycleElapsed, isLoop, reverse) {
   return getTramTrainPosition(branch, cycleElapsed - branch.totalMin, true)
 }
 
-// headway만큼 간격을 두고 도는 열차 여러 대를 한 번에 계산. 서비스
-// 시작 이후부터는 절대 사라지지 않고 계속 순환/왕복함. 루프(본선)는
-// 상행/하행이 각자 따로 도니까 reverse로 방향을 고정해서 넘김, 왕복
-// 지선은 한 열차가 방향을 번갈아가며 왕복하는 거라 reverse 의미 없음.
+// headway만큼 간격을 두고 도는 열차 여러 대를 한 번에 계산. 각 열차는
+// 서비스 시작(05:30) 시각에 자기 순번만큼(k*headway) 늦게 종점에서
+// 출발하고, 그 뒤로는 절대 사라지지 않고 계속 순환/왕복함(그래서 05:30
+// 직후엔 열차가 하나씩만 보이다가 첫 바퀴가 돌 때까지 점점 늘어남).
+// 루프(본선)는 상행/하행이 각자 따로 도니까 reverse로 방향을 고정해서
+// 넘김, 왕복 지선은 한 열차가 방향을 번갈아가며 왕복하는 거라 reverse
+// 의미 없음.
 function getCirculatingTrains(branch, effectiveClock, headwayMin, isLoop, reverse) {
   if (effectiveClock < TRAM_SERVICE_START_MIN) return []
   const period = isLoop ? branch.totalMin : branch.totalMin * 2
@@ -1142,8 +1145,9 @@ function getCirculatingTrains(branch, effectiveClock, headwayMin, isLoop, revers
   const spacing = period / numTrains
   const positions = []
   for (let k = 0; k < numTrains; k++) {
-    const sinceStart = effectiveClock - TRAM_SERVICE_START_MIN - k * spacing
-    const cycleElapsed = ((sinceStart % period) + period) % period
+    const entryTime = TRAM_SERVICE_START_MIN + k * spacing
+    if (effectiveClock < entryTime) continue
+    const cycleElapsed = (effectiveClock - entryTime) % period
     const position = positionInCycle(branch, cycleElapsed, isLoop, reverse)
     if (position) positions.push(position)
   }
