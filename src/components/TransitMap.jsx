@@ -648,7 +648,7 @@ function bindBusRouteLinePopup(feature, layer) {
 // 레이어와 같은 토글로 묶어서 보여줌.
 function getBuswayOfficialStyle() {
   return {
-    color: '#fde047',
+    color: '#00a9a0',
     weight: 4,
     opacity: 0.8,
   }
