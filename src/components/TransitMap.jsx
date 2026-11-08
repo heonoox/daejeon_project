@@ -1445,7 +1445,9 @@ function BusRoutePanel({
             {selectedRoute.lastBus || '?'}
             <br />
             배차간격 평일 {selectedRoute.intervalMin ?? '?'}분 · 주말{' '}
-            {selectedRoute.intervalMinSat ?? '?'}/{selectedRoute.intervalMinSun ?? '?'}분
+            {selectedRoute.intervalMinSat == null && selectedRoute.intervalMinSun == null
+              ? '운행 없음'
+              : `${selectedRoute.intervalMinSat ?? '?'}/${selectedRoute.intervalMinSun ?? '?'}분`}
           </div>
 
           <ol className="bus-stop-list">
