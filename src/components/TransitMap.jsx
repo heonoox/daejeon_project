@@ -60,6 +60,8 @@ const WELFARE_FACILITIES_URL = '/data/welfare/daejeon_welfare_facilities.geojson
 
 const WELFARE_CENTERS_URL = '/data/welfare/daejeon_welfare_centers.geojson'
 
+const BUSWAY_OFFICIAL_URL = '/data/bus/busway_official.geojson'
+
 const DRIVABLE_ROADS = new Set([
   'motorway',
   'motorway_link',
@@ -91,6 +93,7 @@ const LAYER_ITEMS = [
   { id: 'footway', label: '보행로', color: '#e6a4a4' },
   { id: 'cycleway', label: '자전거도로', color: '#43c77a' },
   { id: 'busway', label: '버스전용도로', color: '#00a9a0' },
+  { id: 'buswayOfficial', label: '버스전용차로(공식, 일부)', color: '#fde047' },
   { id: 'trafficLinks', label: '소통정보(추정)', color: '#f59e0b' },
   { id: 'subway', label: '지하철(OSM 추정)', color: '#2684ff' },
   { id: 'subwayStationsOfficial', label: '지하철역(공식)', color: '#93c5fd' },
@@ -637,6 +640,29 @@ function getBusRouteLineStyle() {
 
 function bindBusRouteLinePopup(feature, layer) {
   layer.bindPopup(`노선ID: ${feature.properties?.routeId}`)
+}
+
+// data.go.kr 대전광역시_버스전용차로 현황(15081423) 공식 구간표 기반 -
+// 좌표가 없어서 교차로명을 지오코딩 후 같은 도로명 OSM 선형으로 추적.
+// 15개 구간 중 추적 거리가 공식 거리와 5% 넘게 다르거나 아예 경로를
+// 못 찾은 9개는 뺐음(build_busway_official.cjs 참고) - 일부만 있음.
+function getBuswayOfficialStyle(feature) {
+  const category = feature.properties?.category
+  return {
+    color: category === '중앙' ? '#f97316' : '#fde047',
+    weight: 4,
+    opacity: 0.8,
+  }
+}
+
+function bindBuswayOfficialPopup(feature, layer) {
+  const p = feature.properties || {}
+  layer.bindPopup(
+    `<strong>${p.name}</strong> (${p.category})<br/>` +
+      `${p.section}<br/>` +
+      `공식 거리: ${p.officialKm}km<br/>` +
+      `${p.note || ''}`
+  )
 }
 
 function getBuildingStyle() {
@@ -1204,6 +1230,7 @@ export default function TransitMap() {
   const [pharmacies, setPharmacies] = useState(null)
   const [welfareFacilities, setWelfareFacilities] = useState(null)
   const [welfareCenters, setWelfareCenters] = useState(null)
+  const [buswayOfficial, setBuswayOfficial] = useState(null)
   const [busRouteStops, setBusRouteStops] = useState({})
   const [busPanelOpen, setBusPanelOpen] = useState(false)
   const [selectedRouteId, setSelectedRouteId] = useState(null)
@@ -1326,6 +1353,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(PHARMACIES_URL, '약국(공식)', setPharmacies)
   useOptionalGeoJSON(WELFARE_FACILITIES_URL, '장애인 편의시설(공식)', setWelfareFacilities)
   useOptionalGeoJSON(WELFARE_CENTERS_URL, '복지시설(공식)', setWelfareCenters)
+  useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용차로(공식, 일부)', setBuswayOfficial)
 
   // ========================================
   // 기존 OSM + 공식 신호등 통합
@@ -1937,6 +1965,17 @@ export default function TransitMap() {
                     shouldDisplayRoad(feature, 'busway')
                   }
                   style={getRoadStyle}
+                />
+              )}
+            </Pane>
+
+            <Pane name="buswayOfficialPane" style={{ zIndex: 417 }}>
+              {layers.buswayOfficial && buswayOfficial && (
+                <GeoJSON
+                  key="busway-official-layer"
+                  data={buswayOfficial}
+                  style={getBuswayOfficialStyle}
+                  onEachFeature={bindBuswayOfficialPopup}
                 />
               )}
             </Pane>
