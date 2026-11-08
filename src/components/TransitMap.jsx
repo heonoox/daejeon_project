@@ -62,6 +62,8 @@ const WELFARE_CENTERS_URL = '/data/welfare/daejeon_welfare_centers.geojson'
 
 const BUSWAY_OFFICIAL_URL = '/data/bus/busway_official.geojson'
 
+const SUBWAY_LINE_SHAPE_URL = '/data/subway/daejeon_subway_line_shape.json'
+
 const DRIVABLE_ROADS = new Set([
   'motorway',
   'motorway_link',
@@ -949,33 +951,78 @@ function synthesizeDepartures(direction) {
   return Array.from({ length: n }, (_, i) => Math.round(firstMin + i * step))
 }
 
+function haversineMetersLatLng(lat1, lng1, lat2, lng2) {
+  const R = 6371000
+  const toRad = (v) => (v * Math.PI) / 180
+  const dLat = toRad(lat2 - lat1)
+  const dLng = toRad(lng2 - lng1)
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2
+  return 2 * R * Math.asin(Math.sqrt(a))
+}
+
+function pathLengthMeters(points) {
+  let total = 0
+  for (let i = 0; i < points.length - 1; i++) {
+    const [lng1, lat1] = points[i]
+    const [lng2, lat2] = points[i + 1]
+    total += haversineMetersLatLng(lat1, lng1, lat2, lng2)
+  }
+  return total
+}
+
+function pointAtDistanceAlong(points, targetDist) {
+  let acc = 0
+  for (let i = 0; i < points.length - 1; i++) {
+    const [lng1, lat1] = points[i]
+    const [lng2, lat2] = points[i + 1]
+    const segDist = haversineMetersLatLng(lat1, lng1, lat2, lng2)
+    if (acc + segDist >= targetDist) {
+      const frac = segDist > 0 ? (targetDist - acc) / segDist : 0
+      return [lat1 + (lat2 - lat1) * frac, lng1 + (lng2 - lng1) * frac]
+    }
+    acc += segDist
+  }
+  const [lastLng, lastLat] = points[points.length - 1]
+  return [lastLat, lastLng]
+}
+
 // orderedStations: 열차가 지나는 순서대로 정렬된 역 배열
 // offsets: 같은 길이, 0부터 시작해 증가하는 출발 후 경과(분)
-function interpolateAlongStations(orderedStations, offsets, elapsedMin) {
+// lineShape: build_subway_line_shape.cjs가 만든 {line, stationIndex} -
+// 역과 역 사이를 직선이 아니라 실제 OSM 선로 모양대로 이동시키려고 씀
+function interpolateAlongStations(orderedStations, offsets, elapsedMin, lineShape) {
   for (let i = 0; i < orderedStations.length - 1; i++) {
     if (elapsedMin >= offsets[i] && elapsedMin <= offsets[i + 1]) {
       const span = offsets[i + 1] - offsets[i]
       const frac = span > 0 ? (elapsedMin - offsets[i]) / span : 0
-      const [lng1, lat1] = orderedStations[i].geometry.coordinates
-      const [lng2, lat2] = orderedStations[i + 1].geometry.coordinates
-      return [lat1 + (lat2 - lat1) * frac, lng1 + (lng2 - lng1) * frac]
+
+      const idxA = lineShape.stationIndex[orderedStations[i].properties.name]
+      const idxB = lineShape.stationIndex[orderedStations[i + 1].properties.name]
+      const lo = Math.min(idxA, idxB)
+      const hi = Math.max(idxA, idxB)
+      let segment = lineShape.line.slice(lo, hi + 1)
+      if (idxA > idxB) segment = [...segment].reverse()
+
+      return pointAtDistanceAlong(segment, pathLengthMeters(segment) * frac)
     }
   }
   return null
 }
 
-function getSubwayTrainPosition(stationsSorted, elapsedMin, direction) {
+function getSubwayTrainPosition(stationsSorted, elapsedMin, direction, lineShape) {
   if (direction === '반석(칠성대)') {
     const offsets = stationsSorted.map((s) => s.properties.offsetFromPanamMin)
-    return interpolateAlongStations(stationsSorted, offsets, elapsedMin)
+    return interpolateAlongStations(stationsSorted, offsets, elapsedMin, lineShape)
   }
 
   const reversed = [...stationsSorted].reverse()
   const offsets = reversed.map((s) => s.properties.offsetFromBanseokMin)
-  return interpolateAlongStations(reversed, offsets, elapsedMin)
+  return interpolateAlongStations(reversed, offsets, elapsedMin, lineShape)
 }
 
-function SubwayTrainSimulation({ stations, headway, dayType, clockMin, visible }) {
+function SubwayTrainSimulation({ stations, lineShape, headway, dayType, clockMin, visible }) {
   const stationsSorted = useMemo(() => {
     if (!stations) return []
     return [...stations.features].sort(
@@ -995,14 +1042,14 @@ function SubwayTrainSimulation({ stations, headway, dayType, clockMin, visible }
     return result
   }, [headway, dayType])
 
-  if (!visible || stationsSorted.length === 0) return null
+  if (!visible || stationsSorted.length === 0 || !lineShape) return null
 
   const trains = []
   for (const dir of SUBWAY_DIRECTIONS) {
     for (const dep of schedules[dir] || []) {
       const elapsed = clockMin - dep
       if (elapsed < 0 || elapsed > 40) continue
-      const position = getSubwayTrainPosition(stationsSorted, elapsed, dir)
+      const position = getSubwayTrainPosition(stationsSorted, elapsed, dir, lineShape)
       if (position) trains.push({ key: `${dir}-${dep}`, position })
     }
   }
@@ -1343,6 +1390,7 @@ export default function TransitMap() {
   const [buswayOfficial, setBuswayOfficial] = useState(null)
   const [subwayDay, setSubwayDay] = useState('월')
   const [subwayClockMin, setSubwayClockMin] = useState(8 * 60)
+  const [subwayLineShape, setSubwayLineShape] = useState(null)
   const [subwaySpeed, setSubwaySpeed] = useState(60)
   const [subwayStartTime, setSubwayStartTime] = useState('08:00')
   const [subwayRunning, setSubwayRunning] = useState(false)
@@ -1469,6 +1517,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(WELFARE_FACILITIES_URL, '장애인 편의시설(공식)', setWelfareFacilities)
   useOptionalGeoJSON(WELFARE_CENTERS_URL, '복지시설(공식)', setWelfareCenters)
   useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용도로(공식 구간)', setBuswayOfficial)
+  useOptionalGeoJSON(SUBWAY_LINE_SHAPE_URL, '지하철 선형', setSubwayLineShape)
 
   // 지하철 시뮬레이션 시계 - speed=1이면 실제 시간과 똑같이(1분/분),
   // speed=240이면 240배 빠르게. 100ms마다 (speed/600)분씩 전진.
@@ -1757,6 +1806,7 @@ export default function TransitMap() {
           display: flex;
           gap: 3px;
           margin: 4px 0;
+          pointer-events: auto;
         }
 
         .day-select button {
@@ -1782,6 +1832,7 @@ export default function TransitMap() {
           gap: 5px;
           margin: 4px 0;
           font-size: 11px;
+          pointer-events: auto;
         }
 
         .subway-sim-controls input[type='time'] {
@@ -2454,6 +2505,7 @@ export default function TransitMap() {
             <Pane name="subwayTrainPane" style={{ zIndex: 701 }}>
               <SubwayTrainSimulation
                 stations={subwayStationsOfficial}
+                lineShape={subwayLineShape}
                 headway={subwayRouteOfficial?.features?.[0]?.properties?.headway}
                 dayType={dayToHeadwayType(subwayDay)}
                 clockMin={subwayClockMin}
