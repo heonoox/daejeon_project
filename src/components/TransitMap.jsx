@@ -2105,9 +2105,8 @@ export default function TransitMap() {
                   />
                   {subwaySpeed}x
                 </div>
-                지하철 시각: {String(Math.floor(subwayClockMin / 60)).padStart(2, '0')}:
-                {String(Math.floor(subwayClockMin) % 60).padStart(2, '0')} (
-                {dayToHeadwayType(subwayDay)})
+                시각: {String(Math.floor(subwayClockMin / 60)).padStart(2, '0')}:
+                {String(Math.floor(subwayClockMin) % 60).padStart(2, '0')} ({subwayDay})
               </>
             )}
           </div>
