@@ -11,12 +11,13 @@
  * (버스전용차로 공식구간 스크립트와 같은 패턴). 끝점이 몇 m씩 어긋나는
  * 곳은 SNAP_TOLERANCE_M로 이어붙임.
  *
- * stationId 순서는 공식 노선 설명(서대전역~대전역~대동~정부청사~
- * 유성온천~서대전역 본선 루프, 중리/관저네거리에서 갈라지는 지선 2개)과
- * 일치함(좌표로 분기점 확인 완료).
+ * stationId 순서는 공식 노선 설명 + 위키백과 기점/종점(본선 서대전역↔서대전역
+ * 루프, 연축지선 용전역↔연축역, 진잠지선 관저네거리역↔진잠네거리역)과
+ * 일치함(좌표로 분기점 확인 완료). 연축지선은 기점이 중리가 아니라
+ * 용전역이라 본선 한 정거장(용전~중리)을 같이 타고 중리에서 갈라짐.
  *
- * 역간 소요시간은 공식 표정속도(22.06km/h, 정차시간 포함)를 거리비례로
- * 배분한 추정치.
+ * 역간 소요시간은 공식 표정속도(22.06km/h, 정차시간 포함)로 실제 이어붙인
+ * 거리를 나눠서 구한 추정치(하드코딩된 노선 전체 길이에 기대지 않음).
  */
 
 const fs = require("fs");
@@ -63,11 +64,14 @@ function isTramTrack(p = {}) {
 }
 
 // 같은 이름("대전 도시철도 2호선"/"...연축지선"/"...진잠지선")의 OSM way들을
-// 끝점 좌표로 이은 그래프로 만듦(버스전용차로 공식구간 스크립트와 같은 패턴)
-function buildTramGraph(mapData, lineName) {
+// 끝점 좌표로 이은 그래프로 만듦(버스전용차로 공식구간 스크립트와 같은 패턴).
+// 연축지선처럼 기점이 본선 쪽 역(용전역)인 경우 본선 이름도 같이 넘겨서
+// 그 구간도 그래프에 포함시킴.
+function buildTramGraph(mapData, lineNames) {
+  const names = Array.isArray(lineNames) ? lineNames : [lineNames];
   const feats = mapData.features.filter(
     (f) =>
-      f.properties?.name === lineName &&
+      names.includes(f.properties?.name) &&
       isTramTrack(f.properties || {}) &&
       (f.geometry.type === "LineString" || f.geometry.type === "MultiLineString")
   );
@@ -162,7 +166,9 @@ function dijkstraPath(graph, startKey, endKey) {
 }
 
 // snapIds 순서대로 역간 구간을 그래프에서 다익스트라로 찾아 이어붙임.
-function buildBranch(label, stationsById, graph, snapIds, totalMin) {
+// totalMin은 하드코딩하지 않고 실제로 이어붙인 거리를 표정속도로 나눠서
+// 구함(지선이 위키백과 기점/종점 기준으로 바뀌어도 자동으로 맞게 됨).
+function buildBranch(label, stationsById, graph, snapIds) {
   const line = [];
   const stationIndex = {};
 
@@ -201,12 +207,13 @@ function buildBranch(label, stationsById, graph, snapIds, totalMin) {
   }
 
   const totalDistM = pathLengthMeters(line);
+  const totalMin = Math.round((totalDistM / 1000 / AVG_SPEED_KMH) * 60 * 10) / 10;
   const stationOffsetMin = {};
   const uniqueIds = [...new Set(snapIds)];
   for (const id of uniqueIds) {
     const name = stationsById[id].properties.name;
     const distSoFar = pathLengthMeters(line.slice(0, stationIndex[name] + 1));
-    stationOffsetMin[name] = Math.round((distSoFar / totalDistM) * totalMin * 10) / 10;
+    stationOffsetMin[name] = Math.round((distSoFar / 1000 / AVG_SPEED_KMH) * 60 * 10) / 10;
   }
 
   const stationOrder = snapIds.map((id) => stationsById[id].properties.name);
@@ -225,43 +232,26 @@ function main() {
   for (const f of stationsData.features) stationsById[f.properties.stationId] = f;
 
   const mainlineIds = Array.from({ length: 40 }, (_, i) => 201 + i).concat([201]); // 루프: 서대전역으로 복귀
-  const yeonchukIds = [213, 241, 242, 243, 244]; // 중리에서 분기
-  const jinjamIds = [233, 245]; // 관저네거리에서 분기
-
-  const mainlineKm = 33.9;
-  const yeonchukKm = 3.9;
-  const jinjamKm = 1.0;
+  // 위키백과 기점/종점 기준: 연축지선 기점은 중리가 아니라 용전역(본선
+  // 한 정거장을 같이 타고 중리에서 갈라짐), 진잠지선 기점은 관저네거리.
+  const yeonchukIds = [212, 213, 241, 242, 243, 244];
+  const jinjamIds = [233, 245];
 
   const mainlineGraph = buildTramGraph(mapData, "대전 도시철도 2호선");
-  const yeonchukGraph = buildTramGraph(mapData, "대전 도시철도 2호선 연축지선");
+  const yeonchukGraph = buildTramGraph(mapData, [
+    "대전 도시철도 2호선",
+    "대전 도시철도 2호선 연축지선",
+  ]);
   const jinjamGraph = buildTramGraph(mapData, "대전 도시철도 2호선 진잠지선");
 
   const result = {};
-  result.mainline = buildBranch(
-    "본선",
-    stationsById,
-    mainlineGraph,
-    mainlineIds,
-    Math.round((mainlineKm / AVG_SPEED_KMH) * 60 * 10) / 10
-  );
+  result.mainline = buildBranch("본선", stationsById, mainlineGraph, mainlineIds);
   // 루프라 마지막 "서대전역"(복귀점)은 stationOrder에서 뺀다(같은 이름이
   // 맨 앞에 이미 있어서 중복됨)
   result.mainline.stationOrder = result.mainline.stationOrder.slice(0, -1);
 
-  result.yeonchuk = buildBranch(
-    "연축지선",
-    stationsById,
-    yeonchukGraph,
-    yeonchukIds,
-    Math.round((yeonchukKm / AVG_SPEED_KMH) * 60 * 10) / 10
-  );
-  result.jinjam = buildBranch(
-    "진잠지선",
-    stationsById,
-    jinjamGraph,
-    jinjamIds,
-    Math.round((jinjamKm / AVG_SPEED_KMH) * 60 * 10) / 10
-  );
+  result.yeonchuk = buildBranch("연축지선", stationsById, yeonchukGraph, yeonchukIds);
+  result.jinjam = buildBranch("진잠지선", stationsById, jinjamGraph, jinjamIds);
 
   fs.writeFileSync(OUTPUT_PATH, JSON.stringify(result));
   console.log(`\n저장: ${OUTPUT_PATH}`);
