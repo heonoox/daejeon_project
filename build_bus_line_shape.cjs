@@ -53,36 +53,46 @@ function pathLengthMeters(points) {
 // 덮어써서 그 구간이 통째로 틀어지는 버그가 있었음(실측 확인 - route
 // 30300014의 "목달동/송곡가든" 정류소가 그 경우).
 //
-// "남은 정류소 수 대비 남은 거리를 균등 배분한 예상 위치" 근처의 좁은
-// 창 안에서만 최근접점을 찾는다 - 왕복 노선이라 선형이 자기 자신 근처
-// (반대쪽 구간, 특히 기점 근처)를 다시 지나가는데, 창 없이 남은 구간
-// 전체를 뒤지면 초반 정류소가 한참 뒤(노선 끝, 역시 기점 근처라 가까움)
-// 점으로 잘못 튀는 문제도 있었음. 매 정류소마다 실제로 찾은 위치로
-// 배분을 재계산해서(적응형) 정류소 간격이 들쭉날쭉해도 버틴다.
+// 직전 정류소부터 "실제 누적 거리"가 일정 한도를 넘기 전까지만 최근접점을
+// 찾는다(점 개수 기준 창은 처음에 썼는데, 고속도로/외곽처럼 점 간격이
+// 넓은 구간에서 창이 같이 커져서 왕복 반대편까지 닿아버리는 문제가 9개
+// 노선에 남아있었음 - 점 개수가 아니라 실제 거리(m)로 막아야 함).
+// 한도는 "직전 정류소~이번 정류소 직선거리"의 10배(최소 1km, 최대
+// 8km) - 실제 도로는 직선보다 돌아가니 여유를 주되, 왕복 반대쪽
+// 구간까지는 안 닿을 만큼만.
 function buildStopIndexByPosition(line, stops) {
   const stopIndex = new Array(stops.length);
   let from = 0;
+  let prevLat = stops[0].lat;
+  let prevLng = stops[0].lng;
 
   for (let i = 0; i < stops.length; i++) {
-    const stopsRemaining = stops.length - i;
-    const pointsRemaining = line.length - from;
-    const avgRemainingGap = pointsRemaining / stopsRemaining;
-    const windowEnd = Math.min(line.length, Math.ceil(from + avgRemainingGap + Math.max(80, avgRemainingGap * 6)));
+    const stop = stops[i];
+    const straightM = haversineMeters(prevLat, prevLng, stop.lat, stop.lng);
+    const capM = Math.min(8000, Math.max(1000, straightM * 10));
 
-    const [lng, lat] = [stops[i].lng, stops[i].lat];
     let best = from;
-    let bestDist = Infinity;
-    for (let j = from; j < windowEnd; j++) {
-      const [jLng, jLat] = line[j];
-      const d = haversineMeters(lat, lng, jLat, jLng);
+    let bestDist = haversineMeters(stop.lat, stop.lng, line[from][1], line[from][0]);
+    let accumM = 0;
+
+    for (let j = from; j < line.length; j++) {
+      const [lng, lat] = line[j];
+      const d = haversineMeters(stop.lat, stop.lng, lat, lng);
       if (d < bestDist) {
         bestDist = d;
         best = j;
+      }
+      if (j < line.length - 1) {
+        const [nLng, nLat] = line[j + 1];
+        accumM += haversineMeters(lat, lng, nLat, nLng);
+        if (accumM > capM) break;
       }
     }
 
     stopIndex[i] = best;
     from = best;
+    prevLat = stop.lat;
+    prevLng = stop.lng;
   }
 
   return stopIndex;

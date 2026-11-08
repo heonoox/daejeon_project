@@ -6,6 +6,8 @@ import {
   LayersControl,
   GeoJSON,
   Marker,
+  CircleMarker,
+  Tooltip,
   Pane,
   useMap,
   useMapEvents,
@@ -1684,6 +1686,33 @@ function getSelectedRouteLine(routeLines, routeId) {
   )
 }
 
+// 노선을 선택해서 자세히 볼 때(지도 확대 포함) 정류소마다 이름을 보여준다.
+// 왕복 노선이라 같은 정류소를 두 번 지나기도 해서 stopId만으로는 key가
+// 겹치니 배열 위치(index)까지 같이 써서 구분.
+function SelectedRouteStopLabels({ stops, zoom }) {
+  if (!stops || zoom < 13) return null
+
+  return (
+    <>
+      {stops.map((stop, index) => (
+        <CircleMarker
+          key={`${stop.stopId}-${index}`}
+          center={[stop.lat, stop.lng]}
+          radius={4}
+          color="#1e293b"
+          weight={1}
+          fillColor="#ffffff"
+          fillOpacity={1}
+        >
+          <Tooltip permanent direction="top" className="subway-station-label">
+            {stop.name}
+          </Tooltip>
+        </CircleMarker>
+      ))}
+    </>
+  )
+}
+
 // ==========================================
 // 보조 GeoJSON 레이어 로딩 훅
 // ==========================================
@@ -2842,6 +2871,12 @@ export default function TransitMap() {
                     lineCap: 'round',
                     lineJoin: 'round',
                   })}
+                />
+              )}
+              {selectedRouteId && (
+                <SelectedRouteStopLabels
+                  stops={busRouteStops[selectedRouteId]}
+                  zoom={zoom}
                 />
               )}
             </Pane>
