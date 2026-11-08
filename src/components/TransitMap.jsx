@@ -102,7 +102,7 @@ const LAYER_ITEMS = [
   { id: 'subwayStationsOfficial', label: '지하철역(공식)', color: '#93c5fd' },
   { id: 'tram', label: '트램(OSM 태그 기반)', color: '#00d9c0' },
   { id: 'tramStationsOfficial', label: '트램 정거장(OSM 추정, 직접 제작)', color: '#fdba74' },
-  { id: 'tramTrains', label: '트램 운행 시뮬레이션(도로 스냅 추정)', color: '#fdba74' },
+  { id: 'tramTrains', label: '트램 운행 시뮬레이션(OSM 공사중 선형 기반)', color: '#fdba74' },
   { id: 'railway', label: '철도', color: '#a855f7' },
   { id: 'signals', label: '교통 신호등', color: '#ff2020' },
   { id: 'officialBusStops', label: '버스정류소(공식)', color: '#ffb020' },
@@ -1085,8 +1085,8 @@ function SubwayTrainSimulation({ stations, lineShape, headway, dayType, clockMin
 
 // ==========================================
 // 트램 운행 시뮬레이션 (2호선, 아직 미개통 - 역 순서/분기점은 공식
-// 자료로 확인했지만 선형은 OSRM 도로 스냅 추정, 역간 소요시간은
-// 표정속도를 거리비례로 배분한 추정치)
+// 자료로 확인했고 선형은 OSM에 올라온 공사중 선형(건설 중인 실제 궤도)
+// 기준, 역간 소요시간은 표정속도를 거리비례로 배분한 추정치)
 // ==========================================
 
 const tramTrainIcon = L.divIcon({

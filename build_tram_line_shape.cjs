@@ -1,17 +1,19 @@
 /**
- * 트램 2호선은 아직 공사 중이라 실제 선로가 없음 - 버스 때와 같은 방식으로
- * OSRM에 역과 역 사이를 넘겨서 도로를 따라가는 선형을 만든다.
+ * 트램 2호선은 아직 공사 중이라 실제 운행 선로는 없지만, OSM에 공사 중인
+ * 선형이 이미 "대전 도시철도 2호선"(본선)/"...연축지선"/"...진잠지선"
+ * railway=construction/construction=tram 태그로 올라와 있음 - 역간 OSRM
+ * 도로 스냅(차량 도로망 기준)이 아니라 이 실제 계획 선형을 따라가게 만든다.
+ * (이전엔 OSRM으로 역-역을 도로에 스냅했는데, 트램 전용궤도라 도로망과
+ * 다르게 가는 구간에서 노선을 벗어나는 문제가 있었음)
  *
- * stationId 순서가 이미 공식 노선 설명(서대전역~대전역~대동~정부청사~
+ * OSM은 같은 선을 여러 way로 쪼개놨기 때문에(교차로/터널 경계 등), 끝점
+ * 좌표로 그래프를 만들고 역-역 사이를 다익스트라로 최단경로 추적
+ * (버스전용차로 공식구간 스크립트와 같은 패턴). 끝점이 몇 m씩 어긋나는
+ * 곳은 SNAP_TOLERANCE_M로 이어붙임.
+ *
+ * stationId 순서는 공식 노선 설명(서대전역~대전역~대동~정부청사~
  * 유성온천~서대전역 본선 루프, 중리/관저네거리에서 갈라지는 지선 2개)과
- * 정확히 일치함(좌표로 분기점 확인 완료).
- *
- * 역간 구간을 하나씩 따로 스냅한다(한 번에 다 넘기면 어디서 틀어졌는지
- * 못 찾음). 둔산 관공서 단지처럼 실제로 직결 도로가 없는 구간은 OSRM이
- * 멀리 돌아가는 경로를 주는데(직선 대비 2배 넘게 - 자동차/보행자
- * 프로필 둘 다 같은 결과라 일방통행 문제가 아니라 진짜 길이 없는 것),
- * 그런 구간은 직선으로 대체함 - 트램은 전용 궤도라 차량 도로망 제약을
- * 안 받기 때문.
+ * 일치함(좌표로 분기점 확인 완료).
  *
  * 역간 소요시간은 공식 표정속도(22.06km/h, 정차시간 포함)를 거리비례로
  * 배분한 추정치.
@@ -21,17 +23,12 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT_DIR = __dirname;
+const MAP_PATH = path.join(ROOT_DIR, "public/data/daejeon_map.geojson");
 const STATIONS_PATH = path.join(ROOT_DIR, "public/data/tram/daejeon_tram_stations.geojson");
 const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/tram/daejeon_tram_line_shape.json");
 
-const OSRM_BASE = "https://router.project-osrm.org/route/v1/driving";
 const AVG_SPEED_KMH = 22.06; // 표정속도(정차시간 포함), 대전시 발표
-const DETOUR_RATIO_LIMIT = 2.0; // 스냅거리/직선거리가 이걸 넘으면 직선으로 대체
-const DELAY_MS = 300;
-
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
+const SNAP_TOLERANCE_M = 20; // 같은 선인데 OSM way 끝점이 어긋나서 끊긴 곳 이어붙임
 
 function haversineMeters(lat1, lng1, lat2, lng2) {
   const R = 6371000;
@@ -54,23 +51,120 @@ function pathLengthMeters(points) {
   return total;
 }
 
-async function snapLeg(coordA, coordB) {
-  const coordStr = `${coordA[0]},${coordA[1]};${coordB[0]},${coordB[1]}`;
-  const url = `${OSRM_BASE}/${coordStr}?overview=full&geometries=geojson`;
-  const response = await fetch(url);
-  const json = await response.json();
-  if (json.code !== "Ok" || !json.routes?.[0]) {
-    throw new Error(`OSRM 오류: ${json.code} / ${json.message || ""}`);
-  }
-  return json.routes[0].geometry.coordinates;
+const nodeKey = ([lng, lat]) => `${lng.toFixed(6)},${lat.toFixed(6)}`;
+
+function isTramTrack(p = {}) {
+  return (
+    p.railway === "construction" &&
+    p["construction:railway"] === "tram" &&
+    p.construction !== "platform" &&
+    p.service !== "yard"
+  );
 }
 
-// snapIds 순서대로 역간 구간을 하나씩 스냅해서 이어붙임. 직선 대비 너무
-// 돌아가면 그 구간만 직선으로 대체.
-async function buildBranch(label, stationsById, snapIds, totalMin) {
+// 같은 이름("대전 도시철도 2호선"/"...연축지선"/"...진잠지선")의 OSM way들을
+// 끝점 좌표로 이은 그래프로 만듦(버스전용차로 공식구간 스크립트와 같은 패턴)
+function buildTramGraph(mapData, lineName) {
+  const feats = mapData.features.filter(
+    (f) =>
+      f.properties?.name === lineName &&
+      isTramTrack(f.properties || {}) &&
+      (f.geometry.type === "LineString" || f.geometry.type === "MultiLineString")
+  );
+
+  const nodes = new Map();
+  const adj = new Map();
+
+  const addEdge = (a, b) => {
+    const ka = nodeKey(a);
+    const kb = nodeKey(b);
+    if (!nodes.has(ka)) nodes.set(ka, a);
+    if (!nodes.has(kb)) nodes.set(kb, b);
+    const d = haversineMeters(a[1], a[0], b[1], b[0]);
+    if (!adj.has(ka)) adj.set(ka, []);
+    if (!adj.has(kb)) adj.set(kb, []);
+    adj.get(ka).push({ to: kb, dist: d });
+    adj.get(kb).push({ to: ka, dist: d });
+  };
+
+  for (const f of feats) {
+    const lines =
+      f.geometry.type === "LineString" ? [f.geometry.coordinates] : f.geometry.coordinates;
+    for (const line of lines) {
+      for (let i = 0; i < line.length - 1; i++) addEdge(line[i], line[i + 1]);
+    }
+  }
+
+  const keys = [...nodes.keys()];
+  for (let i = 0; i < keys.length; i++) {
+    const [lng1, lat1] = nodes.get(keys[i]);
+    for (let j = i + 1; j < keys.length; j++) {
+      const [lng2, lat2] = nodes.get(keys[j]);
+      const d = haversineMeters(lat1, lng1, lat2, lng2);
+      if (d > 0 && d < SNAP_TOLERANCE_M) {
+        adj.get(keys[i]).push({ to: keys[j], dist: d });
+        adj.get(keys[j]).push({ to: keys[i], dist: d });
+      }
+    }
+  }
+
+  return { nodes, adj };
+}
+
+function nearestNodeKey(graph, pt) {
+  let best = null;
+  let bestDist = Infinity;
+  for (const [k, nodePt] of graph.nodes) {
+    const d = haversineMeters(pt[1], pt[0], nodePt[1], nodePt[0]);
+    if (d < bestDist) {
+      bestDist = d;
+      best = k;
+    }
+  }
+  return best;
+}
+
+function dijkstraPath(graph, startKey, endKey) {
+  const dist = new Map([[startKey, 0]]);
+  const prev = new Map();
+  const visited = new Set();
+
+  while (true) {
+    let u = null;
+    let uDist = Infinity;
+    for (const [k, d] of dist) {
+      if (!visited.has(k) && d < uDist) {
+        uDist = d;
+        u = k;
+      }
+    }
+    if (u === null || u === endKey) break;
+    visited.add(u);
+    for (const edge of graph.adj.get(u) || []) {
+      const nd = uDist + edge.dist;
+      if (nd < (dist.get(edge.to) ?? Infinity)) {
+        dist.set(edge.to, nd);
+        prev.set(edge.to, u);
+      }
+    }
+  }
+
+  if (!dist.has(endKey)) return null;
+
+  const keys = [endKey];
+  let cur = endKey;
+  while (cur !== startKey) {
+    cur = prev.get(cur);
+    if (cur === undefined) return null;
+    keys.unshift(cur);
+  }
+  return keys.map((k) => graph.nodes.get(k));
+}
+
+// snapIds 순서대로 역간 구간을 그래프에서 다익스트라로 찾아 이어붙임.
+function buildBranch(label, stationsById, graph, snapIds, totalMin) {
   const line = [];
   const stationIndex = {};
-  let straightFallbacks = 0;
 
   for (let i = 0; i < snapIds.length; i++) {
     const name = stationsById[snapIds[i]].properties.name;
@@ -86,33 +180,24 @@ async function buildBranch(label, stationsById, snapIds, totalMin) {
 
     const coordA = stationsById[snapIds[i - 1]].geometry.coordinates;
     const coordB = stationsById[snapIds[i]].geometry.coordinates;
-    const straightM = haversineMeters(coordA[1], coordA[0], coordB[1], coordB[0]);
+    const startKey = nearestNodeKey(graph, coordA);
+    const endKey = nearestNodeKey(graph, coordB);
+    const legPath = startKey && endKey ? dijkstraPath(graph, startKey, endKey) : null;
 
-    let leg;
-    try {
-      const snapped = await snapLeg(coordA, coordB);
-      const snappedM = pathLengthMeters(snapped);
-      if (straightM > 0 && snappedM / straightM > DETOUR_RATIO_LIMIT) {
-        leg = [coordA, coordB];
-        straightFallbacks++;
-        console.log(
-          `[${label}] ${stationsById[snapIds[i - 1]].properties.name} -> ${name}: ` +
-            `${snappedM.toFixed(0)}m (직선 ${straightM.toFixed(0)}m, 비율 ${(snappedM / straightM).toFixed(2)}) - 직선으로 대체`
-        );
-      } else {
-        leg = snapped;
-        console.log(`[${label}] ${stationsById[snapIds[i - 1]].properties.name} -> ${name}: ${snappedM.toFixed(0)}m`);
-      }
-    } catch (err) {
-      leg = [coordA, coordB];
-      straightFallbacks++;
-      console.log(`[${label}] ${stationsById[snapIds[i - 1]].properties.name} -> ${name}: 요청 실패, 직선 대체 (${err.message})`);
+    const leg = legPath || [coordA, coordB];
+    if (!legPath) {
+      console.log(
+        `[${label}] ${stationsById[snapIds[i - 1]].properties.name} -> ${name}: ` +
+          `OSM 선형에서 경로 못 찾음, 직선으로 대체`
+      );
+    } else {
+      console.log(
+        `[${label}] ${stationsById[snapIds[i - 1]].properties.name} -> ${name}: ${pathLengthMeters(leg).toFixed(0)}m`
+      );
     }
 
     line.push(...leg.slice(1));
     if (!isLoopClose) stationIndex[name] = line.length - 1;
-
-    await sleep(DELAY_MS);
   }
 
   const totalDistM = pathLengthMeters(line);
@@ -126,14 +211,15 @@ async function buildBranch(label, stationsById, snapIds, totalMin) {
 
   const stationOrder = snapIds.map((id) => stationsById[id].properties.name);
 
-  console.log(`[${label}] 완료: ${line.length}개 점, 직선 대체 ${straightFallbacks}구간`);
+  console.log(`[${label}] 완료: ${line.length}개 점, 실거리 ${(totalDistM / 1000).toFixed(2)}km`);
 
   return { line, stationIndex, stationOffsetMin, stationOrder, totalMin };
 }
 
-async function main() {
-  console.log("트램 선형(역간 구간별 도로 스냅) 생성 시작");
+function main() {
+  console.log("트램 선형(OSM 공사중 선형 기반) 생성 시작");
 
+  const mapData = JSON.parse(fs.readFileSync(MAP_PATH, "utf-8"));
   const stationsData = JSON.parse(fs.readFileSync(STATIONS_PATH, "utf-8"));
   const stationsById = {};
   for (const f of stationsData.features) stationsById[f.properties.stationId] = f;
@@ -146,26 +232,33 @@ async function main() {
   const yeonchukKm = 3.9;
   const jinjamKm = 1.0;
 
+  const mainlineGraph = buildTramGraph(mapData, "대전 도시철도 2호선");
+  const yeonchukGraph = buildTramGraph(mapData, "대전 도시철도 2호선 연축지선");
+  const jinjamGraph = buildTramGraph(mapData, "대전 도시철도 2호선 진잠지선");
+
   const result = {};
-  result.mainline = await buildBranch(
+  result.mainline = buildBranch(
     "본선",
     stationsById,
+    mainlineGraph,
     mainlineIds,
     Math.round((mainlineKm / AVG_SPEED_KMH) * 60 * 10) / 10
   );
-  // 루프라 마지막 "서대전역"(복귀점)은 stationOrder/stationOffsetMin에서 뺀다
-  // (같은 이름이 맨 앞에 이미 있어서 중복됨)
+  // 루프라 마지막 "서대전역"(복귀점)은 stationOrder에서 뺀다(같은 이름이
+  // 맨 앞에 이미 있어서 중복됨)
   result.mainline.stationOrder = result.mainline.stationOrder.slice(0, -1);
 
-  result.yeonchuk = await buildBranch(
+  result.yeonchuk = buildBranch(
     "연축지선",
     stationsById,
+    yeonchukGraph,
     yeonchukIds,
     Math.round((yeonchukKm / AVG_SPEED_KMH) * 60 * 10) / 10
   );
-  result.jinjam = await buildBranch(
+  result.jinjam = buildBranch(
     "진잠지선",
     stationsById,
+    jinjamGraph,
     jinjamIds,
     Math.round((jinjamKm / AVG_SPEED_KMH) * 60 * 10) / 10
   );
@@ -177,7 +270,4 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error("실패:", err);
-  process.exitCode = 1;
-});
+main();
