@@ -62,6 +62,8 @@ const WELFARE_CENTERS_URL = '/data/welfare/daejeon_welfare_centers.geojson'
 
 const BUSWAY_OFFICIAL_URL = '/data/bus/busway_official.geojson'
 
+const BUILDINGS_URL = '/data/buildings/daejeon_buildings_official.geojson'
+
 const SUBWAY_LINE_SHAPE_URL = '/data/subway/daejeon_subway_line_shape.json'
 
 const TRAM_LINE_SHAPE_URL = '/data/tram/daejeon_tram_line_shape.json'
@@ -113,7 +115,7 @@ const LAYER_ITEMS = [
   { id: 'pharmacies', label: '약국(공식)', color: '#4ade80' },
   { id: 'welfareFacilities', label: '장애인 편의시설(공식)', color: '#c084fc' },
   { id: 'welfareCenters', label: '복지시설(공식)', color: '#f472b6' },
-  { id: 'buildings', label: '건물', color: '#aab2bd' },
+  { id: 'buildings', label: '건물(공식)', color: '#aab2bd' },
   { id: 'waterways', label: '하천', color: '#39a9db' },
   { id: 'cars', label: '시뮬레이션 차량', color: '#ffffff' },
   { id: 'subwayTrains', label: '지하철 운행 시뮬레이션', color: '#60a5fa' },
@@ -259,15 +261,6 @@ function shouldDisplayWaterway(feature) {
   return (
     isLineFeature(feature) &&
     Boolean(feature.properties?.waterway)
-  )
-}
-
-function shouldDisplayBuildings(feature) {
-  const type = feature.geometry?.type
-
-  return (
-    (type === 'Polygon' || type === 'MultiPolygon') &&
-    Boolean(feature.properties?.building)
   )
 }
 
@@ -1555,6 +1548,7 @@ export default function TransitMap() {
   const [welfareFacilities, setWelfareFacilities] = useState(null)
   const [welfareCenters, setWelfareCenters] = useState(null)
   const [buswayOfficial, setBuswayOfficial] = useState(null)
+  const [buildingsOfficial, setBuildingsOfficial] = useState(null)
   const [subwayDay, setSubwayDay] = useState('월')
   const [subwayClockMin, setSubwayClockMin] = useState(8 * 60)
   const [subwayLineShape, setSubwayLineShape] = useState(null)
@@ -1685,6 +1679,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(WELFARE_FACILITIES_URL, '장애인 편의시설(공식)', setWelfareFacilities)
   useOptionalGeoJSON(WELFARE_CENTERS_URL, '복지시설(공식)', setWelfareCenters)
   useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용도로(공식 구간)', setBuswayOfficial)
+  useOptionalGeoJSON(BUILDINGS_URL, '건물(공식)', setBuildingsOfficial)
   useOptionalGeoJSON(SUBWAY_LINE_SHAPE_URL, '지하철 선형', setSubwayLineShape)
   useOptionalGeoJSON(TRAM_LINE_SHAPE_URL, '트램 선형', setTramLineShape)
 
@@ -2592,13 +2587,8 @@ export default function TransitMap() {
             </Pane>
 
             <Pane name="buildingPane" style={{ zIndex: 455 }}>
-              {layers.buildings && zoom >= 15 && (
-                <GeoJSON
-                  key="building-layer"
-                  data={mapData}
-                  filter={shouldDisplayBuildings}
-                  style={getBuildingStyle}
-                />
+              {layers.buildings && zoom >= 15 && buildingsOfficial && (
+                <GeoJSON key="building-layer" data={buildingsOfficial} style={getBuildingStyle} />
               )}
             </Pane>
 
