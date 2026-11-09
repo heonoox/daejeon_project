@@ -906,7 +906,7 @@ function SubwayTrainSimulation({ stations, lineShape, headway, dayType, day, clo
   return (
     <>
       {trains.map((t) => (
-        <Marker key={t.key} position={t.position} icon={getVehicleIcon('🚇', occupancyColor(t.occupancy, SUBWAY_CAPACITY))} interactive pane="subwayTrainPane">
+        <Marker key={t.key} position={t.position} icon={getVehicleIcon('🚇', occupancyColor(t.occupancy, SUBWAY_CAPACITY))} interactive pane="railTrainPane">
           <Popup>
             지하철 1호선
             <br />
@@ -1040,7 +1040,7 @@ function TramTrainSimulation({ lineShape, clockMin, visible }) {
   return (
     <>
       {trains.map((t) => (
-        <Marker key={t.key} position={t.position} icon={tramTrainIcon} interactive pane="subwayTrainPane">
+        <Marker key={t.key} position={t.position} icon={tramTrainIcon} interactive pane="railTrainPane">
           <Popup>
             {t.label}
             <br />
@@ -1307,7 +1307,7 @@ function BusSimulation({ routeLine, route, shape, day, clockMin, visible, routeS
         const { speedKmh, isReal } = resolveBusSpeed(route.routeId, info, routeSegmentSpeed, day, timeLabel)
         const occupancy = estimateBusOccupancy(route.routeId, shape.stopIds, info.stopSeqIndex, routeStopRidership, day, hourLabel, headwayMin)
         return (
-          <Marker key={`bus-${info.trainId}`} position={info.position} icon={getVehicleIcon('🚌', occupancyColor(occupancy, BUS_CAPACITY))} interactive pane="subwayTrainPane">
+          <Marker key={`bus-${info.trainId}`} position={info.position} icon={getVehicleIcon('🚌', occupancyColor(occupancy, BUS_CAPACITY))} interactive pane="busTrainPane">
             <Popup>
               {route.routeNo}번 버스
               <br />
@@ -1359,7 +1359,7 @@ function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, 
   return (
     <>
       {buses.map((b) => (
-        <Marker key={b.key} position={b.position} icon={getVehicleIcon('🚌', occupancyColor(b.occupancy, BUS_CAPACITY))} interactive pane="subwayTrainPane">
+        <Marker key={b.key} position={b.position} icon={getVehicleIcon('🚌', occupancyColor(b.occupancy, BUS_CAPACITY))} interactive pane="busTrainPane">
           <Popup>
             {b.routeNo}번 버스
             <br />
@@ -2967,7 +2967,10 @@ export default function TransitMap() {
               )}
             </Pane>
 
-            <Pane name="subwayTrainPane" style={{ zIndex: 701 }}>
+            {/* 버스가 800대 가까이 떠서 지하철/트램(10대 안팎)이 같은 pane이면
+                화면 위치에 따라 버스 마커 밑에 깔려 클릭이 안 되는 경우가
+                있었음 - 지하철/트램을 더 높은 zIndex의 별도 pane으로 분리 */}
+            <Pane name="railTrainPane" style={{ zIndex: 702 }}>
               <SubwayTrainSimulation
                 stations={subwayStationsOfficial}
                 lineShape={subwayLineShape}
@@ -2984,6 +2987,9 @@ export default function TransitMap() {
                 clockMin={subwayClockMin}
                 visible={layers.tramTrains}
               />
+            </Pane>
+
+            <Pane name="busTrainPane" style={{ zIndex: 701 }}>
               <BusSimulation
                 routeLine={getSelectedRouteLine(busRouteLines, selectedRouteId)}
                 route={busRouteList.find((r) => r.routeId === selectedRouteId)}
