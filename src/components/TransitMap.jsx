@@ -1500,10 +1500,10 @@ function MapLegend({
       <div className="legend-header">
         <div>
           <div className="legend-title">
-            MAP LAYERS
+            지도 레이어
           </div>
           <div className="legend-subtitle">
-            지도 레이어 제어
+            켜고 끌 레이어를 선택하세요
           </div>
         </div>
 
@@ -1983,12 +1983,24 @@ export default function TransitMap() {
 
       <style>{`
         .transit-map-wrapper {
+          --panel-bg: rgba(18, 22, 30, 0.92);
+          --panel-border: rgba(255, 255, 255, 0.09);
+          --text-primary: #eef1f5;
+          --text-secondary: #9aa4b5;
+          --text-muted: #6b7686;
+          --accent: #3987e5;
+          --accent-soft: rgba(57, 135, 229, 0.16);
+          --good: #2bb673;
+          --critical: #e4685f;
+          --divider: rgba(255, 255, 255, 0.1);
+
           width: 100%;
           height: 100%;
           min-height: 600px;
           position: relative;
-          background: #111827;
+          background: #0d1117;
           overflow: hidden;
+          font-family: 'IBM Plex Sans KR', system-ui, -apple-system, sans-serif;
         }
 
         .transit-map {
@@ -1998,23 +2010,33 @@ export default function TransitMap() {
           background: #dce3e8;
         }
 
+        .map-status,
+        .map-legend,
+        .bus-panel-toggle,
+        .bus-panel {
+          background: var(--panel-bg);
+          border: 1px solid var(--panel-border);
+          color: var(--text-primary);
+          backdrop-filter: blur(10px);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
         .map-status {
           position: absolute;
           z-index: 1200;
           top: 14px;
           left: 60px;
-          padding: 10px 14px;
-          border-radius: 8px;
-          background: rgba(15, 23, 42, 0.94);
-          color: white;
+          padding: 11px 15px;
+          border-radius: 10px;
           font-size: 12px;
           line-height: 1.7;
-          box-shadow: 0 3px 12px rgba(0,0,0,0.25);
           pointer-events: none;
         }
 
         .map-status strong {
-          color: #4ade80;
+          color: var(--good);
+          font-weight: 600;
+          letter-spacing: 0.02em;
         }
 
         .map-legend {
@@ -2022,16 +2044,13 @@ export default function TransitMap() {
           z-index: 1200;
           right: 14px;
           bottom: 25px;
-          width: 220px;
+          width: 224px;
           max-height: calc(100% - 50px);
           display: flex;
           flex-direction: column;
-          padding: 14px;
-          border-radius: 10px;
-          background: rgba(15, 23, 42, 0.96);
-          color: #f8fafc;
+          padding: 15px;
+          border-radius: 12px;
           font-size: 12px;
-          box-shadow: 0 3px 15px rgba(0,0,0,0.3);
           pointer-events: auto;
           overflow: hidden;
         }
@@ -2045,19 +2064,17 @@ export default function TransitMap() {
           z-index: 1200;
           left: 14px;
           bottom: 25px;
-          padding: 10px 14px;
-          border-radius: 8px;
-          border: 1px solid #475569;
-          background: rgba(15, 23, 42, 0.96);
-          color: #f8fafc;
+          padding: 10px 15px;
+          border-radius: 10px;
           font-size: 13px;
-          font-weight: 700;
+          font-weight: 600;
           cursor: pointer;
+          transition: border-color 0.15s ease, background 0.15s ease;
         }
 
         .bus-panel-toggle:hover {
-          background: #1e293b;
-          border-color: #60a5fa;
+          background: rgba(28, 33, 43, 0.96);
+          border-color: var(--accent);
         }
 
         .bus-panel {
@@ -2069,12 +2086,9 @@ export default function TransitMap() {
           max-height: calc(100% - 50px);
           display: flex;
           flex-direction: column;
-          padding: 14px;
-          border-radius: 10px;
-          background: rgba(15, 23, 42, 0.96);
-          color: #f8fafc;
+          padding: 15px;
+          border-radius: 12px;
           font-size: 12px;
-          box-shadow: 0 3px 15px rgba(0,0,0,0.3);
           overflow: hidden;
         }
 
@@ -2088,14 +2102,14 @@ export default function TransitMap() {
 
         .bus-panel-title {
           font-size: 14px;
-          font-weight: 800;
-          color: #93c5fd;
+          font-weight: 600;
+          color: var(--text-primary);
         }
 
         .bus-panel-close {
           background: none;
           border: none;
-          color: #94a3b8;
+          color: var(--text-secondary);
           font-size: 16px;
           cursor: pointer;
         }
@@ -2115,27 +2129,28 @@ export default function TransitMap() {
         }
 
         .bus-route-item:hover {
-          background: rgba(148, 163, 184, 0.12);
+          background: rgba(255, 255, 255, 0.06);
         }
 
         .bus-route-no {
-          font-weight: 700;
-          color: #38bdf8;
+          font-family: 'IBM Plex Mono', monospace;
+          font-weight: 600;
+          color: var(--accent);
         }
 
         .bus-route-meta {
-          color: #94a3b8;
+          color: var(--text-secondary);
           font-size: 11px;
         }
 
         .bus-detail-back {
           flex-shrink: 0;
           align-self: flex-start;
-          background: #1e293b;
-          border: 1px solid #475569;
-          color: #e2e8f0;
-          border-radius: 5px;
-          padding: 5px 9px;
+          background: rgba(255, 255, 255, 0.06);
+          border: 1px solid var(--panel-border);
+          color: var(--text-primary);
+          border-radius: 6px;
+          padding: 5px 10px;
           font-size: 11px;
           cursor: pointer;
           margin-bottom: 10px;
@@ -2143,10 +2158,11 @@ export default function TransitMap() {
 
         .bus-detail-stats {
           flex-shrink: 0;
-          color: #cbd5e1;
+          color: var(--text-secondary);
           font-size: 11px;
           line-height: 1.8;
           margin-bottom: 8px;
+          font-variant-numeric: tabular-nums;
         }
 
         .bus-stop-list {
@@ -2161,14 +2177,15 @@ export default function TransitMap() {
           display: flex;
           gap: 8px;
           padding: 4px 2px;
-          border-bottom: 1px solid rgba(71, 85, 105, 0.3);
+          border-bottom: 1px solid var(--divider);
         }
 
         .bus-stop-seq {
-          color: #64748b;
+          color: var(--text-muted);
           width: 20px;
           flex-shrink: 0;
           text-align: right;
+          font-variant-numeric: tabular-nums;
         }
 
         .legend-header {
@@ -2181,20 +2198,21 @@ export default function TransitMap() {
 
         .legend-title {
           font-size: 14px;
-          font-weight: 800;
-          color: #93c5fd;
+          font-weight: 600;
+          color: var(--text-primary);
         }
 
         .legend-subtitle {
           margin-top: 3px;
-          color: #94a3b8;
+          color: var(--text-muted);
           font-size: 10px;
         }
 
         .layer-count {
-          color: #4ade80;
+          color: var(--good);
           font-size: 12px;
-          font-weight: 800;
+          font-weight: 600;
+          font-variant-numeric: tabular-nums;
         }
 
         .legend-actions {
@@ -2207,17 +2225,18 @@ export default function TransitMap() {
         .legend-actions button {
           flex: 1;
           padding: 7px 4px;
-          border: 1px solid #475569;
-          border-radius: 5px;
-          background: #1e293b;
-          color: #e2e8f0;
+          border: 1px solid var(--panel-border);
+          border-radius: 6px;
+          background: rgba(255, 255, 255, 0.05);
+          color: var(--text-primary);
           font-size: 11px;
           cursor: pointer;
+          transition: border-color 0.15s ease, background 0.15s ease;
         }
 
         .legend-actions button:hover {
-          background: #334155;
-          border-color: #60a5fa;
+          background: rgba(255, 255, 255, 0.09);
+          border-color: var(--accent);
         }
 
         .day-select {
@@ -2228,20 +2247,20 @@ export default function TransitMap() {
         }
 
         .day-select button {
-          padding: 2px 5px;
-          border: 1px solid #475569;
-          border-radius: 4px;
-          background: #1e293b;
-          color: #cbd5e1;
+          padding: 2px 6px;
+          border: 1px solid var(--panel-border);
+          border-radius: 5px;
+          background: rgba(255, 255, 255, 0.05);
+          color: var(--text-secondary);
           font-size: 10px;
           cursor: pointer;
         }
 
         .day-select button.active {
-          background: #60a5fa;
-          border-color: #60a5fa;
-          color: #0f172a;
-          font-weight: 700;
+          background: var(--accent);
+          border-color: var(--accent);
+          color: #0b0f14;
+          font-weight: 600;
         }
 
         .subway-sim-controls {
@@ -2255,30 +2274,32 @@ export default function TransitMap() {
 
         .subway-sim-controls input[type='time'] {
           font-size: 11px;
-          padding: 1px 3px;
-          background: #1e293b;
-          color: #e2e8f0;
-          border: 1px solid #475569;
-          border-radius: 4px;
+          padding: 1px 4px;
+          background: rgba(255, 255, 255, 0.05);
+          color: var(--text-primary);
+          border: 1px solid var(--panel-border);
+          border-radius: 5px;
+          font-family: 'IBM Plex Mono', monospace;
         }
 
         .subway-sim-controls input[type='range'] {
           width: 90px;
+          accent-color: var(--accent);
         }
 
         .subway-sim-toggle {
-          padding: 3px 7px;
-          border: 1px solid #475569;
-          border-radius: 4px;
-          background: #1e293b;
-          color: #4ade80;
+          padding: 3px 8px;
+          border: 1px solid var(--panel-border);
+          border-radius: 5px;
+          background: rgba(255, 255, 255, 0.05);
+          color: var(--good);
           font-size: 11px;
           cursor: pointer;
         }
 
         .subway-sim-toggle:hover {
-          background: #334155;
-          border-color: #60a5fa;
+          background: rgba(255, 255, 255, 0.09);
+          border-color: var(--accent);
         }
 
         .legend-list {
@@ -2292,7 +2313,7 @@ export default function TransitMap() {
         }
 
         .legend-list::-webkit-scrollbar-thumb {
-          background: #475569;
+          background: var(--panel-border);
           border-radius: 5px;
         }
 
@@ -2303,26 +2324,26 @@ export default function TransitMap() {
           min-height: 30px;
           margin: 2px 0;
           padding: 3px 5px;
-          border-radius: 5px;
+          border-radius: 6px;
           cursor: pointer;
           user-select: none;
         }
 
         .legend-item:hover {
-          background: rgba(148, 163, 184, 0.12);
+          background: rgba(255, 255, 255, 0.06);
         }
 
         .legend-item input {
           width: 14px;
           height: 14px;
           margin: 0;
-          accent-color: #38bdf8;
+          accent-color: var(--accent);
           cursor: pointer;
           flex-shrink: 0;
         }
 
         .legend-item.inactive {
-          color: #64748b;
+          color: var(--text-muted);
         }
 
         .legend-symbol {
@@ -2352,13 +2373,13 @@ export default function TransitMap() {
         .legend-divider {
           height: 1px;
           flex-shrink: 0;
-          background: #475569;
+          background: var(--divider);
           margin: 10px 0;
         }
 
         .legend-info {
           flex-shrink: 0;
-          color: #cbd5e1;
+          color: var(--text-secondary);
           font-size: 10px;
           line-height: 1.8;
         }
@@ -2370,15 +2391,16 @@ export default function TransitMap() {
         }
 
         .legend-info strong {
-          color: #fca5a5;
+          color: var(--critical);
           font-variant-numeric: tabular-nums;
+          font-family: 'IBM Plex Mono', monospace;
         }
 
         .legend-note {
           margin-top: 6px;
           padding-top: 6px;
-          border-top: 1px solid #475569;
-          color: #94a3b8;
+          border-top: 1px solid var(--divider);
+          color: var(--text-muted);
           font-size: 10px;
         }
 
@@ -2406,13 +2428,57 @@ export default function TransitMap() {
           left: 15px;
           right: 15px;
           padding: 20px;
+          border-radius: 10px;
           color: #fecaca;
-          background: #450a0a;
+          background: #3a1214;
+          border: 1px solid rgba(228, 104, 95, 0.4);
           font-size: 14px;
         }
 
         .leaflet-container {
-          font-family: Arial, sans-serif;
+          font-family: 'IBM Plex Sans KR', system-ui, sans-serif;
+        }
+
+        /* leaflet 기본 컨트롤(줌, 레이어)도 같은 다크 테마로 맞춤 */
+        .leaflet-bar,
+        .leaflet-control-layers {
+          background: var(--panel-bg) !important;
+          border: 1px solid var(--panel-border) !important;
+          backdrop-filter: blur(10px);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+        }
+
+        .leaflet-bar a {
+          background: transparent !important;
+          color: var(--text-primary) !important;
+          border-bottom: 1px solid var(--panel-border) !important;
+        }
+
+        .leaflet-bar a:hover {
+          background: rgba(255, 255, 255, 0.08) !important;
+        }
+
+        .leaflet-control-layers-toggle {
+          filter: invert(1) brightness(1.6);
+        }
+
+        .leaflet-control-layers-expanded {
+          color: var(--text-primary);
+          font-size: 12px;
+          padding: 10px 12px;
+        }
+
+        .leaflet-control-layers-selector {
+          accent-color: var(--accent);
+        }
+
+        .leaflet-control-attribution {
+          background: rgba(18, 22, 30, 0.75) !important;
+          color: var(--text-muted) !important;
+        }
+
+        .leaflet-control-attribution a {
+          color: var(--text-secondary) !important;
         }
 
         @media (max-width: 600px) {
@@ -2447,9 +2513,9 @@ export default function TransitMap() {
 
       {loading && (
         <div className="map-status">
-          <strong>LOADING</strong>
+          <strong>불러오는 중</strong>
           <br />
-          대전 교통 데이터 불러오는 중...
+          대전 교통 데이터를 가져오고 있습니다...
         </div>
       )}
 
@@ -2466,7 +2532,7 @@ export default function TransitMap() {
       {mapData && signalData && (
         <>
           <div className="map-status">
-            <strong>DAEJEON TRANSIT CONTROL</strong>
+            <strong>대전 교통 현황</strong>
             <br />
             공식 신호등: {signalData.features.length.toLocaleString()}개
             <br />
@@ -2552,14 +2618,14 @@ export default function TransitMap() {
             />
 
             <LayersControl position="topleft">
-              <LayersControl.BaseLayer checked name="기본(OSM)">
+              <LayersControl.BaseLayer name="기본(OSM)">
                 <TileLayer
                   attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                   url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                   maxZoom={19}
                 />
               </LayersControl.BaseLayer>
-              <LayersControl.BaseLayer name="밝은 테마">
+              <LayersControl.BaseLayer checked name="밝은 테마">
                 <TileLayer
                   attribution="Tiles &copy; Esri"
                   url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
