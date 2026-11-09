@@ -1151,7 +1151,7 @@ function SubwayTrainSimulation({ stations, lineShape, headway, dayType, clockMin
   return (
     <>
       {trains.map((t) => (
-        <Marker key={t.key} position={t.position} icon={subwayTrainIcon} pane="subwayTrainPane">
+        <Marker key={t.key} position={t.position} icon={subwayTrainIcon} interactive pane="subwayTrainPane">
           <Popup>
             지하철 1호선
             <br />
@@ -1278,7 +1278,7 @@ function TramTrainSimulation({ lineShape, clockMin, visible }) {
   return (
     <>
       {trains.map((t) => (
-        <Marker key={t.key} position={t.position} icon={tramTrainIcon} pane="subwayTrainPane">
+        <Marker key={t.key} position={t.position} icon={tramTrainIcon} interactive pane="subwayTrainPane">
           <Popup>
             {t.label}
             <br />
@@ -1430,7 +1430,7 @@ function BusSimulation({ routeLine, route, shape, day, clockMin, visible, routeS
       {infos.map((info, i) => {
         const { speedKmh, isReal } = resolveBusSpeed(route.routeId, info, routeSegmentSpeed, timeLabel)
         return (
-          <Marker key={`bus-${i}`} position={info.position} icon={busTrainIcon} pane="subwayTrainPane">
+          <Marker key={`bus-${i}`} position={info.position} icon={busTrainIcon} interactive pane="subwayTrainPane">
             <Popup>
               {route.routeNo}번 버스
               <br />
@@ -1475,7 +1475,7 @@ function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, 
   return (
     <>
       {buses.map((b) => (
-        <Marker key={b.key} position={b.position} icon={busTrainIcon} pane="subwayTrainPane">
+        <Marker key={b.key} position={b.position} icon={busTrainIcon} interactive pane="subwayTrainPane">
           <Popup>
             {b.routeNo}번 버스
             <br />
@@ -1999,6 +1999,28 @@ export default function TransitMap() {
 
     return () => clearInterval(timer)
   }, [layers.subwayTrains, layers.tramTrains, layers.busTrains, layers.busTrainsAll, subwayRunning, subwaySpeed])
+
+  // 스페이스바로 재생/정지 토글 - 입력창에 타이핑 중일 땐 막음(스크롤도 막아야
+  // 페이지가 같이 안 움직임)
+  useEffect(() => {
+    const anyTrainLayer =
+      layers.subwayTrains || layers.tramTrains || layers.busTrains || layers.busTrainsAll
+    if (!anyTrainLayer) return undefined
+
+    function onKeyDown(e) {
+      if (e.code !== 'Space') return
+      const tag = e.target?.tagName
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return
+      // 캡처 단계 + stopPropagation: leaflet이 지도에 포커스가 있을 때
+      // 스페이스바를 자체 확대 단축키로 먼저 가로채는 걸 막음
+      e.preventDefault()
+      e.stopPropagation()
+      setSubwayRunning((r) => !r)
+    }
+
+    window.addEventListener('keydown', onKeyDown, true)
+    return () => window.removeEventListener('keydown', onKeyDown, true)
+  }, [layers.subwayTrains, layers.tramTrains, layers.busTrains, layers.busTrainsAll])
 
   // ========================================
   // 기존 OSM + 공식 신호등 통합
@@ -2610,21 +2632,17 @@ export default function TransitMap() {
                   <input
                     type="time"
                     value={subwayStartTime}
-                    onChange={(e) => setSubwayStartTime(e.target.value)}
-                  />
-                  <button
-                    className="subway-sim-toggle"
-                    onClick={() => {
-                      if (subwayRunning) {
-                        setSubwayRunning(false)
-                      } else {
-                        const [h, m] = subwayStartTime.split(':').map(Number)
-                        setSubwayClockMin(h * 60 + m)
-                        setSubwayRunning(true)
-                      }
+                    onChange={(e) => {
+                      // 시간을 바꾸면 그 시각으로 바로 이동(탐색) - 재생/정지
+                      // 상태는 그대로 두고, 정지해 있던 자리에서 재생 누르면
+                      // 리셋되지 않고 그 자리부터 이어서 재생되게 함
+                      setSubwayStartTime(e.target.value)
+                      const [h, m] = e.target.value.split(':').map(Number)
+                      if (Number.isFinite(h) && Number.isFinite(m)) setSubwayClockMin(h * 60 + m)
                     }}
-                  >
-                    {subwayRunning ? '정지' : '시뮬레이션 시작'}
+                  />
+                  <button className="subway-sim-toggle" onClick={() => setSubwayRunning((r) => !r)}>
+                    {subwayRunning ? '정지 (Space)' : '재생 (Space)'}
                   </button>
                 </div>
                 <div className="subway-sim-controls">
