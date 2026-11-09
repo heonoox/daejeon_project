@@ -45,6 +45,8 @@ const ROUTE_SEGMENT_SPEED_URL = '/data/bus/route_segment_speed.json'
 
 const ROUTE_STOP_RIDERSHIP_URL = '/data/bus/route_stop_ridership.json'
 
+const SUBWAY_STATION_RIDERSHIP_URL = '/data/subway/subway_station_ridership.json'
+
 const POPULATION_URL = '/data/population/daejeon_population_oa.geojson'
 
 const STOP_CENTRALITY_URL = '/data/bus/stop_centrality.geojson'
@@ -726,13 +728,6 @@ function getBuildingStyle() {
 // 지하철 운행 시뮬레이션
 // ==========================================
 
-const subwayTrainIcon = L.divIcon({
-  className: 'traffic-car-container',
-  html: '<div class="traffic-car">🚇</div>',
-  iconSize: [20, 20],
-  iconAnchor: [10, 10],
-})
-
 const SUBWAY_DIRECTIONS = ['반석(칠성대)', '판암(대전대)']
 
 const DAYS_OF_WEEK = ['월', '화', '수', '목', '금', '토', '일']
@@ -829,7 +824,7 @@ function interpolateAlongStations(orderedStations, offsets, elapsedMin, lineShap
         // 정차할 때마다 열차가 선 밖으로 튀었다가 돌아오는 것처럼 보임
         const idx = lineShape.stationIndex[orderedStations[i].properties.name]
         const [lng, lat] = lineShape.line[idx]
-        return { position: [lat, lng], nextStationName, speedKmh: 0 }
+        return { position: [lat, lng], nextStationName, stationOrderIndex: i, speedKmh: 0 }
       }
 
       const travelSpan = span - dwell
@@ -847,7 +842,7 @@ function interpolateAlongStations(orderedStations, offsets, elapsedMin, lineShap
       // 센서 속도가 아니라 공식 소요시간 기준 추정치임
       const speedKmh = travelSpan > 0 ? Math.round((distM / 1000 / (travelSpan / 60)) * 10) / 10 : 0
 
-      return { position: pointAtDistanceAlong(segment, distM * frac), nextStationName, speedKmh }
+      return { position: pointAtDistanceAlong(segment, distM * frac), nextStationName, stationOrderIndex: i, speedKmh }
     }
   }
   return null
@@ -864,7 +859,7 @@ function getSubwayTrainPosition(stationsSorted, elapsedMin, direction, lineShape
   return interpolateAlongStations(reversed, offsets, elapsedMin, lineShape.toPanam)
 }
 
-function SubwayTrainSimulation({ stations, lineShape, headway, dayType, clockMin, visible }) {
+function SubwayTrainSimulation({ stations, lineShape, headway, dayType, day, clockMin, visible, subwayRidership }) {
   const stationsSorted = useMemo(() => {
     if (!stations) return []
     return [...stations.features].sort(
@@ -886,26 +881,37 @@ function SubwayTrainSimulation({ stations, lineShape, headway, dayType, clockMin
 
   if (!visible || stationsSorted.length === 0 || !lineShape) return null
 
+  const hourLabel = hourSlotLabel(clockMin)
+  const hourNum = Number(hourLabel.slice(0, 2))
   const trains = []
   for (const dir of SUBWAY_DIRECTIONS) {
-    for (const dep of schedules[dir] || []) {
+    const orderedForDir = dir === '반석(칠성대)' ? stationsSorted : [...stationsSorted].reverse()
+    const deps = schedules[dir] || []
+    // 이 시간대에 이 방향으로 실제 출발한 열차 수 - 승하차 인원을 여러
+    // 대가 나눠 태운 몫으로 쪼개는 분모
+    const tripsThisHour = deps.filter((d) => Math.floor((((d % 1440) + 1440) % 1440) / 60) === hourNum).length
+    for (const dep of deps) {
       const elapsed = clockMin - dep
       if (elapsed < 0 || elapsed > 40) continue
       const info = getSubwayTrainPosition(stationsSorted, elapsed, dir, lineShape)
-      if (info) trains.push({ key: `${dir}-${dep}`, ...info })
+      if (!info) continue
+      const occupancy = estimateSubwayOccupancy(orderedForDir, info.stationOrderIndex, subwayRidership, day, hourLabel, tripsThisHour)
+      trains.push({ key: `${dir}-${dep}`, ...info, occupancy })
     }
   }
 
   return (
     <>
       {trains.map((t) => (
-        <Marker key={t.key} position={t.position} icon={subwayTrainIcon} interactive pane="subwayTrainPane">
+        <Marker key={t.key} position={t.position} icon={getVehicleIcon('🚇', occupancyColor(t.occupancy, SUBWAY_CAPACITY))} interactive pane="subwayTrainPane">
           <Popup>
             지하철 1호선
             <br />
             다음 역: {t.nextStationName}
             <br />
             속도: 약 {t.speedKmh}km/h (배차표 기반 추정)
+            <br />
+            탑승 인원: {t.occupancy != null ? `약 ${t.occupancy}명 (정원 ${SUBWAY_CAPACITY}명 기준 추정)` : '승하차 데이터 없음'}
           </Popup>
         </Marker>
       ))}
@@ -1059,10 +1065,15 @@ function TramTrainSimulation({ lineShape, clockMin, visible }) {
 // 없어서, 색상 스케일 기준으로 그 중간값(53명)을 '만차'로 삼는다.
 const BUS_CAPACITY = 53
 
-function occupancyColor(count) {
+// 대전 1호선은 한국형 표준전동차 4량 편성(1000호대) - 동급 표준전동차
+// 1량당 정원이 보통 160명대로 알려져 있어 4량 기준 약 640명을 '만차'로 삼음
+// (대전교통공사 공식 제원표로 확인한 값은 아니라 근사치).
+const SUBWAY_CAPACITY = 640
+
+function occupancyColor(count, capacity) {
   if (count == null) return '#9aa3ad' // 승하차 데이터 없는 노선/구간(회색)
   // 아이콘을 매 렌더마다 새로 만들지 않도록 5% 단위로 반올림해 캐시 크기를 제한
-  const ratio = Math.round(Math.min(1, count / BUS_CAPACITY) * 20) / 20
+  const ratio = Math.round(Math.min(1, count / capacity) * 20) / 20
   const r = Math.round(37 + (220 - 37) * ratio)
   const g = Math.round(99 + (38 - 99) * ratio)
   const b = Math.round(235 + (38 - 235) * ratio)
@@ -1168,20 +1179,44 @@ function hourSlotLabel(min) {
   return `${String(wrapped).padStart(2, '0')}:00`
 }
 
-// 왕복선형(기점→종점→기점)이라 같은 정류소(stopId)를 두 번 지나기도 해서,
-// "몇 번째 정류소인지"(stopSeqIndex) 기준으로 출발점부터 지금까지
-// 탑승-하차를 누적해 현재 차내 인원을 추정한다. 같은 stopId가 왕복에서
-// 두 번 나오면 양쪽에 같은 평균 승하차값을 그대로 적용(방향별 데이터 없음).
-function estimateBusOccupancy(routeId, stopIds, uptoIndex, ridership, day, hourLabel) {
+// 정류소별 승하차 인원은 "그 시간대 그 노선 전체"의 합계라, 같은 시간대에
+// 여러 대가 다니면 한 대가 그 인원을 통째로 태운 게 아니라 나눠 태운
+// 것임 - tripsPerHour(배차간격 기준 그 시간대 운행 대수)로 나눠서 1대 몫만
+// 반영한다. 왕복선형(기점→종점→기점)이라 같은 정류소(stopId)를 두 번
+// 지나기도 해서, "몇 번째 정류소인지"(stopSeqIndex) 기준으로 출발점부터
+// 지금까지 탑승-하차를 누적한다. 같은 stopId가 왕복에서 두 번 나오면
+// 양쪽에 같은 평균 승하차값을 그대로 적용(방향별 데이터 없음).
+function estimateBusOccupancy(routeId, stopIds, uptoIndex, ridership, day, hourLabel, headwayMin) {
   const stops = ridership?.routes?.[routeId]?.stops
   if (!stops) return null
 
   const dayType = dayToSpeedDayType(day)
+  const tripsPerHour = headwayMin > 0 ? 60 / headwayMin : 1
   let count = 0
   for (let i = 0; i <= uptoIndex; i++) {
     const bucket = stops[stopIds[i]]?.byDay?.[dayType]?.[hourLabel]
     if (!bucket) continue
-    count += bucket.board - bucket.alight
+    count += (bucket.board - bucket.alight) / tripsPerHour
+  }
+  return Math.max(0, Math.round(count))
+}
+
+// 출발역부터 지금까지 지나온 역들(orderedStations[0..uptoIndex])의
+// 승차-하차를 누적해 현재 열차 내 인원을 추정 - estimateBusOccupancy와
+// 같은 이유로 tripsThisHour(그 시간대에 이 방향으로 실제 출발한 열차 수)로
+// 나눠서 1대 몫만 반영한다.
+function estimateSubwayOccupancy(orderedStations, uptoIndex, ridership, day, hourLabel, tripsThisHour) {
+  const stations = ridership?.stations
+  if (!stations) return null
+
+  const dayType = dayToSpeedDayType(day)
+  const divisor = tripsThisHour > 0 ? tripsThisHour : 1
+  let count = 0
+  for (let i = 0; i <= uptoIndex; i++) {
+    const stationNo = orderedStations[i].properties.stationNo
+    const bucket = stations[stationNo]?.byDay?.[dayType]?.[hourLabel]
+    if (!bucket) continue
+    count += (bucket.board - bucket.alight) / divisor
   }
   return Math.max(0, Math.round(count))
 }
@@ -1235,15 +1270,16 @@ function BusSimulation({ routeLine, route, shape, day, clockMin, visible, routeS
   const infos = getBusPositionsForRoute(routeLine, route, shape, day, clockMin)
   const timeLabel = timeSlotLabel(clockMin)
   const hourLabel = hourSlotLabel(clockMin)
+  const headwayMin = route ? getBusHeadwayMin(route, day) : null
   const stopNameById = new Map((routeStops || []).map((s) => [s.stopId, s.name]))
 
   return (
     <>
       {infos.map((info) => {
         const { speedKmh, isReal } = resolveBusSpeed(route.routeId, info, routeSegmentSpeed, day, timeLabel)
-        const occupancy = estimateBusOccupancy(route.routeId, shape.stopIds, info.stopSeqIndex, routeStopRidership, day, hourLabel)
+        const occupancy = estimateBusOccupancy(route.routeId, shape.stopIds, info.stopSeqIndex, routeStopRidership, day, hourLabel, headwayMin)
         return (
-          <Marker key={`bus-${info.trainId}`} position={info.position} icon={getVehicleIcon('🚌', occupancyColor(occupancy))} interactive pane="subwayTrainPane">
+          <Marker key={`bus-${info.trainId}`} position={info.position} icon={getVehicleIcon('🚌', occupancyColor(occupancy, BUS_CAPACITY))} interactive pane="subwayTrainPane">
             <Popup>
               {route.routeNo}번 버스
               <br />
@@ -1275,10 +1311,11 @@ function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, 
     const route = routeById.get(routeId)
     const shape = lineShapeMap[routeId]
     const infos = getBusPositionsForRoute(lineById.get(routeId), route, shape, day, clockMin)
+    const headwayMin = route ? getBusHeadwayMin(route, day) : null
     const stopNameById = new Map((routeStops?.[routeId] || []).map((s) => [s.stopId, s.name]))
     infos.forEach((info) => {
       const { speedKmh, isReal } = resolveBusSpeed(routeId, info, routeSegmentSpeed, day, timeLabel)
-      const occupancy = estimateBusOccupancy(routeId, shape.stopIds, info.stopSeqIndex, routeStopRidership, day, hourLabel)
+      const occupancy = estimateBusOccupancy(routeId, shape.stopIds, info.stopSeqIndex, routeStopRidership, day, hourLabel, headwayMin)
       buses.push({
         key: `${routeId}-${info.trainId}`,
         position: info.position,
@@ -1294,7 +1331,7 @@ function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, 
   return (
     <>
       {buses.map((b) => (
-        <Marker key={b.key} position={b.position} icon={getVehicleIcon('🚌', occupancyColor(b.occupancy))} interactive pane="subwayTrainPane">
+        <Marker key={b.key} position={b.position} icon={getVehicleIcon('🚌', occupancyColor(b.occupancy, BUS_CAPACITY))} interactive pane="subwayTrainPane">
           <Popup>
             {b.routeNo}번 버스
             <br />
@@ -1664,6 +1701,7 @@ export default function TransitMap() {
   const [busRouteStops, setBusRouteStops] = useState({})
   const [routeSegmentSpeed, setRouteSegmentSpeed] = useState(null)
   const [routeStopRidership, setRouteStopRidership] = useState(null)
+  const [subwayRidership, setSubwayRidership] = useState(null)
   const [busPanelOpen, setBusPanelOpen] = useState(false)
   const [selectedRouteId, setSelectedRouteId] = useState(null)
 
@@ -1759,6 +1797,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(BUS_ROUTE_STOPS_URL, '버스 노선별 정류소', setBusRouteStops)
   useOptionalGeoJSON(ROUTE_SEGMENT_SPEED_URL, '노선 구간 실측 속도', setRouteSegmentSpeed)
   useOptionalGeoJSON(ROUTE_STOP_RIDERSHIP_URL, '정류장별 승하차 인원', setRouteStopRidership)
+  useOptionalGeoJSON(SUBWAY_STATION_RIDERSHIP_URL, '지하철역 승하차 인원', setSubwayRidership)
   useOptionalGeoJSON(POPULATION_URL, '고령인구 분포', setPopulationData)
   useOptionalGeoJSON(STOP_CENTRALITY_URL, '정류장 중심성', setStopCentrality)
   useOptionalGeoJSON(SUBWAY_STATIONS_URL, '지하철역(공식)', setSubwayStationsOfficial)
@@ -2904,8 +2943,10 @@ export default function TransitMap() {
                 lineShape={subwayLineShape}
                 headway={subwayRouteOfficial?.features?.[0]?.properties?.headway}
                 dayType={dayToHeadwayType(subwayDay)}
+                day={subwayDay}
                 clockMin={subwayClockMin}
                 visible={layers.subwayTrains}
+                subwayRidership={subwayRidership}
               />
               <TramTrainSimulation
                 lineShape={tramLineShape}
