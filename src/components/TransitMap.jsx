@@ -1201,9 +1201,14 @@ function estimateBusOccupancy(routeId, stopIds, uptoIndex, ridership, day, hourL
   for (let i = 0; i <= uptoIndex; i++) {
     const bucket = stops[stopIds[i]]?.byDay?.[dayType]?.[hourLabel]
     if (!bucket) continue
-    count += (bucket.board - bucket.alight) / tripsPerHour
+    // 역마다(매 단계) 0 밑으로 안 내려가게 바닥을 침 - 하차는 "그 시간대에
+    // 내린 사람"이라 꼭 이 열차가 그 시간대에 태운 사람이 아닐 수 있어서
+    // (앞 시간대에 탄 사람이 이 시간대에 내리는 경우 등) 중간에 하차가
+    // 누적 탑승보다 많아 보이는 구간이 있음 - 거기서 한 번 마이너스로
+    // 꺼지면 그 뒤로 쭉 0만 나오는 걸 막는다.
+    count = Math.max(0, count + (bucket.board - bucket.alight) / tripsPerHour)
   }
-  return Math.max(0, Math.round(count))
+  return Math.round(count)
 }
 
 // 출발역부터 지금까지 지나온 역들(orderedStations[0..uptoIndex])의
@@ -1221,9 +1226,12 @@ function estimateSubwayOccupancy(orderedStations, uptoIndex, ridership, day, hou
     const stationNo = orderedStations[i].properties.stationNo
     const bucket = stations[stationNo]?.byDay?.[dayType]?.[hourLabel]
     if (!bucket) continue
-    count += (bucket.board - bucket.alight) / divisor
+    // estimateBusOccupancy와 같은 이유(하차 시간대가 탑승 시간대와 다를 수
+    // 있음)로 매 역마다 0 바닥을 쳐서 한 번의 음수 구간이 그 뒤 전체를
+    // 0으로 깔아뭉개지 않게 한다.
+    count = Math.max(0, count + (bucket.board - bucket.alight) / divisor)
   }
-  return Math.max(0, Math.round(count))
+  return Math.round(count)
 }
 
 // estimateSubwayOccupancy와 같은 방식(출발역부터 누적)으로 노인 승하차와
@@ -1242,8 +1250,9 @@ function estimateSubwayElderlyRatio(orderedStations, uptoIndex, ridershipByAge, 
     const stationNo = orderedStations[i].properties.stationNo
     const bucket = stations[stationNo]?.byDay?.[dayType]?.[hourLabel]
     if (!bucket) continue
-    elderly += (bucket.board.elderly - bucket.alight.elderly) / divisor
-    total += (bucket.board.total - bucket.alight.total) / divisor
+    // estimateSubwayOccupancy와 같은 이유로 매 역마다 0 바닥을 침
+    elderly = Math.max(0, elderly + (bucket.board.elderly - bucket.alight.elderly) / divisor)
+    total = Math.max(0, total + (bucket.board.total - bucket.alight.total) / divisor)
   }
   if (total <= 0) return null
   return Math.max(0, Math.min(100, Math.round((elderly / total) * 1000) / 10))
