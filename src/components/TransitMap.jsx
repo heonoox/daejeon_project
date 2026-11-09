@@ -883,22 +883,20 @@ function SubwayTrainSimulation({ stations, lineShape, headway, dayType, day, clo
 
   if (!visible || stationsSorted.length === 0 || !lineShape) return null
 
-  const hourLabel = hourSlotLabel(clockMin)
-  const hourNum = Number(hourLabel.slice(0, 2))
   const trains = []
   for (const dir of SUBWAY_DIRECTIONS) {
     const orderedForDir = dir === '반석(칠성대)' ? stationsSorted : [...stationsSorted].reverse()
+    const offsetsForDir = dir === '반석(칠성대)'
+      ? orderedForDir.map((s) => s.properties.offsetFromPanamMin)
+      : orderedForDir.map((s) => s.properties.offsetFromBanseokMin)
     const deps = schedules[dir] || []
-    // 이 시간대에 이 방향으로 실제 출발한 열차 수 - 승하차 인원을 여러
-    // 대가 나눠 태운 몫으로 쪼개는 분모
-    const tripsThisHour = deps.filter((d) => Math.floor((((d % 1440) + 1440) % 1440) / 60) === hourNum).length
     for (const dep of deps) {
       const elapsed = clockMin - dep
       if (elapsed < 0 || elapsed > 40) continue
       const info = getSubwayTrainPosition(stationsSorted, elapsed, dir, lineShape)
       if (!info) continue
-      const occupancy = estimateSubwayOccupancy(orderedForDir, info.stationOrderIndex, subwayRidership, day, hourLabel, tripsThisHour)
-      const elderlyRatio = estimateSubwayElderlyRatio(orderedForDir, info.stationOrderIndex, subwayRidershipByAge, day, hourLabel, tripsThisHour)
+      const occupancy = estimateSubwayOccupancy(orderedForDir, offsetsForDir, info.stationOrderIndex, dep, subwayRidership, day, deps)
+      const elderlyRatio = estimateSubwayElderlyRatio(orderedForDir, offsetsForDir, info.stationOrderIndex, dep, subwayRidershipByAge, day, deps)
       trains.push({ key: `${dir}-${dep}`, ...info, occupancy, elderlyRatio })
     }
   }
@@ -1184,6 +1182,13 @@ function hourSlotLabel(min) {
   return `${String(wrapped).padStart(2, '0')}:00`
 }
 
+// departures(그 방향 열차들의 출발 시각 목록) 중 특정 시간대(hourNum)에
+// 출발한 열차 수 - 지하철 승하차 인원을 역별로 "그 시간대에 실제로 몇
+// 대가 다녔는지"로 나눠 1대 몫만 반영하는 데 씀
+function tripsInHour(deps, hourNum) {
+  return deps.filter((d) => Math.floor((((d % 1440) + 1440) % 1440) / 60) === hourNum).length
+}
+
 // 정류소별 승하차 인원은 "그 시간대 그 노선 전체"의 합계라, 같은 시간대에
 // 여러 대가 다니면 한 대가 그 인원을 통째로 태운 게 아니라 나눠 태운
 // 것임 - tripsPerHour(배차간격 기준 그 시간대 운행 대수)로 나눠서 1대 몫만
@@ -1191,7 +1196,17 @@ function hourSlotLabel(min) {
 // 지나기도 해서, "몇 번째 정류소인지"(stopSeqIndex) 기준으로 출발점부터
 // 지금까지 탑승-하차를 누적한다. 같은 stopId가 왕복에서 두 번 나오면
 // 양쪽에 같은 평균 승하차값을 그대로 적용(방향별 데이터 없음).
-function estimateBusOccupancy(routeId, stopIds, uptoIndex, ridership, day, hourLabel, headwayMin) {
+//
+// entryTime(이 버스의 출발 시각)+stopOffsetMin[i](그 정류소까지 걸린 시간)
+// = 이 버스가 "실제로 그 정류소를 지난 시각" - 그 시각이 속한 시간대의
+// 승하차 버킷을 써야 한다. 처음엔 지금(clockMin) 시간대 하나로 모든
+// 과거 정류소를 계산했는데, 그러면 예를 들어 지금이 08시라도 이 버스가
+// 7시대에 지난 정류소까지 전부 8시(출근 피크, 하차가 몰림) 기준으로
+// 계산돼서 중간에 엉뚱하게 마이너스로 꺼지는 문제가 있었다(대전역/
+// 정부청사역처럼 특정 시간대 하차가 몰리는 역 바로 다음에서 탑승인원이
+// 0으로 보이던 원인). 배차간격은 시간대별로 안 바뀌는 모델이라
+// tripsPerHour는 시간대와 무관하게 고정값 그대로 써도 된다.
+function estimateBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryTime, ridership, day, headwayMin) {
   const stops = ridership?.routes?.[routeId]?.stops
   if (!stops) return null
 
@@ -1199,6 +1214,7 @@ function estimateBusOccupancy(routeId, stopIds, uptoIndex, ridership, day, hourL
   const tripsPerHour = headwayMin > 0 ? 60 / headwayMin : 1
   let count = 0
   for (let i = 0; i <= uptoIndex; i++) {
+    const hourLabel = hourSlotLabel(entryTime + stopOffsetMin[i])
     const bucket = stops[stopIds[i]]?.byDay?.[dayType]?.[hourLabel]
     if (!bucket) continue
     // 역마다(매 단계) 0 밑으로 안 내려가게 바닥을 침 - 하차는 "그 시간대에
@@ -1215,42 +1231,51 @@ function estimateBusOccupancy(routeId, stopIds, uptoIndex, ridership, day, hourL
 // 승차-하차를 누적해 현재 열차 내 인원을 추정 - estimateBusOccupancy와
 // 같은 이유로 tripsThisHour(그 시간대에 이 방향으로 실제 출발한 열차 수)로
 // 나눠서 1대 몫만 반영한다.
-function estimateSubwayOccupancy(orderedStations, uptoIndex, ridership, day, hourLabel, tripsThisHour) {
+// offsets[i] = dep(이 열차 출발 시각)로부터 i번째 역까지 걸리는 시간(분) -
+// dep+offsets[i]가 "이 열차가 실제로 그 역을 지난 시각"이라, 역마다 그
+// 시각이 속한 시간대(hourLabel)의 승하차 버킷을 따로 찾아 써야 한다.
+// 전부 지금(clockMin) 시간대 하나로 계산하면, 예를 들어 지금은 8시라도
+// 이 열차가 7시대에 지난 역들까지 전부 8시(출근 피크, 하차가 몰림)
+// 기준으로 계산돼서 실제로는 사람이 타고 있을 구간이 중간에 마이너스로
+// 꺼지는 문제가 있었다(정부청사역/시청역처럼 특정 시간대 하차가 몰리는
+// 역 직후에서 탑승인원이 0으로 보이던 원인).
+function estimateSubwayOccupancy(orderedStations, offsets, uptoIndex, dep, ridership, day, deps) {
   const stations = ridership?.stations
   if (!stations) return null
 
   const dayType = dayToSpeedDayType(day)
-  const divisor = tripsThisHour > 0 ? tripsThisHour : 1
   let count = 0
   for (let i = 0; i <= uptoIndex; i++) {
+    const hourLabel = hourSlotLabel(dep + offsets[i])
+    const divisor = Math.max(1, tripsInHour(deps, Number(hourLabel.slice(0, 2))))
     const stationNo = orderedStations[i].properties.stationNo
     const bucket = stations[stationNo]?.byDay?.[dayType]?.[hourLabel]
     if (!bucket) continue
-    // estimateBusOccupancy와 같은 이유(하차 시간대가 탑승 시간대와 다를 수
-    // 있음)로 매 역마다 0 바닥을 쳐서 한 번의 음수 구간이 그 뒤 전체를
-    // 0으로 깔아뭉개지 않게 한다.
+    // 역마다(매 단계) 0 밑으로 안 내려가게 바닥을 침 - 그래도 같은
+    // 시간대 안에서 하차가 몰리는 역 바로 다음은 0으로 보일 수 있음
     count = Math.max(0, count + (bucket.board - bucket.alight) / divisor)
   }
   return Math.round(count)
 }
 
-// estimateSubwayOccupancy와 같은 방식(출발역부터 누적)으로 노인 승하차와
-// 전체 승하차를 따로 누적해서, 지금 차내 추정 인원 중 노인 비율(%)을 낸다.
-// subway_station_ridership_by_age.json은 13일치(평일9/토2/일2)라 메인
-// 탑승 인원 추정(304일치)보다 샘플이 적어 보조 지표로만 쓴다.
-function estimateSubwayElderlyRatio(orderedStations, uptoIndex, ridershipByAge, day, hourLabel, tripsThisHour) {
+// estimateSubwayOccupancy와 같은 방식(출발역부터 누적, 역마다 실제 통과
+// 시각 기준 시간대)으로 노인 승하차와 전체 승하차를 따로 누적해서, 지금
+// 차내 추정 인원 중 노인 비율(%)을 낸다. subway_station_ridership_by_age.json은
+// 13일치(평일9/토2/일2)라 메인 탑승 인원 추정(304일치)보다 샘플이 적어
+// 보조 지표로만 쓴다.
+function estimateSubwayElderlyRatio(orderedStations, offsets, uptoIndex, dep, ridershipByAge, day, deps) {
   const stations = ridershipByAge?.stations
   if (!stations) return null
 
   const dayType = dayToSpeedDayType(day)
-  const divisor = tripsThisHour > 0 ? tripsThisHour : 1
   let elderly = 0
   let total = 0
   for (let i = 0; i <= uptoIndex; i++) {
+    const hourLabel = hourSlotLabel(dep + offsets[i])
+    const divisor = Math.max(1, tripsInHour(deps, Number(hourLabel.slice(0, 2))))
     const stationNo = orderedStations[i].properties.stationNo
     const bucket = stations[stationNo]?.byDay?.[dayType]?.[hourLabel]
     if (!bucket) continue
-    // estimateSubwayOccupancy와 같은 이유로 매 역마다 0 바닥을 침
     elderly = Math.max(0, elderly + (bucket.board.elderly - bucket.alight.elderly) / divisor)
     total = Math.max(0, total + (bucket.board.total - bucket.alight.total) / divisor)
   }
@@ -1275,8 +1300,10 @@ function getCirculatingBuses(lineCoords, shape, effectiveClock, firstBusMin, las
     const cycleElapsed = (effectiveClock - entryTime) % period
     const position = getBusPosition(lineCoords, shape, cycleElapsed)
     // trainId(출발 순번)를 같이 넘겨서 운행 중인 버스 대수가 바뀔 때도
-    // React key가 "몇 번째 버스"가 아니라 "어느 버스"로 고정되게 함
-    if (position) positions.push({ ...position, trainId: k })
+    // React key가 "몇 번째 버스"가 아니라 "어느 버스"로 고정되게 함.
+    // entryTime은 이 버스가 몇 분(절대 clockMin)에 출발했는지 - 정류소별
+    // 실제 통과 시각을 역산(entryTime+stopOffsetMin[i])하는 데 씀
+    if (position) positions.push({ ...position, trainId: k, entryTime })
   }
   return positions
 }
@@ -1306,7 +1333,6 @@ function BusSimulation({ routeLine, route, shape, day, clockMin, visible, routeS
 
   const infos = getBusPositionsForRoute(routeLine, route, shape, day, clockMin)
   const timeLabel = timeSlotLabel(clockMin)
-  const hourLabel = hourSlotLabel(clockMin)
   const headwayMin = route ? getBusHeadwayMin(route, day) : null
   const stopNameById = new Map((routeStops || []).map((s) => [s.stopId, s.name]))
 
@@ -1314,7 +1340,7 @@ function BusSimulation({ routeLine, route, shape, day, clockMin, visible, routeS
     <>
       {infos.map((info) => {
         const { speedKmh, isReal } = resolveBusSpeed(route.routeId, info, routeSegmentSpeed, day, timeLabel)
-        const occupancy = estimateBusOccupancy(route.routeId, shape.stopIds, info.stopSeqIndex, routeStopRidership, day, hourLabel, headwayMin)
+        const occupancy = estimateBusOccupancy(route.routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin)
         return (
           <Marker key={`bus-${info.trainId}`} position={info.position} icon={getVehicleIcon('🚌', occupancyColor(occupancy, BUS_CAPACITY))} interactive pane="busTrainPane">
             <Popup>
@@ -1341,7 +1367,6 @@ function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, 
   const lineById = new Map(routeLines.features.map((f) => [f.properties.routeId, f]))
   const routeById = new Map(routeList.map((r) => [r.routeId, r]))
   const timeLabel = timeSlotLabel(clockMin)
-  const hourLabel = hourSlotLabel(clockMin)
 
   const buses = []
   for (const routeId of Object.keys(lineShapeMap)) {
@@ -1352,7 +1377,7 @@ function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, 
     const stopNameById = new Map((routeStops?.[routeId] || []).map((s) => [s.stopId, s.name]))
     infos.forEach((info) => {
       const { speedKmh, isReal } = resolveBusSpeed(routeId, info, routeSegmentSpeed, day, timeLabel)
-      const occupancy = estimateBusOccupancy(routeId, shape.stopIds, info.stopSeqIndex, routeStopRidership, day, hourLabel, headwayMin)
+      const occupancy = estimateBusOccupancy(routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin)
       buses.push({
         key: `${routeId}-${info.trainId}`,
         position: info.position,
