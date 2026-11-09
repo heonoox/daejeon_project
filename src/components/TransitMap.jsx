@@ -79,25 +79,6 @@ const TRAM_LINE_SHAPE_URL = '/data/tram/daejeon_tram_line_shape.json'
 
 const BUS_LINE_SHAPE_URL = '/data/bus/bus_route_line_shape.json'
 
-const DRIVABLE_ROADS = new Set([
-  'motorway',
-  'motorway_link',
-  'trunk',
-  'trunk_link',
-  'primary',
-  'primary_link',
-  'secondary',
-  'secondary_link',
-  'tertiary',
-  'tertiary_link',
-  'unclassified',
-  'residential',
-  'living_street',
-  'service',
-  'road',
-  'busway',
-])
-
 // ==========================================
 // 레이어 목록
 // ==========================================
@@ -138,7 +119,6 @@ const LAYER_ITEMS = [
   { id: 'signals', label: '교통 신호등', color: '#ff2020', group: '분석·기타' },
   { id: 'stopCentrality', label: '정류장 중심성(연결)', color: '#a3e635', group: '분석·기타' },
   { id: 'stopBetweenness', label: '정류장 중심성(매개)', color: '#dc2626', group: '분석·기타' },
-  { id: 'cars', label: '시뮬레이션 차량', color: '#ffffff', group: '분석·기타' },
 ]
 
 const INITIAL_LAYER_STATE = Object.fromEntries(
@@ -835,148 +815,6 @@ function combineSignalData(osmData, officialData) {
     name: 'daejeon_combined_signals',
     features: result,
   }
-}
-
-// ==========================================
-// 차량 아이콘
-// ==========================================
-
-const carIcon = L.divIcon({
-  className: 'traffic-car-container',
-  html: '<div class="traffic-car">🚗</div>',
-  iconSize: [20, 20],
-  iconAnchor: [10, 10],
-})
-
-// ==========================================
-// 차량 경로 추출
-// ==========================================
-
-function getRoadPaths(data) {
-  const paths = []
-
-  for (const feature of data.features || []) {
-    const p = feature.properties || {}
-
-    if (!DRIVABLE_ROADS.has(p.highway)) {
-      continue
-    }
-
-    const geometry = feature.geometry
-
-    if (!geometry) continue
-
-    if (
-      geometry.type === 'LineString' &&
-      geometry.coordinates.length >= 2
-    ) {
-      paths.push(geometry.coordinates)
-    }
-
-    if (geometry.type === 'MultiLineString') {
-      for (const line of geometry.coordinates) {
-        if (line.length >= 2) {
-          paths.push(line)
-        }
-      }
-    }
-  }
-
-  return paths
-}
-
-// ==========================================
-// 차량 위치 계산
-// ==========================================
-
-function getPositionOnPath(path, progress) {
-  if (!path || path.length < 2) {
-    return null
-  }
-
-  const segmentCount = path.length - 1
-  const position = progress * segmentCount
-
-  const index = Math.min(
-    Math.floor(position),
-    segmentCount - 1
-  )
-
-  const ratio = position - index
-
-  const start = path[index]
-  const end = path[index + 1]
-
-  const lng =
-    start[0] + (end[0] - start[0]) * ratio
-
-  const lat =
-    start[1] + (end[1] - start[1]) * ratio
-
-  return [lat, lng]
-}
-
-// ==========================================
-// 차량 시뮬레이션
-// ==========================================
-
-function RoadTrafficSimulation({ data, visible }) {
-  const [tick, setTick] = useState(0)
-
-  const paths = useMemo(() => {
-    return getRoadPaths(data)
-      .filter((path) => path.length >= 3)
-      .slice(0, 1200)
-  }, [data])
-
-  const cars = useMemo(() => {
-    if (paths.length === 0) return []
-
-    return Array.from({ length: 45 }, (_, index) => ({
-      id: index,
-      pathIndex: (index * 17) % paths.length,
-      phase: ((index * 37) % 100) / 100,
-      speed: 0.0008 + (index % 5) * 0.00012,
-    }))
-  }, [paths])
-
-  useEffect(() => {
-    if (!visible) return undefined
-
-    const timer = setInterval(() => {
-      setTick((value) => value + 1)
-    }, 100)
-
-    return () => clearInterval(timer)
-  }, [visible])
-
-  if (!visible) return null
-
-  return (
-    <>
-      {cars.map((car) => {
-        const path = paths[car.pathIndex]
-
-        const progress =
-          (car.phase + tick * car.speed) % 1
-
-        const position =
-          getPositionOnPath(path, progress)
-
-        if (!position) return null
-
-        return (
-          <Marker
-            key={car.id}
-            position={position}
-            icon={carIcon}
-            interactive={false}
-            pane="carPane"
-          />
-        )
-      })}
-    </>
-  )
 }
 
 // ==========================================
@@ -2694,8 +2532,6 @@ export default function TransitMap() {
           <div className="map-status">
             <strong>대전 교통 현황</strong>
             <br />
-            시뮬레이션 차량: {layers.cars ? '45대' : '숨김'}
-            <br />
             확대 레벨: {zoom}
             {(layers.subwayTrains || layers.tramTrains || layers.busTrains || layers.busTrainsAll) && (
               <>
@@ -2764,13 +2600,6 @@ export default function TransitMap() {
             />
 
             <LayersControl position="topleft">
-              <LayersControl.BaseLayer name="기본(OSM)">
-                <TileLayer
-                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                  maxZoom={19}
-                />
-              </LayersControl.BaseLayer>
               <LayersControl.BaseLayer checked name="밝은 테마">
                 <TileLayer
                   attribution="Tiles &copy; Esri"
@@ -2785,13 +2614,6 @@ export default function TransitMap() {
                   url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
                   maxZoom={19}
                   maxNativeZoom={16}
-                />
-              </LayersControl.BaseLayer>
-              <LayersControl.BaseLayer name="위성">
-                <TileLayer
-                  attribution="Tiles &copy; Esri"
-                  url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-                  maxZoom={19}
                 />
               </LayersControl.BaseLayer>
             </LayersControl>
@@ -3156,13 +2978,6 @@ export default function TransitMap() {
                   zoom={zoom}
                 />
               )}
-            </Pane>
-
-            <Pane name="carPane" style={{ zIndex: 700 }}>
-              <RoadTrafficSimulation
-                data={mapData}
-                visible={layers.cars}
-              />
             </Pane>
 
             <Pane name="subwayTrainPane" style={{ zIndex: 701 }}>
