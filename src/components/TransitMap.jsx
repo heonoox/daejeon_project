@@ -102,38 +102,43 @@ const DRIVABLE_ROADS = new Set([
 // 레이어 목록
 // ==========================================
 
+const LAYER_GROUPS = ['대중교통', '도로·지형', '인구·시설', '분석·기타']
+
 const LAYER_ITEMS = [
-  { id: 'motorway', label: '고속도로', color: '#e34b4b' },
-  { id: 'majorRoad', label: '주요도로', color: '#ed8546' },
-  { id: 'secondaryRoad', label: '보조간선도로', color: '#f2b84b' },
-  { id: 'localRoad', label: '일반도로', color: '#b8c2cc' },
-  { id: 'footway', label: '보행로', color: '#e6a4a4' },
-  { id: 'cycleway', label: '자전거도로', color: '#43c77a' },
-  { id: 'busway', label: '버스전용도로', color: '#00a9a0' },
-  { id: 'trafficLinks', label: '소통정보', color: '#f59e0b' },
-  { id: 'subway', label: '지하철(OSM 추정, 역 정보 포함)', color: '#2684ff' },
-  { id: 'tram', label: '트램(OSM 태그 기반, 정거장 포함)', color: '#00d9c0' },
-  { id: 'tramTrains', label: '트램 운행 시뮬레이션(OSM 공사중 선형 기반)', color: '#fdba74' },
-  { id: 'railway', label: '철도', color: '#a855f7' },
-  { id: 'signals', label: '교통 신호등', color: '#ff2020' },
-  { id: 'officialBusStops', label: '버스정류소(공식)', color: '#ffb020' },
-  { id: 'busRouteLines', label: '버스 노선(공식)', color: '#22d3ee' },
-  { id: 'busTrains', label: '버스 운행 시뮬레이션(선택한 노선)', color: '#facc15' },
-  { id: 'busTrainsAll', label: '버스 운행 시뮬레이션(전체 노선)', color: '#facc15' },
-  { id: 'population', label: '고령인구 비율', color: '#fb7185' },
-  { id: 'stopCentrality', label: '정류장 중심성(연결)', color: '#a3e635' },
-  { id: 'stopBetweenness', label: '정류장 중심성(매개)', color: '#dc2626' },
-  { id: 'hospitals', label: '병원·의원(공식)', color: '#60a5fa' },
-  { id: 'pharmacies', label: '약국(공식)', color: '#4ade80' },
-  { id: 'welfareFacilities', label: '장애인 편의시설(공식)', color: '#c084fc' },
-  { id: 'welfareCenters', label: '복지시설(공식)', color: '#f472b6' },
-  { id: 'schools', label: '학교(OSM 추정)', color: '#818cf8' },
-  { id: 'markets', label: '전통시장(OSM 추정)', color: '#fb923c' },
-  { id: 'governmentOffices', label: '행정기관(OSM 추정)', color: '#94a3b8' },
-  { id: 'buildings', label: '건물(공식)', color: '#aab2bd' },
-  { id: 'waterways', label: '하천', color: '#39a9db' },
-  { id: 'cars', label: '시뮬레이션 차량', color: '#ffffff' },
-  { id: 'subwayTrains', label: '지하철 운행 시뮬레이션', color: '#60a5fa' },
+  { id: 'subway', label: '지하철(OSM 추정, 역 정보 포함)', color: '#2684ff', group: '대중교통' },
+  { id: 'subwayTrains', label: '지하철 운행 시뮬레이션', color: '#60a5fa', group: '대중교통' },
+  { id: 'tram', label: '트램(OSM 태그 기반, 정거장 포함)', color: '#00d9c0', group: '대중교통' },
+  { id: 'tramTrains', label: '트램 운행 시뮬레이션(OSM 공사중 선형 기반)', color: '#fdba74', group: '대중교통' },
+  { id: 'officialBusStops', label: '버스정류소(공식)', color: '#ffb020', group: '대중교통' },
+  { id: 'busRouteLines', label: '버스 노선(공식)', color: '#22d3ee', group: '대중교통' },
+  { id: 'busTrains', label: '버스 운행 시뮬레이션(선택한 노선)', color: '#facc15', group: '대중교통' },
+  { id: 'busTrainsAll', label: '버스 운행 시뮬레이션(전체 노선)', color: '#facc15', group: '대중교통' },
+  { id: 'railway', label: '철도', color: '#a855f7', group: '대중교통' },
+
+  { id: 'motorway', label: '고속도로', color: '#e34b4b', group: '도로·지형' },
+  { id: 'majorRoad', label: '주요도로', color: '#ed8546', group: '도로·지형' },
+  { id: 'secondaryRoad', label: '보조간선도로', color: '#f2b84b', group: '도로·지형' },
+  { id: 'localRoad', label: '일반도로', color: '#b8c2cc', group: '도로·지형' },
+  { id: 'footway', label: '보행로', color: '#e6a4a4', group: '도로·지형' },
+  { id: 'cycleway', label: '자전거도로', color: '#43c77a', group: '도로·지형' },
+  { id: 'busway', label: '버스전용도로', color: '#00a9a0', group: '도로·지형' },
+  { id: 'trafficLinks', label: '소통정보', color: '#f59e0b', group: '도로·지형' },
+  { id: 'waterways', label: '하천', color: '#39a9db', group: '도로·지형' },
+
+  { id: 'population', label: '고령인구 비율', color: '#fb7185', group: '인구·시설' },
+  { id: 'hospitals', label: '병원·의원(공식)', color: '#60a5fa', group: '인구·시설' },
+  { id: 'pharmacies', label: '약국(공식)', color: '#4ade80', group: '인구·시설' },
+  { id: 'welfareFacilities', label: '장애인 편의시설(공식)', color: '#c084fc', group: '인구·시설' },
+  { id: 'welfareCenters', label: '복지시설(공식)', color: '#f472b6', group: '인구·시설' },
+  { id: 'schools', label: '학교(OSM 추정)', color: '#818cf8', group: '인구·시설' },
+  { id: 'markets', label: '전통시장(OSM 추정)', color: '#fb923c', group: '인구·시설' },
+  { id: 'governmentOffices', label: '행정기관(OSM 추정)', color: '#94a3b8', group: '인구·시설' },
+  { id: 'buildings', label: '건물(공식)', color: '#aab2bd', group: '인구·시설' },
+
+  { id: 'signals', label: '교통 신호등', color: '#ff2020', group: '분석·기타' },
+  { id: 'stopCentrality', label: '정류장 중심성(연결)', color: '#a3e635', group: '분석·기타' },
+  { id: 'stopBetweenness', label: '정류장 중심성(매개)', color: '#dc2626', group: '분석·기타' },
+  { id: 'cars', label: '시뮬레이션 차량', color: '#ffffff', group: '분석·기타' },
 ]
 
 const INITIAL_LAYER_STATE = Object.fromEntries(
@@ -1510,27 +1515,10 @@ function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, 
 // 현재 화면 신호등 개수
 // ==========================================
 
-function VisibleSignalCounter({
-  signalFeatures,
-  onVisibleChange,
-  onZoomChange,
-}) {
+function ZoomTracker({ onZoomChange }) {
   const map = useMap()
 
   const updateCount = () => {
-    const bounds = map.getBounds()
-
-    let count = 0
-
-    for (const feature of signalFeatures) {
-      const [lng, lat] = feature.geometry.coordinates
-
-      if (bounds.contains([lat, lng])) {
-        count++
-      }
-    }
-
-    onVisibleChange(count)
     onZoomChange(map.getZoom())
   }
 
@@ -1541,7 +1529,7 @@ function VisibleSignalCounter({
 
   useEffect(() => {
     updateCount()
-  }, [signalFeatures])
+  }, [])
 
   return null
 }
@@ -1555,8 +1543,6 @@ function MapLegend({
   onToggle,
   onAllOn,
   onAllOff,
-  totalSignals,
-  visibleSignals,
   zoom,
 }) {
   return (
@@ -1588,44 +1574,39 @@ function MapLegend({
       </div>
 
       <div className="legend-list">
-        {LAYER_ITEMS.map((item) => (
-          <label
-            className={`legend-item ${layers[item.id] ? 'active' : 'inactive'}`}
-            key={item.id}
-          >
-            <input
-              type="checkbox"
-              checked={Boolean(layers[item.id])}
-              onChange={() => onToggle(item.id)}
-            />
+        {LAYER_GROUPS.map((group) => (
+          <div key={group} className="legend-group">
+            <div className="legend-group-title">{group}</div>
+            {LAYER_ITEMS.filter((item) => item.group === group).map((item) => (
+              <label
+                className={`legend-item ${layers[item.id] ? 'active' : 'inactive'}`}
+                key={item.id}
+              >
+                <input
+                  type="checkbox"
+                  checked={Boolean(layers[item.id])}
+                  onChange={() => onToggle(item.id)}
+                />
 
-            <span
-              className={`legend-symbol ${item.id === 'signals' ? 'dot-symbol' : 'line-symbol'}`}
-              style={{
-                backgroundColor: item.color,
-              }}
-            />
+                <span
+                  className={`legend-symbol ${item.id === 'signals' ? 'dot-symbol' : 'line-symbol'}`}
+                  style={{
+                    backgroundColor: item.color,
+                  }}
+                />
 
-            <span className="legend-label">
-              {item.label}
-            </span>
-          </label>
+                <span className="legend-label">
+                  {item.label}
+                </span>
+              </label>
+            ))}
+          </div>
         ))}
       </div>
 
       <div className="legend-divider" />
 
       <div className="legend-info">
-        <div>
-          현재 화면 신호등
-          <strong>{visibleSignals.toLocaleString()}개</strong>
-        </div>
-
-        <div>
-          전체 신호등
-          <strong>{totalSignals.toLocaleString()}개</strong>
-        </div>
-
         <div>
           확대 레벨
           <strong>{zoom}</strong>
@@ -1698,17 +1679,33 @@ function BusRoutePanel({
           </button>
 
           <div className="bus-detail-stats">
-            정류소 {selectedRoute.busStopCount}개 · 편도{' '}
-            {selectedRoute.runDistKm ?? '?'}km · 약{' '}
-            {selectedRoute.runTimeMin ?? '?'}분
-            <br />
-            첫차 {selectedRoute.firstBus || '?'} · 막차{' '}
-            {selectedRoute.lastBus || '?'}
-            <br />
-            배차간격 평일 {selectedRoute.intervalMin ?? '?'}분 · 주말{' '}
-            {selectedRoute.intervalMinSat == null && selectedRoute.intervalMinSun == null
-              ? '운행 없음'
-              : `${selectedRoute.intervalMinSat ?? '?'}/${selectedRoute.intervalMinSun ?? '?'}분`}
+            <div className="bus-detail-stat">
+              <div className="bus-detail-stat-label">정류소</div>
+              <div className="bus-detail-stat-value">{selectedRoute.busStopCount}개</div>
+            </div>
+            <div className="bus-detail-stat">
+              <div className="bus-detail-stat-label">운행거리</div>
+              <div className="bus-detail-stat-value">{selectedRoute.runDistKm ?? '?'}km</div>
+            </div>
+            <div className="bus-detail-stat">
+              <div className="bus-detail-stat-label">편도 소요</div>
+              <div className="bus-detail-stat-value">{selectedRoute.runTimeMin ?? '?'}분</div>
+            </div>
+            <div className="bus-detail-stat">
+              <div className="bus-detail-stat-label">운행시간</div>
+              <div className="bus-detail-stat-value">
+                {selectedRoute.firstBus || '?'}–{selectedRoute.lastBus || '?'}
+              </div>
+            </div>
+            <div className="bus-detail-stat bus-detail-stat-wide">
+              <div className="bus-detail-stat-label">배차간격</div>
+              <div className="bus-detail-stat-value">
+                평일 {selectedRoute.intervalMin ?? '?'}분 · 주말{' '}
+                {selectedRoute.intervalMinSat == null && selectedRoute.intervalMinSun == null
+                  ? '운행 없음'
+                  : `${selectedRoute.intervalMinSat ?? '?'}/${selectedRoute.intervalMinSun ?? '?'}분`}
+              </div>
+            </div>
           </div>
 
           <ol className="bus-stop-list">
@@ -1875,7 +1872,6 @@ export default function TransitMap() {
   const [error, setError] = useState('')
 
   const [zoom, setZoom] = useState(12)
-  const [visibleSignals, setVisibleSignals] = useState(0)
 
   const [layers, setLayers] = useState(INITIAL_LAYER_STATE)
 
@@ -2057,9 +2053,6 @@ export default function TransitMap() {
     )
   }, [mapData, signalData])
 
-  const totalSignals =
-    combinedSignals.features.length
-
   const busRouteList = busRouteListRaw?.routes || []
 
   // ========================================
@@ -2109,10 +2102,40 @@ export default function TransitMap() {
           box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
         }
 
+        .app-navbar {
+          position: absolute;
+          z-index: 1400;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 52px;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 0 18px;
+          background: rgba(10, 13, 19, 0.92);
+          backdrop-filter: blur(10px);
+          border-bottom: 1px solid var(--divider);
+          font-weight: 700;
+          font-size: 15px;
+          letter-spacing: 0.01em;
+        }
+
+        .app-navbar-mark {
+          width: 24px;
+          height: 24px;
+          border-radius: 7px;
+          background: var(--accent);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+
         .map-status {
           position: absolute;
           z-index: 1200;
-          top: 14px;
+          top: 66px;
           left: 60px;
           padding: 11px 15px;
           border-radius: 10px;
@@ -2145,6 +2168,7 @@ export default function TransitMap() {
 
         .leaflet-top.leaflet-left {
           z-index: 1300;
+          top: 62px;
         }
 
         /* 버스/지하철/트램 클릭 팝업(기본 z-index 700)이 범례·버스패널
@@ -2175,7 +2199,7 @@ export default function TransitMap() {
         .bus-panel {
           position: absolute;
           z-index: 1200;
-          left: 14px;
+          left: 56px;
           bottom: 25px;
           width: 280px;
           max-height: calc(100% - 50px);
@@ -2253,10 +2277,27 @@ export default function TransitMap() {
 
         .bus-detail-stats {
           flex-shrink: 0;
-          color: var(--text-secondary);
-          font-size: 11px;
-          line-height: 1.8;
-          margin-bottom: 8px;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px 14px;
+          margin-bottom: 12px;
+          padding-bottom: 12px;
+          border-bottom: 1px solid var(--divider);
+        }
+
+        .bus-detail-stat-wide {
+          grid-column: 1 / -1;
+        }
+
+        .bus-detail-stat-label {
+          font-size: 10px;
+          color: var(--text-muted);
+        }
+
+        .bus-detail-stat-value {
+          font-size: 13px;
+          color: var(--text-primary);
+          margin-top: 2px;
           font-variant-numeric: tabular-nums;
         }
 
@@ -2410,6 +2451,21 @@ export default function TransitMap() {
         .legend-list::-webkit-scrollbar-thumb {
           background: var(--panel-border);
           border-radius: 5px;
+        }
+
+        .legend-group + .legend-group {
+          margin-top: 10px;
+          padding-top: 10px;
+          border-top: 1px solid var(--divider);
+        }
+
+        .legend-group-title {
+          font-size: 10px;
+          font-weight: 600;
+          letter-spacing: 0.04em;
+          color: var(--text-muted);
+          text-transform: uppercase;
+          margin-bottom: 4px;
         }
 
         .legend-item {
@@ -2586,7 +2642,7 @@ export default function TransitMap() {
           }
 
           .map-status {
-            top: 8px;
+            top: 60px;
             left: 50px;
             font-size: 10px;
           }
@@ -2605,6 +2661,15 @@ export default function TransitMap() {
           }
         }
       `}</style>
+
+      <div className="app-navbar">
+        <div className="app-navbar-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M4 17h16M6 17V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8M8 21v-2M16 21v-2" stroke="#0b0f14" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+        </div>
+        대전 교통 지도
+      </div>
 
       {loading && (
         <div className="map-status">
@@ -2691,11 +2756,7 @@ export default function TransitMap() {
             zoomControl={true}
             preferCanvas={true}
           >
-            <VisibleSignalCounter
-              signalFeatures={combinedSignals.features}
-              onVisibleChange={setVisibleSignals}
-              onZoomChange={setZoom}
-            />
+            <ZoomTracker onZoomChange={setZoom} />
 
             <FitBoundsOnRouteSelect
               routeId={selectedRouteId}
@@ -3147,8 +3208,6 @@ export default function TransitMap() {
             onToggle={toggleLayer}
             onAllOn={turnAllLayersOn}
             onAllOff={turnAllLayersOff}
-            totalSignals={totalSignals}
-            visibleSignals={visibleSignals}
             zoom={zoom}
           />
 
