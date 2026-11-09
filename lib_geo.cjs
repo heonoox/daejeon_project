@@ -56,6 +56,43 @@ function nearestDist(index, lng, lat) {
   return best;
 }
 
+// points: [[lng,lat],...]. 각 점의 원래 인덱스를 들고 있어서 k개 최근접
+// 탐색 결과로 points[idx]를 다시 찾아갈 수 있음(nearestDist/buildGrid는
+// "거리만" 필요한 경우용이고, 이건 "어느 점인지"도 필요한 경우용).
+function buildIndexedGrid(points, cellDeg) {
+  const grid = new Map();
+  points.forEach(([lng, lat], idx) => {
+    const k = `${Math.floor(lng / cellDeg)},${Math.floor(lat / cellDeg)}`;
+    if (!grid.has(k)) grid.set(k, []);
+    grid.get(k).push({ lng, lat, idx });
+  });
+  return { grid, cellDeg };
+}
+
+// 가까운 셀부터 링을 넓혀가며 최소 k개를 모을 때까지 탐색(점이 희박한
+// 지역에서도 충분한 후보를 찾기 위함). ring은 10까지만 넓힘(약 5km) -
+// 그 이상이면 해당 지점 주변에 정류장이 거의 없다는 뜻.
+function nearestK(index, lng, lat, k) {
+  const cx = Math.floor(lng / index.cellDeg);
+  const cy = Math.floor(lat / index.cellDeg);
+  const found = [];
+  for (let ring = 1; ring <= 10; ring++) {
+    found.length = 0;
+    for (let dx = -ring; dx <= ring; dx++) {
+      for (let dy = -ring; dy <= ring; dy++) {
+        const pts = index.grid.get(`${cx + dx},${cy + dy}`);
+        if (!pts) continue;
+        for (const p of pts) {
+          found.push({ idx: p.idx, dist: haversineMeters(lat, lng, p.lat, p.lng) });
+        }
+      }
+    }
+    if (found.length >= k) break;
+  }
+  found.sort((a, b) => a.dist - b.dist);
+  return found.slice(0, k);
+}
+
 // oaList: [{code, lng, lat, totalPop, elderlyPop}], stopPoints: [[lng,lat],...]
 function computeCoverage(oaList, stopPoints, radiusM) {
   const index = buildGrid(stopPoints, 0.005); // 약 500m 셀
@@ -75,4 +112,12 @@ function computeCoverage(oaList, stopPoints, radiusM) {
   return { coveredOa, totalPop, elderlyPop };
 }
 
-module.exports = { haversineMeters, centroidOfMultiPolygon, buildGrid, nearestDist, computeCoverage };
+module.exports = {
+  haversineMeters,
+  centroidOfMultiPolygon,
+  buildGrid,
+  nearestDist,
+  computeCoverage,
+  buildIndexedGrid,
+  nearestK,
+};
