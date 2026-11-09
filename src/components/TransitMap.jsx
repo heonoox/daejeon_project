@@ -2629,12 +2629,6 @@ export default function TransitMap() {
           <div className="map-status">
             <strong>대전 교통 현황</strong>
             <br />
-            공식 신호등: {signalData.features.length.toLocaleString()}개
-            <br />
-            통합 신호등: {totalSignals.toLocaleString()}개
-            <br />
-            현재 화면: {visibleSignals.toLocaleString()}개
-            <br />
             시뮬레이션 차량: {layers.cars ? '45대' : '숨김'}
             <br />
             확대 레벨: {zoom}
