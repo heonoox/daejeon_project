@@ -47,6 +47,8 @@ const ROUTE_STOP_RIDERSHIP_URL = '/data/bus/route_stop_ridership.json'
 
 const SUBWAY_STATION_RIDERSHIP_URL = '/data/subway/subway_station_ridership.json'
 
+const SUBWAY_RIDERSHIP_BY_AGE_URL = '/data/subway/subway_station_ridership_by_age.json'
+
 const POPULATION_URL = '/data/population/daejeon_population_oa.geojson'
 
 const STOP_CENTRALITY_URL = '/data/bus/stop_centrality.geojson'
@@ -859,7 +861,7 @@ function getSubwayTrainPosition(stationsSorted, elapsedMin, direction, lineShape
   return interpolateAlongStations(reversed, offsets, elapsedMin, lineShape.toPanam)
 }
 
-function SubwayTrainSimulation({ stations, lineShape, headway, dayType, day, clockMin, visible, subwayRidership }) {
+function SubwayTrainSimulation({ stations, lineShape, headway, dayType, day, clockMin, visible, subwayRidership, subwayRidershipByAge }) {
   const stationsSorted = useMemo(() => {
     if (!stations) return []
     return [...stations.features].sort(
@@ -896,7 +898,8 @@ function SubwayTrainSimulation({ stations, lineShape, headway, dayType, day, clo
       const info = getSubwayTrainPosition(stationsSorted, elapsed, dir, lineShape)
       if (!info) continue
       const occupancy = estimateSubwayOccupancy(orderedForDir, info.stationOrderIndex, subwayRidership, day, hourLabel, tripsThisHour)
-      trains.push({ key: `${dir}-${dep}`, ...info, occupancy })
+      const elderlyRatio = estimateSubwayElderlyRatio(orderedForDir, info.stationOrderIndex, subwayRidershipByAge, day, hourLabel, tripsThisHour)
+      trains.push({ key: `${dir}-${dep}`, ...info, occupancy, elderlyRatio })
     }
   }
 
@@ -912,6 +915,8 @@ function SubwayTrainSimulation({ stations, lineShape, headway, dayType, day, clo
             속도: 약 {t.speedKmh}km/h (배차표 기반 추정)
             <br />
             탑승 인원: {t.occupancy != null ? `약 ${t.occupancy}명 (정원 ${SUBWAY_CAPACITY}명 기준 추정)` : '승하차 데이터 없음'}
+            <br />
+            노인 비율: {t.elderlyRatio != null ? `약 ${t.elderlyRatio}%` : '데이터 없음'}
           </Popup>
         </Marker>
       ))}
@@ -1219,6 +1224,29 @@ function estimateSubwayOccupancy(orderedStations, uptoIndex, ridership, day, hou
     count += (bucket.board - bucket.alight) / divisor
   }
   return Math.max(0, Math.round(count))
+}
+
+// estimateSubwayOccupancy와 같은 방식(출발역부터 누적)으로 노인 승하차와
+// 전체 승하차를 따로 누적해서, 지금 차내 추정 인원 중 노인 비율(%)을 낸다.
+// subway_station_ridership_by_age.json은 13일치(평일9/토2/일2)라 메인
+// 탑승 인원 추정(304일치)보다 샘플이 적어 보조 지표로만 쓴다.
+function estimateSubwayElderlyRatio(orderedStations, uptoIndex, ridershipByAge, day, hourLabel, tripsThisHour) {
+  const stations = ridershipByAge?.stations
+  if (!stations) return null
+
+  const dayType = dayToSpeedDayType(day)
+  const divisor = tripsThisHour > 0 ? tripsThisHour : 1
+  let elderly = 0
+  let total = 0
+  for (let i = 0; i <= uptoIndex; i++) {
+    const stationNo = orderedStations[i].properties.stationNo
+    const bucket = stations[stationNo]?.byDay?.[dayType]?.[hourLabel]
+    if (!bucket) continue
+    elderly += (bucket.board.elderly - bucket.alight.elderly) / divisor
+    total += (bucket.board.total - bucket.alight.total) / divisor
+  }
+  if (total <= 0) return null
+  return Math.max(0, Math.min(100, Math.round((elderly / total) * 1000) / 10))
 }
 
 // 트램 본선 루프와 같은 영구 순환 모델: 첫차 시각에 1대만 출발, 이후
@@ -1702,6 +1730,7 @@ export default function TransitMap() {
   const [routeSegmentSpeed, setRouteSegmentSpeed] = useState(null)
   const [routeStopRidership, setRouteStopRidership] = useState(null)
   const [subwayRidership, setSubwayRidership] = useState(null)
+  const [subwayRidershipByAge, setSubwayRidershipByAge] = useState(null)
   const [busPanelOpen, setBusPanelOpen] = useState(false)
   const [selectedRouteId, setSelectedRouteId] = useState(null)
 
@@ -1798,6 +1827,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(ROUTE_SEGMENT_SPEED_URL, '노선 구간 실측 속도', setRouteSegmentSpeed)
   useOptionalGeoJSON(ROUTE_STOP_RIDERSHIP_URL, '정류장별 승하차 인원', setRouteStopRidership)
   useOptionalGeoJSON(SUBWAY_STATION_RIDERSHIP_URL, '지하철역 승하차 인원', setSubwayRidership)
+  useOptionalGeoJSON(SUBWAY_RIDERSHIP_BY_AGE_URL, '지하철역 연령별 승하차 인원', setSubwayRidershipByAge)
   useOptionalGeoJSON(POPULATION_URL, '고령인구 분포', setPopulationData)
   useOptionalGeoJSON(STOP_CENTRALITY_URL, '정류장 중심성', setStopCentrality)
   useOptionalGeoJSON(SUBWAY_STATIONS_URL, '지하철역(공식)', setSubwayStationsOfficial)
@@ -2947,6 +2977,7 @@ export default function TransitMap() {
                 clockMin={subwayClockMin}
                 visible={layers.subwayTrains}
                 subwayRidership={subwayRidership}
+                subwayRidershipByAge={subwayRidershipByAge}
               />
               <TramTrainSimulation
                 lineShape={tramLineShape}
