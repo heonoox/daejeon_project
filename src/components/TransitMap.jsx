@@ -62,6 +62,10 @@ const WELFARE_FACILITIES_URL = '/data/welfare/daejeon_welfare_facilities.geojson
 
 const WELFARE_CENTERS_URL = '/data/welfare/daejeon_welfare_centers.geojson'
 
+const SCHOOLS_URL = '/data/facilities/daejeon_schools.geojson'
+const MARKETS_URL = '/data/facilities/daejeon_markets.geojson'
+const GOVERNMENT_OFFICES_URL = '/data/facilities/daejeon_government_offices.geojson'
+
 const BUSWAY_OFFICIAL_URL = '/data/bus/busway_official.geojson'
 
 const BUILDINGS_URL = '/data/buildings/daejeon_buildings_official.geojson'
@@ -120,6 +124,9 @@ const LAYER_ITEMS = [
   { id: 'pharmacies', label: '약국(공식)', color: '#4ade80' },
   { id: 'welfareFacilities', label: '장애인 편의시설(공식)', color: '#c084fc' },
   { id: 'welfareCenters', label: '복지시설(공식)', color: '#f472b6' },
+  { id: 'schools', label: '학교(OSM 추정)', color: '#818cf8' },
+  { id: 'markets', label: '전통시장(OSM 추정)', color: '#fb923c' },
+  { id: 'governmentOffices', label: '행정기관(OSM 추정)', color: '#94a3b8' },
   { id: 'buildings', label: '건물(공식)', color: '#aab2bd' },
   { id: 'waterways', label: '하천', color: '#39a9db' },
   { id: 'cars', label: '시뮬레이션 차량', color: '#ffffff' },
@@ -551,6 +558,25 @@ function createSubwayStationPopupBinder(headway) {
 }
 
 // 건강보험심사평가원 병원정보서비스/약국정보서비스 - 공식 데이터
+// 학교/전통시장/행정기관 - OSM(daejeon_map.geojson)에서 뽑음(공식 출처
+// 아님). 셋 다 이름만 있는 단순 포인트라 마커/팝업 함수를 공용으로 씀.
+function createFacilityMarker(color) {
+  return (feature, latlng) =>
+    L.circleMarker(latlng, {
+      radius: 4,
+      color: '#1e293b',
+      weight: 1,
+      fillColor: color,
+      fillOpacity: 0.9,
+    })
+}
+
+function bindFacilityPopup(feature, layer) {
+  const p = feature.properties || {}
+  const extra = p.schoolType || p.operator || ''
+  layer.bindPopup(`<strong>${p.name}</strong>${extra ? ` (${extra})` : ''}`)
+}
+
 function createHospitalMarker(feature, latlng) {
   return L.circleMarker(latlng, {
     radius: 4,
@@ -1763,6 +1789,9 @@ export default function TransitMap() {
   const [pharmacies, setPharmacies] = useState(null)
   const [welfareFacilities, setWelfareFacilities] = useState(null)
   const [welfareCenters, setWelfareCenters] = useState(null)
+  const [schools, setSchools] = useState(null)
+  const [markets, setMarkets] = useState(null)
+  const [governmentOffices, setGovernmentOffices] = useState(null)
   const [buswayOfficial, setBuswayOfficial] = useState(null)
   const [buildingsOfficial, setBuildingsOfficial] = useState(null)
   const [subwayDay, setSubwayDay] = useState('월')
@@ -1895,6 +1924,9 @@ export default function TransitMap() {
   useOptionalGeoJSON(PHARMACIES_URL, '약국(공식)', setPharmacies)
   useOptionalGeoJSON(WELFARE_FACILITIES_URL, '장애인 편의시설(공식)', setWelfareFacilities)
   useOptionalGeoJSON(WELFARE_CENTERS_URL, '복지시설(공식)', setWelfareCenters)
+  useOptionalGeoJSON(SCHOOLS_URL, '학교', setSchools)
+  useOptionalGeoJSON(MARKETS_URL, '전통시장', setMarkets)
+  useOptionalGeoJSON(GOVERNMENT_OFFICES_URL, '행정기관', setGovernmentOffices)
   useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용도로(공식 구간)', setBuswayOfficial)
   useOptionalGeoJSON(BUILDINGS_URL, '건물(공식)', setBuildingsOfficial)
   useOptionalGeoJSON(SUBWAY_LINE_SHAPE_URL, '지하철 선형', setSubwayLineShape)
@@ -2804,6 +2836,39 @@ export default function TransitMap() {
                   data={welfareCenters}
                   pointToLayer={createWelfareCenterMarker}
                   onEachFeature={bindWelfareCenterPopup}
+                />
+              )}
+            </Pane>
+
+            <Pane name="schoolsPane" style={{ zIndex: 458 }}>
+              {layers.schools && schools && (
+                <GeoJSON
+                  key="schools-layer"
+                  data={schools}
+                  pointToLayer={createFacilityMarker('#818cf8')}
+                  onEachFeature={bindFacilityPopup}
+                />
+              )}
+            </Pane>
+
+            <Pane name="marketsPane" style={{ zIndex: 459 }}>
+              {layers.markets && markets && (
+                <GeoJSON
+                  key="markets-layer"
+                  data={markets}
+                  pointToLayer={createFacilityMarker('#fb923c')}
+                  onEachFeature={bindFacilityPopup}
+                />
+              )}
+            </Pane>
+
+            <Pane name="governmentOfficesPane" style={{ zIndex: 460 }}>
+              {layers.governmentOffices && governmentOffices && (
+                <GeoJSON
+                  key="government-offices-layer"
+                  data={governmentOffices}
+                  pointToLayer={createFacilityMarker('#94a3b8')}
+                  onEachFeature={bindFacilityPopup}
                 />
               )}
             </Pane>
