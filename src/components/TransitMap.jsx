@@ -2130,6 +2130,13 @@ export default function TransitMap() {
           z-index: 1300;
         }
 
+        /* 버스/지하철/트램 클릭 팝업(기본 z-index 700)이 범례·버스패널
+           (z-index 1200)보다 아래라 그 밑에 깔린 차량을 클릭하면 팝업이
+           패널에 가려 안 보였음 - 더 위로 올림 */
+        .leaflet-popup-pane {
+          z-index: 1300;
+        }
+
         .bus-panel-toggle {
           position: absolute;
           z-index: 1200;
