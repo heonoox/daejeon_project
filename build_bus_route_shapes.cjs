@@ -1,6 +1,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { execSync } = require("child_process");
 
 // ========================================
 // 설정
@@ -68,8 +69,10 @@ async function snapChunk(coords) {
 
   const url = `${OSRM_BASE}/${coordStr}?overview=full&geometries=geojson`;
 
-  const response = await fetch(url);
-  const json = await response.json();
+  // shortcut: 이 샌드박스에서 Node 기본 fetch()가 외부 호스트 DNS를 못 풀어서
+  // (HTTPS_PROXY 미지원) curl로 대체함 - 다른 환경에서 돌릴 땐 fetch로 되돌려도 됨
+  const raw = execSync(`curl -sS --max-time 15 "${url}"`, { encoding: "utf-8", maxBuffer: 1024 * 1024 * 50 });
+  const json = JSON.parse(raw);
 
   if (json.code !== "Ok" || !json.routes?.[0]) {
     throw new Error(`OSRM 오류: ${json.code} / ${json.message || ""}`);

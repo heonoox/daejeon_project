@@ -7,6 +7,7 @@ import {
   GeoJSON,
   Marker,
   CircleMarker,
+  Popup,
   Tooltip,
   Pane,
   useMap,
@@ -42,6 +43,8 @@ const BUS_ROUTE_LINES_URL = '/data/bus/bus_route_lines.geojson'
 const BUS_ROUTE_LIST_URL = '/data/bus/bus_route_list.json'
 
 const BUS_ROUTE_STOPS_URL = '/data/bus/bus_route_stops.json'
+
+const ROUTE_SEGMENT_SPEED_URL = '/data/bus/route_segment_speed.json'
 
 const POPULATION_URL = '/data/population/daejeon_population_oa.geojson'
 
@@ -1048,6 +1051,15 @@ function pointAtDistanceAlong(points, targetDist) {
   return [lastLat, lastLng]
 }
 
+// 자정 넘김(clockMin>1440 가능)을 다시 00:00~23:45로 접고 15분 단위로
+// 내림해서 route_segment_speed.json의 시간대 키("05:00" 등)와 맞춘다.
+function timeSlotLabel(min) {
+  const wrapped = (((Math.floor(min / 15) * 15) % 1440) + 1440) % 1440
+  const h = String(Math.floor(wrapped / 60)).padStart(2, '0')
+  const m = String(wrapped % 60).padStart(2, '0')
+  return `${h}:${m}`
+}
+
 // orderedStations: 열차가 지나는 순서대로 정렬된 역 배열
 // offsets: 같은 길이, 0부터 시작해 증가하는 출발 후 경과(분)
 // lineShape: build_subway_line_shape.cjs가 만든 {line, stationIndex} -
@@ -1061,13 +1073,15 @@ function interpolateAlongStations(orderedStations, offsets, elapsedMin, lineShap
       const dwell = Math.min(SUBWAY_DWELL_MIN, span * 0.4)
       const tInSegment = elapsedMin - offsets[i]
 
+      const nextStationName = orderedStations[i + 1].properties.name
+
       if (tInSegment < dwell) {
         // 역의 공식 좌표가 아니라 선 위로 스냅된 좌표를 써야 함 - 공식
         // 좌표는 OSM 선로랑 최대 140m씩 떨어져 있어서, 그대로 쓰면
         // 정차할 때마다 열차가 선 밖으로 튀었다가 돌아오는 것처럼 보임
         const idx = lineShape.stationIndex[orderedStations[i].properties.name]
         const [lng, lat] = lineShape.line[idx]
-        return [lat, lng]
+        return { position: [lat, lng], nextStationName, speedKmh: 0 }
       }
 
       const travelSpan = span - dwell
@@ -1080,7 +1094,12 @@ function interpolateAlongStations(orderedStations, offsets, elapsedMin, lineShap
       let segment = lineShape.line.slice(lo, hi + 1)
       if (idxA > idxB) segment = [...segment].reverse()
 
-      return pointAtDistanceAlong(segment, pathLengthMeters(segment) * frac)
+      const distM = pathLengthMeters(segment)
+      // 배차표상 역간 소요시간(span, 분)으로 역산한 평균 속도 - 실측
+      // 센서 속도가 아니라 공식 소요시간 기준 추정치임
+      const speedKmh = travelSpan > 0 ? Math.round((distM / 1000 / (travelSpan / 60)) * 10) / 10 : 0
+
+      return { position: pointAtDistanceAlong(segment, distM * frac), nextStationName, speedKmh }
     }
   }
   return null
@@ -1124,21 +1143,23 @@ function SubwayTrainSimulation({ stations, lineShape, headway, dayType, clockMin
     for (const dep of schedules[dir] || []) {
       const elapsed = clockMin - dep
       if (elapsed < 0 || elapsed > 40) continue
-      const position = getSubwayTrainPosition(stationsSorted, elapsed, dir, lineShape)
-      if (position) trains.push({ key: `${dir}-${dep}`, position })
+      const info = getSubwayTrainPosition(stationsSorted, elapsed, dir, lineShape)
+      if (info) trains.push({ key: `${dir}-${dep}`, ...info })
     }
   }
 
   return (
     <>
       {trains.map((t) => (
-        <Marker
-          key={t.key}
-          position={t.position}
-          icon={subwayTrainIcon}
-          interactive={false}
-          pane="subwayTrainPane"
-        />
+        <Marker key={t.key} position={t.position} icon={subwayTrainIcon} pane="subwayTrainPane">
+          <Popup>
+            지하철 1호선
+            <br />
+            다음 역: {t.nextStationName}
+            <br />
+            속도: 약 {t.speedKmh}km/h (배차표 기반 추정)
+          </Popup>
+        </Marker>
       ))}
     </>
   )
@@ -1240,38 +1261,32 @@ function TramTrainSimulation({ lineShape, clockMin, visible }) {
 
   const trains = []
   for (const reverse of [false, true]) {
-    for (const position of getCirculatingTrains(
-      lineShape.mainline,
-      effectiveClock,
-      mainlineHeadway,
-      true,
-      reverse
-    )) {
-      trains.push({ key: `mainline-${reverse}-${trains.length}`, position })
+    for (const info of getCirculatingTrains(lineShape.mainline, effectiveClock, mainlineHeadway, true, reverse)) {
+      trains.push({ key: `mainline-${reverse}-${trains.length}`, label: '트램 본선', ...info })
     }
   }
   for (const branchName of ['yeonchuk', 'jinjam']) {
-    for (const position of getCirculatingTrains(
-      lineShape[branchName],
-      effectiveClock,
-      TRAM_BRANCH_HEADWAY,
-      false,
-      false
-    )) {
-      trains.push({ key: `${branchName}-${trains.length}`, position })
+    for (const info of getCirculatingTrains(lineShape[branchName], effectiveClock, TRAM_BRANCH_HEADWAY, false, false)) {
+      trains.push({
+        key: `${branchName}-${trains.length}`,
+        label: branchName === 'yeonchuk' ? '트램 연축지선' : '트램 진잠지선',
+        ...info,
+      })
     }
   }
 
   return (
     <>
       {trains.map((t) => (
-        <Marker
-          key={t.key}
-          position={t.position}
-          icon={tramTrainIcon}
-          interactive={false}
-          pane="subwayTrainPane"
-        />
+        <Marker key={t.key} position={t.position} icon={tramTrainIcon} pane="subwayTrainPane">
+          <Popup>
+            {t.label}
+            <br />
+            다음 역: {t.nextStationName}
+            <br />
+            속도: 약 {t.speedKmh}km/h (배차표 기반 추정)
+          </Popup>
+        </Marker>
       ))}
     </>
   )
@@ -1316,7 +1331,7 @@ function getBusHeadwayMin(route, day) {
 // (배열 위치)로 나란히 저장돼 있음 - build_bus_line_shape.cjs 설명 참고
 // (왕복 중 같은 정류소를 두 번 지나는 구간이 있어서 ID로는 구분이 안 됨).
 function getBusPosition(lineCoords, shape, elapsedMin) {
-  const { stopIndex, stopOffsetMin } = shape
+  const { stopIndex, stopOffsetMin, stopIds } = shape
 
   for (let i = 0; i < stopOffsetMin.length - 1; i++) {
     const offsetA = stopOffsetMin[i]
@@ -1326,10 +1341,12 @@ function getBusPosition(lineCoords, shape, elapsedMin) {
     const span = offsetB - offsetA
     const dwell = Math.min(BUS_DWELL_MIN, span * 0.4)
     const tInSegment = elapsedMin - offsetA
+    const fromStopId = stopIds[i]
+    const toStopId = stopIds[i + 1]
 
     if (tInSegment < dwell) {
       const [lng, lat] = lineCoords[stopIndex[i]]
-      return [lat, lng]
+      return { position: [lat, lng], fromStopId, toStopId, estSpeedKmh: 0 }
     }
 
     const travelSpan = span - dwell
@@ -1341,9 +1358,23 @@ function getBusPosition(lineCoords, shape, elapsedMin) {
     let segment = lineCoords.slice(lo, hi + 1)
     if (idxA > idxB) segment = [...segment].reverse()
 
-    return pointAtDistanceAlong(segment, pathLengthMeters(segment) * frac)
+    const distM = pathLengthMeters(segment)
+    // 배차표상 역간 소요시간으로 역산한 추정 속도 - 아래 resolveBusSpeed가
+    // route_segment_speed.json(포털 실측치)을 우선 쓰고, 그 구간/시간대
+    // 데이터가 없을 때만 이 추정치로 대체함
+    const estSpeedKmh = travelSpan > 0 ? Math.round((distM / 1000 / (travelSpan / 60)) * 10) / 10 : 0
+
+    return { position: pointAtDistanceAlong(segment, distM * frac), fromStopId, toStopId, estSpeedKmh }
   }
   return null
+}
+
+// route_segment_speed.json(대전교통포털 실측 15분 단위 구간속도)을 먼저
+// 찾아보고, 그 노선/구간/시간대 데이터가 없으면 배차표 기반 추정치로 대체
+function resolveBusSpeed(routeId, info, routeSegmentSpeed, timeLabel) {
+  const real = routeSegmentSpeed?.routes?.[routeId]?.segments?.[`${info.fromStopId}>${info.toStopId}`]?.[timeLabel]
+  if (real != null) return { speedKmh: real, isReal: true }
+  return { speedKmh: info.estSpeedKmh, isReal: false }
 }
 
 // 트램 본선 루프와 같은 영구 순환 모델: 첫차 시각에 1대만 출발, 이후
@@ -1387,56 +1418,72 @@ function getBusPositionsForRoute(routeLine, route, shape, day, clockMin) {
   )
 }
 
-function BusSimulation({ routeLine, route, shape, day, clockMin, visible }) {
+function BusSimulation({ routeLine, route, shape, day, clockMin, visible, routeStops, routeSegmentSpeed }) {
   if (!visible) return null
 
-  const positions = getBusPositionsForRoute(routeLine, route, shape, day, clockMin)
+  const infos = getBusPositionsForRoute(routeLine, route, shape, day, clockMin)
+  const timeLabel = timeSlotLabel(clockMin)
+  const stopNameById = new Map((routeStops || []).map((s) => [s.stopId, s.name]))
 
   return (
     <>
-      {positions.map((position, i) => (
-        <Marker
-          key={`bus-${i}`}
-          position={position}
-          icon={busTrainIcon}
-          interactive={false}
-          pane="subwayTrainPane"
-        />
-      ))}
+      {infos.map((info, i) => {
+        const { speedKmh, isReal } = resolveBusSpeed(route.routeId, info, routeSegmentSpeed, timeLabel)
+        return (
+          <Marker key={`bus-${i}`} position={info.position} icon={busTrainIcon} pane="subwayTrainPane">
+            <Popup>
+              {route.routeNo}번 버스
+              <br />
+              다음 정류장: {stopNameById.get(info.toStopId) || info.toStopId}
+              <br />
+              속도: 약 {speedKmh}km/h ({isReal ? '실측' : '배차표 기반 추정'})
+            </Popup>
+          </Marker>
+        )
+      })}
     </>
   )
 }
 
 // 전체 노선(141개) 동시 운행 - 노선마다 배차간격이 다 달라서 몇 대가
 // 뜰진 미리 알 수 없음(배차 짧은 노선은 많이, 긴 노선은 적게).
-function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, visible }) {
+function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, visible, routeStops, routeSegmentSpeed }) {
   if (!visible || !routeLines || !lineShapeMap) return null
 
   const lineById = new Map(routeLines.features.map((f) => [f.properties.routeId, f]))
   const routeById = new Map(routeList.map((r) => [r.routeId, r]))
+  const timeLabel = timeSlotLabel(clockMin)
 
   const buses = []
   for (const routeId of Object.keys(lineShapeMap)) {
-    const positions = getBusPositionsForRoute(
-      lineById.get(routeId),
-      routeById.get(routeId),
-      lineShapeMap[routeId],
-      day,
-      clockMin
-    )
-    positions.forEach((position, i) => buses.push({ key: `${routeId}-${i}`, position }))
+    const route = routeById.get(routeId)
+    const infos = getBusPositionsForRoute(lineById.get(routeId), route, lineShapeMap[routeId], day, clockMin)
+    const stopNameById = new Map((routeStops?.[routeId] || []).map((s) => [s.stopId, s.name]))
+    infos.forEach((info, i) => {
+      const { speedKmh, isReal } = resolveBusSpeed(routeId, info, routeSegmentSpeed, timeLabel)
+      buses.push({
+        key: `${routeId}-${i}`,
+        position: info.position,
+        routeNo: route?.routeNo,
+        nextStopName: stopNameById.get(info.toStopId) || info.toStopId,
+        speedKmh,
+        isReal,
+      })
+    })
   }
 
   return (
     <>
       {buses.map((b) => (
-        <Marker
-          key={b.key}
-          position={b.position}
-          icon={busTrainIcon}
-          interactive={false}
-          pane="subwayTrainPane"
-        />
+        <Marker key={b.key} position={b.position} icon={busTrainIcon} pane="subwayTrainPane">
+          <Popup>
+            {b.routeNo}번 버스
+            <br />
+            다음 정류장: {b.nextStopName}
+            <br />
+            속도: 약 {b.speedKmh}km/h ({b.isReal ? '실측' : '배차표 기반 추정'})
+          </Popup>
+        </Marker>
       ))}
     </>
   )
@@ -1803,6 +1850,7 @@ export default function TransitMap() {
   const [subwayStartTime, setSubwayStartTime] = useState('08:00')
   const [subwayRunning, setSubwayRunning] = useState(false)
   const [busRouteStops, setBusRouteStops] = useState({})
+  const [routeSegmentSpeed, setRouteSegmentSpeed] = useState(null)
   const [busPanelOpen, setBusPanelOpen] = useState(false)
   const [selectedRouteId, setSelectedRouteId] = useState(null)
 
@@ -1915,6 +1963,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(BUS_ROUTE_LINES_URL, '버스 노선', setBusRouteLines)
   useOptionalGeoJSON(BUS_ROUTE_LIST_URL, '버스 노선 목록', setBusRouteListRaw)
   useOptionalGeoJSON(BUS_ROUTE_STOPS_URL, '버스 노선별 정류소', setBusRouteStops)
+  useOptionalGeoJSON(ROUTE_SEGMENT_SPEED_URL, '노선 구간 실측 속도', setRouteSegmentSpeed)
   useOptionalGeoJSON(POPULATION_URL, '고령인구 분포', setPopulationData)
   useOptionalGeoJSON(STOP_CENTRALITY_URL, '정류장 중심성', setStopCentrality)
   useOptionalGeoJSON(SUBWAY_STATIONS_URL, '지하철역(공식)', setSubwayStationsOfficial)
@@ -3040,6 +3089,8 @@ export default function TransitMap() {
                 day={subwayDay}
                 clockMin={subwayClockMin}
                 visible={layers.busTrains}
+                routeStops={busRouteStops[selectedRouteId]}
+                routeSegmentSpeed={routeSegmentSpeed}
               />
               <AllBusSimulation
                 routeLines={busRouteLines}
@@ -3048,6 +3099,8 @@ export default function TransitMap() {
                 day={subwayDay}
                 clockMin={subwayClockMin}
                 visible={layers.busTrainsAll}
+                routeStops={busRouteStops}
+                routeSegmentSpeed={routeSegmentSpeed}
               />
             </Pane>
 
