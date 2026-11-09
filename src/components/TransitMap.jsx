@@ -30,9 +30,6 @@ const MAP_BOUNDS = [
 
 const MAP_DATA_URL = '/data/daejeon_map.geojson'
 
-const OFFICIAL_SIGNAL_URL =
-  '/data/daejeon_official_signals.geojson'
-
 const TRAFFIC_LINK_URL =
   '/data/traffic/traffic_links.geojson'
 
@@ -116,7 +113,6 @@ const LAYER_ITEMS = [
   { id: 'governmentOffices', label: '행정기관(OSM 추정)', color: '#94a3b8', group: '인구·시설' },
   { id: 'buildings', label: '건물(공식)', color: '#aab2bd', group: '인구·시설' },
 
-  { id: 'signals', label: '교통 신호등', color: '#ff2020', group: '분석·기타' },
   { id: 'stopCentrality', label: '정류장 중심성(연결)', color: '#a3e635', group: '분석·기타' },
   { id: 'stopBetweenness', label: '정류장 중심성(매개)', color: '#dc2626', group: '분석·기타' },
 ]
@@ -721,99 +717,6 @@ function getBuildingStyle() {
     weight: 0.6,
     fillColor: '#aab2bd',
     fillOpacity: 0.55,
-  }
-}
-
-// ==========================================
-// 신호등 마커
-// ==========================================
-
-function createSignalMarker(feature, latlng) {
-  return L.circleMarker(latlng, {
-    radius: 5,
-    color: '#ffffff',
-    weight: 1,
-    fillColor: '#ff2020',
-    fillOpacity: 0.95,
-  })
-}
-
-// ==========================================
-// 신호등 좌표 중복 제거
-// ==========================================
-
-function coordinateKey(lng, lat) {
-  return `${Number(lng).toFixed(6)},${Number(lat).toFixed(6)}`
-}
-
-function isInsideMap(lng, lat) {
-  return (
-    lat >= MAP_BOUNDS[0][0] &&
-    lat <= MAP_BOUNDS[1][0] &&
-    lng >= MAP_BOUNDS[0][1] &&
-    lng <= MAP_BOUNDS[1][1]
-  )
-}
-
-function combineSignalData(osmData, officialData) {
-  const result = []
-  const seen = new Set()
-
-  function addFeature(feature, source) {
-    if (feature.geometry?.type !== 'Point') {
-      return
-    }
-
-    const coordinates = feature.geometry.coordinates
-
-    if (!Array.isArray(coordinates) || coordinates.length < 2) {
-      return
-    }
-
-    const lng = Number(coordinates[0])
-    const lat = Number(coordinates[1])
-
-    if (
-      !Number.isFinite(lng) ||
-      !Number.isFinite(lat) ||
-      !isInsideMap(lng, lat)
-    ) {
-      return
-    }
-
-    const key = coordinateKey(lng, lat)
-
-    if (seen.has(key)) return
-
-    seen.add(key)
-
-    result.push({
-      type: 'Feature',
-      geometry: {
-        type: 'Point',
-        coordinates: [lng, lat],
-      },
-      properties: {
-        ...(feature.properties || {}),
-        signalSource: source,
-      },
-    })
-  }
-
-  for (const feature of officialData.features || []) {
-    addFeature(feature, '대전광역시 공식 데이터')
-  }
-
-  for (const feature of osmData.features || []) {
-    if (isSignal(feature)) {
-      addFeature(feature, 'OpenStreetMap')
-    }
-  }
-
-  return {
-    type: 'FeatureCollection',
-    name: 'daejeon_combined_signals',
-    features: result,
   }
 }
 
@@ -1427,7 +1330,7 @@ function MapLegend({
                 />
 
                 <span
-                  className={`legend-symbol ${item.id === 'signals' ? 'dot-symbol' : 'line-symbol'}`}
+                  className="legend-symbol line-symbol"
                   style={{
                     backgroundColor: item.color,
                   }}
@@ -1674,7 +1577,6 @@ function useOptionalGeoJSON(url, label, setData) {
 
 export default function TransitMap() {
   const [mapData, setMapData] = useState(null)
-  const [signalData, setSignalData] = useState(null)
   const [trafficLinkData, setTrafficLinkData] = useState(null)
   const [officialBusStops, setOfficialBusStops] = useState(null)
   const [busRouteLines, setBusRouteLines] = useState(null)
@@ -1741,7 +1643,7 @@ export default function TransitMap() {
   }
 
   // ========================================
-  // 지도 데이터 및 공식 신호등 데이터 로딩
+  // 지도 데이터 로딩
   // ========================================
 
   useEffect(() => {
@@ -1752,11 +1654,7 @@ export default function TransitMap() {
         setLoading(true)
         setError('')
 
-        const [mapResponse, signalResponse] =
-          await Promise.all([
-            fetch(MAP_DATA_URL),
-            fetch(OFFICIAL_SIGNAL_URL),
-          ])
+        const mapResponse = await fetch(MAP_DATA_URL)
 
         if (!mapResponse.ok) {
           throw new Error(
@@ -1764,22 +1662,9 @@ export default function TransitMap() {
           )
         }
 
-        if (!signalResponse.ok) {
-          throw new Error(
-            `공식 신호등 데이터 오류: HTTP ${signalResponse.status}`
-          )
-        }
+        const mapJson = await mapResponse.json()
 
-        const [mapJson, signalJson] =
-          await Promise.all([
-            mapResponse.json(),
-            signalResponse.json(),
-          ])
-
-        if (
-          !mapJson.features ||
-          !signalJson.features
-        ) {
+        if (!mapJson.features) {
           throw new Error(
             'GeoJSON 파일 형식이 올바르지 않습니다.'
           )
@@ -1787,7 +1672,6 @@ export default function TransitMap() {
 
         if (!cancelled) {
           setMapData(mapJson)
-          setSignalData(signalJson)
           setLoading(false)
         }
       } catch (err) {
@@ -1872,24 +1756,6 @@ export default function TransitMap() {
     window.addEventListener('keydown', onKeyDown, true)
     return () => window.removeEventListener('keydown', onKeyDown, true)
   }, [layers.subwayTrains, layers.tramTrains, layers.busTrains, layers.busTrainsAll])
-
-  // ========================================
-  // 기존 OSM + 공식 신호등 통합
-  // ========================================
-
-  const combinedSignals = useMemo(() => {
-    if (!mapData || !signalData) {
-      return {
-        type: 'FeatureCollection',
-        features: [],
-      }
-    }
-
-    return combineSignalData(
-      mapData,
-      signalData
-    )
-  }, [mapData, signalData])
 
   const busRouteList = busRouteListRaw?.routes || []
 
@@ -2346,15 +2212,6 @@ export default function TransitMap() {
           border-radius: 4px;
         }
 
-        .dot-symbol {
-          width: 11px;
-          height: 11px;
-          border-radius: 50%;
-          border: 1px solid white;
-          margin-left: 5px;
-          margin-right: 6px;
-        }
-
         .legend-label {
           flex: 1;
         }
@@ -2527,7 +2384,7 @@ export default function TransitMap() {
         </div>
       )}
 
-      {mapData && signalData && (
+      {mapData && (
         <>
           <div className="map-status">
             <strong>대전 교통 현황</strong>
@@ -2944,16 +2801,6 @@ export default function TransitMap() {
                     stopCentrality.betweennessPercentiles
                   )}
                   onEachFeature={bindStopCentralityPopup}
-                />
-              )}
-            </Pane>
-
-            <Pane name="signalPane" style={{ zIndex: 650 }}>
-              {layers.signals && (
-                <GeoJSON
-                  key="combined-traffic-signals"
-                  data={combinedSignals}
-                  pointToLayer={createSignalMarker}
                 />
               )}
             </Pane>
