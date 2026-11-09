@@ -2,6 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 const { XMLParser } = require("fast-xml-parser");
+const { haversineMeters } = require("./lib_geo.cjs");
 
 // ========================================
 // 설정
@@ -67,6 +68,14 @@ function main() {
   const stopsById = new Map();
   const routeStops = new Map(); // routeId -> [{seq, lat, lng}]
 
+  // stopId(짧은 번호)가 대전 시내버스 범위를 벗어나는 광역 구간(세종/계룡 등)
+  // 에서 재사용되는 경우가 있음 - 같은 stopId라도 기존 저장된 좌표와
+  // COLLISION_THRESHOLD_M 이상 떨어져 있으면 다른 정류장으로 보고 "#2",
+  // "#3"... 키로 따로 저장한다(bus_route_stops.json과 대조해서 발견 - 42개
+  // stopId가 수십 km 떨어진 서로 다른 정류장을 가리키고 있었음).
+  const COLLISION_THRESHOLD_M = 500;
+  let collisionSplits = 0;
+
   let rawItemCount = 0;
 
   for (const filename of files) {
@@ -92,8 +101,20 @@ function main() {
       const routeId = String(item.ROUTE_CD ?? "");
       const seq = Number(item.BUSSTOP_SEQ) || 0;
 
-      if (stopId && !stopsById.has(stopId)) {
-        stopsById.set(stopId, {
+      let key = stopId;
+      if (stopId) {
+        let suffix = 1;
+        while (stopsById.has(key)) {
+          const existing = stopsById.get(key);
+          if (haversineMeters(lat, lng, existing.lat, existing.lng) <= COLLISION_THRESHOLD_M) break;
+          suffix += 1;
+          key = `${stopId}#${suffix}`;
+        }
+      }
+
+      if (key && !stopsById.has(key)) {
+        if (key !== stopId) collisionSplits++;
+        stopsById.set(key, {
           stopId,
           nodeId: String(item.BUS_NODE_ID ?? ""),
           name: String(item.BUSSTOP_NM ?? "").trim(),
@@ -105,8 +126,8 @@ function main() {
         });
       }
 
-      if (stopId) {
-        stopsById.get(stopId).routeIds.add(routeId);
+      if (key) {
+        stopsById.get(key).routeIds.add(routeId);
       }
 
       if (routeId) {
@@ -121,6 +142,7 @@ function main() {
   printSection("정류소 통합 결과");
   console.log(`원본 행 수: ${rawItemCount.toLocaleString()}개`);
   console.log(`고유 정류소: ${stopsById.size.toLocaleString()}개`);
+  console.log(`stopId 재사용으로 분리한 정류소: ${collisionSplits}개`);
   console.log(`노선 수: ${routeStops.size.toLocaleString()}개`);
 
   const stopFeatures = [...stopsById.values()].map((stop) => ({
