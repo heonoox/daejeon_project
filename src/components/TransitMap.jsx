@@ -1244,7 +1244,10 @@ function getCirculatingTrains(branch, effectiveClock, headwayMin, isLoop, revers
     if (effectiveClock < entryTime) continue
     const cycleElapsed = (effectiveClock - entryTime) % period
     const position = positionInCycle(branch, cycleElapsed, isLoop, reverse)
-    if (position) positions.push(position)
+    // trainId(k, 출발 순번)를 같이 넘겨서 React key가 "몇 번째로 그려졌는지"가
+    // 아니라 "어느 열차인지"로 고정되게 함 - 안 그러면 운행 중인 열차 수가
+    // 바뀔 때(05:30 이후 점점 늘어남) 팝업이 다른 열차로 튀어버림
+    if (position) positions.push({ ...position, trainId: k })
   }
   return positions
 }
@@ -1262,13 +1265,13 @@ function TramTrainSimulation({ lineShape, clockMin, visible }) {
   const trains = []
   for (const reverse of [false, true]) {
     for (const info of getCirculatingTrains(lineShape.mainline, effectiveClock, mainlineHeadway, true, reverse)) {
-      trains.push({ key: `mainline-${reverse}-${trains.length}`, label: '트램 본선', ...info })
+      trains.push({ key: `mainline-${reverse}-${info.trainId}`, label: '트램 본선', ...info })
     }
   }
   for (const branchName of ['yeonchuk', 'jinjam']) {
     for (const info of getCirculatingTrains(lineShape[branchName], effectiveClock, TRAM_BRANCH_HEADWAY, false, false)) {
       trains.push({
-        key: `${branchName}-${trains.length}`,
+        key: `${branchName}-${info.trainId}`,
         label: branchName === 'yeonchuk' ? '트램 연축지선' : '트램 진잠지선',
         ...info,
       })
@@ -1393,7 +1396,9 @@ function getCirculatingBuses(lineCoords, shape, effectiveClock, firstBusMin, las
     if (effectiveClock < entryTime) continue
     const cycleElapsed = (effectiveClock - entryTime) % period
     const position = getBusPosition(lineCoords, shape, cycleElapsed)
-    if (position) positions.push(position)
+    // trainId(출발 순번)를 같이 넘겨서 운행 중인 버스 대수가 바뀔 때도
+    // React key가 "몇 번째 버스"가 아니라 "어느 버스"로 고정되게 함
+    if (position) positions.push({ ...position, trainId: k })
   }
   return positions
 }
@@ -1427,10 +1432,10 @@ function BusSimulation({ routeLine, route, shape, day, clockMin, visible, routeS
 
   return (
     <>
-      {infos.map((info, i) => {
+      {infos.map((info) => {
         const { speedKmh, isReal } = resolveBusSpeed(route.routeId, info, routeSegmentSpeed, timeLabel)
         return (
-          <Marker key={`bus-${i}`} position={info.position} icon={busTrainIcon} interactive pane="subwayTrainPane">
+          <Marker key={`bus-${info.trainId}`} position={info.position} icon={busTrainIcon} interactive pane="subwayTrainPane">
             <Popup>
               {route.routeNo}번 버스
               <br />
@@ -1459,10 +1464,10 @@ function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, 
     const route = routeById.get(routeId)
     const infos = getBusPositionsForRoute(lineById.get(routeId), route, lineShapeMap[routeId], day, clockMin)
     const stopNameById = new Map((routeStops?.[routeId] || []).map((s) => [s.stopId, s.name]))
-    infos.forEach((info, i) => {
+    infos.forEach((info) => {
       const { speedKmh, isReal } = resolveBusSpeed(routeId, info, routeSegmentSpeed, timeLabel)
       buses.push({
-        key: `${routeId}-${i}`,
+        key: `${routeId}-${info.trainId}`,
         position: info.position,
         routeNo: route?.routeNo,
         nextStopName: stopNameById.get(info.toStopId) || info.toStopId,
