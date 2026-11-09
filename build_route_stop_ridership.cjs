@@ -1,11 +1,16 @@
 /**
  * 대전교통포털 "노선별 정류장 승하차 인원" xls(실제론 HTML 테이블) 119개를
- * 파싱해서 (노선, 정류장, 시간대)별 평균 승하차 인원으로 압축한다.
+ * 파싱해서 (노선, 정류장, 요일구분, 시간대)별 평균 승하차 인원으로
+ * 압축한다.
  *
- * 원본 파일은 파일당 여러 날짜(대부분 10/10~10/23, 14일)를 전부 풀어서
- * 담고 있어 전체 184MB나 돼서 그대로 커밋하기엔 너무 큼 - 날짜별로는
- * 편차가 크지 않을 거라 보고(평일 패턴) 날짜 축을 평균으로 접어서
- * (노선,정류장,시간) 단위로 압축한 것만 커밋한다.
+ * 원본 파일은 파일당 여러 날짜(10/10~10/23, 2주치 14일)를 전부 풀어서
+ * 담고 있어 전체 184MB나 돼서 그대로 커밋하기엔 너무 큼 - 날짜 축을
+ * 평균으로 접어서 (노선,정류장,시간) 단위로 압축한 것만 커밋한다.
+ *
+ * 14일이 평일 10일 + 토 2일 + 일 2일이 섞여있어서, 그냥 다 평균내면
+ * 평일/주말 패턴이 뭉개짐(사용자 지적) - 이 프로젝트가 이미 쓰는
+ * 평일/토/일 3단계(bus_route_list.json의 intervalMin/Sat/Sun과 동일
+ * 구분)로 나눠서 따로 평균낸다.
  *
  * HTML 표 구조(rowspan)가 꽤 복잡해서(일자/노선/시간이 각각 다른
  * 범위로 rowspan) <tr>마다 <td> 개수로 어느 레벨이 새로 시작하는지
@@ -39,10 +44,22 @@ function parseCells(tr) {
   return cells;
 }
 
+// "2026년 10월 10일" -> 평일/토/일 (프로젝트 전체가 쓰는 3단계 구분,
+// bus_route_list.json의 intervalMin/Sat/Sun과 동일)
+function dayTypeOf(dateStr) {
+  const m = dateStr.match(/(\d{4})년 (\d{1,2})월 (\d{1,2})일/);
+  if (!m) return null;
+  const day = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))).getUTCDay();
+  if (day === 6) return "토";
+  if (day === 0) return "일";
+  return "평일";
+}
+
 // HTML 전체에서 <tr>...</tr> 블록을 순서대로 뽑아 상태머신으로
-// (hour, seq, stopId, stopName, board, alight, transfer) 행 목록 반환.
+// (date, hour, seq, stopId, stopName, board, alight, transfer) 행 목록 반환.
 function parseFile(html) {
   const rows = [];
+  let currentDate = null;
   let currentHour = null;
   const trRe = /<tr>([\s\S]*?)<\/tr>/g;
   let m;
@@ -50,6 +67,7 @@ function parseFile(html) {
     const cells = parseCells(m[1]);
     let seq, stopRaw, board, alight, transfer;
     if (cells.length === 8) {
+      currentDate = cells[0];
       currentHour = cells[2];
       [, , , seq, stopRaw, board, alight, transfer] = cells;
     } else if (cells.length === 6) {
@@ -63,6 +81,7 @@ function parseFile(html) {
     const stopMatch = stopRaw.match(/^(.*)\((\d*)\)$/);
     if (!stopMatch) continue;
     rows.push({
+      dayType: dayTypeOf(currentDate),
       hour: currentHour,
       stopId: stopMatch[2],
       stopName: stopMatch[1],
@@ -72,10 +91,6 @@ function parseFile(html) {
     });
   }
   return rows;
-}
-
-function countDates(html) {
-  return new Set((html.match(/\d{4}년 \d{1,2}월 \d{1,2}일/g) || [])).size;
 }
 
 function resolveRouteId(filename, displayMap, routeStops) {
@@ -168,15 +183,16 @@ function main() {
     }
     resolvedCount++;
 
-    const dateCount = countDates(html) || 1;
     const route = routeList.find((r) => r.routeId === routeId);
     if (!result[routeId]) {
-      result[routeId] = { routeNo: route ? route.routeNo : null, dateCount, stops: {} };
+      result[routeId] = { routeNo: route ? route.routeNo : null, stops: {} };
     }
 
     for (const row of parsedRows) {
-      const stopBucket = (result[routeId].stops[row.stopId] ||= { name: row.stopName, hourly: {} });
-      const hourBucket = (stopBucket.hourly[row.hour] ||= { board: 0, alight: 0, transfer: 0, n: 0 });
+      if (!row.dayType) continue;
+      const stopBucket = (result[routeId].stops[row.stopId] ||= { name: row.stopName, byDay: {} });
+      const dayBucket = (stopBucket.byDay[row.dayType] ||= {});
+      const hourBucket = (dayBucket[row.hour] ||= { board: 0, alight: 0, transfer: 0, n: 0 });
       hourBucket.board += row.board;
       hourBucket.alight += row.alight;
       hourBucket.transfer += row.transfer;
@@ -184,20 +200,21 @@ function main() {
     }
   }
 
-  // 날짜 축을 평균으로 접기(합산해둔 값 / 그 파일의 날짜 수)
+  // 각 (노선,정류장,요일구분,시간대) 버킷을 실제 모인 날짜 수(n)로 평균
   for (const routeId of Object.keys(result)) {
-    const { dateCount, stops } = result[routeId];
-    for (const stopId of Object.keys(stops)) {
-      for (const hour of Object.keys(stops[stopId].hourly)) {
-        const b = stops[stopId].hourly[hour];
-        stops[stopId].hourly[hour] = {
-          board: Math.round((b.board / dateCount) * 10) / 10,
-          alight: Math.round((b.alight / dateCount) * 10) / 10,
-          transfer: Math.round((b.transfer / dateCount) * 10) / 10,
-        };
+    for (const stopId of Object.keys(result[routeId].stops)) {
+      const byDay = result[routeId].stops[stopId].byDay;
+      for (const dayType of Object.keys(byDay)) {
+        for (const hour of Object.keys(byDay[dayType])) {
+          const b = byDay[dayType][hour];
+          byDay[dayType][hour] = {
+            board: Math.round((b.board / b.n) * 10) / 10,
+            alight: Math.round((b.alight / b.n) * 10) / 10,
+            transfer: Math.round((b.transfer / b.n) * 10) / 10,
+          };
+        }
       }
     }
-    delete result[routeId].dateCount;
   }
 
   console.log(`\n매칭됨: ${resolvedCount}/${files.length}, 실패: ${unresolved.length}`);

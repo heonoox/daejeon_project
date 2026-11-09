@@ -1372,10 +1372,22 @@ function getBusPosition(lineCoords, shape, elapsedMin) {
   return null
 }
 
-// route_segment_speed.json(대전교통포털 실측 15분 단위 구간속도)을 먼저
-// 찾아보고, 그 노선/구간/시간대 데이터가 없으면 배차표 기반 추정치로 대체
-function resolveBusSpeed(routeId, info, routeSegmentSpeed, timeLabel) {
-  const real = routeSegmentSpeed?.routes?.[routeId]?.segments?.[`${info.fromStopId}>${info.toStopId}`]?.[timeLabel]
+// route_stop_ridership.json/route_segment_speed.json 둘 다 평일/토/일
+// 3단계로만 쪼개놨음(14일 원본이 그 이상 세분화하기엔 요일당 샘플이
+// 너무 적어서) - dayToHeadwayType('평일'/'토요일'/'휴일')과 이름만 다름
+function dayToSpeedDayType(day) {
+  if (day === '토') return '토'
+  if (day === '일') return '일'
+  return '평일'
+}
+
+// route_segment_speed.json(대전교통포털 실측 15분 단위 구간속도, 요일구분별)을
+// 먼저 찾아보고, 그 노선/구간/요일/시간대 데이터가 없으면 배차표 기반
+// 추정치로 대체
+function resolveBusSpeed(routeId, info, routeSegmentSpeed, day, timeLabel) {
+  const dayType = dayToSpeedDayType(day)
+  const real =
+    routeSegmentSpeed?.routes?.[routeId]?.segments?.[`${info.fromStopId}>${info.toStopId}`]?.[dayType]?.[timeLabel]
   if (real != null) return { speedKmh: real, isReal: true }
   return { speedKmh: info.estSpeedKmh, isReal: false }
 }
@@ -1433,7 +1445,7 @@ function BusSimulation({ routeLine, route, shape, day, clockMin, visible, routeS
   return (
     <>
       {infos.map((info) => {
-        const { speedKmh, isReal } = resolveBusSpeed(route.routeId, info, routeSegmentSpeed, timeLabel)
+        const { speedKmh, isReal } = resolveBusSpeed(route.routeId, info, routeSegmentSpeed, day, timeLabel)
         return (
           <Marker key={`bus-${info.trainId}`} position={info.position} icon={busTrainIcon} interactive pane="subwayTrainPane">
             <Popup>
@@ -1465,7 +1477,7 @@ function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, 
     const infos = getBusPositionsForRoute(lineById.get(routeId), route, lineShapeMap[routeId], day, clockMin)
     const stopNameById = new Map((routeStops?.[routeId] || []).map((s) => [s.stopId, s.name]))
     infos.forEach((info) => {
-      const { speedKmh, isReal } = resolveBusSpeed(routeId, info, routeSegmentSpeed, timeLabel)
+      const { speedKmh, isReal } = resolveBusSpeed(routeId, info, routeSegmentSpeed, day, timeLabel)
       buses.push({
         key: `${routeId}-${info.trainId}`,
         position: info.position,

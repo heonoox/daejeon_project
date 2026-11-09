@@ -1,9 +1,13 @@
 /**
  * 대전교통포털 "버스통행속도(정류장별)" xls(HTML 표) 125개를 파싱해서
- * (노선, 정류장구간, 15분 단위 시간대)별 평균 속도(km/h)로 압축한다.
+ * (노선, 정류장구간, 요일구분, 15분 단위 시간대)별 평균 속도(km/h)로
+ * 압축한다.
  *
  * build_route_stop_ridership.cjs와 같은 이유로 원본(날짜별로 풀려서
  * 전체 130MB대)은 커밋하지 않고, 날짜 축을 평균으로 접은 압축본만 둔다.
+ * 14일(평일 10일+토 2일+일 2일)을 그냥 평균내면 평일/주말 속도 차이가
+ * 뭉개져서, build_route_stop_ridership.cjs와 같은 평일/토/일 3단계로
+ * 나눠서 따로 평균낸다.
  *
  * 표 구조: 일자/노선(둘 다 노선 전체에 rowspan) + 정류장구간(행마다) +
  * 05:00~23:45 15분 단위 76개 칸 + 평균값. <tr>당 <td> 개수로 날짜가
@@ -35,16 +39,28 @@ function parseCells(tr) {
   return cells;
 }
 
+// build_route_stop_ridership.cjs와 동일(평일/토/일 3단계)
+function dayTypeOf(dateStr) {
+  const m = dateStr.match(/(\d{4})년 (\d{1,2})월 (\d{1,2})일/);
+  if (!m) return null;
+  const day = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))).getUTCDay();
+  if (day === 6) return "토";
+  if (day === 0) return "일";
+  return "평일";
+}
+
 function parseFile(html) {
   const header = (html.match(/<th[^>]*>([^<]*)<\/th>/g) || []).map((h) => h.replace(/<[^>]*>/g, "").trim());
   const timeSlots = header.slice(3, -1); // 일자,노선,정류장구간 제외, 평균값 제외
   const rows = [];
+  let currentDate = null;
   const trRe = /<tr>([\s\S]*?)<\/tr>/g;
   let m;
   while ((m = trRe.exec(html))) {
     const cells = parseCells(m[1]);
     let segment, speeds;
     if (cells.length === timeSlots.length + 4) {
+      currentDate = cells[0];
       [, , segment, ...speeds] = cells; // 일자,노선,정류장구간,시간대...,평균
     } else if (cells.length === timeSlots.length + 2) {
       [segment, ...speeds] = cells; // 정류장구간,시간대...,평균
@@ -55,16 +71,13 @@ function parseFile(html) {
     const segMatch = segment.match(/^(.+?)-(\d*)▶(.+?)-(\d*)$/);
     if (!segMatch) continue;
     rows.push({
+      dayType: dayTypeOf(currentDate),
       fromStopId: segMatch[2],
       toStopId: segMatch[4],
       speeds: speeds.map((s) => Number(s) || null),
     });
   }
   return { timeSlots, rows };
-}
-
-function countDates(html) {
-  return new Set(html.match(/\d{4}년 \d{1,2}월 \d{1,2}일/g) || []).size || 1;
 }
 
 function resolveRouteId(filename, displayMap, routeList, routeStops) {
@@ -142,30 +155,31 @@ function main() {
     }
     resolvedCount++;
 
-    const dateCount = countDates(html);
     const route = routeList.find((r) => r.routeId === routeId);
     const sums = (result[routeId] ||= { routeNo: route ? route.routeNo : null, segments: {} });
 
     for (const row of rows) {
+      if (!row.dayType) continue;
       const key = `${row.fromStopId}>${row.toStopId}`;
-      const bucket = (sums.segments[key] ||= {});
+      const dayBucket = ((sums.segments[key] ||= {})[row.dayType] ||= {});
       timeSlots.forEach((slot, i) => {
         const v = row.speeds[i];
         if (v == null) return;
-        const acc = (bucket[slot] ||= { sum: 0, n: 0 });
+        const acc = (dayBucket[slot] ||= { sum: 0, n: 0 });
         acc.sum += v;
         acc.n += 1;
       });
     }
-    void dateCount; // 날짜별 결측(휴일 등)이 있을 수 있어 n(실측 개수)으로 직접 나눔
   }
 
   for (const routeId of Object.keys(result)) {
     for (const key of Object.keys(result[routeId].segments)) {
-      const bucket = result[routeId].segments[key];
-      for (const slot of Object.keys(bucket)) {
-        const { sum, n } = bucket[slot];
-        bucket[slot] = Math.round((sum / n) * 10) / 10;
+      const byDay = result[routeId].segments[key];
+      for (const dayType of Object.keys(byDay)) {
+        for (const slot of Object.keys(byDay[dayType])) {
+          const { sum, n } = byDay[dayType][slot];
+          byDay[dayType][slot] = Math.round((sum / n) * 10) / 10;
+        }
       }
     }
   }
