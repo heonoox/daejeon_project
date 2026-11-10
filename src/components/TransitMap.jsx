@@ -49,6 +49,8 @@ const SUBWAY_STATION_RIDERSHIP_URL = '/data/subway/subway_station_ridership.json
 
 const SUBWAY_RIDERSHIP_BY_AGE_URL = '/data/subway/subway_station_ridership_by_age.json'
 
+const SUBWAY_REAL_TIMETABLE_URL = '/data/subway/subway_real_timetable.json'
+
 const POPULATION_URL = '/data/population/daejeon_population_oa.geojson'
 
 const STOP_CENTRALITY_URL = '/data/bus/stop_centrality.geojson'
@@ -880,13 +882,24 @@ function getSubwayTrainPosition(stationsSorted, elapsedMin, direction, lineShape
   return interpolateAlongStations(reversed, offsets, elapsedMin, lineShape.toPanam)
 }
 
-function SubwayTrainSimulation({ stations, lineShape, headway, dayType, day, clockMin, visible, subwayRidership, subwayRidershipByAge }) {
+// 공식 실제 시각표(subway_real_timetable.json)는 평일/휴일 2단계뿐
+// (주말은 토/일 구분 없이 같은 시각표 운행)
+function dayToTimetableDayType(day) {
+  return day === '토' || day === '일' ? '휴일' : '평일'
+}
+
+function SubwayTrainSimulation({ stations, lineShape, headway, dayType, day, clockMin, visible, subwayRidership, subwayRidershipByAge, subwayRealTimetable }) {
   const stationsSorted = useMemo(() => {
     if (!stations) return []
     return [...stations.features].sort(
       (a, b) => Number(a.properties.stationNo) - Number(b.properties.stationNo)
     )
   }, [stations])
+
+  const stationByNo = useMemo(
+    () => new Map(stationsSorted.map((s) => [s.properties.stationNo, s])),
+    [stationsSorted]
+  )
 
   const schedules = useMemo(() => {
     const dayHeadway = headway?.[dayType]
@@ -902,8 +915,35 @@ function SubwayTrainSimulation({ stations, lineShape, headway, dayType, day, clo
 
   if (!visible || stationsSorted.length === 0 || !lineShape) return null
 
+  const realByDir = subwayRealTimetable?.[dayToTimetableDayType(day)]
+
   const trains = []
   for (const dir of SUBWAY_DIRECTIONS) {
+    const realTrains = realByDir?.[dir]
+
+    if (realTrains) {
+      // 공식 시각표 - 단거리(단축) 운행 열차는 지나는 역이 적어서 열차마다
+      // stationOrder/offsets가 다를 수 있음(균등 배차 가정 없이 실제
+      // 그대로 씀) - 그래서 tripsInHour도 역마다 다시 세지 않고 이
+      // 방향의 실제 출발시각 목록(deps) 그대로 넘기면 됨.
+      const deps = realTrains.map((t) => t.dep)
+      const shape = dir === '반석(칠성대)' ? lineShape.toBanseok : lineShape.toPanam
+      for (const train of realTrains) {
+        const elapsed = clockMin - train.dep
+        const lastOffset = train.offsets[train.offsets.length - 1]
+        if (elapsed < 0 || elapsed > lastOffset) continue
+        const orderedStations = train.stationOrder.map((no) => stationByNo.get(no)).filter(Boolean)
+        if (orderedStations.length !== train.stationOrder.length) continue
+        const info = interpolateAlongStations(orderedStations, train.offsets, elapsed, shape)
+        if (!info) continue
+        const occupancy = estimateSubwayOccupancy(orderedStations, train.offsets, info.stationOrderIndex, train.dep, subwayRidership, day, deps)
+        const elderlyRatio = estimateSubwayElderlyRatio(orderedStations, train.offsets, info.stationOrderIndex, train.dep, subwayRidershipByAge, day, deps)
+        trains.push({ key: `${dir}-${train.trainNo}`, ...info, occupancy, elderlyRatio, isRealSchedule: true })
+      }
+      continue
+    }
+
+    // 실시각표 로딩 전 임시 대체 - 배차표 통계로 균등 생성한 추정 시각
     const orderedForDir = dir === '반석(칠성대)' ? stationsSorted : [...stationsSorted].reverse()
     const offsetsForDir = dir === '반석(칠성대)'
       ? orderedForDir.map((s) => s.properties.offsetFromPanamMin)
@@ -929,7 +969,7 @@ function SubwayTrainSimulation({ stations, lineShape, headway, dayType, day, clo
             <br />
             다음 역: {t.nextStationName}
             <br />
-            속도: 약 {t.speedKmh}km/h (배차표 기반 추정)
+            속도: 약 {t.speedKmh}km/h ({t.isRealSchedule ? '공식 시각표 기반 추정' : '배차표 기반 추정'})
             <br />
             탑승 인원: {t.occupancy != null ? `약 ${t.occupancy}명 (정원 ${SUBWAY_CAPACITY}명 기준 추정)` : '승하차 데이터 없음'}
             <br />
@@ -1785,6 +1825,7 @@ export default function TransitMap() {
   const [routeStopRidership, setRouteStopRidership] = useState(null)
   const [subwayRidership, setSubwayRidership] = useState(null)
   const [subwayRidershipByAge, setSubwayRidershipByAge] = useState(null)
+  const [subwayRealTimetable, setSubwayRealTimetable] = useState(null)
   const [busPanelOpen, setBusPanelOpen] = useState(false)
   const [selectedRouteId, setSelectedRouteId] = useState(null)
 
@@ -1882,6 +1923,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(ROUTE_STOP_RIDERSHIP_URL, '정류장별 승하차 인원', setRouteStopRidership)
   useOptionalGeoJSON(SUBWAY_STATION_RIDERSHIP_URL, '지하철역 승하차 인원', setSubwayRidership)
   useOptionalGeoJSON(SUBWAY_RIDERSHIP_BY_AGE_URL, '지하철역 연령별 승하차 인원', setSubwayRidershipByAge)
+  useOptionalGeoJSON(SUBWAY_REAL_TIMETABLE_URL, '지하철 공식 실제 시각표', setSubwayRealTimetable)
   useOptionalGeoJSON(POPULATION_URL, '고령인구 분포', setPopulationData)
   useOptionalGeoJSON(STOP_CENTRALITY_URL, '정류장 중심성', setStopCentrality)
   useOptionalGeoJSON(SUBWAY_STATIONS_URL, '지하철역(공식)', setSubwayStationsOfficial)
@@ -3047,6 +3089,7 @@ export default function TransitMap() {
                 visible={layers.subwayTrains}
                 subwayRidership={subwayRidership}
                 subwayRidershipByAge={subwayRidershipByAge}
+                subwayRealTimetable={subwayRealTimetable}
               />
               <TramTrainSimulation
                 lineShape={tramLineShape}
