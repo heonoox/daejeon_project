@@ -971,7 +971,7 @@ function SubwayTrainSimulation({ stations, lineShape, headway, dayType, day, clo
             <br />
             속도: 약 {t.speedKmh}km/h ({t.isRealSchedule ? '공식 시각표 기반 추정' : '배차표 기반 추정'})
             <br />
-            탑승 인원: {t.occupancy != null ? `약 ${t.occupancy}명 (정원 ${SUBWAY_CAPACITY}명 기준 추정)` : '승하차 데이터 없음'}
+            탑승 인원: {t.occupancy != null ? `약 ${t.occupancy}명 (정원 ${SUBWAY_CAPACITY}명 기준 추정)` : '추정 불가(데이터 부족)'}
             <br />
             노인 비율: {t.elderlyRatio != null ? `약 ${t.elderlyRatio}%` : '데이터 없음'}
           </Popup>
@@ -1272,6 +1272,7 @@ function estimateBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryT
   const dayType = dayToSpeedDayType(day)
   const tripsPerHour = headwayMin > 0 ? 60 / headwayMin : 1
   let count = 0
+  let floored = false
   for (let i = 0; i <= uptoIndex; i++) {
     const hourLabel = hourSlotLabel(entryTime + stopOffsetMin[i])
     const bucket = stops[stopIds[i]]?.byDay?.[dayType]?.[hourLabel]
@@ -1281,8 +1282,13 @@ function estimateBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryT
     // (앞 시간대에 탄 사람이 이 시간대에 내리는 경우 등) 중간에 하차가
     // 누적 탑승보다 많아 보이는 구간이 있음 - 거기서 한 번 마이너스로
     // 꺼지면 그 뒤로 쭉 0만 나오는 걸 막는다.
-    count = Math.max(0, count + (bucket.board - bucket.alight) / tripsPerHour)
+    const next = count + (bucket.board - bucket.alight) / tripsPerHour
+    if (next < 0) floored = true
+    count = Math.max(0, next)
   }
+  // 0으로 끝난 게 진짜 승객이 없는 게 아니라 바닥 처리 때문이면, 틀린
+  // 확신("0명")보다 "모른다"가 정직함 - null이면 팝업에서 "데이터 없음"으로 뜸
+  if (count === 0 && floored) return null
   return Math.round(count)
 }
 
@@ -1304,16 +1310,24 @@ function estimateSubwayOccupancy(orderedStations, offsets, uptoIndex, dep, rider
 
   const dayType = dayToSpeedDayType(day)
   let count = 0
+  let floored = false
   for (let i = 0; i <= uptoIndex; i++) {
     const hourLabel = hourSlotLabel(dep + offsets[i])
     const divisor = Math.max(1, tripsInHour(deps, Number(hourLabel.slice(0, 2))))
     const stationNo = orderedStations[i].properties.stationNo
     const bucket = stations[stationNo]?.byDay?.[dayType]?.[hourLabel]
     if (!bucket) continue
-    // 역마다(매 단계) 0 밑으로 안 내려가게 바닥을 침 - 그래도 같은
-    // 시간대 안에서 하차가 몰리는 역 바로 다음은 0으로 보일 수 있음
-    count = Math.max(0, count + (bucket.board - bucket.alight) / divisor)
+    // 역마다(매 단계) 0 밑으로 안 내려가게 바닥을 침 - 도심 역 여러 개가
+    // 연속으로 하차 몰림이면(대전역→중앙로→중구청 등) 외곽에서 탄 양이
+    // 그걸 못 받쳐줘서 실제로 음수로 꺼지는 경우가 있음(시간대별 집계라
+    // 이 열차가 받은 몫과 실제 앞 시간대 승객 수가 안 맞을 수 있어서).
+    const next = count + (bucket.board - bucket.alight) / divisor
+    if (next < 0) floored = true
+    count = Math.max(0, next)
   }
+  // 0으로 끝난 게 진짜 승객이 없는 게 아니라 바닥 처리 때문이면, 틀린
+  // 확신("0명")보다 "모른다"가 정직함 - null이면 팝업에서 "데이터 없음"으로 뜸
+  if (count === 0 && floored) return null
   return Math.round(count)
 }
 
@@ -1409,7 +1423,7 @@ function BusSimulation({ routeLine, route, shape, day, clockMin, visible, routeS
               <br />
               속도: 약 {speedKmh}km/h ({isReal ? '실측' : '배차표 기반 추정'})
               <br />
-              탑승 인원: {occupancy != null ? `약 ${occupancy}명 (정원 ${BUS_CAPACITY}명 기준 추정)` : '승하차 데이터 없음'}
+              탑승 인원: {occupancy != null ? `약 ${occupancy}명 (정원 ${BUS_CAPACITY}명 기준 추정)` : '추정 불가(데이터 부족)'}
             </Popup>
           </Marker>
         )
@@ -1460,7 +1474,7 @@ function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, 
             <br />
             속도: 약 {b.speedKmh}km/h ({b.isReal ? '실측' : '배차표 기반 추정'})
             <br />
-            탑승 인원: {b.occupancy != null ? `약 ${b.occupancy}명 (정원 ${BUS_CAPACITY}명 기준 추정)` : '승하차 데이터 없음'}
+            탑승 인원: {b.occupancy != null ? `약 ${b.occupancy}명 (정원 ${BUS_CAPACITY}명 기준 추정)` : '추정 불가(데이터 부족)'}
           </Popup>
         </Marker>
       ))}
