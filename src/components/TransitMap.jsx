@@ -1417,7 +1417,7 @@ function BusSimulation({ routeLine, route, shape, day, clockMin, visible, routeS
         return (
           <Marker key={`bus-${info.trainId}`} position={info.position} icon={getVehicleIcon('🚌', occupancyColor(occupancy, BUS_CAPACITY))} interactive pane="busTrainPane">
             <Popup>
-              {route.routeNo}번 버스
+              {formatRouteNo(route)} 버스
               <br />
               다음 정류장: {stopNameById.get(info.toStopId) || info.toStopId}
               <br />
@@ -1454,7 +1454,7 @@ function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, 
       buses.push({
         key: `${routeId}-${info.trainId}`,
         position: info.position,
-        routeNo: route?.routeNo,
+        routeLabel: route ? formatRouteNo(route) : '?번',
         nextStopName: stopNameById.get(info.toStopId) || info.toStopId,
         speedKmh,
         isReal,
@@ -1468,7 +1468,7 @@ function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, 
       {buses.map((b) => (
         <Marker key={b.key} position={b.position} icon={getVehicleIcon('🚌', occupancyColor(b.occupancy, BUS_CAPACITY))} interactive pane="busTrainPane">
           <Popup>
-            {b.routeNo}번 버스
+            {b.routeLabel} 버스
             <br />
             다음 정류장: {b.nextStopName}
             <br />
@@ -1595,10 +1595,12 @@ function MapLegend({
 // 버스 노선 목록 / 상세 패널
 // ==========================================
 
-// build_route_stop_ridership.cjs 등 빌드 스크립트의 TYPE_BY_CATEGORY와 동일
-const ROUTE_TYPE_LABEL = {
-  1: '급행', 2: '간선', 3: '지선', 4: '외곽',
-  5: '마을', 6: '첨단', 7: '세종', 8: '청주', 9: '계룡',
+// build_route_stop_ridership.cjs의 TYPE_PREFIX와 동일 - 급행/마을/첨단만
+// 포털 노선번호 표기에 접두어가 붙음(간선/지선/외곽 등은 번호만 씀)
+const ROUTE_NO_PREFIX = { 1: '급행', 5: '마을', 6: '첨단' }
+
+function formatRouteNo(route) {
+  return `${ROUTE_NO_PREFIX[Number(route.routeType)] || ''}${route.routeNo}번`
 }
 
 // "600"/"2230" -> "06:00"/"22:30" (parseBusClockMin과 같은 입력 포맷)
@@ -1662,7 +1664,7 @@ function BusRoutePanel({
       <div className="bus-panel-header">
         <div className="bus-panel-title">
           {selectedRoute
-            ? `${ROUTE_TYPE_LABEL[Number(selectedRoute.routeType)] || ''} ${selectedRoute.routeNo}번`
+            ? formatRouteNo(selectedRoute)
             : '버스 노선 목록'}
         </div>
 
@@ -1748,7 +1750,7 @@ function BusRoutePanel({
               key={route.routeId}
               onClick={() => onSelectRoute(route.routeId)}
             >
-              <span className="bus-route-no">{route.routeNo}번</span>
+              <span className="bus-route-no">{formatRouteNo(route)}</span>
               <span className="bus-route-meta">
                 정류소 {route.busStopCount}개
               </span>
