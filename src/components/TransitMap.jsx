@@ -60,6 +60,8 @@ const SUBWAY_ROUTE_URL = '/data/subway/daejeon_subway_route.geojson'
 
 const TRAM_STATIONS_URL = '/data/tram/daejeon_tram_stations.geojson'
 
+const TASHU_STATIONS_URL = '/data/tashu/tashu_stations.geojson'
+
 const HOSPITALS_URL = '/data/medical/daejeon_hospitals.geojson'
 
 const PHARMACIES_URL = '/data/medical/daejeon_pharmacies.geojson'
@@ -98,6 +100,7 @@ const LAYER_ITEMS = [
   { id: 'busTrains', label: '버스 운행 시뮬레이션(선택한 노선)', color: '#facc15', group: '대중교통' },
   { id: 'busTrainsAll', label: '버스 운행 시뮬레이션(전체 노선)', color: '#facc15', group: '대중교통' },
   { id: 'railway', label: '철도', color: '#a855f7', group: '대중교통' },
+  { id: 'tashuStations', label: '타슈 대여소', color: '#2dd4bf', group: '대중교통' },
 
   { id: 'motorway', label: '고속도로', color: '#e34b4b', group: '도로·지형' },
   { id: 'majorRoad', label: '주요도로', color: '#ed8546', group: '도로·지형' },
@@ -584,6 +587,22 @@ function bindHospitalPopup(feature, layer) {
       `${p.address || ''}<br/>` +
       `${p.phone || '전화번호 정보 없음'}`
   )
+}
+
+// 타슈(대전 공영자전거) 대여소 - 2026년 10월 대여이력에서 뽑은 위치
+function createTashuMarker(feature, latlng) {
+  return L.circleMarker(latlng, {
+    radius: 4,
+    color: '#134e4a',
+    weight: 1,
+    fillColor: '#2dd4bf',
+    fillOpacity: 0.9,
+  })
+}
+
+function bindTashuPopup(feature, layer) {
+  const p = feature.properties || {}
+  layer.bindPopup(`<strong>${p.name}</strong><br/>${p.gu} ${p.dong}`)
 }
 
 // 대전장애인단체총연합회 정보드림(djid.or.kr) 편의시설 목록 - 공식 데이터
@@ -1743,6 +1762,7 @@ export default function TransitMap() {
   const [subwayStationsOfficial, setSubwayStationsOfficial] = useState(null)
   const [subwayRouteOfficial, setSubwayRouteOfficial] = useState(null)
   const [tramStationsOfficial, setTramStationsOfficial] = useState(null)
+  const [tashuStations, setTashuStations] = useState(null)
   const [hospitals, setHospitals] = useState(null)
   const [pharmacies, setPharmacies] = useState(null)
   const [welfareFacilities, setWelfareFacilities] = useState(null)
@@ -1867,6 +1887,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(SUBWAY_STATIONS_URL, '지하철역(공식)', setSubwayStationsOfficial)
   useOptionalGeoJSON(SUBWAY_ROUTE_URL, '지하철 노선(공식)', setSubwayRouteOfficial)
   useOptionalGeoJSON(TRAM_STATIONS_URL, '트램 정거장(계획)', setTramStationsOfficial)
+  useOptionalGeoJSON(TASHU_STATIONS_URL, '타슈 대여소', setTashuStations)
   useOptionalGeoJSON(HOSPITALS_URL, '병원·의원(공식)', setHospitals)
   useOptionalGeoJSON(PHARMACIES_URL, '약국(공식)', setPharmacies)
   useOptionalGeoJSON(WELFARE_FACILITIES_URL, '장애인 편의시설(공식)', setWelfareFacilities)
@@ -2941,6 +2962,17 @@ export default function TransitMap() {
             <Pane name="buildingPane" style={{ zIndex: 455 }}>
               {layers.buildings && zoom >= 15 && buildingsOfficial && (
                 <GeoJSON key="building-layer" data={buildingsOfficial} style={getBuildingStyle} />
+              )}
+            </Pane>
+
+            <Pane name="tashuStationsPane" style={{ zIndex: 464 }}>
+              {layers.tashuStations && tashuStations && (
+                <GeoJSON
+                  key="tashu-stations-layer"
+                  data={tashuStations}
+                  pointToLayer={createTashuMarker}
+                  onEachFeature={bindTashuPopup}
+                />
               )}
             </Pane>
 
