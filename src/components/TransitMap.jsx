@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import {
   MapContainer,
   TileLayer,
@@ -1595,6 +1595,19 @@ function MapLegend({
 // 버스 노선 목록 / 상세 패널
 // ==========================================
 
+// build_route_stop_ridership.cjs 등 빌드 스크립트의 TYPE_BY_CATEGORY와 동일
+const ROUTE_TYPE_LABEL = {
+  1: '급행', 2: '간선', 3: '지선', 4: '외곽',
+  5: '마을', 6: '첨단', 7: '세종', 8: '청주', 9: '계룡',
+}
+
+// "600"/"2230" -> "06:00"/"22:30" (parseBusClockMin과 같은 입력 포맷)
+function formatBusClock(raw) {
+  if (!raw) return '?'
+  const s = String(raw).padStart(4, '0')
+  return `${s.slice(0, 2)}:${s.slice(2)}`
+}
+
 function BusRoutePanel({
   open,
   onToggle,
@@ -1602,6 +1615,11 @@ function BusRoutePanel({
   routeStops,
   selectedRouteId,
   onSelectRoute,
+  busRouteLines,
+  busLineShape,
+  day,
+  clockMin,
+  routeSegmentSpeed,
 }) {
   if (!open) {
     return (
@@ -1623,11 +1641,29 @@ function BusRoutePanel({
     ? routeStops[selectedRouteId] || []
     : []
 
+  // 선택한 노선을 지금 운행 중인 버스들 - 정류소 목록에 실시간으로 끼워
+  // 보여주려고 지도 마커랑 같은 함수(getBusPositionsForRoute)를 그대로 씀
+  const busesByStopIndex = new Map()
+  if (selectedRoute && busLineShape?.[selectedRouteId]) {
+    const routeLine = getSelectedRouteLine(busRouteLines, selectedRouteId)
+    const shape = busLineShape[selectedRouteId]
+    const infos = getBusPositionsForRoute(routeLine, selectedRoute, shape, day, clockMin)
+    const timeLabel = timeSlotLabel(clockMin)
+    for (const info of infos) {
+      const { speedKmh, isReal } = resolveBusSpeed(selectedRoute.routeId, info, routeSegmentSpeed, day, timeLabel)
+      const list = busesByStopIndex.get(info.stopSeqIndex) || []
+      list.push({ trainId: info.trainId, speedKmh, isReal })
+      busesByStopIndex.set(info.stopSeqIndex, list)
+    }
+  }
+
   return (
     <div className="bus-panel">
       <div className="bus-panel-header">
         <div className="bus-panel-title">
-          {selectedRoute ? `${selectedRoute.routeNo}번` : '버스 노선 목록'}
+          {selectedRoute
+            ? `${ROUTE_TYPE_LABEL[Number(selectedRoute.routeType)] || ''} ${selectedRoute.routeNo}번`
+            : '버스 노선 목록'}
         </div>
 
         <button
@@ -1649,6 +1685,12 @@ function BusRoutePanel({
             ← 목록으로
           </button>
 
+          {selectedRoute.originName && selectedRoute.turnName && (
+            <div className="bus-detail-route-name">
+              {selectedRoute.originName} ↔ {selectedRoute.turnName}
+            </div>
+          )}
+
           <div className="bus-detail-stats">
             <div className="bus-detail-stat">
               <div className="bus-detail-stat-label">정류소</div>
@@ -1665,7 +1707,7 @@ function BusRoutePanel({
             <div className="bus-detail-stat">
               <div className="bus-detail-stat-label">운행시간</div>
               <div className="bus-detail-stat-value">
-                {selectedRoute.firstBus || '?'}–{selectedRoute.lastBus || '?'}
+                {formatBusClock(selectedRoute.firstBus)}–{formatBusClock(selectedRoute.lastBus)}
               </div>
             </div>
             <div className="bus-detail-stat bus-detail-stat-wide">
@@ -1681,10 +1723,20 @@ function BusRoutePanel({
 
           <ol className="bus-stop-list">
             {selectedStops.map((stop, index) => (
-              <li className="bus-stop-row" key={`${stop.stopId}-${index}`}>
-                <span className="bus-stop-seq">{index + 1}</span>
-                <span>{stop.name || '(이름 없음)'}</span>
-              </li>
+              <Fragment key={`${stop.stopId}-${index}`}>
+                <li className="bus-stop-row">
+                  <span className="bus-stop-seq">{index + 1}</span>
+                  <span>{stop.name || '(이름 없음)'}</span>
+                </li>
+                {(busesByStopIndex.get(index) || []).map((bus) => (
+                  <li className="bus-live-row" key={`live-${bus.trainId}`}>
+                    <span className="bus-live-icon">🚌</span>
+                    <span>
+                      지금 이 구간 운행 중 · 약 {bus.speedKmh}km/h ({bus.isReal ? '실측' : '추정'})
+                    </span>
+                  </li>
+                ))}
+              </Fragment>
             ))}
           </ol>
         </>
@@ -2268,6 +2320,31 @@ export default function TransitMap() {
           font-variant-numeric: tabular-nums;
         }
 
+        .bus-detail-route-name {
+          flex-shrink: 0;
+          font-size: 12px;
+          color: var(--text-muted);
+          margin-bottom: 10px;
+        }
+
+        .bus-live-row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 6px 8px 6px 20px;
+          margin: 2px 0;
+          background: var(--accent-soft);
+          border-left: 3px solid var(--accent);
+          border-radius: 4px;
+          font-size: 11px;
+          color: var(--accent);
+          font-variant-numeric: tabular-nums;
+        }
+
+        .bus-live-icon {
+          font-size: 13px;
+        }
+
         .legend-header {
           display: flex;
           justify-content: space-between;
@@ -2614,7 +2691,7 @@ export default function TransitMap() {
             <path d="M4 17h16M6 17V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8M8 21v-2M16 21v-2" stroke="#0b0f14" strokeWidth="2" strokeLinecap="round" />
           </svg>
         </div>
-        대전 교통 지도
+        대전 교통 시뮬레이션
       </div>
 
       {loading && (
@@ -3154,6 +3231,11 @@ export default function TransitMap() {
             routeStops={busRouteStops}
             selectedRouteId={selectedRouteId}
             onSelectRoute={setSelectedRouteId}
+            busRouteLines={busRouteLines}
+            busLineShape={busLineShape}
+            day={subwayDay}
+            clockMin={subwayClockMin}
+            routeSegmentSpeed={routeSegmentSpeed}
           />
         </>
       )}
