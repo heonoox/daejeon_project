@@ -1569,21 +1569,29 @@ function estimateSubwayElderlyRatio(orderedStations, offsets, uptoIndex, dep, ri
 // 트램 본선 루프와 같은 영구 순환 모델: 첫차 시각에 1대만 출발, 이후
 // 배차간격만큼씩 순서대로 출발해서 막차 시각까지 계속 왕복(기점→종점→
 // 기점이 이미 한 선형 안에 다 들어있어서 그대로 한 바퀴 = totalMin).
+// 첫차/막차 시각이 실제로 "첫 번째/마지막 출발 시각"이 되도록, 그 사이를
+// 배차간격으로 균등하게 채우되 마지막 간격만 살짝 조정해서 막차시각에
+// 정확히 맞춘다. [수정] 예전엔 firstBusMin부터 배차간격으로 영원히
+// 순환하는 고정 슬롯(period 주기로 계속 같은 자리를 돎)을 막차시각에서
+// 그냥 끊는 방식이라, 그 격자가 막차시각과 안 맞아떨어지면 실제로
+// 막차시각에 출발하는 버스가 하나도 없었다. 지금은 각 k가 "그날 실제로
+// 한 번 출발하는 트립"이고(firstBusMin, firstBusMin+간격, ... 마지막은
+// 정확히 lastBusMin), 그 트립이 출발 후 한 바퀴(period) 도는 동안만
+// 화면에 보인다 - period가 배차간격보다 길면 자연히 여러 대가 동시에
+// 길 위에 있는 것도 그대로 재현된다.
 function getCirculatingBuses(lineCoords, shape, effectiveClock, firstBusMin, lastBusMin, headwayMin) {
   const period = shape.totalMin
-  // 막차 시각 이후엔 새로 출발하지 않을 뿐, 이미 출발한 버스는 한 바퀴를 끝까지 돈다
-  // (예전엔 막차 시각이 되는 순간 길 위의 버스가 전부 사라졌음)
-  if (effectiveClock < firstBusMin || effectiveClock > lastBusMin + period) return []
-  const numBuses = Math.max(1, Math.round(period / headwayMin))
-  const spacing = period / numBuses
+  const span = lastBusMin - firstBusMin
+  if (span <= 0) return []
+  const tripCount = Math.max(1, Math.round(span / headwayMin) + 1)
+  const spacing = tripCount > 1 ? span / (tripCount - 1) : 0
   const positions = []
 
-  for (let k = 0; k < numBuses; k++) {
+  for (let k = 0; k < tripCount; k++) {
     const entryTime = firstBusMin + k * spacing
-    if (effectiveClock < entryTime) continue
-    const cycleElapsed = (effectiveClock - entryTime) % period
-    if (effectiveClock - cycleElapsed > lastBusMin) continue // 막차 이후에 시작될 바퀴 = 운행 종료
-    const position = getBusPosition(lineCoords, shape, cycleElapsed)
+    const elapsed = effectiveClock - entryTime
+    if (elapsed < 0 || elapsed > period) continue
+    const position = getBusPosition(lineCoords, shape, elapsed)
     // trainId(출발 순번)를 같이 넘겨서 운행 중인 버스 대수가 바뀔 때도
     // React key가 "몇 번째 버스"가 아니라 "어느 버스"로 고정되게 함.
     // entryTime은 이 버스가 몇 분(절대 clockMin)에 출발했는지 - 정류소별
