@@ -45,6 +45,11 @@ const ROUTE_SEGMENT_SPEED_URL = '/data/bus/route_segment_speed.json'
 
 const ROUTE_STOP_RIDERSHIP_URL = '/data/bus/route_stop_ridership.json'
 
+// 포털 실측 "노선별 차내 재차인원"(요일마다 실제 날짜 하나, 평균 안 냄 -
+// build_bus_real_onboard.cjs 참고). estimateBusOccupancy의 승하차 누적
+// 추정치보다 우선 사용.
+const ROUTE_STOP_ONBOARD_REAL_URL = '/data/bus/route_stop_onboard_real.json'
+
 const SUBWAY_STATION_RIDERSHIP_URL = '/data/subway/subway_station_ridership.json'
 // 대전교통공사 공식 열차시각표(2025.08.31)에서 뽑은 열차별 기점 출발 시각(분) - build_subway_timetable_official.py
 const SUBWAY_TIMETABLE_OFFICIAL_URL = '/data/subway/subway_timetable_official.json'
@@ -1511,6 +1516,20 @@ function estimateBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryT
   return Math.round(proportionalOnboard(boards.slice(turnIdx), a, uptoIndex - turnIdx))
 }
 
+// route_stop_onboard_real.json(포털 실측 "노선별 차내 재차인원")이 그
+// 노선/정류소/요일/시간대에 값을 갖고 있으면 그걸 그대로 쓰고(평균 안
+// 냄 - 요일마다 실제 날짜 하나의 실측값), 없으면 estimateBusOccupancy의
+// 추정치로 대체한다.
+function resolveBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryTime, ridership, day, headwayMin, turnIdx, onboardReal) {
+  const hourLabel = hourSlotLabel(entryTime + (stopOffsetMin[uptoIndex] ?? 0))
+  const real = onboardReal?.routes?.[routeId]?.[day]?.[uptoIndex]?.[hourLabel]
+  if (real != null) return { occupancy: real, isReal: true }
+  return {
+    occupancy: estimateBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryTime, ridership, day, headwayMin, turnIdx),
+    isReal: false,
+  }
+}
+
 // 지하철: 역별 승하차(양방향 합계)를 그 시간대 이 방향 출발 열차 수로 나눠 1대 몫으로 쓴다.
 function estimateSubwayOccupancy(orderedStations, offsets, uptoIndex, dep, ridership, day, deps) {
   const stations = ridership?.stations
@@ -1602,7 +1621,7 @@ function getBusPositionsForRoute(routeLine, route, shape, day, clockMin) {
   )
 }
 
-function BusSimulation({ zoom = 15, routeLine, route, shape, day, clockMin, visible, routeStops, routeSegmentSpeed, routeStopRidership }) {
+function BusSimulation({ zoom = 15, routeLine, route, shape, day, clockMin, visible, routeStops, routeSegmentSpeed, routeStopRidership, routeStopOnboardReal }) {
   if (!visible) return null
 
   const infos = getBusPositionsForRoute(routeLine, route, shape, day, clockMin)
@@ -1614,7 +1633,7 @@ function BusSimulation({ zoom = 15, routeLine, route, shape, day, clockMin, visi
     <>
       {infos.map((info) => {
         const { speedKmh, isReal } = resolveBusSpeed(route.routeId, info, routeSegmentSpeed, day, timeLabel)
-        const occupancy = estimateBusOccupancy(route.routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, getBusTurnIndex(shape, routeLine?.geometry?.coordinates))
+        const { occupancy, isReal: occIsReal } = resolveBusOccupancy(route.routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, getBusTurnIndex(shape, routeLine?.geometry?.coordinates), routeStopOnboardReal)
         return (
           <Marker key={`bus-${info.trainId}`} position={info.position} icon={getVehicleIcon('🚌', occupancyColor(occupancy, BUS_CAPACITY), zoom < 14)} interactive pane="busTrainPane">
             <Popup>
@@ -1624,7 +1643,7 @@ function BusSimulation({ zoom = 15, routeLine, route, shape, day, clockMin, visi
               <br />
               속도: 약 {speedKmh}km/h ({isReal ? '실측' : '배차표 기반 추정'})
               <br />
-              탑승 인원: {occupancy != null ? `약 ${occupancy}명 (정원 ${BUS_CAPACITY}명 기준 추정)` : '승하차 데이터 없음'}
+              탑승 인원: {occupancy != null ? `약 ${occupancy}명 (정원 ${BUS_CAPACITY}명 기준 ${occIsReal ? '실측' : '추정'})` : '승하차 데이터 없음'}
               <br />
               <span style={{ color: '#888', fontSize: 11 }}>※ 정류소마다 탄 인원을 이후 정류소 하차 비중대로 나눠 추정(회차점에서 왕복 분리)</span>
             </Popup>
@@ -1637,7 +1656,7 @@ function BusSimulation({ zoom = 15, routeLine, route, shape, day, clockMin, visi
 
 // 전체 노선(141개) 동시 운행 - 노선마다 배차간격이 다 달라서 몇 대가
 // 뜰진 미리 알 수 없음(배차 짧은 노선은 많이, 긴 노선은 적게).
-function AllBusSimulation({ zoom = 15, routeLines, routeList, lineShapeMap, day, clockMin, visible, routeStops, routeSegmentSpeed, routeStopRidership, onlyRouteId = null }) {
+function AllBusSimulation({ zoom = 15, routeLines, routeList, lineShapeMap, day, clockMin, visible, routeStops, routeSegmentSpeed, routeStopRidership, routeStopOnboardReal, onlyRouteId = null }) {
   if (!visible || !routeLines || !lineShapeMap) return null
 
   const lineById = new Map(routeLines.features.map((f) => [f.properties.routeId, f]))
@@ -1654,7 +1673,7 @@ function AllBusSimulation({ zoom = 15, routeLines, routeList, lineShapeMap, day,
     const stopNameById = new Map((routeStops?.[routeId] || []).map((s) => [s.stopId, s.name]))
     infos.forEach((info) => {
       const { speedKmh, isReal } = resolveBusSpeed(routeId, info, routeSegmentSpeed, day, timeLabel)
-      const occupancy = estimateBusOccupancy(routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, getBusTurnIndex(shape, lineById.get(routeId)?.geometry?.coordinates))
+      const { occupancy, isReal: occIsReal } = resolveBusOccupancy(routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, getBusTurnIndex(shape, lineById.get(routeId)?.geometry?.coordinates), routeStopOnboardReal)
       buses.push({
         key: `${routeId}-${info.trainId}`,
         position: info.position,
@@ -1664,6 +1683,7 @@ function AllBusSimulation({ zoom = 15, routeLines, routeList, lineShapeMap, day,
         speedKmh,
         isReal,
         occupancy,
+        occIsReal,
       })
     })
   }
@@ -1679,7 +1699,7 @@ function AllBusSimulation({ zoom = 15, routeLines, routeList, lineShapeMap, day,
             <br />
             속도: 약 {b.speedKmh}km/h ({b.isReal ? '실측' : '배차표 기반 추정'})
             <br />
-            탑승 인원: {b.occupancy != null ? `약 ${b.occupancy}명 (정원 ${BUS_CAPACITY}명 기준 추정)` : '승하차 데이터 없음'}
+            탑승 인원: {b.occupancy != null ? `약 ${b.occupancy}명 (정원 ${BUS_CAPACITY}명 기준 ${b.occIsReal ? '실측' : '추정'})` : '승하차 데이터 없음'}
             <br />
             <span style={{ color: '#888', fontSize: 11 }}>※ 정류소마다 탄 인원을 이후 정류소 하차 비중대로 나눠 추정(회차점에서 왕복 분리)</span>
           </Popup>
@@ -1968,6 +1988,7 @@ function BusRoutePanel({
   clockMin,
   routeSegmentSpeed,
   routeStopRidership,
+  routeStopOnboardReal,
 }) {
   if (!open) return null
 
@@ -2056,6 +2077,7 @@ function BusRoutePanel({
             clockMin={clockMin}
             routeSegmentSpeed={routeSegmentSpeed}
             routeStopRidership={routeStopRidership}
+            routeStopOnboardReal={routeStopOnboardReal}
           />
         </>
       ) : (
@@ -2084,7 +2106,7 @@ function BusRoutePanel({
 
 // 선택한 노선의 정류소를 순서대로 세로로 나열하고, 지금 시각에 운행 중인 버스가
 // 어느 정류소 사이를 지나는지(몇 명 타고 있는지)와 구간별 실측 속도를 같이 보여준다.
-function BusLiveStopList({ route, stops, routeLine, shape, day, clockMin, routeSegmentSpeed, routeStopRidership }) {
+function BusLiveStopList({ route, stops, routeLine, shape, day, clockMin, routeSegmentSpeed, routeStopRidership, routeStopOnboardReal }) {
   if (!route || !stops?.length) return null
   const routeId = route.routeId
   const headwayMin = getBusHeadwayMin(route, day)
@@ -2095,7 +2117,7 @@ function BusLiveStopList({ route, stops, routeLine, shape, day, clockMin, routeS
   const busesBySeg = new Map()
   for (const info of infos) {
     const occ = shape
-      ? estimateBusOccupancy(routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, turnIdx)
+      ? resolveBusOccupancy(routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, turnIdx, routeStopOnboardReal).occupancy
       : null
     const list = busesBySeg.get(info.stopSeqIndex) || []
     list.push({ key: info.trainId, occ })
@@ -2291,6 +2313,7 @@ export default function TransitMap() {
   const [busRouteStops, setBusRouteStops] = useState({})
   const [routeSegmentSpeed, setRouteSegmentSpeed] = useState(null)
   const [routeStopRidership, setRouteStopRidership] = useState(null)
+  const [routeStopOnboardReal, setRouteStopOnboardReal] = useState(null)
   const [subwayRidership, setSubwayRidership] = useState(null)
   const [subwayRidershipByAge, setSubwayRidershipByAge] = useState(null)
   const [busPanelOpen, setBusPanelOpen] = useState(false)
@@ -2423,6 +2446,7 @@ export default function TransitMap() {
   }, [routeStopRidership, busRouteStops])
   useOptionalGeoJSON(ROUTE_SEGMENT_SPEED_URL, '노선 구간 실측 속도', setRouteSegmentSpeed)
   useOptionalGeoJSON(ROUTE_STOP_RIDERSHIP_URL, '정류장별 승하차 인원', setRouteStopRidership)
+  useOptionalGeoJSON(ROUTE_STOP_ONBOARD_REAL_URL, '노선별 차내 재차인원(실측)', setRouteStopOnboardReal)
   useOptionalGeoJSON(SUBWAY_STATION_RIDERSHIP_URL, '지하철역 승하차 인원', setSubwayRidership)
   useOptionalGeoJSON(SUBWAY_TIMETABLE_OFFICIAL_URL, '지하철 공식 열차시각표', setSubwayTimetableOfficial)
   useOptionalGeoJSON(SUBWAY_RIDERSHIP_BY_AGE_URL, '지하철역 연령별 승하차 인원', setSubwayRidershipByAge)
@@ -3317,6 +3341,7 @@ export default function TransitMap() {
             clockMin={subwayClockMin}
             routeSegmentSpeed={routeSegmentSpeed}
             routeStopRidership={routeStopRidershipMapped}
+            routeStopOnboardReal={routeStopOnboardReal}
           />
           </div>
 
@@ -3804,6 +3829,7 @@ export default function TransitMap() {
                 routeStops={busRouteStops[selectedRouteId]}
                 routeSegmentSpeed={routeSegmentSpeed}
                 routeStopRidership={routeStopRidershipMapped}
+                routeStopOnboardReal={routeStopOnboardReal}
               />
               <AllBusSimulation
                 zoom={zoom}
@@ -3817,6 +3843,7 @@ export default function TransitMap() {
                 routeStops={busRouteStops}
                 routeSegmentSpeed={routeSegmentSpeed}
                 routeStopRidership={routeStopRidershipMapped}
+                routeStopOnboardReal={routeStopOnboardReal}
               />
             </Pane>
 
