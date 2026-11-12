@@ -1579,8 +1579,44 @@ function estimateSubwayElderlyRatio(orderedStations, offsets, uptoIndex, dep, ri
 // 정확히 lastBusMin), 그 트립이 출발 후 한 바퀴(period) 도는 동안만
 // 화면에 보인다 - period가 배차간격보다 길면 자연히 여러 대가 동시에
 // 길 위에 있는 것도 그대로 재현된다.
-function getCirculatingBuses(lineCoords, shape, effectiveClock, firstBusMin, lastBusMin, headwayMin) {
-  const period = shape.totalMin
+// 배차표 기준 왕복 소요시간(schedPeriod)은 하루 중 아무 때나 똑같은
+// 값인데, 심야처럼 실제 교통량이 다른 시간대엔 안 맞는다(특히 막차
+// 근처 출발 트립이 배차표 기준으로 끝나는 시각까지 계속 화면에 남아서
+// 자정 넘어서까지 과하게 오래 보이는 원인이었음). 출발시각 기준
+// 실측 구간속도(route_segment_speed.json) 평균을 배차표 기준 평균속도와
+// 비교해서, 그 비율만큼 이 트립 하나의 소요시간만 늘리거나 줄인다.
+// shortcut: 트립 전체에 출발 시각 한 시점의 평균 비율만 적용(트립 도중
+// 시간대가 바뀌는 건 반영 안 함), 그 시간대 실측 자체가 없으면(자정
+// 넘은 시간대는 포털 수집 범위 밖) 배차표 기준 그대로 둠. 너무 적은
+// 구간만 실측돼서 비율이 튀는 걸 막기 위해 0.5~1.5배로 제한.
+function estimateTripDurationMin(routeId, shape, route, entryTime, day, routeSegmentSpeed) {
+  const schedPeriod = shape.totalMin
+  if (!route?.runDistKm || !route?.runTimeMin || schedPeriod <= 0) return schedPeriod
+  const segs = routeSegmentSpeed?.routes?.[routeId]?.segments
+  if (!segs) return schedPeriod
+  const dayType = dayToSpeedDayType(day)
+  const timeLabel = timeSlotLabel(entryTime)
+  const ids = shape.stopIds
+  let sum = 0
+  let n = 0
+  for (let i = 0; i < ids.length - 1; i++) {
+    const v = segs[`${ids[i]}>${ids[i + 1]}`]?.[dayType]?.[timeLabel]
+    if (v != null) {
+      sum += v
+      n++
+    }
+  }
+  if (n === 0) return schedPeriod
+  const realAvgSpeedKmh = sum / n
+  // runDistKm/runTimeMin은 편도 기준(왕복인 schedPeriod로 나누면 절반이 돼버림)
+  const schedAvgSpeedKmh = route.runDistKm / (route.runTimeMin / 60)
+  if (realAvgSpeedKmh <= 0 || schedAvgSpeedKmh <= 0) return schedPeriod
+  const ratio = schedAvgSpeedKmh / realAvgSpeedKmh
+  return Math.max(schedPeriod * 0.5, Math.min(schedPeriod * 1.5, schedPeriod * ratio))
+}
+
+function getCirculatingBuses(lineCoords, shape, effectiveClock, firstBusMin, lastBusMin, headwayMin, routeId, route, day, routeSegmentSpeed) {
+  const schedPeriod = shape.totalMin
   const span = lastBusMin - firstBusMin
   if (span <= 0) return []
   const tripCount = Math.max(1, Math.round(span / headwayMin) + 1)
@@ -1590,8 +1626,13 @@ function getCirculatingBuses(lineCoords, shape, effectiveClock, firstBusMin, las
   for (let k = 0; k < tripCount; k++) {
     const entryTime = firstBusMin + k * spacing
     const elapsed = effectiveClock - entryTime
-    if (elapsed < 0 || elapsed > period) continue
-    const position = getBusPosition(lineCoords, shape, elapsed)
+    if (elapsed < 0) continue
+    const tripPeriod = estimateTripDurationMin(routeId, shape, route, entryTime, day, routeSegmentSpeed)
+    if (elapsed > tripPeriod) continue
+    // 보정된 소요시간(tripPeriod)에 맞춰 배차표 기준 위치 보간(schedPeriod
+    // 기준)의 진행률을 그대로 맞춰 쓴다 - 실측이 빠르면 더 빨리, 느리면
+    // 더 천천히 끝에 도달하도록
+    const position = getBusPosition(lineCoords, shape, elapsed * (schedPeriod / tripPeriod))
     // trainId(출발 순번)를 같이 넘겨서 운행 중인 버스 대수가 바뀔 때도
     // React key가 "몇 번째 버스"가 아니라 "어느 버스"로 고정되게 함.
     // entryTime은 이 버스가 몇 분(절대 clockMin)에 출발했는지 - 정류소별
@@ -1601,7 +1642,7 @@ function getCirculatingBuses(lineCoords, shape, effectiveClock, firstBusMin, las
   return positions
 }
 
-function getBusPositionsForRoute(routeLine, route, shape, day, clockMin) {
+function getBusPositionsForRoute(routeLine, route, shape, day, clockMin, routeSegmentSpeed) {
   if (!routeLine || !route || !shape) return []
 
   // 자정을 넘긴 새벽(첫차 전)은 전날 운행의 연장이므로 전날 요일 배차를 쓴다
@@ -1625,14 +1666,18 @@ function getBusPositionsForRoute(routeLine, route, shape, day, clockMin) {
     effectiveClock,
     firstBusMin,
     lastBusMin,
-    headwayMin
+    headwayMin,
+    route.routeId,
+    route,
+    serviceDay,
+    routeSegmentSpeed
   )
 }
 
 function BusSimulation({ zoom = 15, routeLine, route, shape, day, clockMin, visible, routeStops, routeSegmentSpeed, routeStopRidership, routeStopOnboardReal }) {
   if (!visible) return null
 
-  const infos = getBusPositionsForRoute(routeLine, route, shape, day, clockMin)
+  const infos = getBusPositionsForRoute(routeLine, route, shape, day, clockMin, routeSegmentSpeed)
   const timeLabel = timeSlotLabel(clockMin)
   const headwayMin = route ? getBusHeadwayMin(route, day) : null
   const stopNameById = new Map((routeStops || []).map((s) => [s.stopId, s.name]))
@@ -1676,7 +1721,7 @@ function AllBusSimulation({ zoom = 15, routeLines, routeList, lineShapeMap, day,
     if (onlyRouteId && routeId !== onlyRouteId) continue // 노선을 고르면 그 노선 버스만
     const route = routeById.get(routeId)
     const shape = lineShapeMap[routeId]
-    const infos = getBusPositionsForRoute(lineById.get(routeId), route, shape, day, clockMin)
+    const infos = getBusPositionsForRoute(lineById.get(routeId), route, shape, day, clockMin, routeSegmentSpeed)
     const headwayMin = route ? getBusHeadwayMin(route, day) : null
     const stopNameById = new Map((routeStops?.[routeId] || []).map((s) => [s.stopId, s.name]))
     infos.forEach((info) => {
@@ -2118,7 +2163,7 @@ function BusLiveStopList({ route, stops, routeLine, shape, day, clockMin, routeS
   if (!route || !stops?.length) return null
   const routeId = route.routeId
   const headwayMin = getBusHeadwayMin(route, day)
-  const infos = shape && routeLine ? getBusPositionsForRoute(routeLine, route, shape, day, clockMin) : []
+  const infos = shape && routeLine ? getBusPositionsForRoute(routeLine, route, shape, day, clockMin, routeSegmentSpeed) : []
   const turnIdx = shape && routeLine ? getBusTurnIndex(shape, routeLine.geometry?.coordinates) : -1
   const dayType = dayToSpeedDayType(day)
   const timeLabel = timeSlotLabel(clockMin)
