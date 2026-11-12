@@ -1,0 +1,172 @@
+{
+ "rule": {
+  "overlapThreshold": 10.0,
+  "stationRadius": 300,
+  "lineRadius": 100,
+  "tramHeadwayPeak": 8.0,
+  "detour": 1.3,
+  "walk": "1.0 m/s, elderly 0.7 m/s"
+ },
+ "routes": [
+  {
+   "routeId": "30300039",
+   "routeNo": "104",
+   "stopsTotal": 70,
+   "stopsRemoved": 13,
+   "cutShare": 12.9,
+   "buses": 2.9,
+   "hwOld": 23,
+   "hwNew": 20.0,
+   "board0709": 148.3,
+   "alight0709": 151.5
+  },
+  {
+   "routeId": "30300100",
+   "routeNo": "1",
+   "stopsTotal": 44,
+   "stopsRemoved": 21,
+   "cutShare": 52.8,
+   "buses": 6.0,
+   "hwOld": 8,
+   "hwNew": 3.8,
+   "board0709": 849.5,
+   "alight0709": 588.1
+  },
+  {
+   "routeId": "30300047",
+   "routeNo": "115",
+   "stopsTotal": 73,
+   "stopsRemoved": 23,
+   "cutShare": 24.9,
+   "buses": 3.7,
+   "hwOld": 18,
+   "hwNew": 13.5,
+   "board0709": 381.8,
+   "alight0709": 356.7
+  },
+  {
+   "routeId": "30300037",
+   "routeNo": "102",
+   "stopsTotal": 91,
+   "stopsRemoved": 33,
+   "cutShare": 19.3,
+   "buses": 11.1,
+   "hwOld": 8,
+   "hwNew": 6.5,
+   "board0709": 1207.3,
+   "alight0709": 1418.1
+  },
+  {
+   "routeId": "30300090",
+   "routeNo": "706",
+   "stopsTotal": 80,
+   "stopsRemoved": 31,
+   "cutShare": 27.4,
+   "buses": 5.0,
+   "hwOld": 15,
+   "hwNew": 10.9,
+   "board0709": 551.3,
+   "alight0709": 380.9
+  },
+  {
+   "routeId": "30300004",
+   "routeNo": "5",
+   "stopsTotal": 82,
+   "stopsRemoved": 9,
+   "cutShare": 3.8,
+   "buses": 3.6,
+   "hwOld": 25,
+   "hwNew": 24.1,
+   "board0709": 77.2,
+   "alight0709": 80.3
+  },
+  {
+   "routeId": "30300072",
+   "routeNo": "605",
+   "stopsTotal": 80,
+   "stopsRemoved": 33,
+   "cutShare": 29.5,
+   "buses": 7.1,
+   "hwOld": 11,
+   "hwNew": 7.8,
+   "board0709": 642.5,
+   "alight0709": 692.6
+  },
+  {
+   "routeId": "30300152",
+   "routeNo": "707",
+   "stopsTotal": 44,
+   "stopsRemoved": 7,
+   "cutShare": 12.0,
+   "buses": 2.8,
+   "hwOld": 20,
+   "hwNew": 17.6,
+   "board0709": 97.7,
+   "alight0709": 83.0
+  },
+  {
+   "routeId": "30300055",
+   "routeNo": "311",
+   "stopsTotal": 109,
+   "stopsRemoved": 18,
+   "cutShare": 6.2,
+   "buses": 12.2,
+   "hwOld": 8,
+   "hwNew": 7.5,
+   "board0709": 597.7,
+   "alight0709": 592.6
+  },
+  {
+   "routeId": "30300061",
+   "routeNo": "317",
+   "stopsTotal": 79,
+   "stopsRemoved": 13,
+   "cutShare": 5.2,
+   "buses": 3.2,
+   "hwOld": 27,
+   "hwNew": 25.6,
+   "board0709": 30.4,
+   "alight0709": 25.2
+  },
+  {
+   "routeId": "30300079",
+   "routeNo": "615",
+   "stopsTotal": 77,
+   "stopsRemoved": 15,
+   "cutShare": 11.5,
+   "buses": 5.1,
+   "hwOld": 14,
+   "hwNew": 12.4,
+   "board0709": 283.2,
+   "alight0709": 182.2
+  }
+ ],
+ "summary_1min": {
+  "all": {
+   "worse": 23520,
+   "better": 0,
+   "meanA": 6.57,
+   "meanB": 6.58
+  },
+  "elderly": {
+   "worse": 3612,
+   "better": 0,
+   "meanA": 8.42,
+   "meanB": 8.44
+  }
+ },
+ "summary_3min": {
+  "all": {
+   "worse": 2287,
+   "better": 0,
+   "meanA": 6.57,
+   "meanB": 6.58
+  },
+  "elderly": {
+   "worse": 856,
+   "better": 0,
+   "meanA": 8.42,
+   "meanB": 8.44
+  }
+ }
+}

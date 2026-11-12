@@ -1,5 +1,5 @@
 
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   MapContainer,
   TileLayer,
@@ -46,12 +46,14 @@ const ROUTE_SEGMENT_SPEED_URL = '/data/bus/route_segment_speed.json'
 const ROUTE_STOP_RIDERSHIP_URL = '/data/bus/route_stop_ridership.json'
 
 const SUBWAY_STATION_RIDERSHIP_URL = '/data/subway/subway_station_ridership.json'
+// 대전교통공사 공식 열차시각표(2025.08.31)에서 뽑은 열차별 기점 출발 시각(분) - build_subway_timetable_official.py
+const SUBWAY_TIMETABLE_OFFICIAL_URL = '/data/subway/subway_timetable_official.json'
 
 const SUBWAY_RIDERSHIP_BY_AGE_URL = '/data/subway/subway_station_ridership_by_age.json'
 
-const SUBWAY_REAL_TIMETABLE_URL = '/data/subway/subway_real_timetable.json'
-
 const POPULATION_URL = '/data/population/daejeon_population_oa.geojson'
+// 행정동(82)·구(5)별 고령인구 합계 - 집계구 인구(SGIS 2024, N/A 2.5명 보정)를 행정동 코드 앞 8자리로 합산
+const ELDERLY_AREA_URL = '/data/population/daejeon_elderly_dong_gu.json'
 
 const STOP_CENTRALITY_URL = '/data/bus/stop_centrality.geojson'
 
@@ -62,8 +64,6 @@ const SUBWAY_ROUTE_URL = '/data/subway/daejeon_subway_route.geojson'
 
 const TRAM_STATIONS_URL = '/data/tram/daejeon_tram_stations.geojson'
 
-const TASHU_STATIONS_URL = '/data/tashu/tashu_stations.geojson'
-
 const HOSPITALS_URL = '/data/medical/daejeon_hospitals.geojson'
 
 const PHARMACIES_URL = '/data/medical/daejeon_pharmacies.geojson'
@@ -71,6 +71,10 @@ const PHARMACIES_URL = '/data/medical/daejeon_pharmacies.geojson'
 const WELFARE_FACILITIES_URL = '/data/welfare/daejeon_welfare_facilities.geojson'
 
 const WELFARE_CENTERS_URL = '/data/welfare/daejeon_welfare_centers.geojson'
+// 타슈(공영자전거) 대여소 위치와 2026년 10월 대여·반납 평균(평일/토/일, 1시간 단위) - build_tashu_ridership.cjs
+// 대전광역시 전통시장 현황(2022.6.30, 공공데이터포털) - 좌표는 OSM 주소/이름 매칭 추정(approx=true면 대략 위치)
+const TASHU_STATIONS_URL = '/data/tashu/tashu_stations.geojson'
+const TASHU_USAGE_URL = '/data/tashu/tashu_station_usage.json'
 
 const SCHOOLS_URL = '/data/facilities/daejeon_schools.geojson'
 const MARKETS_URL = '/data/facilities/daejeon_markets.geojson'
@@ -102,7 +106,6 @@ const LAYER_ITEMS = [
   { id: 'busTrains', label: '버스 운행 시뮬레이션(선택한 노선)', color: '#facc15', group: '대중교통' },
   { id: 'busTrainsAll', label: '버스 운행 시뮬레이션(전체 노선)', color: '#facc15', group: '대중교통' },
   { id: 'railway', label: '철도', color: '#a855f7', group: '대중교통' },
-  { id: 'tashuStations', label: '타슈 대여소', color: '#2dd4bf', group: '대중교통' },
 
   { id: 'motorway', label: '고속도로', color: '#e34b4b', group: '도로·지형' },
   { id: 'majorRoad', label: '주요도로', color: '#ed8546', group: '도로·지형' },
@@ -114,11 +117,17 @@ const LAYER_ITEMS = [
   { id: 'trafficLinks', label: '소통정보', color: '#f59e0b', group: '도로·지형' },
   { id: 'waterways', label: '하천', color: '#39a9db', group: '도로·지형' },
 
-  { id: 'population', label: '고령인구 비율', color: '#fb7185', group: '인구·시설' },
+  { id: 'population', label: '고령인구 비율(집계구)', color: '#fb7185', group: '인구·시설' },
+  { id: 'elderlyDong', label: '고령인구 비율(행정동)', color: '#f97316', group: '인구·시설' },
+  { id: 'elderlyGu', label: '고령인구 비율(구)', color: '#dc2626', group: '인구·시설' },
+  { id: 'elderlyCountOa', label: '노인 인구수(집계구)', color: '#a78bfa', group: '인구·시설' },
+  { id: 'elderlyCountDong', label: '노인 인구수(행정동)', color: '#7c3aed', group: '인구·시설' },
+  { id: 'elderlyCountGu', label: '노인 인구수(구)', color: '#5b21b6', group: '인구·시설' },
   { id: 'hospitals', label: '병원·의원(공식)', color: '#60a5fa', group: '인구·시설' },
   { id: 'pharmacies', label: '약국(공식)', color: '#4ade80', group: '인구·시설' },
   { id: 'welfareFacilities', label: '장애인 편의시설(공식)', color: '#c084fc', group: '인구·시설' },
   { id: 'welfareCenters', label: '복지시설(공식)', color: '#f472b6', group: '인구·시설' },
+  { id: 'tashu', label: '타슈 대여소(공식)', color: '#2dd4bf', group: '인구·시설' },
   { id: 'schools', label: '학교(OSM 추정)', color: '#818cf8', group: '인구·시설' },
   { id: 'markets', label: '전통시장(OSM 추정)', color: '#fb923c', group: '인구·시설' },
   { id: 'governmentOffices', label: '행정기관(OSM 추정)', color: '#94a3b8', group: '인구·시설' },
@@ -128,9 +137,18 @@ const LAYER_ITEMS = [
   { id: 'stopBetweenness', label: '정류장 중심성(매개)', color: '#dc2626', group: '분석·기타' },
 ]
 
+// 처음 열 때 전부 켜면 아이콘이 겹쳐 지도가 안 보여서, 기본으로는 핵심 레이어만 켠다
+// (나머지는 오른쪽 패널에서 켜면 됨)
+const DEFAULT_ON_LAYERS = new Set([
+  'subway', 'subwayTrains', 'tram', 'tramTrains', 'busTrainsAll',
+  'motorway', 'majorRoad', 'secondaryRoad', 'waterways',
+])
 const INITIAL_LAYER_STATE = Object.fromEntries(
-  LAYER_ITEMS.map((item) => [item.id, true])
+  LAYER_ITEMS.map((item) => [item.id, DEFAULT_ON_LAYERS.has(item.id)])
 )
+
+// 정류소·시설처럼 점이 수백~수천 개인 레이어는 이 확대 레벨부터만 그린다
+const POINT_MIN_ZOOM = 14
 
 // ==========================================
 // 객체 판별
@@ -405,17 +423,62 @@ function createOfficialBusStopMarker(feature, latlng) {
   })
 }
 
-function bindOfficialBusStopPopup(feature, layer) {
-  const p = feature.properties || {}
-
-  layer.bindPopup(
-    `<strong>${p.name || '정류소명 미상'}</strong><br/>` +
-      `경유 노선 수: ${p.routeCount ?? 0}개<br/>` +
-      `정류소ID: ${p.stopId}`
-  )
+// 앱이 실제로 돌리는 노선 목록(141개, 대전 BIS 현재 노선) 기준 색인.
+// bus_stops.geojson의 routeCount에는 현재 BIS에 없는 노선 32개(폐지/계룡·세종)가
+// 섞여 있고, 정류소ID가 대전과 세종·계룡에서 겹치는 경우(43개)도 있어서
+// "같은 정류소ID + 100m 안"인 노선만 센다.
+function buildRouteIndex(routeList, routeStops) {
+  const ids = new Set(routeList.map((r) => r.routeId))
+  const baseCount = {}
+  for (const r of routeList) baseCount[routeDisplayName(r)] = (baseCount[routeDisplayName(r)] || 0) + 1
+  const firstStop = (r) => routeStops?.[r.routeId]?.[0]?.name || ''
+  const nameById = new Map()
+  for (const r of routeList) {
+    const base = routeDisplayName(r)
+    let name = base
+    if ((baseCount[base] || 0) > 1) {
+      const same = routeList.filter((x) => routeDisplayName(x) === base && firstStop(x) === firstStop(r)).length > 1
+      name = same ? `${base}(${String(r.routeId).slice(-4)})` : `${base}(${firstStop(r)} 출발)`
+    }
+    nameById.set(r.routeId, name)
+  }
+  const stopRoutes = new Map()
+  for (const routeId of ids) {
+    for (const s of routeStops?.[routeId] || []) {
+      if (!stopRoutes.has(s.stopId)) stopRoutes.set(s.stopId, [])
+      stopRoutes.get(s.stopId).push({ routeId, lat: s.lat, lng: s.lng })
+    }
+  }
+  const routeById = new Map(routeList.map((r) => [r.routeId, r]))
+  return { ids, nameById, stopRoutes, routeById, routeStops }
 }
 
-// SGIS 집계구 성연령별인구 기반. N/A(소규모 비공개)는 0 처리라 일부 과소집계될 수 있음
+function routesAtStop(idx, feature) {
+  const [lng, lat] = feature.geometry?.coordinates || []
+  const found = new Set()
+  for (const c of idx?.stopRoutes.get(feature.properties?.stopId) || []) {
+    const d = Math.hypot((c.lng - lng) * 89900, (c.lat - lat) * 111000)
+    if (d <= 100) found.add(c.routeId)
+  }
+  return [...found]
+}
+
+function makeBindOfficialBusStopPopup(idx) {
+  return (feature, layer) => {
+    const p = feature.properties || {}
+    const names = routesAtStop(idx, feature)
+      .map((id) => idx.nameById.get(id))
+      .sort((a, b) => a.localeCompare(b, 'ko', { numeric: true }))
+    layer.bindPopup(
+      `<strong>${p.name || '정류소명 미상'}</strong><br/>` +
+        `경유 노선 수: ${names.length}개<br/>` +
+        (names.length ? `<span style="font-size:11px">${names.join(', ')}</span><br/>` : '') +
+        `정류소ID: ${p.stopId}`
+    )
+  }
+}
+
+// SGIS 2024 집계구 성연령별인구 기반. N/A(1~4명 비공개)는 2.5명으로 추정, 총인구는 공식 총괄값
 function getPopulationStyle(feature) {
   const ratio = feature.properties?.elderlyRatio
 
@@ -435,6 +498,104 @@ function getPopulationStyle(feature) {
   }
 }
 
+// 행정동·구 고령인구 비율 색(집계구 레이어와 같은 구간 + 30% 이상 한 단계 추가)
+const ELDERLY_BINS = [
+  { max: 10, color: '#1e3a8a', label: '10% 미만' },
+  { max: 15, color: '#2563eb', label: '10~15%' },
+  { max: 20, color: '#f59e0b', label: '15~20%' },
+  { max: 25, color: '#f97316', label: '20~25%' },
+  { max: 30, color: '#dc2626', label: '25~30%' },
+  { max: Infinity, color: '#7f1d1d', label: '30% 이상' },
+]
+
+function elderlyAreaRatio(p) {
+  return p?.t ? (p.e / p.t) * 100 : null
+}
+
+function elderlyColor(ratio) {
+  if (ratio == null) return '#334155'
+  return ELDERLY_BINS.find((b) => ratio < b.max).color
+}
+
+function getElderlyAreaStyle(feature) {
+  return {
+    color: '#0f172a',
+    weight: feature.properties?.dong ? 0.8 : 2,
+    fillColor: elderlyColor(elderlyAreaRatio(feature.properties)),
+    fillOpacity: 0.6,
+  }
+}
+
+// 65세 이상 인구수(명) 색 구간 - 단위마다 크기가 달라 구간을 따로 둔다
+const COUNT_COLORS = ['#ede9fe', '#c4b5fd', '#a78bfa', '#7c3aed', '#5b21b6', '#3b0764']
+function countBins(edges) {
+  const fmt = (n) => (n >= 10000 ? `${n / 10000}만` : n.toLocaleString())
+  return edges.concat(Infinity).map((max, i) => ({
+    max,
+    color: COUNT_COLORS[i + COUNT_COLORS.length - edges.length - 1],
+    label: i === 0 ? `${fmt(max)}명 미만` : max === Infinity ? `${fmt(edges[i - 1])}명 이상` : `${fmt(edges[i - 1])}~${fmt(max)}명`,
+  }))
+}
+const ELDERLY_COUNT_BINS = {
+  oa: countBins([30, 60, 90, 120, 160]),
+  dong: countBins([2000, 3000, 4000, 5000]),
+  gu: countBins([40000, 50000, 60000]),
+}
+function countColor(n, bins) {
+  if (n == null) return '#334155'
+  return bins.find((b) => n < b.max).color
+}
+function getElderlyCountOaStyle(feature) {
+  return {
+    color: '#1e293b',
+    weight: 0.4,
+    fillColor: countColor(feature.properties?.elderlyPop, ELDERLY_COUNT_BINS.oa),
+    fillOpacity: 0.7,
+  }
+}
+function getElderlyCountAreaStyle(feature) {
+  const isDong = !!feature.properties?.dong
+  return {
+    color: '#0f172a',
+    weight: isDong ? 0.8 : 2,
+    fillColor: countColor(feature.properties?.e, isDong ? ELDERLY_COUNT_BINS.dong : ELDERLY_COUNT_BINS.gu),
+    fillOpacity: 0.7,
+  }
+}
+
+function makeBindElderlyAreaPopup(collection, isGu, mode = 'ratio') {
+  // 비율 높은 순 순위
+  const ranked = [...(collection?.features || [])].sort(
+    (a, b) => (elderlyAreaRatio(b.properties) ?? -1) - (elderlyAreaRatio(a.properties) ?? -1)
+  )
+  const rankOf = new Map(ranked.map((f, i) => [f, i + 1]))
+  const countRanked = [...(collection?.features || [])].sort((a, b) => (b.properties?.e ?? 0) - (a.properties?.e ?? 0))
+  const countRankOf = new Map(countRanked.map((f, i) => [f, i + 1]))
+  const styleFn = mode === 'count' ? getElderlyCountAreaStyle : getElderlyAreaStyle
+  return (feature, layer) => {
+    const p = feature.properties || {}
+    const r = elderlyAreaRatio(p)
+    const n = ranked.length
+    const title = isGu ? p.gu : `${p.dong} <span style="color:#888">${p.gu}</span>`
+    layer.bindPopup(
+      `<strong>${title}</strong><br/>` +
+        `65세 이상: <strong>${p.e?.toLocaleString() ?? '-'}명</strong> (${n}곳 중 ${countRankOf.get(feature)}위)<br/>` +
+        `고령인구 비율: <strong>${r != null ? r.toFixed(1) : '-'}%</strong> (${n}곳 중 ${rankOf.get(feature)}위)<br/>` +
+        `총인구: ${p.t?.toLocaleString() ?? '-'}명<br/>` +
+        `<span style="color:#888;font-size:11px">SGIS 2024, 1~4명 비공개 칸은 2.5명으로 추정</span>`
+    )
+    if (isGu) {
+      layer.bindTooltip(mode === 'count' ? `${p.gu} ${(p.e / 10000).toFixed(1)}만 명` : `${p.gu} ${r != null ? r.toFixed(1) : '-'}%`, {
+        permanent: true,
+        direction: 'center',
+        className: 'elderly-gu-label',
+      })
+    }
+    layer.on('mouseover', () => layer.setStyle({ weight: 3, color: '#ffffff' }))
+    layer.on('mouseout', () => layer.setStyle(styleFn(feature)))
+  }
+}
+
 function bindPopulationPopup(feature, layer) {
   const p = feature.properties || {}
 
@@ -442,7 +603,8 @@ function bindPopulationPopup(feature, layer) {
     `집계구 ${p.oaCode}<br/>` +
       `총인구: ${p.totalPop != null ? p.totalPop.toLocaleString() : '정보 없음'}명<br/>` +
       `65세 이상: ${p.elderlyPop != null ? p.elderlyPop.toLocaleString() : '정보 없음'}명<br/>` +
-      `고령인구 비율: ${p.elderlyRatio != null ? `${p.elderlyRatio}%` : '정보 없음'}`
+      `고령인구 비율: ${p.elderlyRatio != null ? `${p.elderlyRatio}%` : '정보 없음'}` +
+      (p.suppressedBins > 0 ? `<br/><span style="color:#888;font-size:11px">※ 1~4명 비공개 칸 ${p.suppressedBins}개는 2.5명으로 추정</span>` : '')
   )
 }
 
@@ -591,22 +753,6 @@ function bindHospitalPopup(feature, layer) {
   )
 }
 
-// 타슈(대전 공영자전거) 대여소 - 2026년 10월 대여이력에서 뽑은 위치
-function createTashuMarker(feature, latlng) {
-  return L.circleMarker(latlng, {
-    radius: 4,
-    color: '#134e4a',
-    weight: 1,
-    fillColor: '#2dd4bf',
-    fillOpacity: 0.9,
-  })
-}
-
-function bindTashuPopup(feature, layer) {
-  const p = feature.properties || {}
-  layer.bindPopup(`<strong>${p.name}</strong><br/>${p.gu} ${p.dong}`)
-}
-
 // 대전장애인단체총연합회 정보드림(djid.or.kr) 편의시설 목록 - 공식 데이터
 // (좌표는 원본에 없어서 카카오 로컬 API로 지오코딩함, 882건 중 874건 성공)
 function createWelfareFacilityMarker(feature, latlng) {
@@ -650,6 +796,45 @@ function bindWelfareCenterPopup(feature, layer) {
       `${p.address || ''}<br/>` +
       `${p.phone || '전화번호 정보 없음'}`
   )
+}
+
+function createTashuMarker(feature, latlng) {
+  return L.circleMarker(latlng, {
+    radius: 4,
+    color: '#134e4a',
+    weight: 1,
+    fillColor: '#2dd4bf',
+    fillOpacity: 0.85,
+  })
+}
+
+// 대여소 팝업: 2026년 10월 평균(평일/토/일)으로 출근(07~09시)·퇴근(17~19시)·하루 대여/반납 건수
+function makeBindTashuPopup(usage) {
+  const sumHours = (byHour, hours, key) =>
+    hours.reduce((acc, h) => acc + (byHour?.[h]?.[key] || 0), 0)
+  const fmt = (v) => (Math.round(v * 10) / 10).toString()
+  const ALL = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, '0')}:00`)
+  const AM = ['07:00', '08:00']
+  const PM = ['17:00', '18:00']
+  return (feature, layer) => {
+    const p = feature.properties || {}
+    const u = usage?.stations?.[p.stationId]
+    let html = `<strong>${p.name || p.stationId}</strong><br/>${p.gu || ''} ${p.dong || ''}`
+    if (u) {
+      for (const day of ['평일', '토', '일']) {
+        const d = u[day]
+        if (!d) continue
+        html +=
+          `<br/><b>${day}</b> 출근(07~09시) 대여 ${fmt(sumHours(d, AM, 'rentals'))} / 반납 ${fmt(sumHours(d, AM, 'returns'))}` +
+          `, 퇴근(17~19시) 대여 ${fmt(sumHours(d, PM, 'rentals'))} / 반납 ${fmt(sumHours(d, PM, 'returns'))}` +
+          `, 하루 대여 ${fmt(sumHours(d, ALL, 'rentals'))}건`
+      }
+      html += '<br/><span style="color:#888">2026년 10월 하루 평균</span>'
+    } else {
+      html += '<br/>이용 기록 없음'
+    }
+    layer.bindPopup(html)
+  }
 }
 
 function createPharmacyMarker(feature, latlng) {
@@ -703,16 +888,41 @@ function bindTramStationPopup(feature, layer) {
   layer.bindPopup(`<strong>${p.name}</strong><br/>${p.lineType || ''}`)
 }
 
+// 노선 140여 개가 같은 도로에 겹쳐서, 평소엔 얇고 흐리게 그리고
+// 마우스를 올린 노선만 굵고 진하게 강조한다
 function getBusRouteLineStyle() {
   return {
     color: '#22d3ee',
-    weight: 2,
-    opacity: 0.5,
+    weight: 1.5,
+    opacity: 0.3,
   }
 }
 
-function bindBusRouteLinePopup(feature, layer) {
-  layer.bindPopup(`노선ID: ${feature.properties?.routeId}`)
+function makeBindBusRouteLinePopup(idx) {
+  return (feature, layer) => bindBusRouteLinePopup(feature, layer, idx)
+}
+
+function bindBusRouteLinePopup(feature, layer, idx) {
+  const id = feature.properties?.routeId
+  const r = idx?.routeById.get(id)
+  const st = idx?.routeStops?.[id] || []
+  // 회차점 = 첫 정류소에서 가장 먼 정류소
+  let far = st[0]
+  for (const x of st) {
+    if (Math.hypot((x.lng - st[0].lng) * 0.8, x.lat - st[0].lat) > Math.hypot((far.lng - st[0].lng) * 0.8, far.lat - st[0].lat)) far = x
+  }
+  const ends = st.length ? `${st[0].name} ↔ ${far.name}` : ''
+  const hhmm = (v) => (v ? String(v).padStart(4, '0').replace(/(\d\d)(\d\d)/, '$1:$2') : '?')
+  layer.bindPopup(
+    r
+      ? `<strong>${idx.nameById.get(id)}</strong><br/>${ends}<br/>배차 평일 ${r.intervalMin ?? '?'}분 · ${hhmm(r.firstBus)}~${hhmm(r.lastBus)}`
+      : `노선ID: ${id}`
+  )
+  layer.on('mouseover', () => {
+    layer.setStyle({ weight: 5, opacity: 1, color: '#0891b2' })
+    layer.bringToFront()
+  })
+  layer.on('mouseout', () => layer.setStyle(getBusRouteLineStyle()))
 }
 
 // data.go.kr 대전광역시_버스전용차로 현황(15081423) 공식 구간표 기반(가로변만) -
@@ -882,13 +1092,7 @@ function getSubwayTrainPosition(stationsSorted, elapsedMin, direction, lineShape
   return interpolateAlongStations(reversed, offsets, elapsedMin, lineShape.toPanam)
 }
 
-// 공식 실제 시각표(subway_real_timetable.json)는 평일/휴일 2단계뿐
-// (주말은 토/일 구분 없이 같은 시각표 운행)
-function dayToTimetableDayType(day) {
-  return day === '토' || day === '일' ? '휴일' : '평일'
-}
-
-function SubwayTrainSimulation({ stations, lineShape, headway, dayType, day, clockMin, visible, subwayRidership, subwayRidershipByAge, subwayRealTimetable }) {
+function SubwayTrainSimulation({ zoom = 15, stations, lineShape, headway, timetable, dayType, day, clockMin, visible, subwayRidership, subwayRidershipByAge }) {
   const stationsSorted = useMemo(() => {
     if (!stations) return []
     return [...stations.features].sort(
@@ -896,54 +1100,25 @@ function SubwayTrainSimulation({ stations, lineShape, headway, dayType, day, clo
     )
   }, [stations])
 
-  const stationByNo = useMemo(
-    () => new Map(stationsSorted.map((s) => [s.properties.stationNo, s])),
-    [stationsSorted]
-  )
-
+  // 공식 열차시각표(실제 출발 시각)가 있으면 그걸 쓰고, 없을 때만 예전처럼
+  // 첫차~막차를 운행 횟수로 똑같이 나눈 시각(synthesizeDepartures)을 쓴다.
+  // 균등 배분은 출퇴근 시간(5~6분 간격)과 낮(10분 간격)의 차이가 사라져서
+  // 출퇴근 시간 열차 수가 적게 잡히고, 그만큼 1대당 탑승 인원이 많게 나왔다.
   const schedules = useMemo(() => {
+    const official = timetable?.[dayType]
     const dayHeadway = headway?.[dayType]
-    if (!dayHeadway) return {}
-
     const result = {}
     for (const dir of SUBWAY_DIRECTIONS) {
-      const d = dayHeadway[dir]
-      if (d) result[dir] = synthesizeDepartures(d)
+      if (official?.[dir]?.length) result[dir] = official[dir]
+      else if (dayHeadway?.[dir]) result[dir] = synthesizeDepartures(dayHeadway[dir])
     }
     return result
-  }, [headway, dayType])
+  }, [headway, timetable, dayType])
 
   if (!visible || stationsSorted.length === 0 || !lineShape) return null
 
-  const realByDir = subwayRealTimetable?.[dayToTimetableDayType(day)]
-
   const trains = []
   for (const dir of SUBWAY_DIRECTIONS) {
-    const realTrains = realByDir?.[dir]
-
-    if (realTrains) {
-      // 공식 시각표 - 단거리(단축) 운행 열차는 지나는 역이 적어서 열차마다
-      // stationOrder/offsets가 다를 수 있음(균등 배차 가정 없이 실제
-      // 그대로 씀) - 그래서 tripsInHour도 역마다 다시 세지 않고 이
-      // 방향의 실제 출발시각 목록(deps) 그대로 넘기면 됨.
-      const deps = realTrains.map((t) => t.dep)
-      const shape = dir === '반석(칠성대)' ? lineShape.toBanseok : lineShape.toPanam
-      for (const train of realTrains) {
-        const elapsed = clockMin - train.dep
-        const lastOffset = train.offsets[train.offsets.length - 1]
-        if (elapsed < 0 || elapsed > lastOffset) continue
-        const orderedStations = train.stationOrder.map((no) => stationByNo.get(no)).filter(Boolean)
-        if (orderedStations.length !== train.stationOrder.length) continue
-        const info = interpolateAlongStations(orderedStations, train.offsets, elapsed, shape)
-        if (!info) continue
-        const occupancy = estimateSubwayOccupancy(orderedStations, train.offsets, info.stationOrderIndex, train.dep, subwayRidership, day, deps)
-        const elderlyRatio = estimateSubwayElderlyRatio(orderedStations, train.offsets, info.stationOrderIndex, train.dep, subwayRidershipByAge, day, deps)
-        trains.push({ key: `${dir}-${train.trainNo}`, ...info, occupancy, elderlyRatio, isRealSchedule: true })
-      }
-      continue
-    }
-
-    // 실시각표 로딩 전 임시 대체 - 배차표 통계로 균등 생성한 추정 시각
     const orderedForDir = dir === '반석(칠성대)' ? stationsSorted : [...stationsSorted].reverse()
     const offsetsForDir = dir === '반석(칠성대)'
       ? orderedForDir.map((s) => s.properties.offsetFromPanamMin)
@@ -963,17 +1138,19 @@ function SubwayTrainSimulation({ stations, lineShape, headway, dayType, day, clo
   return (
     <>
       {trains.map((t) => (
-        <Marker key={t.key} position={t.position} icon={getVehicleIcon('🚇', occupancyColor(t.occupancy, SUBWAY_CAPACITY))} interactive pane="railTrainPane">
+        <Marker key={t.key} position={t.position} icon={getVehicleIcon('🚇', occupancyColor(t.occupancy, SUBWAY_CAPACITY), zoom < 13)} interactive pane="railTrainPane">
           <Popup>
             지하철 1호선
             <br />
             다음 역: {t.nextStationName}
             <br />
-            속도: 약 {t.speedKmh}km/h ({t.isRealSchedule ? '공식 시각표 기반 추정' : '배차표 기반 추정'})
+            속도: 약 {t.speedKmh}km/h (시각표 기반 추정)
             <br />
-            탑승 인원: {t.occupancy != null ? `약 ${t.occupancy}명 (정원 ${SUBWAY_CAPACITY}명 기준 추정)` : '추정 불가(데이터 부족)'}
+            탑승 인원: {t.occupancy != null ? `약 ${t.occupancy}명 (정원 ${SUBWAY_CAPACITY}명 기준 추정)` : '승하차 데이터 없음'}
             <br />
             노인 비율: {t.elderlyRatio != null ? `약 ${t.elderlyRatio}%` : '데이터 없음'}
+            <br />
+            <span style={{ color: '#888', fontSize: 11 }}>※ 역마다 탄 인원을 이후 역 하차 비중대로 나눠 추정</span>
           </Popup>
         </Marker>
       ))}
@@ -1103,7 +1280,11 @@ function TramTrainSimulation({ lineShape, clockMin, visible }) {
             <br />
             다음 역: {t.nextStationName}
             <br />
-            속도: 약 {t.speedKmh}km/h (배차표 기반 추정)
+            속도: 약 {t.speedKmh}km/h (계획 배차 기반 추정)
+            <br />
+            정원: {TRAM_CAPACITY}명 (최대 {TRAM_MAX_CAPACITY}명)
+            <br />
+            <span style={{ color: '#888', fontSize: 11 }}>※ 개통 전이라 탑승 인원 자료 없음</span>
           </Popup>
         </Marker>
       ))}
@@ -1123,14 +1304,15 @@ function TramTrainSimulation({ lineShape, clockMin, visible }) {
 // 있어 stopId로 구분) 트램 본선 루프와 같은 방식(영구 순환)으로 돈다.
 // ==========================================
 
-// 정원 48~57명대 차량이 섞여있어 노선별 실제 차종 정보 없이는 특정할 수
-// 없어서, 색상 스케일 기준으로 그 중간값(53명)을 '만차'로 삼는다.
-const BUS_CAPACITY = 53
+// 대전 시내버스 주력 차종인 현대 뉴 슈퍼 에어로시티 초저상(CNG) 공식 카탈로그
+// 승차정원 47명(좌석 24 + 입석 22 + 운전석 1)을 '만차' 기준으로 쓴다.
+const BUS_CAPACITY = 47
 
-// 대전 1호선은 한국형 표준전동차 4량 편성(1000호대) - 동급 표준전동차
-// 1량당 정원이 보통 160명대로 알려져 있어 4량 기준 약 640명을 '만차'로 삼음
-// (대전교통공사 공식 제원표로 확인한 값은 아니라 근사치).
-const SUBWAY_CAPACITY = 640
+// 대전 1호선 4량 1편성 승객 정원 474명(대전교통공사 차량 제원)을 '만차'(100%) 기준으로 쓴다.
+const SUBWAY_CAPACITY = 474
+// 대전 트램(2호선) 차량 1편성 승차정원 225명, 최대 승차인원 305명
+const TRAM_CAPACITY = 225
+const TRAM_MAX_CAPACITY = 305
 
 function occupancyColor(count, capacity) {
   if (count == null) return '#9aa3ad' // 승하차 데이터 없는 노선/구간(회색)
@@ -1144,15 +1326,23 @@ function occupancyColor(count, capacity) {
 
 const vehicleIconCache = new Map()
 
-function getVehicleIcon(emoji, color) {
-  const key = `${emoji}|${color}`
+// 축소해서 볼 때(확대 레벨 14 미만)는 이모지 배지 대신 혼잡도 색 작은 점으로 그려 겹침을 줄인다
+function getVehicleIcon(emoji, color, compact = false) {
+  const key = `${emoji}|${color}|${compact}`
   if (!vehicleIconCache.has(key)) {
-    vehicleIconCache.set(key, L.divIcon({
-      className: 'traffic-car-container',
-      html: `<div class="traffic-car-badge" style="background:${color}"><span class="traffic-car">${emoji}</span></div>`,
-      iconSize: [22, 22],
-      iconAnchor: [11, 11],
-    }))
+    vehicleIconCache.set(key, compact
+      ? L.divIcon({
+          className: 'traffic-car-container',
+          html: `<div style="width:9px;height:9px;border-radius:50%;background:${color};border:1px solid #fff;box-shadow:0 0 1px #000"></div>`,
+          iconSize: [9, 9],
+          iconAnchor: [4.5, 4.5],
+        })
+      : L.divIcon({
+          className: 'traffic-car-container',
+          html: `<div class="traffic-car-badge" style="background:${color}"><span class="traffic-car">${emoji}</span></div>`,
+          iconSize: [22, 22],
+          iconAnchor: [11, 11],
+        }))
   }
   return vehicleIconCache.get(key)
 }
@@ -1248,110 +1438,111 @@ function tripsInHour(deps, hourNum) {
   return deps.filter((d) => Math.floor((((d % 1440) + 1440) % 1440) / 60) === hourNum).length
 }
 
-// 정류소별 승하차 인원은 "그 시간대 그 노선 전체"의 합계라, 같은 시간대에
-// 여러 대가 다니면 한 대가 그 인원을 통째로 태운 게 아니라 나눠 태운
-// 것임 - tripsPerHour(배차간격 기준 그 시간대 운행 대수)로 나눠서 1대 몫만
-// 반영한다. 왕복선형(기점→종점→기점)이라 같은 정류소(stopId)를 두 번
-// 지나기도 해서, "몇 번째 정류소인지"(stopSeqIndex) 기준으로 출발점부터
-// 지금까지 탑승-하차를 누적한다. 같은 stopId가 왕복에서 두 번 나오면
-// 양쪽에 같은 평균 승하차값을 그대로 적용(방향별 데이터 없음).
-//
-// entryTime(이 버스의 출발 시각)+stopOffsetMin[i](그 정류소까지 걸린 시간)
-// = 이 버스가 "실제로 그 정류소를 지난 시각" - 그 시각이 속한 시간대의
-// 승하차 버킷을 써야 한다. 처음엔 지금(clockMin) 시간대 하나로 모든
-// 과거 정류소를 계산했는데, 그러면 예를 들어 지금이 08시라도 이 버스가
-// 7시대에 지난 정류소까지 전부 8시(출근 피크, 하차가 몰림) 기준으로
-// 계산돼서 중간에 엉뚱하게 마이너스로 꺼지는 문제가 있었다(대전역/
-// 정부청사역처럼 특정 시간대 하차가 몰리는 역 바로 다음에서 탑승인원이
-// 0으로 보이던 원인). 배차간격은 시간대별로 안 바뀌는 모델이라
-// tripsPerHour는 시간대와 무관하게 고정값 그대로 써도 된다.
-function estimateBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryTime, ridership, day, headwayMin) {
-  const stops = ridership?.routes?.[routeId]?.stops
-  if (!stops) return null
-
-  const dayType = dayToSpeedDayType(day)
-  const tripsPerHour = headwayMin > 0 ? 60 / headwayMin : 1
-  let count = 0
-  let floored = false
+// [수정] 차내 인원 추정 방식 변경 - "승차-하차 누적"에서 "비례 배분"으로.
+// 원래 방식은 역/정류소 승하차가 양방향(또는 그 노선 전체 차량) 합계인데 그걸 열차 1대 기준으로
+// 누적해서, 하차가 몰리는 역(시청·정부청사 등) 다음에서 0으로 뚝 떨어지고 종점에서도 사람이
+// 남는 문제가 있었다. 이제는 i번째 역에서 탄 사람이 i역을 뺀 나머지 역들에 그 역들의 하차량
+// 비율대로 내린다고 보고(방향도 그 비율로 나뉨), 그중 이 차량 진행 방향 뒤쪽에서 내릴 사람만
+// 지금 차 안에 있다고 계산한다.
+//   차내(u번째 역 출발 직후) = Σ_{i≤u} 승차_i × (Σ_{j>u} 하차_j) / (전체 하차 − 하차_i)
+// 음수가 생기지 않고, 종점에서는 0, 중간에 갑자기 0이 되는 일이 없다.
+function proportionalOnboard(boards, alights, uptoIndex) {
+  const n = boards.length
+  if (n === 0 || uptoIndex >= n - 1) return 0
+  const suffix = new Array(n + 1).fill(0)
+  for (let k = n - 1; k >= 0; k--) suffix[k] = suffix[k + 1] + Math.max(0, alights[k] || 0)
+  const remain = suffix[uptoIndex + 1]
+  let onboard = 0
   for (let i = 0; i <= uptoIndex; i++) {
-    const hourLabel = hourSlotLabel(entryTime + stopOffsetMin[i])
-    const bucket = stops[stopIds[i]]?.byDay?.[dayType]?.[hourLabel]
-    if (!bucket) continue
-    // 역마다(매 단계) 0 밑으로 안 내려가게 바닥을 침 - 하차는 "그 시간대에
-    // 내린 사람"이라 꼭 이 열차가 그 시간대에 태운 사람이 아닐 수 있어서
-    // (앞 시간대에 탄 사람이 이 시간대에 내리는 경우 등) 중간에 하차가
-    // 누적 탑승보다 많아 보이는 구간이 있음 - 거기서 한 번 마이너스로
-    // 꺼지면 그 뒤로 쭉 0만 나오는 걸 막는다.
-    const next = count + (bucket.board - bucket.alight) / tripsPerHour
-    if (next < 0) floored = true
-    count = Math.max(0, next)
+    const others = suffix[0] - Math.max(0, alights[i] || 0)
+    if (others > 0) onboard += Math.max(0, boards[i] || 0) * (remain / others)
   }
-  // 0으로 끝난 게 진짜 승객이 없는 게 아니라 바닥 처리 때문이면, 틀린
-  // 확신("0명")보다 "모른다"가 정직함 - null이면 팝업에서 "데이터 없음"으로 뜸
-  if (count === 0 && floored) return null
-  return Math.round(count)
+  return onboard
 }
 
-// 출발역부터 지금까지 지나온 역들(orderedStations[0..uptoIndex])의
-// 승차-하차를 누적해 현재 열차 내 인원을 추정 - estimateBusOccupancy와
-// 같은 이유로 tripsThisHour(그 시간대에 이 방향으로 실제 출발한 열차 수)로
-// 나눠서 1대 몫만 반영한다.
-// offsets[i] = dep(이 열차 출발 시각)로부터 i번째 역까지 걸리는 시간(분) -
-// dep+offsets[i]가 "이 열차가 실제로 그 역을 지난 시각"이라, 역마다 그
-// 시각이 속한 시간대(hourLabel)의 승하차 버킷을 따로 찾아 써야 한다.
-// 전부 지금(clockMin) 시간대 하나로 계산하면, 예를 들어 지금은 8시라도
-// 이 열차가 7시대에 지난 역들까지 전부 8시(출근 피크, 하차가 몰림)
-// 기준으로 계산돼서 실제로는 사람이 타고 있을 구간이 중간에 마이너스로
-// 꺼지는 문제가 있었다(정부청사역/시청역처럼 특정 시간대 하차가 몰리는
-// 역 직후에서 탑승인원이 0으로 보이던 원인).
+// 버스: 정류소별 승하차는 "그 시간대 그 노선 전체 버스"의 합계라 tripsPerHour로 나눠 1대 몫으로 쓴다.
+// 버스는 왕복 노선이라 회차점(출발 정류소에서 가장 먼 정류소)에서 가는 방향/오는 방향을 나누고,
+// 각 방향 안에서만 비례 배분한다(가는 방향에 탄 사람은 가는 방향 정류소에서 내림 → 회차점에서는
+// 거의 비는 게 정상). 같은 stopId가 양방향에 다 나오면 값이 두 번 들어가므로 등장 횟수로 나눈다.
+const busTurnCache = new WeakMap()
+function getBusTurnIndex(shape, lineCoords) {
+  if (!shape || !lineCoords) return -1
+  if (busTurnCache.has(shape)) return busTurnCache.get(shape)
+  const idx = shape.stopIndex || []
+  const p0 = lineCoords[idx[0]]
+  let best = -1
+  let bestD = -1
+  if (p0) {
+    for (let i = 0; i < idx.length; i++) {
+      const p = lineCoords[idx[i]]
+      if (!p) continue
+      const d = Math.hypot((p[0] - p0[0]) * 0.8, p[1] - p0[1])
+      if (d > bestD) { bestD = d; best = i }
+    }
+  }
+  busTurnCache.set(shape, best)
+  return best
+}
+
+function estimateBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryTime, ridership, day, headwayMin, turnIdx = -1) {
+  const stops = ridership?.routes?.[routeId]?.stops
+  if (!stops) return null
+  const dayType = dayToSpeedDayType(day)
+  const tripsPerHour = headwayMin > 0 ? 60 / headwayMin : 1
+  const seen = {}
+  for (const id of stopIds) seen[id] = (seen[id] || 0) + 1
+  const boards = [], alights = []
+  for (let i = 0; i < stopIds.length; i++) {
+    const hourLabel = hourSlotLabel(entryTime + (stopOffsetMin[i] ?? 0))
+    const bucket = stops[stopIds[i]]?.byDay?.[dayType]?.[hourLabel]
+    const k = tripsPerHour * (seen[stopIds[i]] || 1)
+    boards.push(bucket ? bucket.board / k : 0)
+    alights.push(bucket ? bucket.alight / k : 0)
+  }
+  const n = stopIds.length
+  if (turnIdx <= 0 || turnIdx >= n - 1) return Math.round(proportionalOnboard(boards, alights, uptoIndex))
+  if (uptoIndex < turnIdx) {
+    const b = boards.slice(0, turnIdx + 1)
+    b[turnIdx] = 0 // 회차점에서는 내리기만
+    return Math.round(proportionalOnboard(b, alights.slice(0, turnIdx + 1), uptoIndex))
+  }
+  const a = alights.slice(turnIdx)
+  a[0] = 0 // 회차점에서는 타기만
+  return Math.round(proportionalOnboard(boards.slice(turnIdx), a, uptoIndex - turnIdx))
+}
+
+// 지하철: 역별 승하차(양방향 합계)를 그 시간대 이 방향 출발 열차 수로 나눠 1대 몫으로 쓴다.
 function estimateSubwayOccupancy(orderedStations, offsets, uptoIndex, dep, ridership, day, deps) {
   const stations = ridership?.stations
   if (!stations) return null
-
   const dayType = dayToSpeedDayType(day)
-  let count = 0
-  let floored = false
-  for (let i = 0; i <= uptoIndex; i++) {
-    const hourLabel = hourSlotLabel(dep + offsets[i])
+  const boards = [], alights = []
+  for (let i = 0; i < orderedStations.length; i++) {
+    const hourLabel = hourSlotLabel(dep + (offsets[i] ?? 0))
     const divisor = Math.max(1, tripsInHour(deps, Number(hourLabel.slice(0, 2))))
-    const stationNo = orderedStations[i].properties.stationNo
-    const bucket = stations[stationNo]?.byDay?.[dayType]?.[hourLabel]
-    if (!bucket) continue
-    // 역마다(매 단계) 0 밑으로 안 내려가게 바닥을 침 - 도심 역 여러 개가
-    // 연속으로 하차 몰림이면(대전역→중앙로→중구청 등) 외곽에서 탄 양이
-    // 그걸 못 받쳐줘서 실제로 음수로 꺼지는 경우가 있음(시간대별 집계라
-    // 이 열차가 받은 몫과 실제 앞 시간대 승객 수가 안 맞을 수 있어서).
-    const next = count + (bucket.board - bucket.alight) / divisor
-    if (next < 0) floored = true
-    count = Math.max(0, next)
+    const bucket = stations[orderedStations[i].properties.stationNo]?.byDay?.[dayType]?.[hourLabel]
+    boards.push(bucket ? bucket.board / divisor : 0)
+    alights.push(bucket ? bucket.alight / divisor : 0)
   }
-  // 0으로 끝난 게 진짜 승객이 없는 게 아니라 바닥 처리 때문이면, 틀린
-  // 확신("0명")보다 "모른다"가 정직함 - null이면 팝업에서 "데이터 없음"으로 뜸
-  if (count === 0 && floored) return null
-  return Math.round(count)
+  return Math.round(proportionalOnboard(boards, alights, uptoIndex))
 }
 
-// estimateSubwayOccupancy와 같은 방식(출발역부터 누적, 역마다 실제 통과
-// 시각 기준 시간대)으로 노인 승하차와 전체 승하차를 따로 누적해서, 지금
-// 차내 추정 인원 중 노인 비율(%)을 낸다. subway_station_ridership_by_age.json은
-// 13일치(평일9/토2/일2)라 메인 탑승 인원 추정(304일치)보다 샘플이 적어
-// 보조 지표로만 쓴다.
+// 같은 비례 배분으로 노인/전체 차내 인원을 따로 구해 노인 비율(%)을 낸다.
+// subway_station_ridership_by_age.json은 13일치(평일9/토2/일2)라 보조 지표로만 쓴다.
 function estimateSubwayElderlyRatio(orderedStations, offsets, uptoIndex, dep, ridershipByAge, day, deps) {
   const stations = ridershipByAge?.stations
   if (!stations) return null
-
   const dayType = dayToSpeedDayType(day)
-  let elderly = 0
-  let total = 0
-  for (let i = 0; i <= uptoIndex; i++) {
-    const hourLabel = hourSlotLabel(dep + offsets[i])
+  const bE = [], aE = [], bT = [], aT = []
+  for (let i = 0; i < orderedStations.length; i++) {
+    const hourLabel = hourSlotLabel(dep + (offsets[i] ?? 0))
     const divisor = Math.max(1, tripsInHour(deps, Number(hourLabel.slice(0, 2))))
-    const stationNo = orderedStations[i].properties.stationNo
-    const bucket = stations[stationNo]?.byDay?.[dayType]?.[hourLabel]
-    if (!bucket) continue
-    elderly = Math.max(0, elderly + (bucket.board.elderly - bucket.alight.elderly) / divisor)
-    total = Math.max(0, total + (bucket.board.total - bucket.alight.total) / divisor)
+    const bucket = stations[orderedStations[i].properties.stationNo]?.byDay?.[dayType]?.[hourLabel]
+    bE.push(bucket ? bucket.board.elderly / divisor : 0); aE.push(bucket ? bucket.alight.elderly / divisor : 0)
+    bT.push(bucket ? bucket.board.total / divisor : 0); aT.push(bucket ? bucket.alight.total / divisor : 0)
   }
+  const elderly = proportionalOnboard(bE, aE, uptoIndex)
+  const total = proportionalOnboard(bT, aT, uptoIndex)
   if (total <= 0) return null
   return Math.max(0, Math.min(100, Math.round((elderly / total) * 1000) / 10))
 }
@@ -1360,9 +1551,10 @@ function estimateSubwayElderlyRatio(orderedStations, offsets, uptoIndex, dep, ri
 // 배차간격만큼씩 순서대로 출발해서 막차 시각까지 계속 왕복(기점→종점→
 // 기점이 이미 한 선형 안에 다 들어있어서 그대로 한 바퀴 = totalMin).
 function getCirculatingBuses(lineCoords, shape, effectiveClock, firstBusMin, lastBusMin, headwayMin) {
-  if (effectiveClock < firstBusMin || effectiveClock > lastBusMin) return []
-
   const period = shape.totalMin
+  // 막차 시각 이후엔 새로 출발하지 않을 뿐, 이미 출발한 버스는 한 바퀴를 끝까지 돈다
+  // (예전엔 막차 시각이 되는 순간 길 위의 버스가 전부 사라졌음)
+  if (effectiveClock < firstBusMin || effectiveClock > lastBusMin + period) return []
   const numBuses = Math.max(1, Math.round(period / headwayMin))
   const spacing = period / numBuses
   const positions = []
@@ -1371,6 +1563,7 @@ function getCirculatingBuses(lineCoords, shape, effectiveClock, firstBusMin, las
     const entryTime = firstBusMin + k * spacing
     if (effectiveClock < entryTime) continue
     const cycleElapsed = (effectiveClock - entryTime) % period
+    if (effectiveClock - cycleElapsed > lastBusMin) continue // 막차 이후에 시작될 바퀴 = 운행 종료
     const position = getBusPosition(lineCoords, shape, cycleElapsed)
     // trainId(출발 순번)를 같이 넘겨서 운행 중인 버스 대수가 바뀔 때도
     // React key가 "몇 번째 버스"가 아니라 "어느 버스"로 고정되게 함.
@@ -1384,11 +1577,19 @@ function getCirculatingBuses(lineCoords, shape, effectiveClock, firstBusMin, las
 function getBusPositionsForRoute(routeLine, route, shape, day, clockMin) {
   if (!routeLine || !route || !shape) return []
 
-  const headwayMin = getBusHeadwayMin(route, day)
+  // 자정을 넘긴 새벽(첫차 전)은 전날 운행의 연장이므로 전날 요일 배차를 쓴다
+  // (0시에 요일이 바뀌면서 배차가 바뀌거나 '운행 없음'이 돼 버스가 사라지던 문제)
+  const firstBusRaw = parseBusClockMin(route.firstBus)
+  const serviceDay = clockMin < firstBusRaw
+    ? DAYS_OF_WEEK[(DAYS_OF_WEEK.indexOf(day) + 6) % 7] || day
+    : day
+  const headwayMin = getBusHeadwayMin(route, serviceDay)
   if (!headwayMin) return [] // 그 요일엔 운행 없음(예: 주말 운행 없는 광역노선)
 
   const firstBusMin = parseBusClockMin(route.firstBus)
-  const lastBusMin = parseBusClockMin(route.lastBus)
+  // 막차가 자정을 넘는 노선(1000번 00:00, B2 00:23, B4 00:01 등)은 다음 날 시각으로 본다
+  let lastBusMin = parseBusClockMin(route.lastBus)
+  if (lastBusMin <= firstBusMin) lastBusMin += 1440
   const effectiveClock = clockMin < firstBusMin ? clockMin + 1440 : clockMin
 
   return getCirculatingBuses(
@@ -1401,7 +1602,7 @@ function getBusPositionsForRoute(routeLine, route, shape, day, clockMin) {
   )
 }
 
-function BusSimulation({ routeLine, route, shape, day, clockMin, visible, routeStops, routeSegmentSpeed, routeStopRidership }) {
+function BusSimulation({ zoom = 15, routeLine, route, shape, day, clockMin, visible, routeStops, routeSegmentSpeed, routeStopRidership }) {
   if (!visible) return null
 
   const infos = getBusPositionsForRoute(routeLine, route, shape, day, clockMin)
@@ -1413,17 +1614,19 @@ function BusSimulation({ routeLine, route, shape, day, clockMin, visible, routeS
     <>
       {infos.map((info) => {
         const { speedKmh, isReal } = resolveBusSpeed(route.routeId, info, routeSegmentSpeed, day, timeLabel)
-        const occupancy = estimateBusOccupancy(route.routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin)
+        const occupancy = estimateBusOccupancy(route.routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, getBusTurnIndex(shape, routeLine?.geometry?.coordinates))
         return (
-          <Marker key={`bus-${info.trainId}`} position={info.position} icon={getVehicleIcon('🚌', occupancyColor(occupancy, BUS_CAPACITY))} interactive pane="busTrainPane">
+          <Marker key={`bus-${info.trainId}`} position={info.position} icon={getVehicleIcon('🚌', occupancyColor(occupancy, BUS_CAPACITY), zoom < 14)} interactive pane="busTrainPane">
             <Popup>
-              {formatRouteNo(route)} 버스
+              {routeDisplayName(route)} 버스
               <br />
               다음 정류장: {stopNameById.get(info.toStopId) || info.toStopId}
               <br />
               속도: 약 {speedKmh}km/h ({isReal ? '실측' : '배차표 기반 추정'})
               <br />
-              탑승 인원: {occupancy != null ? `약 ${occupancy}명 (정원 ${BUS_CAPACITY}명 기준 추정)` : '추정 불가(데이터 부족)'}
+              탑승 인원: {occupancy != null ? `약 ${occupancy}명 (정원 ${BUS_CAPACITY}명 기준 추정)` : '승하차 데이터 없음'}
+              <br />
+              <span style={{ color: '#888', fontSize: 11 }}>※ 정류소마다 탄 인원을 이후 정류소 하차 비중대로 나눠 추정(회차점에서 왕복 분리)</span>
             </Popup>
           </Marker>
         )
@@ -1434,7 +1637,7 @@ function BusSimulation({ routeLine, route, shape, day, clockMin, visible, routeS
 
 // 전체 노선(141개) 동시 운행 - 노선마다 배차간격이 다 달라서 몇 대가
 // 뜰진 미리 알 수 없음(배차 짧은 노선은 많이, 긴 노선은 적게).
-function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, visible, routeStops, routeSegmentSpeed, routeStopRidership }) {
+function AllBusSimulation({ zoom = 15, routeLines, routeList, lineShapeMap, day, clockMin, visible, routeStops, routeSegmentSpeed, routeStopRidership, onlyRouteId = null }) {
   if (!visible || !routeLines || !lineShapeMap) return null
 
   const lineById = new Map(routeLines.features.map((f) => [f.properties.routeId, f]))
@@ -1443,6 +1646,7 @@ function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, 
 
   const buses = []
   for (const routeId of Object.keys(lineShapeMap)) {
+    if (onlyRouteId && routeId !== onlyRouteId) continue // 노선을 고르면 그 노선 버스만
     const route = routeById.get(routeId)
     const shape = lineShapeMap[routeId]
     const infos = getBusPositionsForRoute(lineById.get(routeId), route, shape, day, clockMin)
@@ -1450,11 +1654,12 @@ function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, 
     const stopNameById = new Map((routeStops?.[routeId] || []).map((s) => [s.stopId, s.name]))
     infos.forEach((info) => {
       const { speedKmh, isReal } = resolveBusSpeed(routeId, info, routeSegmentSpeed, day, timeLabel)
-      const occupancy = estimateBusOccupancy(routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin)
+      const occupancy = estimateBusOccupancy(routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, getBusTurnIndex(shape, lineById.get(routeId)?.geometry?.coordinates))
       buses.push({
         key: `${routeId}-${info.trainId}`,
         position: info.position,
-        routeLabel: route ? formatRouteNo(route) : '?번',
+        routeNo: route?.routeNo,
+        routeName: routeDisplayName(route),
         nextStopName: stopNameById.get(info.toStopId) || info.toStopId,
         speedKmh,
         isReal,
@@ -1466,15 +1671,17 @@ function AllBusSimulation({ routeLines, routeList, lineShapeMap, day, clockMin, 
   return (
     <>
       {buses.map((b) => (
-        <Marker key={b.key} position={b.position} icon={getVehicleIcon('🚌', occupancyColor(b.occupancy, BUS_CAPACITY))} interactive pane="busTrainPane">
+        <Marker key={b.key} position={b.position} icon={getVehicleIcon('🚌', occupancyColor(b.occupancy, BUS_CAPACITY), zoom < 14)} interactive pane="busTrainPane">
           <Popup>
-            {b.routeLabel} 버스
+            {b.routeName || `${b.routeNo}번`} 버스
             <br />
             다음 정류장: {b.nextStopName}
             <br />
             속도: 약 {b.speedKmh}km/h ({b.isReal ? '실측' : '배차표 기반 추정'})
             <br />
-            탑승 인원: {b.occupancy != null ? `약 ${b.occupancy}명 (정원 ${BUS_CAPACITY}명 기준 추정)` : '추정 불가(데이터 부족)'}
+            탑승 인원: {b.occupancy != null ? `약 ${b.occupancy}명 (정원 ${BUS_CAPACITY}명 기준 추정)` : '승하차 데이터 없음'}
+            <br />
+            <span style={{ color: '#888', fontSize: 11 }}>※ 정류소마다 탄 인원을 이후 정류소 하차 비중대로 나눠 추정(회차점에서 왕복 분리)</span>
           </Popup>
         </Marker>
       ))}
@@ -1584,7 +1791,7 @@ function MapLegend({
         </div>
 
         <div className="legend-note">
-          건물은 확대 레벨 15부터 표시됩니다.
+          정류소·시설·타슈는 확대 레벨 14, 건물은 15부터 표시됩니다.
         </div>
       </div>
     </div>
@@ -1595,19 +1802,157 @@ function MapLegend({
 // 버스 노선 목록 / 상세 패널
 // ==========================================
 
-// build_route_stop_ridership.cjs의 TYPE_PREFIX와 동일 - 급행/마을/첨단만
-// 포털 노선번호 표기에 접두어가 붙음(간선/지선/외곽 등은 번호만 씀)
-const ROUTE_NO_PREFIX = { 1: '급행', 5: '마을', 6: '첨단' }
+// ==========================================
+// 지하철·트램 노선 패널: 역을 순서대로 세로로 나열하고, 지금 시각에 운행 중인
+// 열차가 어느 역 사이를 지나는지(방향, 탑승 인원)를 보여준다.
+// ==========================================
 
-function formatRouteNo(route) {
-  return `${ROUTE_NO_PREFIX[Number(route.routeType)] || ''}${route.routeNo}번`
+function computeSubwayLive({ stations, lineShape, timetable, headway, dayType, day, clockMin, ridership }) {
+  if (!stations?.features || !lineShape) return null
+  const sorted = [...stations.features].sort((a, b) => Number(a.properties.stationNo) - Number(b.properties.stationNo))
+  const names = sorted.map((f) => f.properties.name)
+  const n = names.length
+  const trains = []
+  for (const dir of SUBWAY_DIRECTIONS) {
+    const deps = timetable?.[dayType]?.[dir]?.length
+      ? timetable[dayType][dir]
+      : headway?.[dayType]?.[dir] ? synthesizeDepartures(headway[dayType][dir]) : []
+    const ordered = dir === '반석(칠성대)' ? sorted : [...sorted].reverse()
+    const offsets = dir === '반석(칠성대)'
+      ? ordered.map((s) => s.properties.offsetFromPanamMin)
+      : ordered.map((s) => s.properties.offsetFromBanseokMin)
+    for (const dep of deps) {
+      const elapsed = clockMin - dep
+      if (elapsed < 0 || elapsed > 40) continue
+      const info = getSubwayTrainPosition(sorted, elapsed, dir, lineShape)
+      if (!info) continue
+      const occ = estimateSubwayOccupancy(ordered, offsets, info.stationOrderIndex, dep, ridership, day, deps)
+      const k = info.stationOrderIndex
+      // 판암→반석 목록 기준 "몇 번째 역 다음 구간"인지로 바꿔서 저장
+      const seg = dir === '반석(칠성대)' ? k : n - 2 - k
+      trains.push({ key: `${dir}-${dep}`, seg, down: dir === '반석(칠성대)', label: dir === '반석(칠성대)' ? '반석행' : '판암행', occ })
+    }
+  }
+  return [{ name: '1호선 (판암 ↔ 반석)', stations: names, trains, capacity: SUBWAY_CAPACITY }]
 }
 
-// "600"/"2230" -> "06:00"/"22:30" (parseBusClockMin과 같은 입력 포맷)
-function formatBusClock(raw) {
-  if (!raw) return '?'
-  const s = String(raw).padStart(4, '0')
-  return `${s.slice(0, 2)}:${s.slice(2)}`
+function computeTramLive({ lineShape, clockMin }) {
+  if (!lineShape) return null
+  const effectiveClock = clockMin < TRAM_SERVICE_START_MIN ? clockMin + 1440 : clockMin
+  const running = effectiveClock <= TRAM_SERVICE_END_MIN
+  const headway = isTramMainlinePeak(effectiveClock) ? TRAM_MAINLINE_PEAK_HEADWAY : TRAM_MAINLINE_OFFPEAK_HEADWAY
+  const lines = []
+  const defs = [
+    ['mainline', '2호선 본선 (순환)', true, headway],
+    ['yeonchuk', '연축지선', false, TRAM_BRANCH_HEADWAY],
+    ['jinjam', '진잠지선', false, TRAM_BRANCH_HEADWAY],
+  ]
+  for (const [key, name, isLoop, hw] of defs) {
+    const branch = lineShape[key]
+    if (!branch) continue
+    const order = branch.stationOrder
+    const n = order.length
+    const trains = []
+    if (running) {
+      for (const reverse of isLoop ? [false, true] : [false]) {
+        for (const info of getCirculatingTrains(branch, effectiveClock, hw, isLoop, reverse)) {
+          // 지선은 한 열차가 왕복해서 다음 역 이름으로 방향을 판단
+          const nextIdx = order.indexOf(info.nextStationName)
+          let seg, down
+          if (isLoop) {
+            seg = reverse ? n - 2 - info.stationOrderIndex : info.stationOrderIndex
+            down = !reverse
+          } else {
+            down = nextIdx >= 0 && order[info.stationOrderIndex + 1] === info.nextStationName
+            seg = down ? info.stationOrderIndex : n - 2 - info.stationOrderIndex
+          }
+          trains.push({ key: `${key}-${reverse}-${info.trainId}`, seg, down, label: down ? '순방향' : '역방향', occ: null })
+        }
+      }
+    }
+    lines.push({ name: `${name} · 배차 ${Math.round(hw * 10) / 10}분`, stations: order, trains, capacity: null })
+  }
+  return lines
+}
+
+function RailLivePanel({ title, lines, onClose, clockMin, day, note }) {
+  const hh = String(Math.floor((((clockMin % 1440) + 1440) % 1440) / 60)).padStart(2, '0')
+  const mm = String(Math.floor(clockMin) % 60).padStart(2, '0')
+  return (
+    <div className="bus-panel">
+      <div className="bus-panel-header">
+        <div className="bus-panel-title">{title}</div>
+        <button type="button" className="bus-panel-close" onClick={onClose}>✕</button>
+      </div>
+      <div className="live-route-now" style={{ marginBottom: 6 }}>
+        {hh}:{mm} ({day}) · 운행 중 {(lines || []).reduce((a, l) => a + l.trains.length, 0)}대
+      </div>
+      <div className="live-stop-list">
+        {(lines || []).map((line) => {
+          const bySeg = new Map()
+          for (const t of line.trains) {
+            const arr = bySeg.get(t.seg) || []
+            arr.push(t)
+            bySeg.set(t.seg, arr)
+          }
+          return (
+            <div key={line.name} className="rail-line">
+              <div className="live-route-ends" style={{ margin: '6px 0' }}>{line.name}</div>
+              <ol className="live-stop-list" style={{ overflow: 'visible' }}>
+                {line.stations.map((name, i) => {
+                  const last = i === line.stations.length - 1
+                  return (
+                    <li className="live-stop" key={`${name}-${i}`}>
+                      <div className="live-rail">
+                        <span className="live-dot" />
+                        {!last && <span className="live-seg" style={{ background: '#38bdf8' }} />}
+                      </div>
+                      <div className="live-body">
+                        <div className="live-name">
+                          <span className="live-seq">{i + 1}</span>
+                          {name}
+                        </div>
+                        {(bySeg.get(i) || []).map((t) => {
+                          const color = t.occ != null && line.capacity ? occupancyColor(t.occ, line.capacity) : '#38bdf8'
+                          return (
+                            <div className="live-bus" key={t.key} style={{ borderColor: color }}>
+                              <span className="live-bus-icon" style={{ background: color }}>{t.down ? '↓' : '↑'}</span>
+                              {t.label}
+                              {t.occ != null && <b>{` 약 ${t.occ}명`}</b>}
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </li>
+                  )
+                })}
+              </ol>
+            </div>
+          )
+        })}
+      </div>
+      {note && <div className="live-legend"><span className="live-legend-note">{note}</span></div>}
+    </div>
+  )
+}
+
+// 노선 구분(routeType)에 따라 실제 부르는 이름으로 표시: 급행3번, 마을1번, 첨단2번 등
+// (대전 BIS 노선유형 코드: 1 급행, 5 마을, 6 첨단 - build_route_stop_ridership.cjs와 같은 기준)
+// 다른 노선 코드와 완전히 같은 중복 등록 노선(데이터는 남기고 화면에서만 제외)
+const DUPLICATE_ROUTE_IDS = new Set(['69690138'])
+
+const ROUTE_TYPE_PREFIX = { 1: '급행', 5: '마을', 6: '첨단' }
+function routeDisplayName(route) {
+  if (!route) return ''
+  return `${ROUTE_TYPE_PREFIX[route.routeType] || ''}${route.routeNo}번`
+}
+
+// 구간 속도(km/h) → 노선도 색: 원활/서행/정체/정보 없음
+function segmentSpeedColor(v) {
+  if (v == null) return '#94a3b8'
+  if (v >= 25) return '#22c55e'
+  if (v >= 15) return '#facc15'
+  return '#ef4444'
 }
 
 function BusRoutePanel({
@@ -1617,55 +1962,40 @@ function BusRoutePanel({
   routeStops,
   selectedRouteId,
   onSelectRoute,
-  busRouteLines,
-  busLineShape,
+  routeLine,
+  shape,
   day,
   clockMin,
   routeSegmentSpeed,
+  routeStopRidership,
 }) {
-  if (!open) {
-    return (
-      <button
-        type="button"
-        className="bus-panel-toggle"
-        onClick={onToggle}
-      >
-        🚌 버스 노선
-      </button>
-    )
-  }
+  if (!open) return null
 
   const selectedRoute = routeList.find(
     (route) => route.routeId === selectedRouteId
   )
 
+  // 이름이 같은 노선(B2번 2개, M1번 2개, 302번 2개)은 출발 정류소를 붙여 구분하고,
+  // 출발 정류소까지 같으면 노선ID 끝 4자리를 붙인다.
+  const baseCount = {}
+  for (const r of routeList) baseCount[routeDisplayName(r)] = (baseCount[routeDisplayName(r)] || 0) + 1
+  const firstStop = (r) => routeStops?.[r.routeId]?.[0]?.name || ''
+  const panelName = (r) => {
+    const base = routeDisplayName(r)
+    if ((baseCount[base] || 0) < 2) return base
+    const same = routeList.filter((x) => routeDisplayName(x) === base && firstStop(x) === firstStop(r)).length > 1
+    return same ? `${base}(${String(r.routeId).slice(-4)})` : `${base}(${firstStop(r)} 출발)`
+  }
+
   const selectedStops = selectedRouteId
     ? routeStops[selectedRouteId] || []
     : []
-
-  // 선택한 노선을 지금 운행 중인 버스들 - 정류소 목록에 실시간으로 끼워
-  // 보여주려고 지도 마커랑 같은 함수(getBusPositionsForRoute)를 그대로 씀
-  const busesByStopIndex = new Map()
-  if (selectedRoute && busLineShape?.[selectedRouteId]) {
-    const routeLine = getSelectedRouteLine(busRouteLines, selectedRouteId)
-    const shape = busLineShape[selectedRouteId]
-    const infos = getBusPositionsForRoute(routeLine, selectedRoute, shape, day, clockMin)
-    const timeLabel = timeSlotLabel(clockMin)
-    for (const info of infos) {
-      const { speedKmh, isReal } = resolveBusSpeed(selectedRoute.routeId, info, routeSegmentSpeed, day, timeLabel)
-      const list = busesByStopIndex.get(info.stopSeqIndex) || []
-      list.push({ trainId: info.trainId, speedKmh, isReal })
-      busesByStopIndex.set(info.stopSeqIndex, list)
-    }
-  }
 
   return (
     <div className="bus-panel">
       <div className="bus-panel-header">
         <div className="bus-panel-title">
-          {selectedRoute
-            ? formatRouteNo(selectedRoute)
-            : '버스 노선 목록'}
+          {selectedRoute ? panelName(selectedRoute) : '버스 노선 목록'}
         </div>
 
         <button
@@ -1687,12 +2017,6 @@ function BusRoutePanel({
             ← 목록으로
           </button>
 
-          {selectedRoute.originName && selectedRoute.turnName && (
-            <div className="bus-detail-route-name">
-              {selectedRoute.originName} ↔ {selectedRoute.turnName}
-            </div>
-          )}
-
           <div className="bus-detail-stats">
             <div className="bus-detail-stat">
               <div className="bus-detail-stat-label">정류소</div>
@@ -1709,7 +2033,7 @@ function BusRoutePanel({
             <div className="bus-detail-stat">
               <div className="bus-detail-stat-label">운행시간</div>
               <div className="bus-detail-stat-value">
-                {formatBusClock(selectedRoute.firstBus)}–{formatBusClock(selectedRoute.lastBus)}
+                {selectedRoute.firstBus || '?'}–{selectedRoute.lastBus || '?'}
               </div>
             </div>
             <div className="bus-detail-stat bus-detail-stat-wide">
@@ -1723,24 +2047,16 @@ function BusRoutePanel({
             </div>
           </div>
 
-          <ol className="bus-stop-list">
-            {selectedStops.map((stop, index) => (
-              <Fragment key={`${stop.stopId}-${index}`}>
-                <li className="bus-stop-row">
-                  <span className="bus-stop-seq">{index + 1}</span>
-                  <span>{stop.name || '(이름 없음)'}</span>
-                </li>
-                {(busesByStopIndex.get(index) || []).map((bus) => (
-                  <li className="bus-live-row" key={`live-${bus.trainId}`}>
-                    <span className="bus-live-icon">🚌</span>
-                    <span>
-                      지금 이 구간 운행 중 · 약 {bus.speedKmh}km/h ({bus.isReal ? '실측' : '추정'})
-                    </span>
-                  </li>
-                ))}
-              </Fragment>
-            ))}
-          </ol>
+          <BusLiveStopList
+            route={selectedRoute}
+            stops={selectedStops}
+            routeLine={routeLine}
+            shape={shape}
+            day={day}
+            clockMin={clockMin}
+            routeSegmentSpeed={routeSegmentSpeed}
+            routeStopRidership={routeStopRidership}
+          />
         </>
       ) : (
         <div className="bus-route-list">
@@ -1750,7 +2066,7 @@ function BusRoutePanel({
               key={route.routeId}
               onClick={() => onSelectRoute(route.routeId)}
             >
-              <span className="bus-route-no">{formatRouteNo(route)}</span>
+              <span className="bus-route-no">{panelName(route)}</span>
               <span className="bus-route-meta">
                 정류소 {route.busStopCount}개
               </span>
@@ -1765,6 +2081,87 @@ function BusRoutePanel({
 // ==========================================
 // 선택한 버스 노선으로 지도 이동
 // ==========================================
+
+// 선택한 노선의 정류소를 순서대로 세로로 나열하고, 지금 시각에 운행 중인 버스가
+// 어느 정류소 사이를 지나는지(몇 명 타고 있는지)와 구간별 실측 속도를 같이 보여준다.
+function BusLiveStopList({ route, stops, routeLine, shape, day, clockMin, routeSegmentSpeed, routeStopRidership }) {
+  if (!route || !stops?.length) return null
+  const routeId = route.routeId
+  const headwayMin = getBusHeadwayMin(route, day)
+  const infos = shape && routeLine ? getBusPositionsForRoute(routeLine, route, shape, day, clockMin) : []
+  const turnIdx = shape && routeLine ? getBusTurnIndex(shape, routeLine.geometry?.coordinates) : -1
+  const dayType = dayToSpeedDayType(day)
+  const timeLabel = timeSlotLabel(clockMin)
+  const busesBySeg = new Map()
+  for (const info of infos) {
+    const occ = shape
+      ? estimateBusOccupancy(routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, turnIdx)
+      : null
+    const list = busesBySeg.get(info.stopSeqIndex) || []
+    list.push({ key: info.trainId, occ })
+    busesBySeg.set(info.stopSeqIndex, list)
+  }
+  const ids = shape?.stopIds || stops.map((s) => s.stopId)
+  const speedAt = (i) =>
+    i < ids.length - 1
+      ? routeSegmentSpeed?.routes?.[routeId]?.segments?.[`${ids[i]}>${ids[i + 1]}`]?.[dayType]?.[timeLabel] ?? null
+      : null
+  const endName = turnIdx > 0 && stops[turnIdx] ? stops[turnIdx].name : stops[stops.length - 1]?.name
+  const hh = String(Math.floor(((clockMin % 1440) + 1440) % 1440 / 60)).padStart(2, '0')
+  const mm = String(Math.floor(clockMin) % 60).padStart(2, '0')
+
+  return (
+    <div className="live-route">
+      <div className="live-route-head">
+        <div className="live-route-ends">{stops[0]?.name} ↔ {endName}</div>
+        <div className="live-route-now">
+          {hh}:{mm} ({day}) · 운행 중 {infos.length}대{headwayMin ? ` · 배차 ${headwayMin}분` : ''}
+        </div>
+      </div>
+      <ol className="live-stop-list">
+        {stops.map((stop, i) => {
+          const buses = busesBySeg.get(i) || []
+          const color = segmentSpeedColor(speedAt(i))
+          const last = i === stops.length - 1
+          return (
+            <li className="live-stop" key={`${stop.stopId}-${i}`}>
+              <div className="live-rail">
+                <span className={`live-dot${i === turnIdx ? ' turn' : ''}`} />
+                {!last && <span className="live-seg" style={{ background: color }} />}
+              </div>
+              <div className="live-body">
+                <div className="live-name">
+                  <span className="live-seq">{i + 1}</span>
+                  {stop.name || `정류소 ${stop.stopId}`}
+                  {i === turnIdx && <span className="live-tag">회차</span>}
+                </div>
+                <div className="live-id">{stop.stopId}</div>
+                {buses.map((b) => (
+                  <div
+                    className="live-bus"
+                    key={b.key}
+                    style={{ borderColor: occupancyColor(b.occ, BUS_CAPACITY) }}
+                  >
+                    <span className="live-bus-icon" style={{ background: occupancyColor(b.occ, BUS_CAPACITY) }}>🚌</span>
+                    {stops[i + 1] ? `${stops[i + 1].name} 가는 중` : '종점 도착'}
+                    <b>{b.occ != null ? ` 약 ${b.occ}명` : ' 인원 정보 없음'}</b>
+                  </div>
+                ))}
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+      <div className="live-legend">
+        <span><i style={{ background: '#22c55e' }} />원활</span>
+        <span><i style={{ background: '#facc15' }} />서행</span>
+        <span><i style={{ background: '#ef4444' }} />정체</span>
+        <span><i style={{ background: '#94a3b8' }} />정보 없음</span>
+        <span className="live-legend-note">구간 색 = 대전교통포털 실측 평균 속도</span>
+      </div>
+    </div>
+  )
+}
 
 function FitBoundsOnRouteSelect({ routeId, routeLines }) {
   const map = useMap()
@@ -1866,15 +2263,18 @@ export default function TransitMap() {
   const [busRouteLines, setBusRouteLines] = useState(null)
   const [busRouteListRaw, setBusRouteListRaw] = useState(null)
   const [populationData, setPopulationData] = useState(null)
+  const [elderlyArea, setElderlyArea] = useState(null)
   const [stopCentrality, setStopCentrality] = useState(null)
   const [subwayStationsOfficial, setSubwayStationsOfficial] = useState(null)
   const [subwayRouteOfficial, setSubwayRouteOfficial] = useState(null)
+  const [subwayTimetableOfficial, setSubwayTimetableOfficial] = useState(null)
   const [tramStationsOfficial, setTramStationsOfficial] = useState(null)
-  const [tashuStations, setTashuStations] = useState(null)
   const [hospitals, setHospitals] = useState(null)
   const [pharmacies, setPharmacies] = useState(null)
   const [welfareFacilities, setWelfareFacilities] = useState(null)
   const [welfareCenters, setWelfareCenters] = useState(null)
+  const [tashuStations, setTashuStations] = useState(null)
+  const [tashuUsage, setTashuUsage] = useState(null)
   const [schools, setSchools] = useState(null)
   const [markets, setMarkets] = useState(null)
   const [governmentOffices, setGovernmentOffices] = useState(null)
@@ -1893,8 +2293,18 @@ export default function TransitMap() {
   const [routeStopRidership, setRouteStopRidership] = useState(null)
   const [subwayRidership, setSubwayRidership] = useState(null)
   const [subwayRidershipByAge, setSubwayRidershipByAge] = useState(null)
-  const [subwayRealTimetable, setSubwayRealTimetable] = useState(null)
   const [busPanelOpen, setBusPanelOpen] = useState(false)
+  // 왼쪽 아래 패널: 'subway' | 'tram' | null (버스는 busPanelOpen) - 한 번에 하나만 연다
+  const [railPanel, setRailPanel] = useState(null)
+  const openPanel = (which) => {
+    if (which === 'bus') {
+      setRailPanel(null)
+      setBusPanelOpen((v) => !v)
+    } else {
+      setBusPanelOpen(false)
+      setRailPanel((cur) => (cur === which ? null : which))
+    }
+  }
   const [selectedRouteId, setSelectedRouteId] = useState(null)
 
   const [loading, setLoading] = useState(true)
@@ -1987,21 +2397,47 @@ export default function TransitMap() {
   useOptionalGeoJSON(BUS_ROUTE_LINES_URL, '버스 노선', setBusRouteLines)
   useOptionalGeoJSON(BUS_ROUTE_LIST_URL, '버스 노선 목록', setBusRouteListRaw)
   useOptionalGeoJSON(BUS_ROUTE_STOPS_URL, '버스 노선별 정류소', setBusRouteStops)
+
+  // 승하차 원본(대전교통포털)과 노선 정류소 목록(BIS)의 정류소ID가 220곳에서 서로 달라
+  // 그 정류소는 승하차가 0으로 빠졌다. 같은 노선 안에서 이름이 같은 정류소로 연결해 채운다.
+  const routeStopRidershipMapped = useMemo(() => {
+    if (!routeStopRidership?.routes || !busRouteStops) return routeStopRidership
+    const norm = (t) => String(t || '').replace(/\s+/g, '')
+    const routes = {}
+    for (const [rid, r] of Object.entries(routeStopRidership.routes)) {
+      const seq = busRouteStops[rid] || []
+      const seqIds = new Set(seq.map((s) => s.stopId))
+      const stops = { ...r.stops }
+      const orphanByName = new Map()
+      for (const [sid, st] of Object.entries(r.stops)) {
+        if (!seqIds.has(sid)) orphanByName.set(norm(st.name), st)
+      }
+      for (const s of seq) {
+        if (stops[s.stopId]) continue
+        const hit = orphanByName.get(norm(s.name))
+        if (hit) stops[s.stopId] = hit
+      }
+      routes[rid] = { ...r, stops }
+    }
+    return { ...routeStopRidership, routes }
+  }, [routeStopRidership, busRouteStops])
   useOptionalGeoJSON(ROUTE_SEGMENT_SPEED_URL, '노선 구간 실측 속도', setRouteSegmentSpeed)
   useOptionalGeoJSON(ROUTE_STOP_RIDERSHIP_URL, '정류장별 승하차 인원', setRouteStopRidership)
   useOptionalGeoJSON(SUBWAY_STATION_RIDERSHIP_URL, '지하철역 승하차 인원', setSubwayRidership)
+  useOptionalGeoJSON(SUBWAY_TIMETABLE_OFFICIAL_URL, '지하철 공식 열차시각표', setSubwayTimetableOfficial)
   useOptionalGeoJSON(SUBWAY_RIDERSHIP_BY_AGE_URL, '지하철역 연령별 승하차 인원', setSubwayRidershipByAge)
-  useOptionalGeoJSON(SUBWAY_REAL_TIMETABLE_URL, '지하철 공식 실제 시각표', setSubwayRealTimetable)
   useOptionalGeoJSON(POPULATION_URL, '고령인구 분포', setPopulationData)
+  useOptionalGeoJSON(ELDERLY_AREA_URL, '행정동·구 고령인구', setElderlyArea)
   useOptionalGeoJSON(STOP_CENTRALITY_URL, '정류장 중심성', setStopCentrality)
   useOptionalGeoJSON(SUBWAY_STATIONS_URL, '지하철역(공식)', setSubwayStationsOfficial)
   useOptionalGeoJSON(SUBWAY_ROUTE_URL, '지하철 노선(공식)', setSubwayRouteOfficial)
   useOptionalGeoJSON(TRAM_STATIONS_URL, '트램 정거장(계획)', setTramStationsOfficial)
-  useOptionalGeoJSON(TASHU_STATIONS_URL, '타슈 대여소', setTashuStations)
   useOptionalGeoJSON(HOSPITALS_URL, '병원·의원(공식)', setHospitals)
   useOptionalGeoJSON(PHARMACIES_URL, '약국(공식)', setPharmacies)
   useOptionalGeoJSON(WELFARE_FACILITIES_URL, '장애인 편의시설(공식)', setWelfareFacilities)
   useOptionalGeoJSON(WELFARE_CENTERS_URL, '복지시설(공식)', setWelfareCenters)
+  useOptionalGeoJSON(TASHU_STATIONS_URL, '타슈 대여소', setTashuStations)
+  useOptionalGeoJSON(TASHU_USAGE_URL, '타슈 대여·반납', setTashuUsage)
   useOptionalGeoJSON(SCHOOLS_URL, '학교', setSchools)
   useOptionalGeoJSON(MARKETS_URL, '전통시장', setMarkets)
   useOptionalGeoJSON(GOVERNMENT_OFFICES_URL, '행정기관', setGovernmentOffices)
@@ -2029,6 +2465,22 @@ export default function TransitMap() {
     return () => clearInterval(timer)
   }, [layers.subwayTrains, layers.tramTrains, layers.busTrains, layers.busTrainsAll, subwayRunning, subwaySpeed])
 
+  // 재생 중 자정(24:00)을 넘으면 요일도 다음 날로 넘긴다(월 → 화 → … → 일 → 월).
+  // 시간을 직접 입력해서 시각이 앞으로 돌아간 경우는 요일을 바꾸지 않는다.
+  const prevClockRef = useRef(subwayClockMin)
+  const manualSeekRef = useRef(false)
+  useEffect(() => {
+    const prev = prevClockRef.current
+    prevClockRef.current = subwayClockMin
+    if (manualSeekRef.current) {
+      manualSeekRef.current = false
+      return
+    }
+    if (subwayRunning && subwayClockMin < prev) {
+      setSubwayDay((d) => DAYS_OF_WEEK[(DAYS_OF_WEEK.indexOf(d) + 1) % DAYS_OF_WEEK.length])
+    }
+  }, [subwayClockMin, subwayRunning])
+
   // 스페이스바로 재생/정지 토글 - 입력창에 타이핑 중일 땐 막음(스크롤도 막아야
   // 페이지가 같이 안 움직임)
   useEffect(() => {
@@ -2051,7 +2503,14 @@ export default function TransitMap() {
     return () => window.removeEventListener('keydown', onKeyDown, true)
   }, [layers.subwayTrains, layers.tramTrains, layers.busTrains, layers.busTrainsAll])
 
-  const busRouteList = busRouteListRaw?.routes || []
+  // 대전 BIS에 같은 노선이 코드만 다르게 두 번 들어 있는 경우(302번: 30300158 대전 등록 / 69690138 계룡 경유 등록,
+  // 정류소 83개·시간표 모두 동일)는 화면과 시뮬레이션에서 한 번만 쓴다. 원본 데이터 파일은 그대로 둔다.
+  const busRouteList = useMemo(
+    () => (busRouteListRaw?.routes || []).filter((r) => !DUPLICATE_ROUTE_IDS.has(r.routeId)),
+    [busRouteListRaw]
+  )
+  const routeIndex = useMemo(() => buildRouteIndex(busRouteList, busRouteStops), [busRouteListRaw, busRouteStops])
+  const routeIndexKey = `${routeIndex.ids.size}-${Object.keys(busRouteStops || {}).length}`
 
   // ========================================
   // 메인 화면
@@ -2130,6 +2589,21 @@ export default function TransitMap() {
           flex-shrink: 0;
         }
 
+        .elderly-legend {
+          position: absolute; right: 252px; bottom: 25px; z-index: 1200;
+          background: rgba(15, 23, 42, 0.9); color: #e2e8f0; border-radius: 10px;
+          padding: 8px 12px; font-size: 12px; line-height: 1.6; pointer-events: none;
+        }
+        .elderly-legend { display: flex; gap: 14px; align-items: flex-start; }
+        .elderly-legend-title { font-weight: 700; margin-bottom: 2px; }
+        .elderly-legend-row { display: flex; align-items: center; gap: 6px; }
+        .elderly-legend-row i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+        .elderly-legend-note { color: #94a3b8; font-size: 11px; margin-top: 2px; }
+        .leaflet-tooltip.elderly-gu-label {
+          background: rgba(15, 23, 42, 0.8); color: #fff; border: 0; box-shadow: none;
+          font-weight: 700; font-size: 12px; padding: 2px 6px;
+        }
+        .leaflet-tooltip.elderly-gu-label::before { display: none; }
         .map-status {
           position: absolute;
           z-index: 1200;
@@ -2176,6 +2650,39 @@ export default function TransitMap() {
           z-index: 1300;
         }
 
+        .left-dock {
+          position: absolute;
+          z-index: 1200;
+          top: 66px;
+          left: 60px;
+          bottom: 78px;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+          pointer-events: none;
+        }
+        .left-dock .map-status { position: static; }
+        .left-dock .bus-panel {
+          position: static;
+          pointer-events: auto;
+          flex: 1 1 auto;
+          min-height: 0;
+          max-height: none;
+          width: 300px;
+        }
+        .panel-toggles {
+          position: absolute;
+          z-index: 1200;
+          left: 14px;
+          bottom: 25px;
+          display: flex;
+          gap: 8px;
+        }
+        .panel-toggles .bus-panel-toggle { position: static; }
+        .bus-panel-toggle.active { border-color: var(--accent); }
+        .rail-line { margin-bottom: 8px; }
+
         .bus-panel-toggle {
           position: absolute;
           z-index: 1200;
@@ -2208,6 +2715,27 @@ export default function TransitMap() {
           font-size: 12px;
           overflow: hidden;
         }
+
+        .live-route { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+        .live-route-head { padding: 6px 2px 8px; border-bottom: 1px solid var(--panel-border); margin-bottom: 6px; }
+        .live-route-ends { font-size: 12px; color: var(--text-primary); font-weight: 600; }
+        .live-route-now { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+        .live-stop-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; min-height: 0; flex: 1; }
+        .live-stop { display: flex; gap: 8px; }
+        .live-rail { position: relative; width: 14px; flex-shrink: 0; }
+        .live-dot { position: absolute; top: 6px; left: 3px; width: 8px; height: 8px; border-radius: 50%; background: #0f172a; border: 2px solid #e2e8f0; z-index: 1; }
+        .live-dot.turn { background: #f97316; border-color: #fff; }
+        .live-seg { position: absolute; top: 12px; bottom: -6px; left: 5px; width: 4px; border-radius: 2px; }
+        .live-body { padding: 2px 0 10px; min-width: 0; flex: 1; }
+        .live-name { font-size: 12px; color: var(--text-primary); display: flex; align-items: center; gap: 6px; }
+        .live-seq { font-size: 10px; color: var(--text-secondary); min-width: 18px; }
+        .live-tag { font-size: 10px; background: #f97316; color: #fff; border-radius: 6px; padding: 0 5px; }
+        .live-id { font-size: 10px; color: var(--text-secondary); margin-left: 24px; }
+        .live-bus { margin: 5px 0 0 20px; font-size: 11px; color: var(--text-primary); border: 1px solid; border-radius: 10px; padding: 2px 8px 2px 2px; display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.04); }
+        .live-bus-icon { width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
+        .live-legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 10px; color: var(--text-secondary); padding-top: 6px; border-top: 1px solid var(--panel-border); margin-top: 4px; }
+        .live-legend i { display: inline-block; width: 10px; height: 4px; border-radius: 2px; margin-right: 3px; vertical-align: middle; }
+        .live-legend-note { width: 100%; }
 
         .bus-panel-header {
           display: flex;
@@ -2320,31 +2848,6 @@ export default function TransitMap() {
           flex-shrink: 0;
           text-align: right;
           font-variant-numeric: tabular-nums;
-        }
-
-        .bus-detail-route-name {
-          flex-shrink: 0;
-          font-size: 12px;
-          color: var(--text-muted);
-          margin-bottom: 10px;
-        }
-
-        .bus-live-row {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          padding: 6px 8px 6px 20px;
-          margin: 2px 0;
-          background: var(--accent-soft);
-          border-left: 3px solid var(--accent);
-          border-radius: 4px;
-          font-size: 11px;
-          color: var(--accent);
-          font-variant-numeric: tabular-nums;
-        }
-
-        .bus-live-icon {
-          font-size: 13px;
         }
 
         .legend-header {
@@ -2716,6 +3219,7 @@ export default function TransitMap() {
 
       {mapData && (
         <>
+          <div className="left-dock">
           <div className="map-status">
             <strong>대전 교통 현황</strong>
             <br />
@@ -2744,7 +3248,10 @@ export default function TransitMap() {
                       // 리셋되지 않고 그 자리부터 이어서 재생되게 함
                       setSubwayStartTime(e.target.value)
                       const [h, m] = e.target.value.split(':').map(Number)
-                      if (Number.isFinite(h) && Number.isFinite(m)) setSubwayClockMin(h * 60 + m)
+                      if (Number.isFinite(h) && Number.isFinite(m)) {
+                        manualSeekRef.current = true
+                        setSubwayClockMin(h * 60 + m)
+                      }
                     }}
                   />
                   <button className="subway-sim-toggle" onClick={() => setSubwayRunning((r) => !r)}>
@@ -2766,6 +3273,57 @@ export default function TransitMap() {
                 {String(Math.floor(subwayClockMin) % 60).padStart(2, '0')} ({subwayDay})
               </>
             )}
+          </div>
+
+          {railPanel === 'subway' && (
+            <RailLivePanel
+              title="지하철 1호선"
+              day={subwayDay}
+              clockMin={subwayClockMin}
+              onClose={() => setRailPanel(null)}
+              note="↓ 반석행, ↑ 판암행 · 공식 시각표 기준 · 탑승 인원은 2026년 1~10월 승하차 평균으로 추정"
+              lines={computeSubwayLive({
+                stations: subwayStationsOfficial,
+                lineShape: subwayLineShape,
+                timetable: subwayTimetableOfficial,
+                headway: subwayRouteOfficial?.features?.[0]?.properties?.headway,
+                dayType: dayToHeadwayType(subwayDay),
+                day: subwayDay,
+                clockMin: subwayClockMin,
+                ridership: subwayRidership,
+              })}
+            />
+          )}
+          {railPanel === 'tram' && (
+            <RailLivePanel
+              title="트램 2호선 (개통 예정)"
+              day={subwayDay}
+              clockMin={subwayClockMin}
+              onClose={() => setRailPanel(null)}
+              note={`개통 전이라 실측 자료 없음 · 첨두(07~09, 18~20시) 8분, 그 외 10.67분 배차로 가정 · 1편성 정원 ${TRAM_CAPACITY}명(최대 ${TRAM_MAX_CAPACITY}명)`}
+              lines={computeTramLive({ lineShape: tramLineShape, clockMin: subwayClockMin })}
+            />
+          )}
+          <BusRoutePanel
+            open={busPanelOpen}
+            onToggle={() => setBusPanelOpen(false)}
+            routeList={busRouteList}
+            routeStops={busRouteStops}
+            selectedRouteId={selectedRouteId}
+            onSelectRoute={setSelectedRouteId}
+            routeLine={getSelectedRouteLine(busRouteLines, selectedRouteId)}
+            shape={busLineShape?.[selectedRouteId]}
+            day={subwayDay}
+            clockMin={subwayClockMin}
+            routeSegmentSpeed={routeSegmentSpeed}
+            routeStopRidership={routeStopRidershipMapped}
+          />
+          </div>
+
+          <div className="panel-toggles">
+            <button type="button" className={`bus-panel-toggle${railPanel === 'subway' ? ' active' : ''}`} onClick={() => openPanel('subway')}>🚇 지하철</button>
+            <button type="button" className={`bus-panel-toggle${railPanel === 'tram' ? ' active' : ''}`} onClick={() => openPanel('tram')}>🚊 트램</button>
+            <button type="button" className={`bus-panel-toggle${busPanelOpen ? ' active' : ''}`} onClick={() => openPanel('bus')}>🚌 버스 노선</button>
           </div>
 
           <MapContainer
@@ -2814,6 +3372,46 @@ export default function TransitMap() {
                   data={populationData}
                   style={getPopulationStyle}
                   onEachFeature={bindPopulationPopup}
+                />
+              )}
+              {layers.elderlyDong && elderlyArea && (
+                <GeoJSON
+                  key="elderly-dong-layer"
+                  data={elderlyArea.dong}
+                  style={getElderlyAreaStyle}
+                  onEachFeature={makeBindElderlyAreaPopup(elderlyArea.dong, false)}
+                />
+              )}
+              {layers.elderlyGu && elderlyArea && (
+                <GeoJSON
+                  key="elderly-gu-layer"
+                  data={elderlyArea.gu}
+                  style={getElderlyAreaStyle}
+                  onEachFeature={makeBindElderlyAreaPopup(elderlyArea.gu, true)}
+                />
+              )}
+              {layers.elderlyCountOa && populationData && (
+                <GeoJSON
+                  key="elderly-count-oa-layer"
+                  data={populationData}
+                  style={getElderlyCountOaStyle}
+                  onEachFeature={bindPopulationPopup}
+                />
+              )}
+              {layers.elderlyCountDong && elderlyArea && (
+                <GeoJSON
+                  key="elderly-count-dong-layer"
+                  data={elderlyArea.dong}
+                  style={getElderlyCountAreaStyle}
+                  onEachFeature={makeBindElderlyAreaPopup(elderlyArea.dong, false, 'count')}
+                />
+              )}
+              {layers.elderlyCountGu && elderlyArea && (
+                <GeoJSON
+                  key="elderly-count-gu-layer"
+                  data={elderlyArea.gu}
+                  style={getElderlyCountAreaStyle}
+                  onEachFeature={makeBindElderlyAreaPopup(elderlyArea.gu, true, 'count')}
                 />
               )}
             </Pane>
@@ -2922,10 +3520,11 @@ export default function TransitMap() {
             <Pane name="busRouteLinePane" style={{ zIndex: 416 }}>
               {layers.busRouteLines && busRouteLines && (
                 <GeoJSON
-                  key="bus-route-line-layer"
+                  key={`bus-route-line-layer-${routeIndexKey}`}
                   data={busRouteLines}
+                  filter={(f) => routeIndex.ids.has(f.properties?.routeId)}
                   style={getBusRouteLineStyle}
-                  onEachFeature={bindBusRouteLinePopup}
+                  onEachFeature={makeBindBusRouteLinePopup(routeIndex)}
                 />
               )}
             </Pane>
@@ -3018,7 +3617,7 @@ export default function TransitMap() {
             </Pane>
 
             <Pane name="hospitalsPane" style={{ zIndex: 453 }}>
-              {layers.hospitals && hospitals && (
+              {layers.hospitals && zoom >= POINT_MIN_ZOOM && hospitals && (
                 <GeoJSON
                   key="hospitals-layer"
                   data={hospitals}
@@ -3029,7 +3628,7 @@ export default function TransitMap() {
             </Pane>
 
             <Pane name="pharmaciesPane" style={{ zIndex: 454 }}>
-              {layers.pharmacies && pharmacies && (
+              {layers.pharmacies && zoom >= POINT_MIN_ZOOM && pharmacies && (
                 <GeoJSON
                   key="pharmacies-layer"
                   data={pharmacies}
@@ -3040,7 +3639,7 @@ export default function TransitMap() {
             </Pane>
 
             <Pane name="welfareFacilitiesPane" style={{ zIndex: 456 }}>
-              {layers.welfareFacilities && welfareFacilities && (
+              {layers.welfareFacilities && zoom >= POINT_MIN_ZOOM && welfareFacilities && (
                 <GeoJSON
                   key="welfare-facilities-layer"
                   data={welfareFacilities}
@@ -3051,7 +3650,7 @@ export default function TransitMap() {
             </Pane>
 
             <Pane name="welfareCentersPane" style={{ zIndex: 457 }}>
-              {layers.welfareCenters && welfareCenters && (
+              {layers.welfareCenters && zoom >= POINT_MIN_ZOOM && welfareCenters && (
                 <GeoJSON
                   key="welfare-centers-layer"
                   data={welfareCenters}
@@ -3061,8 +3660,19 @@ export default function TransitMap() {
               )}
             </Pane>
 
+            <Pane name="tashuPane" style={{ zIndex: 457 }}>
+              {layers.tashu && zoom >= POINT_MIN_ZOOM && tashuStations && (
+                <GeoJSON
+                  key={`tashu-layer-${tashuUsage ? 'u' : 'n'}`}
+                  data={tashuStations}
+                  pointToLayer={createTashuMarker}
+                  onEachFeature={makeBindTashuPopup(tashuUsage)}
+                />
+              )}
+            </Pane>
+
             <Pane name="schoolsPane" style={{ zIndex: 458 }}>
-              {layers.schools && schools && (
+              {layers.schools && zoom >= POINT_MIN_ZOOM && schools && (
                 <GeoJSON
                   key="schools-layer"
                   data={schools}
@@ -3073,7 +3683,7 @@ export default function TransitMap() {
             </Pane>
 
             <Pane name="marketsPane" style={{ zIndex: 459 }}>
-              {layers.markets && markets && (
+              {layers.markets && zoom >= POINT_MIN_ZOOM && markets && (
                 <GeoJSON
                   key="markets-layer"
                   data={markets}
@@ -3084,7 +3694,7 @@ export default function TransitMap() {
             </Pane>
 
             <Pane name="governmentOfficesPane" style={{ zIndex: 460 }}>
-              {layers.governmentOffices && governmentOffices && (
+              {layers.governmentOffices && zoom >= POINT_MIN_ZOOM && governmentOffices && (
                 <GeoJSON
                   key="government-offices-layer"
                   data={governmentOffices}
@@ -3100,30 +3710,20 @@ export default function TransitMap() {
               )}
             </Pane>
 
-            <Pane name="tashuStationsPane" style={{ zIndex: 464 }}>
-              {layers.tashuStations && tashuStations && (
-                <GeoJSON
-                  key="tashu-stations-layer"
-                  data={tashuStations}
-                  pointToLayer={createTashuMarker}
-                  onEachFeature={bindTashuPopup}
-                />
-              )}
-            </Pane>
-
             <Pane name="officialBusStopPane" style={{ zIndex: 461 }}>
-              {layers.officialBusStops && officialBusStops && (
+              {layers.officialBusStops && zoom >= POINT_MIN_ZOOM && officialBusStops && (
                 <GeoJSON
-                  key="official-bus-stop-layer"
+                  key={`official-bus-stop-layer-${routeIndexKey}`}
                   data={officialBusStops}
+                  filter={(f) => routeIndex.ids.size === 0 || routesAtStop(routeIndex, f).length > 0}
                   pointToLayer={createOfficialBusStopMarker}
-                  onEachFeature={bindOfficialBusStopPopup}
+                  onEachFeature={makeBindOfficialBusStopPopup(routeIndex)}
                 />
               )}
             </Pane>
 
             <Pane name="stopCentralityPane" style={{ zIndex: 462 }}>
-              {layers.stopCentrality && stopCentrality && (
+              {layers.stopCentrality && zoom >= POINT_MIN_ZOOM && stopCentrality && (
                 <GeoJSON
                   key="stop-centrality-layer"
                   data={stopCentrality}
@@ -3134,7 +3734,7 @@ export default function TransitMap() {
             </Pane>
 
             <Pane name="stopBetweennessPane" style={{ zIndex: 463 }}>
-              {layers.stopBetweenness && stopCentrality && (
+              {layers.stopBetweenness && zoom >= POINT_MIN_ZOOM && stopCentrality && (
                 <GeoJSON
                   key="stop-betweenness-layer"
                   data={stopCentrality}
@@ -3173,16 +3773,17 @@ export default function TransitMap() {
                 있었음 - 지하철/트램을 더 높은 zIndex의 별도 pane으로 분리 */}
             <Pane name="railTrainPane" style={{ zIndex: 702 }}>
               <SubwayTrainSimulation
+                zoom={zoom}
                 stations={subwayStationsOfficial}
                 lineShape={subwayLineShape}
                 headway={subwayRouteOfficial?.features?.[0]?.properties?.headway}
+                timetable={subwayTimetableOfficial}
                 dayType={dayToHeadwayType(subwayDay)}
                 day={subwayDay}
                 clockMin={subwayClockMin}
                 visible={layers.subwayTrains}
                 subwayRidership={subwayRidership}
                 subwayRidershipByAge={subwayRidershipByAge}
-                subwayRealTimetable={subwayRealTimetable}
               />
               <TramTrainSimulation
                 lineShape={tramLineShape}
@@ -3193,6 +3794,7 @@ export default function TransitMap() {
 
             <Pane name="busTrainPane" style={{ zIndex: 701 }}>
               <BusSimulation
+                zoom={zoom}
                 routeLine={getSelectedRouteLine(busRouteLines, selectedRouteId)}
                 route={busRouteList.find((r) => r.routeId === selectedRouteId)}
                 shape={busLineShape?.[selectedRouteId]}
@@ -3201,22 +3803,49 @@ export default function TransitMap() {
                 visible={layers.busTrains}
                 routeStops={busRouteStops[selectedRouteId]}
                 routeSegmentSpeed={routeSegmentSpeed}
-                routeStopRidership={routeStopRidership}
+                routeStopRidership={routeStopRidershipMapped}
               />
               <AllBusSimulation
+                zoom={zoom}
                 routeLines={busRouteLines}
                 routeList={busRouteList}
                 lineShapeMap={busLineShape}
                 day={subwayDay}
                 clockMin={subwayClockMin}
-                visible={layers.busTrainsAll}
+                visible={layers.busTrainsAll && !(layers.busTrains && busPanelOpen && selectedRouteId)}
+                onlyRouteId={busPanelOpen ? selectedRouteId : null}
                 routeStops={busRouteStops}
                 routeSegmentSpeed={routeSegmentSpeed}
-                routeStopRidership={routeStopRidership}
+                routeStopRidership={routeStopRidershipMapped}
               />
             </Pane>
 
           </MapContainer>
+
+          {(() => {
+            const legends = []
+            if (layers.elderlyDong || layers.elderlyGu) legends.push({ title: '고령인구 비율 (65세+)', bins: ELDERLY_BINS, note: '대전 평균 17.8%' })
+            if (layers.elderlyCountOa) legends.push({ title: '노인 인구수 · 집계구', bins: ELDERLY_COUNT_BINS.oa })
+            if (layers.elderlyCountDong) legends.push({ title: '노인 인구수 · 행정동', bins: ELDERLY_COUNT_BINS.dong })
+            if (layers.elderlyCountGu) legends.push({ title: '노인 인구수 · 구', bins: ELDERLY_COUNT_BINS.gu, note: '대전 전체 260,971명' })
+            if (!legends.length) return null
+            return (
+              <div className="elderly-legend">
+                {legends.map((lg) => (
+                  <div key={lg.title} className="elderly-legend-block">
+                    <div className="elderly-legend-title">{lg.title}</div>
+                    {lg.bins.map((b) => (
+                      <div key={b.label} className="elderly-legend-row">
+                        <i style={{ background: b.color }} />
+                        {b.label}
+                      </div>
+                    ))}
+                    {lg.note && <div className="elderly-legend-note">{lg.note}</div>}
+                  </div>
+                ))}
+              </div>
+            )
+          })()}
 
           <MapLegend
             layers={layers}
@@ -3226,19 +3855,7 @@ export default function TransitMap() {
             zoom={zoom}
           />
 
-          <BusRoutePanel
-            open={busPanelOpen}
-            onToggle={() => setBusPanelOpen((value) => !value)}
-            routeList={busRouteList}
-            routeStops={busRouteStops}
-            selectedRouteId={selectedRouteId}
-            onSelectRoute={setSelectedRouteId}
-            busRouteLines={busRouteLines}
-            busLineShape={busLineShape}
-            day={subwayDay}
-            clockMin={subwayClockMin}
-            routeSegmentSpeed={routeSegmentSpeed}
-          />
+
         </>
       )}
     </div>
