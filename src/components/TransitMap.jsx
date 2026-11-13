@@ -95,6 +95,9 @@ const BUILDINGS_URL = '/data/buildings/daejeon_buildings_official.geojson'
 // 2025년 대전광역시 교통현황조사 보고서(2025.10.23 조사) 주요 교차로 68개소
 // 실측 교통량 - build_intersection_traffic_volume.cjs
 const INTERSECTION_TRAFFIC_URL = '/data/traffic/intersection_traffic_volume.geojson'
+const ROAD_SEGMENT_VOLUME_URL = '/data/traffic/road_segment_volume.geojson'
+const TG_VOLUME_URL = '/data/traffic/tg_volume.geojson'
+const CAR_SPEED_SURVEY_URL = '/data/traffic/car_speed_survey.geojson'
 
 const SUBWAY_LINE_SHAPE_URL = '/data/subway/daejeon_subway_line_shape.json'
 
@@ -151,6 +154,9 @@ const LAYER_ITEMS = [
   { id: 'business', label: '사업체 종사자수(집계구)', color: '#38bdf8', group: '인구·시설' },
   { id: 'odNodes', label: '동별 통행 발생량(실측)', color: '#a78bfa', group: '분석·기타' },
   { id: 'odFlows', label: '주요 통행 흐름(실측 상위 300)', color: '#facc15', group: '분석·기타' },
+  { id: 'roadSegmentVolume', label: '간선·시계유출입 도로 교통량(실측)', color: '#dc2626', group: '분석·기타' },
+  { id: 'tgVolume', label: '고속도로 TG 교통량(실측)', color: '#0ea5e9', group: '분석·기타' },
+  { id: 'carSpeed', label: '승용차 통행속도(실측, 8개 도로)', color: '#22c55e', group: '분석·기타' },
 ]
 
 // 처음 열 때 전부 켜면 아이콘이 겹쳐 지도가 안 보여서, 기본으로는 핵심 레이어만 켠다
@@ -1539,6 +1545,105 @@ function OdFlowLayer({ data, day, visible, zoom }) {
   )
 }
 
+// 간선도로/시계유출입도로 구간 - 같은 구간의 상행/하행 쪽 명칭을 전사가
+// 다르게 읽은 경우(예: "일머리네거리" vs "밀머리네거리")가 있어 둘 다
+// 못 묶인 구간은 한쪽 방향 값만 있음 - 있는 쪽을 그대로 씀(추정 안 함)
+function roadSegmentVolume(p, day) {
+  const weekend = isWeekendDay(day)
+  const up = weekend ? p.upWeekendAvg : p.upWeekdayAvg
+  const down = weekend ? p.downWeekendAvg : p.downWeekdayAvg
+  return up ?? down ?? null
+}
+
+function RoadSegmentVolumeLayer({ data, day, visible, zoom }) {
+  if (!visible || !data || zoom < 11) return null
+  const maxVolume = Math.max(1, ...data.features.map((f) => roadSegmentVolume(f.properties, day) || 0))
+  return (
+    <>
+      {data.features.map((f, idx) => {
+        const p = f.properties
+        const volume = roadSegmentVolume(p, day)
+        if (volume == null) return null
+        const ratio = volume / maxVolume
+        const coords = f.geometry.coordinates.map(([lng, lat]) => [lat, lng])
+        return (
+          <Polyline key={`road-seg-${idx}`} positions={coords} color="#dc2626" weight={Math.max(2, ratio * 10)} opacity={Math.max(0.3, ratio * 0.85)}>
+            <Popup>
+              {p.from} ↔ {p.to}
+              <br />
+              {isWeekendDay(day) ? '주말' : '평일'} 평균 교통량: 약 {volume.toLocaleString()}대/일
+              <br />
+              <span style={{ color: '#888', fontSize: 11 }}>※ 실측(2025.10.20~26) - 한쪽 방향만 확보된 구간은 그 방향 값</span>
+            </Popup>
+          </Polyline>
+        )
+      })}
+    </>
+  )
+}
+
+function TgVolumeLayer({ data, day, visible, zoom }) {
+  if (!visible || !data || zoom < 10) return null
+  const weekend = isWeekendDay(day)
+  return (
+    <>
+      {data.features.map((f) => {
+        const p = f.properties
+        const [lng, lat] = f.geometry.coordinates
+        const inflow = weekend ? p.inflowWeekendAvg : p.inflowWeekdayAvg
+        const outflow = weekend ? p.outflowWeekendAvg : p.outflowWeekdayAvg
+        const total = (inflow || 0) + (outflow || 0)
+        return (
+          <CircleMarker key={`tg-${p.name}`} center={[lat, lng]} radius={odNodeRadius(total)} color="#1e293b" weight={1} fillColor="#0ea5e9" fillOpacity={0.75}>
+            <Popup>
+              <strong>{p.name}</strong>
+              <br />
+              {weekend ? '주말' : '평일'} 평균 유입(고속도로→시내): 약 {inflow?.toLocaleString() ?? '?'}대/일
+              <br />
+              {weekend ? '주말' : '평일'} 평균 유출(시내→고속도로): 약 {outflow?.toLocaleString() ?? '?'}대/일
+            </Popup>
+          </CircleMarker>
+        )
+      })}
+    </>
+  )
+}
+
+// 승용차 실측 평균속도(km/h) 색 - 느릴수록 빨강, 빠를수록 초록(혼잡도와 반대 방향)
+function carSpeedColor(speed) {
+  if (speed == null) return '#9aa3ad'
+  const ratio = Math.max(0, Math.min(1, (speed - 15) / (45 - 15)))
+  const r = Math.round(220 - (220 - 37) * ratio)
+  const g = Math.round(38 + (170 - 38) * ratio)
+  const b = Math.round(38 + (80 - 38) * ratio)
+  return `rgb(${r},${g},${b})`
+}
+
+function CarSpeedLayer({ data, day, visible, zoom }) {
+  if (!visible || !data || zoom < 13) return null
+  const weekend = isWeekendDay(day)
+  return (
+    <>
+      {data.features.map((f, idx) => {
+        const p = f.properties
+        const speed = weekend ? (p.upWeekendSpeed + p.downWeekendSpeed) / 2 : (p.upWeekdaySpeed + p.downWeekdaySpeed) / 2
+        const coords = f.geometry.coordinates[0].map(([lng, lat]) => [lat, lng])
+        return (
+          <Polyline key={`car-speed-${idx}`} positions={coords} color={carSpeedColor(speed)} weight={4} opacity={0.85}>
+            <Popup>
+              <strong>{p.roadName}</strong>
+              <br />
+              {weekend ? '주말' : '평일'} 평균 통행속도: 약 {speed.toFixed(1)}km/h
+              <br />
+              <span style={{ color: '#888', fontSize: 11 }}>※ 실측(2025.10.20~26, DSRC-RSE) - 상행/하행 평균, 8개 도로만 확보(25개 중)</span>
+            </Popup>
+          </Polyline>
+        )
+      })}
+    </>
+  )
+}
+
 const vehicleIconCache = new Map()
 
 // 축소해서 볼 때(확대 레벨 14 미만)는 이모지 배지 대신 혼잡도 색 작은 점으로 그려 겹침을 줄인다
@@ -2565,6 +2670,9 @@ export default function TransitMap() {
   const [intersectionTraffic, setIntersectionTraffic] = useState(null)
   const [businessData, setBusinessData] = useState(null)
   const [odFlows, setOdFlows] = useState(null)
+  const [roadSegmentVolumeData, setRoadSegmentVolumeData] = useState(null)
+  const [tgVolumeData, setTgVolumeData] = useState(null)
+  const [carSpeedData, setCarSpeedData] = useState(null)
   const [governmentOffices, setGovernmentOffices] = useState(null)
   const [buswayOfficial, setBuswayOfficial] = useState(null)
   const [buildingsOfficial, setBuildingsOfficial] = useState(null)
@@ -2722,6 +2830,9 @@ export default function TransitMap() {
   useOptionalGeoJSON(INTERSECTION_TRAFFIC_URL, '교차로 교통량(실측)', setIntersectionTraffic)
   useOptionalGeoJSON(BUSINESS_URL, '사업체 종사자수', setBusinessData)
   useOptionalGeoJSON(OD_FLOWS_URL, '동별 통행 흐름(OD)', setOdFlows)
+  useOptionalGeoJSON(ROAD_SEGMENT_VOLUME_URL, '간선·시계유출입 도로 교통량', setRoadSegmentVolumeData)
+  useOptionalGeoJSON(TG_VOLUME_URL, '고속도로 TG 교통량', setTgVolumeData)
+  useOptionalGeoJSON(CAR_SPEED_SURVEY_URL, '승용차 통행속도(실측)', setCarSpeedData)
   useOptionalGeoJSON(SUBWAY_STATIONS_URL, '지하철역(공식)', setSubwayStationsOfficial)
   useOptionalGeoJSON(SUBWAY_ROUTE_URL, '지하철 노선(공식)', setSubwayRouteOfficial)
   useOptionalGeoJSON(TRAM_STATIONS_URL, '트램 정거장(계획)', setTramStationsOfficial)
@@ -4006,6 +4117,18 @@ export default function TransitMap() {
 
             <Pane name="odNodePane" style={{ zIndex: 466 }}>
               <OdNodeLayer data={odFlows} day={subwayDay} visible={layers.odNodes} zoom={zoom} />
+            </Pane>
+
+            <Pane name="roadSegmentVolumePane" style={{ zIndex: 467 }}>
+              <RoadSegmentVolumeLayer data={roadSegmentVolumeData} day={subwayDay} visible={layers.roadSegmentVolume} zoom={zoom} />
+            </Pane>
+
+            <Pane name="tgVolumePane" style={{ zIndex: 468 }}>
+              <TgVolumeLayer data={tgVolumeData} day={subwayDay} visible={layers.tgVolume} zoom={zoom} />
+            </Pane>
+
+            <Pane name="carSpeedPane" style={{ zIndex: 469 }}>
+              <CarSpeedLayer data={carSpeedData} day={subwayDay} visible={layers.carSpeed} zoom={zoom} />
             </Pane>
 
             <Pane name="governmentOfficesPane" style={{ zIndex: 460 }}>
