@@ -7,6 +7,7 @@ import {
   GeoJSON,
   Marker,
   CircleMarker,
+  Polyline,
   Popup,
   Tooltip,
   Pane,
@@ -57,6 +58,8 @@ const SUBWAY_TIMETABLE_OFFICIAL_URL = '/data/subway/subway_timetable_official.js
 const SUBWAY_RIDERSHIP_BY_AGE_URL = '/data/subway/subway_station_ridership_by_age.json'
 
 const POPULATION_URL = '/data/population/daejeon_population_oa.geojson'
+const BUSINESS_URL = '/data/population/daejeon_business_oa.geojson'
+const OD_FLOWS_URL = '/data/population/daejeon_od_flows.json'
 // 행정동(82)·구(5)별 고령인구 합계 - 집계구 인구(SGIS 2024, N/A 2.5명 보정)를 행정동 코드 앞 8자리로 합산
 const ELDERLY_AREA_URL = '/data/population/daejeon_elderly_dong_gu.json'
 
@@ -145,6 +148,9 @@ const LAYER_ITEMS = [
   { id: 'stopCentrality', label: '정류장 중심성(연결)', color: '#a3e635', group: '분석·기타' },
   { id: 'stopBetweenness', label: '정류장 중심성(매개)', color: '#dc2626', group: '분석·기타' },
   { id: 'intersectionTraffic', label: '교차로 교통량(실측)', color: '#ef4444', group: '분석·기타' },
+  { id: 'business', label: '사업체 종사자수(집계구)', color: '#38bdf8', group: '인구·시설' },
+  { id: 'odNodes', label: '동별 통행 발생량(실측)', color: '#a78bfa', group: '분석·기타' },
+  { id: 'odFlows', label: '주요 통행 흐름(실측 상위 300)', color: '#facc15', group: '분석·기타' },
 ]
 
 // 처음 열 때 전부 켜면 아이콘이 겹쳐 지도가 안 보여서, 기본으로는 핵심 레이어만 켠다
@@ -604,6 +610,38 @@ function makeBindElderlyAreaPopup(collection, isGu, mode = 'ratio') {
     layer.on('mouseover', () => layer.setStyle({ weight: 3, color: '#ffffff' }))
     layer.on('mouseout', () => layer.setStyle(styleFn(feature)))
   }
+}
+
+// 집계구 종사자수(2024 SGIS) 색 구간 - 분포가 많이 치우쳐 있어서(중앙값 36명,
+// 상위 1%는 3,789명↑) 고령인구 비율처럼 균등 구간이 아니라 분위수 기준으로 나눔
+const BUSINESS_BINS = [
+  { max: 25, color: '#1e3a8a', label: '25명 미만' },
+  { max: 100, color: '#2563eb', label: '25~100명' },
+  { max: 300, color: '#38bdf8', label: '100~300명' },
+  { max: 800, color: '#f59e0b', label: '300~800명' },
+  { max: 2000, color: '#f97316', label: '800~2,000명' },
+  { max: Infinity, color: '#dc2626', label: '2,000명 이상' },
+]
+
+function getBusinessStyle(feature) {
+  const employeeCount = feature.properties?.employeeCount
+  const color = employeeCount == null ? '#334155' : BUSINESS_BINS.find((b) => employeeCount < b.max).color
+  return {
+    color: '#1e293b',
+    weight: 0.5,
+    fillColor: color,
+    fillOpacity: 0.55,
+  }
+}
+
+function bindBusinessPopup(feature, layer) {
+  const p = feature.properties || {}
+  layer.bindPopup(
+    `집계구 ${p.oaCode}<br/>` +
+      `사업체수: ${p.businessCount != null ? p.businessCount.toLocaleString() : '정보 없음'}개<br/>` +
+      `종사자수: ${p.employeeCount != null ? p.employeeCount.toLocaleString() : '정보 없음'}명<br/>` +
+      `사업체당 평균 종사자: ${p.employeesPerBusiness ?? '정보 없음'}명`
+  )
 }
 
 function bindPopulationPopup(feature, layer) {
@@ -1393,6 +1431,101 @@ function IntersectionCongestionLayer({ data, clockMin, visible, zoom }) {
               </span>
             </Popup>
           </CircleMarker>
+        )
+      })}
+    </>
+  )
+}
+
+// 요일 버튼(subwayDay, '월'~'일')이 토/일이면 주말 평균, 아니면 평일 평균을 씀 -
+// OD 데이터 자체 날짜 평균(평일 10일/주말 4일, build_od_flows.cjs)과 그대로 연결
+function isWeekendDay(day) {
+  return day === '토' || day === '일'
+}
+
+// 통행 발생량(출발+도착 합) 크기를 반지름에 비례(면적 아님)시키면 큰 값이
+// 과하게 튀어서, 제곱근 스케일로 완만하게 키운다
+function odNodeRadius(total) {
+  return Math.max(4, Math.min(22, Math.sqrt(total) * 0.6))
+}
+
+// 도착이 많으면(업무/상업지 성격) 파랑, 출발이 많으면(주거지 성격) 주황
+function odNodeColor(out, inVol) {
+  const total = out + inVol
+  if (total === 0) return '#9aa3ad'
+  const inRatio = inVol / total
+  if (inRatio > 0.58) return '#2563eb'
+  if (inRatio < 0.42) return '#f97316'
+  return '#a78bfa'
+}
+
+function OdNodeLayer({ data, day, visible, zoom }) {
+  if (!visible || !data || zoom < 11) return null
+  const weekend = isWeekendDay(day)
+  return (
+    <>
+      {data.nodes.features.map((f, idx) => {
+        const p = f.properties
+        const [lng, lat] = f.geometry.coordinates
+        const out = weekend ? p.outWeekendAvg : p.outWeekdayAvg
+        const inVol = weekend ? p.inWeekendAvg : p.inWeekdayAvg
+        const total = out + inVol
+        return (
+          <CircleMarker
+            key={`od-node-${idx}`}
+            center={[lat, lng]}
+            radius={odNodeRadius(total)}
+            color="#1e293b"
+            weight={1}
+            fillColor={odNodeColor(out, inVol)}
+            fillOpacity={0.7}
+          >
+            <Popup>
+              <strong>
+                {p.gu} {p.dong}
+              </strong>
+              <br />
+              {weekend ? '주말' : '평일'} 평균 출발: 약 {out.toLocaleString()}통행/일
+              <br />
+              {weekend ? '주말' : '평일'} 평균 도착: 약 {inVol.toLocaleString()}통행/일
+              <br />
+              <span style={{ color: '#888', fontSize: 11 }}>
+                ※ 대전 OD 실측(2026.10.10~10.23) - 파랑: 도착 우세(업무·상업), 주황: 출발 우세(주거)
+              </span>
+            </Popup>
+          </CircleMarker>
+        )
+      })}
+    </>
+  )
+}
+
+function OdFlowLayer({ data, day, visible, zoom }) {
+  if (!visible || !data || zoom < 11) return null
+  const weekend = isWeekendDay(day)
+  const maxVolume = Math.max(1, ...data.flows.features.map((f) => (weekend ? f.properties.weekendAvg : f.properties.weekdayAvg)))
+  return (
+    <>
+      {data.flows.features.map((f, idx) => {
+        const p = f.properties
+        const volume = weekend ? p.weekendAvg : p.weekdayAvg
+        if (volume <= 0) return null
+        const ratio = volume / maxVolume
+        const coords = f.geometry.coordinates.map(([lng, lat]) => [lat, lng])
+        return (
+          <Polyline
+            key={`od-flow-${idx}`}
+            positions={coords}
+            color="#facc15"
+            weight={Math.max(1, ratio * 6)}
+            opacity={Math.max(0.15, ratio * 0.75)}
+          >
+            <Popup>
+              {p.originGu} {p.originDong} → {p.destGu} {p.destDong}
+              <br />
+              {weekend ? '주말' : '평일'} 평균 통행량: 약 {volume.toLocaleString()}통행/일
+            </Popup>
+          </Polyline>
         )
       })}
     </>
@@ -2423,6 +2556,8 @@ export default function TransitMap() {
   const [schools, setSchools] = useState(null)
   const [markets, setMarkets] = useState(null)
   const [intersectionTraffic, setIntersectionTraffic] = useState(null)
+  const [businessData, setBusinessData] = useState(null)
+  const [odFlows, setOdFlows] = useState(null)
   const [governmentOffices, setGovernmentOffices] = useState(null)
   const [buswayOfficial, setBuswayOfficial] = useState(null)
   const [buildingsOfficial, setBuildingsOfficial] = useState(null)
@@ -2578,6 +2713,8 @@ export default function TransitMap() {
   useOptionalGeoJSON(ELDERLY_AREA_URL, '행정동·구 고령인구', setElderlyArea)
   useOptionalGeoJSON(STOP_CENTRALITY_URL, '정류장 중심성', setStopCentrality)
   useOptionalGeoJSON(INTERSECTION_TRAFFIC_URL, '교차로 교통량(실측)', setIntersectionTraffic)
+  useOptionalGeoJSON(BUSINESS_URL, '사업체 종사자수', setBusinessData)
+  useOptionalGeoJSON(OD_FLOWS_URL, '동별 통행 흐름(OD)', setOdFlows)
   useOptionalGeoJSON(SUBWAY_STATIONS_URL, '지하철역(공식)', setSubwayStationsOfficial)
   useOptionalGeoJSON(SUBWAY_ROUTE_URL, '지하철 노선(공식)', setSubwayRouteOfficial)
   useOptionalGeoJSON(TRAM_STATIONS_URL, '트램 정거장(계획)', setTramStationsOfficial)
@@ -2599,9 +2736,10 @@ export default function TransitMap() {
   // 지하철/트램/버스 공용 시뮬레이션 시계 - speed=1이면 실제 시간과
   // 똑같이(1분/분), speed=240이면 240배 빠르게. 100ms마다 (speed/600)분씩 전진.
   useEffect(() => {
-    const anyTrainLayer =
-      layers.subwayTrains || layers.tramTrains || layers.busTrains || layers.busTrainsAll
-    if (!anyTrainLayer || !subwayRunning) {
+    // 전엔 지하철/트램/버스 시뮬레이션 레이어가 하나라도 켜져 있어야만 시계가
+    // 돌았는데, 지금은 교차로 교통량 레이어 등 다른 것도 이 시계로 움직이므로
+    // "전체 끄기"로 레이어를 다 꺼도 재생 버튼만으로 시계가 돌아야 한다.
+    if (!subwayRunning) {
       return undefined
     }
 
@@ -2612,7 +2750,7 @@ export default function TransitMap() {
     }, 100)
 
     return () => clearInterval(timer)
-  }, [layers.subwayTrains, layers.tramTrains, layers.busTrains, layers.busTrainsAll, subwayRunning, subwaySpeed])
+  }, [subwayRunning, subwaySpeed])
 
   // 재생 중 자정(24:00)을 넘으면 요일도 다음 날로 넘긴다(월 → 화 → … → 일 → 월).
   // 시간을 직접 입력해서 시각이 앞으로 돌아간 경우는 요일을 바꾸지 않는다.
@@ -2633,10 +2771,6 @@ export default function TransitMap() {
   // 스페이스바로 재생/정지 토글 - 입력창에 타이핑 중일 땐 막음(스크롤도 막아야
   // 페이지가 같이 안 움직임)
   useEffect(() => {
-    const anyTrainLayer =
-      layers.subwayTrains || layers.tramTrains || layers.busTrains || layers.busTrainsAll
-    if (!anyTrainLayer) return undefined
-
     function onKeyDown(e) {
       if (e.code !== 'Space') return
       const tag = e.target?.tagName
@@ -2650,7 +2784,7 @@ export default function TransitMap() {
 
     window.addEventListener('keydown', onKeyDown, true)
     return () => window.removeEventListener('keydown', onKeyDown, true)
-  }, [layers.subwayTrains, layers.tramTrains, layers.busTrains, layers.busTrainsAll])
+  }, [])
 
   // 대전 BIS에 같은 노선이 코드만 다르게 두 번 들어 있는 경우(302번: 30300158 대전 등록 / 69690138 계룡 경유 등록,
   // 정류소 83개·시간표 모두 동일)는 화면과 시뮬레이션에서 한 번만 쓴다. 원본 데이터 파일은 그대로 둔다.
@@ -3373,55 +3507,51 @@ export default function TransitMap() {
             <strong>대전 교통 현황</strong>
             <br />
             확대 레벨: {zoom}
-            {(layers.subwayTrains || layers.tramTrains || layers.busTrains || layers.busTrainsAll) && (
-              <>
-                <br />
-                <div className="day-select">
-                  {DAYS_OF_WEEK.map((day) => (
-                    <button
-                      key={day}
-                      className={day === subwayDay ? 'active' : ''}
-                      onClick={() => setSubwayDay(day)}
-                    >
-                      {day}
-                    </button>
-                  ))}
-                </div>
-                <div className="subway-sim-controls">
-                  <input
-                    type="time"
-                    value={subwayStartTime}
-                    onChange={(e) => {
-                      // 시간을 바꾸면 그 시각으로 바로 이동(탐색) - 재생/정지
-                      // 상태는 그대로 두고, 정지해 있던 자리에서 재생 누르면
-                      // 리셋되지 않고 그 자리부터 이어서 재생되게 함
-                      setSubwayStartTime(e.target.value)
-                      const [h, m] = e.target.value.split(':').map(Number)
-                      if (Number.isFinite(h) && Number.isFinite(m)) {
-                        manualSeekRef.current = true
-                        setSubwayClockMin(h * 60 + m)
-                      }
-                    }}
-                  />
-                  <button className="subway-sim-toggle" onClick={() => setSubwayRunning((r) => !r)}>
-                    {subwayRunning ? '정지 (Space)' : '재생 (Space)'}
-                  </button>
-                </div>
-                <div className="subway-sim-controls">
-                  배속
-                  <input
-                    type="range"
-                    min="1"
-                    max="240"
-                    value={subwaySpeed}
-                    onChange={(e) => setSubwaySpeed(Number(e.target.value))}
-                  />
-                  {subwaySpeed}x
-                </div>
-                시각: {String(Math.floor(subwayClockMin / 60)).padStart(2, '0')}:
-                {String(Math.floor(subwayClockMin) % 60).padStart(2, '0')} ({subwayDay})
-              </>
-            )}
+            <br />
+            <div className="day-select">
+              {DAYS_OF_WEEK.map((day) => (
+                <button
+                  key={day}
+                  className={day === subwayDay ? 'active' : ''}
+                  onClick={() => setSubwayDay(day)}
+                >
+                  {day}
+                </button>
+              ))}
+            </div>
+            <div className="subway-sim-controls">
+              <input
+                type="time"
+                value={subwayStartTime}
+                onChange={(e) => {
+                  // 시간을 바꾸면 그 시각으로 바로 이동(탐색) - 재생/정지
+                  // 상태는 그대로 두고, 정지해 있던 자리에서 재생 누르면
+                  // 리셋되지 않고 그 자리부터 이어서 재생되게 함
+                  setSubwayStartTime(e.target.value)
+                  const [h, m] = e.target.value.split(':').map(Number)
+                  if (Number.isFinite(h) && Number.isFinite(m)) {
+                    manualSeekRef.current = true
+                    setSubwayClockMin(h * 60 + m)
+                  }
+                }}
+              />
+              <button className="subway-sim-toggle" onClick={() => setSubwayRunning((r) => !r)}>
+                {subwayRunning ? '정지 (Space)' : '재생 (Space)'}
+              </button>
+            </div>
+            <div className="subway-sim-controls">
+              배속
+              <input
+                type="range"
+                min="1"
+                max="240"
+                value={subwaySpeed}
+                onChange={(e) => setSubwaySpeed(Number(e.target.value))}
+              />
+              {subwaySpeed}x
+            </div>
+            시각: {String(Math.floor(subwayClockMin / 60)).padStart(2, '0')}:
+            {String(Math.floor(subwayClockMin) % 60).padStart(2, '0')} ({subwayDay})
           </div>
 
           {railPanel === 'subway' && (
@@ -3850,6 +3980,20 @@ export default function TransitMap() {
                 visible={layers.intersectionTraffic}
                 zoom={zoom}
               />
+            </Pane>
+
+            <Pane name="businessPane" style={{ zIndex: 406 }}>
+              {layers.business && businessData && (
+                <GeoJSON key="business-layer" data={businessData} style={getBusinessStyle} onEachFeature={bindBusinessPopup} />
+              )}
+            </Pane>
+
+            <Pane name="odFlowPane" style={{ zIndex: 465 }}>
+              <OdFlowLayer data={odFlows} day={subwayDay} visible={layers.odFlows} zoom={zoom} />
+            </Pane>
+
+            <Pane name="odNodePane" style={{ zIndex: 466 }}>
+              <OdNodeLayer data={odFlows} day={subwayDay} visible={layers.odNodes} zoom={zoom} />
             </Pane>
 
             <Pane name="governmentOfficesPane" style={{ zIndex: 460 }}>
