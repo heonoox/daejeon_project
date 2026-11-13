@@ -1567,7 +1567,7 @@ function RoadSegmentVolumeLayer({ data, day, visible, zoom }) {
         const ratio = volume / maxVolume
         const coords = f.geometry.coordinates.map(([lng, lat]) => [lat, lng])
         return (
-          <Polyline key={`road-seg-${idx}`} positions={coords} color="#dc2626" weight={Math.max(2, ratio * 10)} opacity={Math.max(0.3, ratio * 0.85)}>
+          <Polyline key={`road-seg-${idx}`} positions={coords} color="#dc2626" weight={Math.max(4, ratio * 10)} opacity={Math.max(0.4, ratio * 0.85)}>
             <Popup>
               {p.from} ↔ {p.to}
               <br />

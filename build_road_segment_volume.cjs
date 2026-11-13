@@ -22,6 +22,22 @@ function kakaoSearch(query) {
   return JSON.parse(out);
 }
 
+// 두 지점을 직선으로 이으면 실제 도로랑 안 맞아 보여서(교차로 이름 두
+// 개를 지오코딩한 점일 뿐 도로 선형이 아님), OSRM으로 실제 주행 경로를
+// 받아 그 선을 쓴다. 실패하면 직선으로 돌아감(그래도 없는 것보단 나음).
+function osrmRoute(fromCoord, toCoord) {
+  const url = `https://router.project-osrm.org/route/v1/driving/${fromCoord[0]},${fromCoord[1]};${toCoord[0]},${toCoord[1]}?overview=full&geometries=geojson`;
+  try {
+    const out = execFileSync("curl", ["-s", "-m", "15", url], { encoding: "utf8" });
+    const data = JSON.parse(out);
+    const coords = data.routes?.[0]?.geometry?.coordinates;
+    if (coords && coords.length >= 2) return coords;
+  } catch (e) {
+    // 무시하고 직선으로 폴백
+  }
+  return [fromCoord, toCoord];
+}
+
 // 1차 검색에서 못 찾은 지점명 - 실제 지명/약칭으로 재시도해서 확인된 것들
 // (과기원삼거리/삼성성당네거리는 그래도 못 찾아서 좌표 없이 둠)
 const QUERY_OVERRIDE = {
@@ -119,9 +135,10 @@ function main() {
       console.log(`  [좌표 없음] ${ref.from} <-> ${ref.to}`);
       continue;
     }
+    const routeCoords = osrmRoute(fromCoord, toCoord);
     features.push({
       type: "Feature",
-      geometry: { type: "LineString", coordinates: [fromCoord, toCoord] },
+      geometry: { type: "LineString", coordinates: routeCoords },
       properties: {
         from: ref.from,
         to: ref.to,
