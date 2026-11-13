@@ -1396,6 +1396,13 @@ function intersectionCapacity(type) {
   return 6000
 }
 
+// 교차로 실측 범위(1,003~9,632대/시)에 맞춰 반지름을 제곱근 스케일로 키움 -
+// 점 크기 자체가 "그 지점에 몇 대가 몰리는지" 가늠할 기준이 되도록
+function intersectionRadius(volume) {
+  if (volume == null) return 5
+  return Math.max(5, Math.min(22, Math.sqrt(volume) * 0.23))
+}
+
 function IntersectionCongestionLayer({ data, clockMin, visible, zoom }) {
   if (!visible || !data || zoom < 12) return null
   return (
@@ -1409,7 +1416,7 @@ function IntersectionCongestionLayer({ data, clockMin, visible, zoom }) {
           <CircleMarker
             key={`intersection-traffic-${p.no}`}
             center={[lat, lng]}
-            radius={7}
+            radius={intersectionRadius(volume)}
             color="#1e293b"
             weight={1}
             fillColor={color}
@@ -2774,7 +2781,12 @@ export default function TransitMap() {
     function onKeyDown(e) {
       if (e.code !== 'Space') return
       const tag = e.target?.tagName
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return
+      // 체크박스/버튼(레이어 토글 등)을 클릭한 직후엔 그게 포커스를 가져서,
+      // 그 상태에서 스페이스바를 누르면 재생/정지 대신 그 체크박스가 다시
+      // 토글돼버렸음(타이핑 중인 텍스트 입력만 막으면 됨, 체크박스는 예외)
+      const type = e.target?.type
+      const isTypingField = (tag === 'INPUT' && type !== 'checkbox' && type !== 'radio' && type !== 'button' && type !== 'range') || tag === 'TEXTAREA' || tag === 'SELECT'
+      if (isTypingField || e.target?.isContentEditable) return
       // 캡처 단계 + stopPropagation: leaflet이 지도에 포커스가 있을 때
       // 스페이스바를 자체 확대 단축키로 먼저 가로채는 걸 막음
       e.preventDefault()
