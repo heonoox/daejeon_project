@@ -1402,6 +1402,17 @@ function intersectionCapacity(type) {
   return 6000
 }
 
+// BPR(Bureau of Public Roads) 지연함수 - 교통공학에서 표준으로 쓰는 식
+// (travelTime = freeFlowTime × (1 + α×(V/C)^β)). α=0.15, β=4는 BPR
+// 기본계수(우리가 지어낸 값 아님). V/C(교통량/용량)가 올라갈수록 통행
+// 시간이 얼마나 늘어나는지를 배수로 돌려줌(1=자유류, 2=2배 느려짐).
+// shortcut: 교차로는 실측 교통량 + 코드에 이미 있던 용량 추정치로 V/C를
+// 구하지만, 도로구간/승용차속도 쪽은 용량(차로수) 데이터가 없어서 이
+// 식을 안 씀(추측에 추측을 쌓는 걸 피함) - 차로수 데이터 생기면 확장.
+function bprDelayMultiplier(vcRatio) {
+  return 1 + 0.15 * Math.pow(Math.max(0, vcRatio), 4)
+}
+
 // 교차로 실측 범위(1,003~9,632대/시)에 맞춰 반지름을 제곱근 스케일로 키움 -
 // 점 크기 자체가 "그 지점에 몇 대가 몰리는지" 가늠할 기준이 되도록
 function intersectionRadius(volume) {
@@ -1409,7 +1420,7 @@ function intersectionRadius(volume) {
   return Math.max(5, Math.min(22, Math.sqrt(volume) * 0.23))
 }
 
-function IntersectionCongestionLayer({ data, clockMin, visible, zoom }) {
+function IntersectionCongestionLayer({ data, clockMin, visible, zoom, scenarioPct = 0 }) {
   if (!visible || !data || zoom < 12) return null
   return (
     <>
@@ -1417,12 +1428,16 @@ function IntersectionCongestionLayer({ data, clockMin, visible, zoom }) {
         const p = f.properties
         const [lng, lat] = f.geometry.coordinates
         const volume = interpolateIntersectionVolume(p.hourlyVolume, clockMin)
-        const color = occupancyColor(volume, intersectionCapacity(p.type))
+        const capacity = intersectionCapacity(p.type)
+        const scenarioVolume = volume != null ? Math.round(volume * (1 + scenarioPct / 100)) : null
+        const color = occupancyColor(scenarioVolume, capacity)
+        const baseDelay = volume != null ? bprDelayMultiplier(volume / capacity) : null
+        const scenarioDelay = scenarioVolume != null ? bprDelayMultiplier(scenarioVolume / capacity) : null
         return (
           <CircleMarker
             key={`intersection-traffic-${p.no}`}
             center={[lat, lng]}
-            radius={intersectionRadius(volume)}
+            radius={intersectionRadius(scenarioVolume)}
             color="#1e293b"
             weight={1}
             fillColor={color}
@@ -1434,13 +1449,26 @@ function IntersectionCongestionLayer({ data, clockMin, visible, zoom }) {
               인접도로: {p.adjacentRoads}
               <br />
               현재 추정 교통량: 약 {volume != null ? volume.toLocaleString() : '?'}대/시
+              {scenarioPct !== 0 && (
+                <>
+                  <br />
+                  <strong>
+                    시나리오({scenarioPct > 0 ? '+' : ''}
+                    {scenarioPct}%) 적용 시: 약 {scenarioVolume.toLocaleString()}대/시
+                  </strong>
+                  <br />
+                  지연배수(BPR): {baseDelay.toFixed(2)}배 → {scenarioDelay.toFixed(2)}배 (통행시간 약{' '}
+                  {((scenarioDelay / baseDelay - 1) * 100).toFixed(0)}% {scenarioDelay >= baseDelay ? '증가' : '감소'})
+                </>
+              )}
               <br />
               오전첨두(08시대) 계: {p.amPeak?.total?.toLocaleString() ?? '?'}대/시 (중차량비 {p.amPeak?.heavyRatioPct ?? '?'}%)
               <br />
               오후첨두(17시대) 계: {p.pmPeak?.total?.toLocaleString() ?? '?'}대/시 (중차량비 {p.pmPeak?.heavyRatioPct ?? '?'}%)
               <br />
               <span style={{ color: '#888', fontSize: 11 }}>
-                ※ 2025.10.23(목) 실측(영상촬영·스마트교차로) - 07/08/12/13/17/18시 샘플 선형보간
+                ※ 2025.10.23(목) 실측(영상촬영·스마트교차로) - 07/08/12/13/17/18시 샘플 선형보간. 용량은 교차로
+                유형별 추정치, 지연배수는 BPR 표준계수(α=0.15,β=4) 적용 - 둘 다 검증된 수치 아닌 공학적 근사치
               </span>
             </Popup>
           </CircleMarker>
@@ -1555,16 +1583,17 @@ function roadSegmentVolume(p, day) {
   return up ?? down ?? null
 }
 
-function RoadSegmentVolumeLayer({ data, day, visible, zoom }) {
+function RoadSegmentVolumeLayer({ data, day, visible, zoom, scenarioPct = 0 }) {
   if (!visible || !data || zoom < 11) return null
-  const maxVolume = Math.max(1, ...data.features.map((f) => roadSegmentVolume(f.properties, day) || 0))
+  const maxVolume = Math.max(1, ...data.features.map((f) => roadSegmentVolume(f.properties, day) || 0)) * (1 + scenarioPct / 100)
   return (
     <>
       {data.features.map((f, idx) => {
         const p = f.properties
         const volume = roadSegmentVolume(p, day)
         if (volume == null) return null
-        const ratio = volume / maxVolume
+        const scenarioVolume = Math.round(volume * (1 + scenarioPct / 100))
+        const ratio = scenarioVolume / maxVolume
         const coords = f.geometry.coordinates.map(([lng, lat]) => [lat, lng])
         return (
           <Polyline key={`road-seg-${idx}`} positions={coords} color="#dc2626" weight={Math.max(4, ratio * 10)} opacity={Math.max(0.4, ratio * 0.85)}>
@@ -1572,8 +1601,19 @@ function RoadSegmentVolumeLayer({ data, day, visible, zoom }) {
               {p.from} ↔ {p.to}
               <br />
               {isWeekendDay(day) ? '주말' : '평일'} 평균 교통량: 약 {volume.toLocaleString()}대/일
+              {scenarioPct !== 0 && (
+                <>
+                  <br />
+                  <strong>
+                    시나리오({scenarioPct > 0 ? '+' : ''}
+                    {scenarioPct}%) 적용 시: 약 {scenarioVolume.toLocaleString()}대/일
+                  </strong>
+                </>
+              )}
               <br />
-              <span style={{ color: '#888', fontSize: 11 }}>※ 실측(2025.10.20~26) - 한쪽 방향만 확보된 구간은 그 방향 값</span>
+              <span style={{ color: '#888', fontSize: 11 }}>
+                ※ 실측(2025.10.20~26) - 한쪽 방향만 확보된 구간은 그 방향 값. 차로수(용량) 정보가 없어 속도/지연 추정은 안 함
+              </span>
             </Popup>
           </Polyline>
         )
@@ -2682,6 +2722,9 @@ export default function TransitMap() {
   const [tramLineShape, setTramLineShape] = useState(null)
   const [busLineShape, setBusLineShape] = useState(null)
   const [subwaySpeed, setSubwaySpeed] = useState(60)
+  // 교차로/도로 교통량 시나리오(%) - 0이면 실측 그대로, 바꾸면 그 비율만큼
+  // 교통량을 가감해서 BPR 지연배수까지 재계산(교차로 레이어에 한함)
+  const [scenarioPct, setScenarioPct] = useState(0)
   const [subwayStartTime, setSubwayStartTime] = useState('08:00')
   const [subwayRunning, setSubwayRunning] = useState(false)
   const [busRouteStops, setBusRouteStops] = useState({})
@@ -3675,6 +3718,18 @@ export default function TransitMap() {
             </div>
             시각: {String(Math.floor(subwayClockMin / 60)).padStart(2, '0')}:
             {String(Math.floor(subwayClockMin) % 60).padStart(2, '0')} ({subwayDay})
+            <div className="subway-sim-controls">
+              시나리오(교통량)
+              <input
+                type="range"
+                min="-50"
+                max="100"
+                value={scenarioPct}
+                onChange={(e) => setScenarioPct(Number(e.target.value))}
+              />
+              {scenarioPct > 0 ? '+' : ''}
+              {scenarioPct}%
+            </div>
           </div>
 
           {railPanel === 'subway' && (
@@ -4102,6 +4157,7 @@ export default function TransitMap() {
                 clockMin={subwayClockMin}
                 visible={layers.intersectionTraffic}
                 zoom={zoom}
+                scenarioPct={scenarioPct}
               />
             </Pane>
 
@@ -4120,7 +4176,13 @@ export default function TransitMap() {
             </Pane>
 
             <Pane name="roadSegmentVolumePane" style={{ zIndex: 467 }}>
-              <RoadSegmentVolumeLayer data={roadSegmentVolumeData} day={subwayDay} visible={layers.roadSegmentVolume} zoom={zoom} />
+              <RoadSegmentVolumeLayer
+                data={roadSegmentVolumeData}
+                day={subwayDay}
+                visible={layers.roadSegmentVolume}
+                zoom={zoom}
+                scenarioPct={scenarioPct}
+              />
             </Pane>
 
             <Pane name="tgVolumePane" style={{ zIndex: 468 }}>
