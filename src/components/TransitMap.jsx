@@ -89,6 +89,10 @@ const BUSWAY_OFFICIAL_URL = '/data/bus/busway_official.geojson'
 
 const BUILDINGS_URL = '/data/buildings/daejeon_buildings_official.geojson'
 
+// 2025년 대전광역시 교통현황조사 보고서(2025.10.23 조사) 주요 교차로 68개소
+// 실측 교통량 - build_intersection_traffic_volume.cjs
+const INTERSECTION_TRAFFIC_URL = '/data/traffic/intersection_traffic_volume.geojson'
+
 const SUBWAY_LINE_SHAPE_URL = '/data/subway/daejeon_subway_line_shape.json'
 
 const TRAM_LINE_SHAPE_URL = '/data/tram/daejeon_tram_line_shape.json'
@@ -140,6 +144,7 @@ const LAYER_ITEMS = [
 
   { id: 'stopCentrality', label: '정류장 중심성(연결)', color: '#a3e635', group: '분석·기타' },
   { id: 'stopBetweenness', label: '정류장 중심성(매개)', color: '#dc2626', group: '분석·기타' },
+  { id: 'intersectionTraffic', label: '교차로 교통량(실측)', color: '#ef4444', group: '분석·기타' },
 ]
 
 // 처음 열 때 전부 켜면 아이콘이 겹쳐 지도가 안 보여서, 기본으로는 핵심 레이어만 켠다
@@ -1329,6 +1334,71 @@ function occupancyColor(count, capacity) {
   return `rgb(${r},${g},${b})`
 }
 
+// 교차로 교통량 실측(2025.10.23 조사)은 07/08/12/13/17/18시 6개 시점만 있어서
+// 그 사이는 선형보간, 범위 밖(자정~새벽 등)은 가장 가까운 끝값으로 고정.
+const INTERSECTION_VOLUME_SAMPLE_HOURS = [7, 8, 12, 13, 17, 18]
+function interpolateIntersectionVolume(hourlyVolume, clockMin) {
+  if (!hourlyVolume) return null
+  const hour = (((clockMin % 1440) + 1440) % 1440) / 60
+  const pts = INTERSECTION_VOLUME_SAMPLE_HOURS.map((h) => [h, hourlyVolume[String(h).padStart(2, '0')]])
+  if (hour <= pts[0][0]) return pts[0][1]
+  if (hour >= pts[pts.length - 1][0]) return pts[pts.length - 1][1]
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [h0, v0] = pts[i]
+    const [h1, v1] = pts[i + 1]
+    if (hour >= h0 && hour <= h1) return Math.round(v0 + (v1 - v0) * ((hour - h0) / (h1 - h0)))
+  }
+  return null
+}
+
+// 혼잡도 색상 정규화용 대략적 용량 기준(지선 수 기준 체감치 - 실측 최댓값 범위에 맞춤)
+function intersectionCapacity(type) {
+  if (type?.startsWith('5지')) return 7500
+  if (type?.startsWith('3지')) return 4500
+  return 6000
+}
+
+function IntersectionCongestionLayer({ data, clockMin, visible, zoom }) {
+  if (!visible || !data || zoom < 12) return null
+  return (
+    <>
+      {data.features.map((f) => {
+        const p = f.properties
+        const [lng, lat] = f.geometry.coordinates
+        const volume = interpolateIntersectionVolume(p.hourlyVolume, clockMin)
+        const color = occupancyColor(volume, intersectionCapacity(p.type))
+        return (
+          <CircleMarker
+            key={`intersection-traffic-${p.no}`}
+            center={[lat, lng]}
+            radius={7}
+            color="#1e293b"
+            weight={1}
+            fillColor={color}
+            fillOpacity={0.85}
+          >
+            <Popup>
+              <strong>{p.name}</strong> ({p.gu}, {p.type})
+              <br />
+              인접도로: {p.adjacentRoads}
+              <br />
+              현재 추정 교통량: 약 {volume != null ? volume.toLocaleString() : '?'}대/시
+              <br />
+              오전첨두(08시대) 계: {p.amPeak?.total?.toLocaleString() ?? '?'}대/시 (중차량비 {p.amPeak?.heavyRatioPct ?? '?'}%)
+              <br />
+              오후첨두(17시대) 계: {p.pmPeak?.total?.toLocaleString() ?? '?'}대/시 (중차량비 {p.pmPeak?.heavyRatioPct ?? '?'}%)
+              <br />
+              <span style={{ color: '#888', fontSize: 11 }}>
+                ※ 2025.10.23(목) 실측(영상촬영·스마트교차로) - 07/08/12/13/17/18시 샘플 선형보간
+              </span>
+            </Popup>
+          </CircleMarker>
+        )
+      })}
+    </>
+  )
+}
+
 const vehicleIconCache = new Map()
 
 // 축소해서 볼 때(확대 레벨 14 미만)는 이모지 배지 대신 혼잡도 색 작은 점으로 그려 겹침을 줄인다
@@ -2352,6 +2422,7 @@ export default function TransitMap() {
   const [tashuUsage, setTashuUsage] = useState(null)
   const [schools, setSchools] = useState(null)
   const [markets, setMarkets] = useState(null)
+  const [intersectionTraffic, setIntersectionTraffic] = useState(null)
   const [governmentOffices, setGovernmentOffices] = useState(null)
   const [buswayOfficial, setBuswayOfficial] = useState(null)
   const [buildingsOfficial, setBuildingsOfficial] = useState(null)
@@ -2506,6 +2577,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(POPULATION_URL, '고령인구 분포', setPopulationData)
   useOptionalGeoJSON(ELDERLY_AREA_URL, '행정동·구 고령인구', setElderlyArea)
   useOptionalGeoJSON(STOP_CENTRALITY_URL, '정류장 중심성', setStopCentrality)
+  useOptionalGeoJSON(INTERSECTION_TRAFFIC_URL, '교차로 교통량(실측)', setIntersectionTraffic)
   useOptionalGeoJSON(SUBWAY_STATIONS_URL, '지하철역(공식)', setSubwayStationsOfficial)
   useOptionalGeoJSON(SUBWAY_ROUTE_URL, '지하철 노선(공식)', setSubwayRouteOfficial)
   useOptionalGeoJSON(TRAM_STATIONS_URL, '트램 정거장(계획)', setTramStationsOfficial)
@@ -3769,6 +3841,15 @@ export default function TransitMap() {
                   onEachFeature={bindFacilityPopup}
                 />
               )}
+            </Pane>
+
+            <Pane name="intersectionTrafficPane" style={{ zIndex: 464 }}>
+              <IntersectionCongestionLayer
+                data={intersectionTraffic}
+                clockMin={subwayClockMin}
+                visible={layers.intersectionTraffic}
+                zoom={zoom}
+              />
             </Pane>
 
             <Pane name="governmentOfficesPane" style={{ zIndex: 460 }}>
