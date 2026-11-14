@@ -6,6 +6,14 @@
  *  1. 지하철 1호선 원단위: 역별 도보권(500m) 인구+종사자수 대비 실제
  *     평일 승차인원 비율(전체 합으로 계산한 단일 비율 - 역별로 따로
  *     나누면 분모가 작은 역에서 비율이 튀어서 불안정함).
+ *
+ * [수정] 역마다 500m 반경을 "독립적으로" 더했더니 역 간격이 좁은 구간
+ * (트램 평균 0.86km, 지하철 평균 1.03km)에서 옆 역과 반경이 겹쳐 같은
+ * 집계구 인구가 여러 역에 중복으로 더해지는 문제 발견(45개 역 합 630,555명
+ * vs 집계구 중복제거 고유 인구 353,093명 - 약 1.8배 과대). 각 집계구를
+ * "가장 가까운 역 딱 하나"에만 배정하는 방식(최근접 역 할당)으로 바꿔서
+ * 역별로 합산해도 중복이 없게 함(지하철 원단위 계산에도 동일 적용).
+ *
  *  2. 허브 보정: 트램역 300m 안 버스정류장들의 매개중심성(betweenness)
  *     합을 정규화해 곱해줌(환승 허브일수록 승차인원이 더 늘 거라는 가정).
  *  3. 버스 중첩 보정: 트램 노선과 겹침비율(overlapPercent) 10% 이상인
@@ -76,12 +84,25 @@ function loadOaPoints() {
   });
 }
 
-function catchmentWeight(oaList, lng, lat, radiusM) {
-  let w = 0;
+// 집계구마다 "가장 가까운 역 딱 하나"에만 배정(반경 radiusM 이내일 때만) -
+// stationCoords와 같은 길이의 배열을 돌려주고, 같은 집계구가 여러 역에
+// 중복으로 더해지는 일이 없음(위 [수정] 설명 참고).
+function assignNearestStation(oaList, stationCoords, radiusM) {
+  const weights = new Array(stationCoords.length).fill(0);
   for (const oa of oaList) {
-    if (haversineMeters(lat, lng, oa.lat, oa.lng) <= radiusM) w += oa.totalPop + oa.employeeCount;
+    let bestIdx = -1;
+    let bestDist = Infinity;
+    for (let i = 0; i < stationCoords.length; i++) {
+      const [lng, lat] = stationCoords[i];
+      const d = haversineMeters(oa.lat, oa.lng, lat, lng);
+      if (d < bestDist) {
+        bestDist = d;
+        bestIdx = i;
+      }
+    }
+    if (bestDist <= radiusM) weights[bestIdx] += oa.totalPop + oa.employeeCount;
   }
-  return w;
+  return weights;
 }
 
 function main() {
@@ -92,18 +113,19 @@ function main() {
   const subwayStations = JSON.parse(fs.readFileSync(SUBWAY_STATIONS_PATH, "utf-8"));
   const subwayRidership = JSON.parse(fs.readFileSync(SUBWAY_RIDERSHIP_PATH, "utf-8")).stations;
 
+  const subwayStationCoords = subwayStations.features.map((f) => f.geometry.coordinates);
+  const subwayCatchments = assignNearestStation(oaList, subwayStationCoords, CATCHMENT_RADIUS_M);
+
   let totalSubwayBoard = 0;
   let totalSubwayCatchment = 0;
-  for (const f of subwayStations.features) {
+  subwayStations.features.forEach((f, i) => {
     const no = f.properties.stationNo;
     const station = subwayRidership[no];
-    if (!station) continue;
-    const [lng, lat] = f.geometry.coordinates;
+    if (!station) return;
     const board = weekdayTotalBoard(station.byDay["평일"]);
-    const catchment = catchmentWeight(oaList, lng, lat, CATCHMENT_RADIUS_M);
     totalSubwayBoard += board;
-    totalSubwayCatchment += catchment;
-  }
+    totalSubwayCatchment += subwayCatchments[i];
+  });
   const globalRatio = totalSubwayBoard / totalSubwayCatchment;
   console.log(
     `지하철 1호선 22개역: 평일 총 승차 ${totalSubwayBoard.toFixed(0)}명, 도보권 인구+종사자수 합 ${totalSubwayCatchment.toFixed(0)} -> 원단위 비율 ${globalRatio.toFixed(5)}`
@@ -140,13 +162,16 @@ function main() {
   });
   const maxHubRaw = Math.max(...hubRawByStation, 1);
 
+  const tramStationCoords = tramStations.features.map((f) => f.geometry.coordinates);
+  const tramCatchments = assignNearestStation(oaList, tramStationCoords, CATCHMENT_RADIUS_M);
+
   const features = [];
   let totalRaw = 0;
   let totalRealistic = 0;
 
   tramStations.features.forEach((f, i) => {
     const [lng, lat] = f.geometry.coordinates;
-    const catchment = catchmentWeight(oaList, lng, lat, CATCHMENT_RADIUS_M);
+    const catchment = tramCatchments[i];
     const baseEstimate = catchment * globalRatio;
 
     const hubMultiplier = 1 + HUB_BONUS_MAX * (hubRawByStation[i] / maxHubRaw);
