@@ -25,7 +25,7 @@ const { haversineMeters } = require("./lib_geo.cjs");
 const ROOT_DIR = __dirname;
 const MAP_PATH = path.join(ROOT_DIR, "public/data/daejeon_map.geojson");
 const OA_PATH = path.join(ROOT_DIR, "public/data/population/daejeon_population_oa.geojson");
-const OFFICIAL_MARKETS_PATH = path.join(ROOT_DIR, "public/data/facilities/daejeon_markets_official.geojson");
+const OFFICIAL_MARKETS_PATH = path.join(ROOT_DIR, "public/data/facilities/raw/daejeon_markets_official.geojson");
 const OUTPUT_DIR = path.join(ROOT_DIR, "public/data/facilities");
 // OSM 시장 11곳 vs 공식 전통시장·상점가 52곳 좌표를 대조해보니 같은 시장끼리는
 // 0~43m, 다른 시장끼리는 전부 600m+ 떨어져있어서(농수산물/축산물도매시장처럼

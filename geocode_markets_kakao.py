@@ -1,8 +1,8 @@
 """전통시장 현황 CSV 주소를 카카오 로컬 API로 정확한 좌표로 바꾼다.
 
-지금 public/data/facilities/daejeon_markets_official.geojson 좌표는 OSM 주소·시장 이름
-매칭으로 추정한 값이라 52곳 중 28곳이 '대략' 위치다. .env에 KAKAO_REST_API_KEY를 넣고
-이 스크립트를 돌리면 그 파일을 정확한 좌표로 덮어쓴다.
+지금 public/data/facilities/raw/daejeon_markets_official.geojson 좌표는 OSM 주소·시장
+이름 매칭으로 추정한 값이라 52곳 중 28곳이 '대략' 위치다. .env에 KAKAO_REST_API_KEY를
+넣고 이 스크립트를 돌리면 그 파일을 정확한 좌표로 덮어쓴다.
 
 사용법: python geocode_markets_kakao.py
 """
@@ -10,7 +10,7 @@ import csv, io, json, os, sys, time, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CSV_PATH = os.path.join(ROOT, 'raw', '대전광역시_전통시장 현황_20220630.csv')
-OUT = os.path.join(ROOT, 'public', 'data', 'facilities', 'daejeon_markets_official.geojson')
+OUT = os.path.join(ROOT, 'public', 'data', 'facilities', 'raw', 'daejeon_markets_official.geojson')
 
 key = None
 env = os.path.join(ROOT, '.env')
