@@ -1719,7 +1719,7 @@ function TramRidershipLayer({ data, visible, zoom }) {
               <br />
               낙관적 추정(현실화계수 적용 전): 약 {p.rawEstimate.toLocaleString()}명/일
               <br />
-              도보권(500m) 인구+종사자수: {p.catchmentWeight.toLocaleString()}
+              역세권({p.catchmentRadiusM}m, {p.catchmentRadiusM > 500 ? '외곽형' : '도심형'}) 인구+종사자수: {p.catchmentWeight.toLocaleString()}
               <br />
               허브(정류장 중심성) 보정: ×{p.hubMultiplier}
               <br />

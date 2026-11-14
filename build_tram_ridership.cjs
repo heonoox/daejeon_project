@@ -14,6 +14,12 @@
  * "가장 가까운 역 딱 하나"에만 배정하는 방식(최근접 역 할당)으로 바꿔서
  * 역별로 합산해도 중복이 없게 함(지하철 원단위 계산에도 동일 적용).
  *
+ * [수정2] 역세권 반경을 전부 500m로 고정했었는데, "역간 거리가 짧은
+ * 도심 역은 500m, 역간 거리가 긴 교외 역은 1000m가 실측에 더 가깝다"는
+ * 선행연구(역세권 범위 설정 연구, 대한토목학회논문집 32권6D호, 2012)를
+ * 반영해 역간 거리(양옆 역 중 더 가까운 쪽) 900m를 기준으로 도심형(500m)/
+ * 외곽형(1000m)을 나눠 적용(지하철·트램 둘 다).
+ *
  *  2. 허브 보정: 트램역 300m 안 버스정류장들의 매개중심성(betweenness)
  *     합을 정규화해 곱해줌(환승 허브일수록 승차인원이 더 늘 거라는 가정).
  *  3. 버스 중첩 보정: 트램 노선과 겹침비율(overlapPercent) 10% 이상인
@@ -43,6 +49,7 @@ const ROOT_DIR = __dirname;
 const SUBWAY_STATIONS_PATH = path.join(ROOT_DIR, "public/data/subway/daejeon_subway_stations.geojson");
 const SUBWAY_RIDERSHIP_PATH = path.join(ROOT_DIR, "public/data/subway/subway_station_ridership.json");
 const TRAM_STATIONS_PATH = path.join(ROOT_DIR, "public/data/tram/daejeon_tram_stations.geojson");
+const TRAM_LINE_SHAPE_PATH = path.join(ROOT_DIR, "public/data/tram/daejeon_tram_line_shape.json");
 const POPULATION_PATH = path.join(ROOT_DIR, "public/data/population/daejeon_population_oa.geojson");
 const BUSINESS_PATH = path.join(ROOT_DIR, "public/data/population/daejeon_business_oa.geojson");
 const STOP_CENTRALITY_PATH = path.join(ROOT_DIR, "public/data/bus/stop_centrality.geojson");
@@ -51,7 +58,9 @@ const OVERLAP_PATH = path.join(ROOT_DIR, "public/data/analysis/bus_tram_overlap.
 const ROUTE_STOP_RIDERSHIP_PATH = path.join(ROOT_DIR, "public/data/bus/route_stop_ridership.json");
 const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/tram/tram_ridership_estimate.geojson");
 
-const CATCHMENT_RADIUS_M = 500;
+const URBAN_RADIUS_M = 500;
+const SUBURBAN_RADIUS_M = 1000;
+const SUBURBAN_SPACING_THRESHOLD_M = 900; // 이 이상 역간거리면 외곽형(1000m), 아니면 도심형(500m)
 const HUB_RADIUS_M = 300;
 const OVERLAP_RADIUS_M = 300;
 // "상당히 겹친다"고 볼 임계값 - 실제 분포(최댓값 19.2%, 중앙값 2.9%, 버스노선이
@@ -84,10 +93,11 @@ function loadOaPoints() {
   });
 }
 
-// 집계구마다 "가장 가까운 역 딱 하나"에만 배정(반경 radiusM 이내일 때만) -
+// 집계구마다 "가장 가까운 역 딱 하나"에만 배정(그 역의 반경 이내일 때만) -
 // stationCoords와 같은 길이의 배열을 돌려주고, 같은 집계구가 여러 역에
-// 중복으로 더해지는 일이 없음(위 [수정] 설명 참고).
-function assignNearestStation(oaList, stationCoords, radiusM) {
+// 중복으로 더해지는 일이 없음(위 [수정] 설명 참고). radiusByStation은
+// stationCoords와 같은 길이 - 역마다 반경이 다를 수 있음([수정2]).
+function assignNearestStation(oaList, stationCoords, radiusByStation) {
   const weights = new Array(stationCoords.length).fill(0);
   for (const oa of oaList) {
     let bestIdx = -1;
@@ -100,9 +110,25 @@ function assignNearestStation(oaList, stationCoords, radiusM) {
         bestIdx = i;
       }
     }
-    if (bestDist <= radiusM) weights[bestIdx] += oa.totalPop + oa.employeeCount;
+    if (bestIdx >= 0 && bestDist <= radiusByStation[bestIdx]) weights[bestIdx] += oa.totalPop + oa.employeeCount;
   }
   return weights;
+}
+
+// 순서가 있는 역 목록(노선 순서대로)에서 역마다 "양옆 역 중 더 가까운 쪽까지
+// 거리"를 구하고, SUBURBAN_SPACING_THRESHOLD_M보다 멀면 외곽형(1000m),
+// 아니면 도심형(500m) 반경을 돌려줌([수정2] 참고).
+function radiusByNeighborSpacing(orderedCoords) {
+  return orderedCoords.map(([lng, lat], i) => {
+    let minD = Infinity;
+    for (const j of [i - 1, i + 1]) {
+      if (j < 0 || j >= orderedCoords.length) continue;
+      const [lng2, lat2] = orderedCoords[j];
+      const d = haversineMeters(lat, lng, lat2, lng2);
+      if (d < minD) minD = d;
+    }
+    return minD > SUBURBAN_SPACING_THRESHOLD_M ? SUBURBAN_RADIUS_M : URBAN_RADIUS_M;
+  });
 }
 
 function main() {
@@ -114,7 +140,17 @@ function main() {
   const subwayRidership = JSON.parse(fs.readFileSync(SUBWAY_RIDERSHIP_PATH, "utf-8")).stations;
 
   const subwayStationCoords = subwayStations.features.map((f) => f.geometry.coordinates);
-  const subwayCatchments = assignNearestStation(oaList, subwayStationCoords, CATCHMENT_RADIUS_M);
+  // 역간거리는 노선 순서(stationNo)대로 계산해야 해서 정렬했다가 원래 배열
+  // 순서로 다시 매핑([수정2])
+  const subwaySortedIdx = subwayStations.features
+    .map((_, i) => i)
+    .sort((a, b) => Number(subwayStations.features[a].properties.stationNo) - Number(subwayStations.features[b].properties.stationNo));
+  const subwaySortedRadii = radiusByNeighborSpacing(subwaySortedIdx.map((i) => subwayStationCoords[i]));
+  const subwayRadii = new Array(subwayStationCoords.length);
+  subwaySortedIdx.forEach((origIdx, sortedPos) => {
+    subwayRadii[origIdx] = subwaySortedRadii[sortedPos];
+  });
+  const subwayCatchments = assignNearestStation(oaList, subwayStationCoords, subwayRadii);
 
   let totalSubwayBoard = 0;
   let totalSubwayCatchment = 0;
@@ -162,8 +198,21 @@ function main() {
   });
   const maxHubRaw = Math.max(...hubRawByStation, 1);
 
+  // 트램은 본선/연축지선/진잠지선 각자의 노선 순서대로 역간거리 계산([수정2])
+  const tramLineShape = JSON.parse(fs.readFileSync(TRAM_LINE_SHAPE_PATH, "utf-8"));
+  const tramCoordByName = new Map(tramStations.features.map((f) => [f.properties.name, f.geometry.coordinates]));
+  const tramRadiusByName = new Map();
+  for (const branch of Object.values(tramLineShape)) {
+    const pairs = branch.stationOrder.map((name) => [name, tramCoordByName.get(name)]).filter(([, c]) => c);
+    const radii = radiusByNeighborSpacing(pairs.map(([, c]) => c));
+    pairs.forEach(([name], idx) => tramRadiusByName.set(name, radii[idx]));
+  }
+
   const tramStationCoords = tramStations.features.map((f) => f.geometry.coordinates);
-  const tramCatchments = assignNearestStation(oaList, tramStationCoords, CATCHMENT_RADIUS_M);
+  const tramRadii = tramStations.features.map((f) => tramRadiusByName.get(f.properties.name) ?? URBAN_RADIUS_M);
+  const unclassified = tramStations.features.filter((f) => !tramRadiusByName.has(f.properties.name)).map((f) => f.properties.name);
+  if (unclassified.length) console.log(`역간거리 계산 못한 역(도심형 500m로 둠): ${unclassified.join(", ")}`);
+  const tramCatchments = assignNearestStation(oaList, tramStationCoords, tramRadii);
 
   const features = [];
   let totalRaw = 0;
@@ -214,6 +263,7 @@ function main() {
         stationId: f.properties.stationId,
         name: f.properties.name,
         lineType: f.properties.lineType,
+        catchmentRadiusM: tramRadii[i],
         catchmentWeight: Math.round(catchment),
         hubMultiplier: Number(hubMultiplier.toFixed(3)),
         busOverlapRiders: Math.round(busOverlapRiders),
@@ -239,7 +289,10 @@ function main() {
       name: "daejeon_tram_ridership_estimate",
       generatedAt: new Date().toISOString(),
       methodology:
-        "1.지하철1호선 원단위(도보권 인구+종사자수 대비 실측 승차인원 비율) 2.정류장 허브보정(매개중심성) 3.버스중첩보정(겹침 10%+ 노선의 실측 승차인원, 1·2번과 더하지 않고 max) 4.현실화계수(국내 경전철 실제/예측 비율 평균) 5.대광위 최소기준(4만명/일) 대비 검증",
+        "1.지하철1호선 원단위(역세권 인구+종사자수 대비 실측 승차인원 비율, 역세권은 역간거리 900m 기준 도심형500m/외곽형1000m 구분, 집계구는 최근접 역 1곳에만 배정해 중복집계 방지) 2.정류장 허브보정(매개중심성) 3.버스중첩보정(겹침 10%+ 노선의 실측 승차인원, 1·2번과 더하지 않고 max) 4.현실화계수(국내 경전철 실제/예측 비율 평균) 5.대광위 최소기준(4만명/일) 대비 검증",
+      urbanRadiusM: URBAN_RADIUS_M,
+      suburbanRadiusM: SUBURBAN_RADIUS_M,
+      suburbanSpacingThresholdM: SUBURBAN_SPACING_THRESHOLD_M,
       globalRatio,
       overlapPercentMin: OVERLAP_PERCENT_MIN,
       realismFactor: REALISM_FACTOR,
