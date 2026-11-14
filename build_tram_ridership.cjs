@@ -31,6 +31,13 @@
  *     신림선 29.6%, 평균 ~38%)를 곱해 "낙관적" 옆에 "현실적" 추정치를
  *     같이 제시.
  *  5. 검증: 전체 45개 역 합을 대광위 공식 최소기준(일 4만명)과 비교.
+ *  6. 피크시간 집중도 보정: 지하철1호선 22개역 실측에서 "총승차인원과
+ *     피크시간(07,08,17,18시) 비중"의 상관관계를 회귀분석해보니, 직관과
+ *     반대로 많이 타는 역(대전역·중앙로 등 복합 상업/환승지)일수록 피크
+ *     비중이 낮고(승차가 하루 종일 퍼짐), 적게 타는 역(신흥·오룡 등 순수
+ *     주거지)일수록 피크비중이 높음(상관계수 -0.527). 이 회귀식을 그대로
+ *     트램 역의 현실적 추정치에 적용해 역마다 다른 피크비중을 부여함
+ *     (무조건 올리는 게 아니라 역 성격에 따라 올리거나 내림).
  *
  * 버스→트램 전환율(몇 %가 버스에서 온다)은 국내에 검증된 숫자가 없음 -
  * 비수도권 트램은 국가교통DB(KTDB)에 버스 O/D 자료 자체가 구조적으로
@@ -73,6 +80,32 @@ const DAE_GWANG_WI_MIN_DAILY = 40000;
 // 쓰는 게 아니라, 버스중첩보정 비율이 "그럴듯한 범위"에 있는지 참고용
 const BUS_DECLINE_ANCHOR_PCT = 11;
 const BUS_DECLINE_SANITY_RANGE = [5, 20];
+const PEAK_HOURS = ["07:00", "08:00", "17:00", "18:00"]; // 피크비중 회귀에 쓰는 시간대(6번)
+
+// 지하철1호선 22개역 실측으로 "총승차 -> 피크비중" 단순선형회귀를 적합(OLS).
+// x=totalBoard, y=peakSharePct. 관측 범위 밖으로 너무 벗어나지 않게 관측된
+// 최소/최대 피크비중으로 클램프해서 돌려줌.
+function fitPeakShareRegression(subwayRidership) {
+  const rows = Object.values(subwayRidership).map((s) => {
+    const hrs = s.byDay["평일"];
+    const total = weekdayTotalBoard(hrs);
+    const peak = PEAK_HOURS.reduce((a, h) => a + (hrs[h]?.board || 0), 0);
+    return { total, peakSharePct: total > 0 ? peak / total : 0 };
+  });
+  const xs = rows.map((r) => r.total);
+  const ys = rows.map((r) => r.peakSharePct);
+  const n = xs.length;
+  const mx = xs.reduce((a, b) => a + b, 0) / n;
+  const my = ys.reduce((a, b) => a + b, 0) / n;
+  let num = 0, den = 0;
+  for (let i = 0; i < n; i++) {
+    num += (xs[i] - mx) * (ys[i] - my);
+    den += (xs[i] - mx) ** 2;
+  }
+  const slope = num / den;
+  const intercept = my - slope * mx;
+  return { slope, intercept, minPct: Math.min(...ys), maxPct: Math.max(...ys) };
+}
 
 function weekdayTotalBoard(byDayWeekday) {
   return Object.values(byDayWeekday).reduce((s, h) => s + (h.board || 0), 0);
@@ -167,6 +200,16 @@ function main() {
     `지하철 1호선 22개역: 평일 총 승차 ${totalSubwayBoard.toFixed(0)}명, 도보권 인구+종사자수 합 ${totalSubwayCatchment.toFixed(0)} -> 원단위 비율 ${globalRatio.toFixed(5)}`
   );
 
+  // 6. 피크시간 집중도 회귀(위 설명 참고)
+  const peakShareReg = fitPeakShareRegression(subwayRidership);
+  console.log(
+    `피크비중 회귀: peakSharePct = ${peakShareReg.intercept.toFixed(4)} + ${peakShareReg.slope.toExponential(3)} * 총승차 (관측범위 ${(peakShareReg.minPct * 100).toFixed(1)}~${(peakShareReg.maxPct * 100).toFixed(1)}%)`
+  );
+  function predictPeakSharePct(dailyTotal) {
+    const raw = peakShareReg.intercept + peakShareReg.slope * dailyTotal;
+    return Math.min(peakShareReg.maxPct, Math.max(peakShareReg.minPct, raw));
+  }
+
   // 2. 허브 보정 재료 - 트램역 300m 안 버스정류장 매개중심성 합
   const centrality = JSON.parse(fs.readFileSync(STOP_CENTRALITY_PATH, "utf-8"));
   const centralityPoints = centrality.features.map((f) => ({
@@ -252,6 +295,8 @@ function main() {
 
     const rawEstimate = Math.max(hubAdjusted, busOverlapRiders);
     const realisticEstimate = rawEstimate * REALISM_FACTOR;
+    // 현실적 추정치(실제 규모에 가장 가까운 값) 기준으로 피크비중 예측(6번)
+    const boardPeakSharePct = predictPeakSharePct(realisticEstimate);
 
     totalRaw += rawEstimate;
     totalRealistic += realisticEstimate;
@@ -272,6 +317,7 @@ function main() {
         busOverlapSanity,
         rawEstimate: Math.round(rawEstimate),
         realisticEstimate: Math.round(realisticEstimate),
+        boardPeakSharePct: Number(boardPeakSharePct.toFixed(4)),
       },
     });
   });
@@ -289,11 +335,13 @@ function main() {
       name: "daejeon_tram_ridership_estimate",
       generatedAt: new Date().toISOString(),
       methodology:
-        "1.지하철1호선 원단위(역세권 인구+종사자수 대비 실측 승차인원 비율, 역세권은 역간거리 900m 기준 도심형500m/외곽형1000m 구분, 집계구는 최근접 역 1곳에만 배정해 중복집계 방지) 2.정류장 허브보정(매개중심성) 3.버스중첩보정(겹침 10%+ 노선의 실측 승차인원, 1·2번과 더하지 않고 max) 4.현실화계수(국내 경전철 실제/예측 비율 평균) 5.대광위 최소기준(4만명/일) 대비 검증",
+        "1.지하철1호선 원단위(역세권 인구+종사자수 대비 실측 승차인원 비율, 역세권은 역간거리 900m 기준 도심형500m/외곽형1000m 구분, 집계구는 최근접 역 1곳에만 배정해 중복집계 방지) 2.정류장 허브보정(매개중심성) 3.버스중첩보정(겹침 10%+ 노선의 실측 승차인원, 1·2번과 더하지 않고 max) 4.현실화계수(국내 경전철 실제/예측 비율 평균) 5.대광위 최소기준(4만명/일) 대비 검증 6.피크시간 집중도 보정(지하철1호선 실측 회귀식 - 많이 타는 역일수록 피크비중이 낮다는 상관관계 r=-0.527을 역별로 적용)",
       urbanRadiusM: URBAN_RADIUS_M,
       suburbanRadiusM: SUBURBAN_RADIUS_M,
       suburbanSpacingThresholdM: SUBURBAN_SPACING_THRESHOLD_M,
       globalRatio,
+      peakHours: PEAK_HOURS,
+      peakShareRegression: { intercept: peakShareReg.intercept, slope: peakShareReg.slope, minPct: peakShareReg.minPct, maxPct: peakShareReg.maxPct },
       overlapPercentMin: OVERLAP_PERCENT_MIN,
       realismFactor: REALISM_FACTOR,
       daeGwangWiMinDaily: DAE_GWANG_WI_MIN_DAILY,

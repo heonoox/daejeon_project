@@ -1332,7 +1332,12 @@ function TramTrainSimulation({ lineShape, clockMin, visible, subwayRidership, tr
 
   const hourlyFrac = subwayHourlyFrac(subwayRidership)
   const tramRidershipByName = tramRidershipData
-    ? new Map(tramRidershipData.features.map((f) => [f.properties.name, f.properties.realisticEstimate]))
+    ? new Map(
+        tramRidershipData.features.map((f) => [
+          f.properties.name,
+          { dailyTotal: f.properties.realisticEstimate, peakSharePct: f.properties.boardPeakSharePct },
+        ])
+      )
     : null
 
   // cycleElapsed를 다시 구해서(positionInCycle이 position 계산할 때 쓴 것과 같은 식)
@@ -1386,7 +1391,7 @@ function TramTrainSimulation({ lineShape, clockMin, visible, subwayRidership, tr
             <br />
             <span style={{ color: '#888', fontSize: 11 }}>
               ※ 개통 전이라 실측 없음 - 트램 역별 예상 승차인원(tram_ridership_estimate) × 지하철1호선
-              시간대별 비중으로 추정한 공학적 근사치
+              시간대별 비중(역마다 승차량-피크비중 회귀로 보정)으로 추정한 공학적 근사치
             </span>
           </Popup>
         </Marker>
@@ -1770,6 +1775,8 @@ function TramRidershipLayer({ data, visible, zoom }) {
               <br />
               허브(정류장 중심성) 보정: ×{p.hubMultiplier}
               <br />
+              피크시간(07,08,17,18시) 승차 비중: 약 {(p.boardPeakSharePct * 100).toFixed(1)}%
+              <br />
               버스 중첩 전환 추정: 약 {p.busOverlapRiders.toLocaleString()}명/일
               {p.nearbyBusTotalBoarding > 0 && (
                 <>
@@ -2023,16 +2030,33 @@ function subwayHourlyFrac(subwayRidership) {
   return { boardFrac, alightFrac }
 }
 
-// 트램역 하루 총 추정치(tram_ridership_estimate.geojson)를 hourlyFrac으로 시간대별로
-// 쪼개고, 그 시간대에 도는 편성 수(상행+하행 합, 배차간격 기반)로 나눠 1편성 몫을 구함.
+// 지하철1호선 실측 회귀(승차 많은 역일수록 피크비중이 오히려 낮다, r=-0.527 -
+// build_tram_ridership.cjs 6번 보정)로 역마다 다르게 구한 피크비중
+// (boardPeakSharePct)을 적용 - 시 전체 평균 시간대 모양(hourlyFrac)은
+// 유지하되, "피크시간 4개 vs 나머지" 비중만 역마다 다시 배분함.
+const TRAM_PEAK_HOURS = new Set(['07:00', '08:00', '17:00', '18:00'])
+
+function peakAdjustedBoardFrac(hourLabel, peakSharePct, hourlyFrac, cityPeakShare) {
+  const cityFrac = hourlyFrac.boardFrac[hourLabel] || 0
+  if (peakSharePct == null || cityPeakShare <= 0 || cityPeakShare >= 1) return cityFrac
+  if (TRAM_PEAK_HOURS.has(hourLabel)) return peakSharePct * (cityFrac / cityPeakShare)
+  return (1 - peakSharePct) * (cityFrac / (1 - cityPeakShare))
+}
+
+// 트램역 하루 총 추정치(tram_ridership_estimate.geojson)를 hourlyFrac(+역별
+// 피크비중 보정)으로 시간대별로 쪼개고, 그 시간대에 도는 편성 수(상행+하행
+// 합, 배차간격 기반)로 나눠 1편성 몫을 구함.
 function estimateTramOccupancy(orderedStations, offsets, uptoIndex, dep, tramRidershipByName, headwayMin, hourlyFrac) {
   if (!tramRidershipByName || !hourlyFrac) return null
+  const cityPeakShare = [...TRAM_PEAK_HOURS].reduce((s, h) => s + (hourlyFrac.boardFrac[h] || 0), 0)
   const visitsPerHour = Math.max(1, (60 / headwayMin) * 2) // 상행+하행 번갈아 옴
   const boards = [], alights = []
   for (let i = 0; i < orderedStations.length; i++) {
     const hourLabel = hourSlotLabel(dep + (offsets[i] ?? 0))
-    const dailyTotal = tramRidershipByName.get(orderedStations[i].properties.name) || 0
-    boards.push((dailyTotal * (hourlyFrac.boardFrac[hourLabel] || 0)) / visitsPerHour)
+    const entry = tramRidershipByName.get(orderedStations[i].properties.name)
+    const dailyTotal = entry?.dailyTotal || 0
+    const boardFrac = peakAdjustedBoardFrac(hourLabel, entry?.peakSharePct, hourlyFrac, cityPeakShare)
+    boards.push((dailyTotal * boardFrac) / visitsPerHour)
     alights.push((dailyTotal * (hourlyFrac.alightFrac[hourLabel] || 0)) / visitsPerHour)
   }
   return Math.round(proportionalOnboard(boards, alights, uptoIndex))
