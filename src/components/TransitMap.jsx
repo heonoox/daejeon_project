@@ -787,7 +787,8 @@ function createFacilityMarker(color) {
 function bindFacilityPopup(feature, layer) {
   const p = feature.properties || {}
   const extra = p.schoolType || p.operator || ''
-  layer.bindPopup(`<strong>${p.name}</strong>${extra ? ` (${extra})` : ''}`)
+  const official = p.stores != null ? `<br/>점포 ${p.stores}개 · 종사자 ${p.workers}명 (${p.year}년 기준, ${p.address})` : ''
+  layer.bindPopup(`<strong>${p.name}</strong>${extra ? ` (${extra})` : ''}${official}`)
 }
 
 function createHospitalMarker(feature, latlng) {

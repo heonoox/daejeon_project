@@ -10,15 +10,44 @@
  * OSM 추출 범위가 대전시 경계보다 넓어서(세종/옥천/계룡 일부 포함 -
  * 버스정류장 비교 때도 같은 문제 확인함) 대전시 집계구(인구데이터, 대전만
  * 커버) 폴리곤 안에 들어오는 것만 남긴다.
+ *
+ * 시장은 공식 전통시장·상점가 통계(daejeon_markets_official.geojson, 52곳 -
+ * 점포수/종사자수/주소/기준연도)를 100m 안에서 좌표로 매칭해 교집합만
+ * 덧붙인다(이름이 "신 중 앙"처럼 띄어써서 이름매칭 대신 거리매칭 - 실제
+ * 매칭 거리는 0~43m, 매칭 안 되는 건 600m+ 떨어져있어서 분리가 뚜렷함).
+ * 농수산물/축산물도매시장처럼 공식 목록에 없는 곳은 그대로 operator만 남음.
  */
 
 const fs = require("fs");
 const path = require("path");
+const { haversineMeters } = require("./lib_geo.cjs");
 
 const ROOT_DIR = __dirname;
 const MAP_PATH = path.join(ROOT_DIR, "public/data/daejeon_map.geojson");
 const OA_PATH = path.join(ROOT_DIR, "public/data/population/daejeon_population_oa.geojson");
+const OFFICIAL_MARKETS_PATH = path.join(ROOT_DIR, "public/data/facilities/daejeon_markets_official.geojson");
 const OUTPUT_DIR = path.join(ROOT_DIR, "public/data/facilities");
+// OSM 시장 11곳 vs 공식 전통시장·상점가 52곳 좌표를 대조해보니 같은 시장끼리는
+// 0~43m, 다른 시장끼리는 전부 600m+ 떨어져있어서(농수산물/축산물도매시장처럼
+// 공식목록에 없는 3곳) 100m면 안전하게 교집합만 걸러낼 수 있음
+const MARKET_MATCH_RADIUS_M = 100;
+
+// OSM 시장 좌표와 가장 가까운 공식 시장을 찾아 MARKET_MATCH_RADIUS_M 안이면
+// 그 통계(점포수·종사자수·연도)를 돌려줌 - 매칭 안 되면 null(교집합만 반영)
+function findOfficialMarket(coords, officialFeatures) {
+  const [lng, lat] = coords;
+  let best = null;
+  let bestDist = Infinity;
+  for (const f of officialFeatures) {
+    const [lng2, lat2] = f.geometry.coordinates;
+    const d = haversineMeters(lat, lng, lat2, lng2);
+    if (d < bestDist) {
+      bestDist = d;
+      best = f;
+    }
+  }
+  return best && bestDist <= MARKET_MATCH_RADIUS_M ? best.properties : null;
+}
 
 function isSchool(p = {}) {
   return ["school", "university", "college", "kindergarten"].includes(p.amenity);
@@ -134,7 +163,7 @@ function toGeoJSON(entries, extraProps) {
     features: entries.map((e) => ({
       type: "Feature",
       geometry: { type: "Point", coordinates: e.coords },
-      properties: { name: e.name, ...extraProps(e.properties) },
+      properties: { name: e.name, ...extraProps(e.properties, e.coords) },
     })),
   };
 }
@@ -144,6 +173,7 @@ function main() {
 
   const mapData = JSON.parse(fs.readFileSync(MAP_PATH, "utf-8"));
   const oaData = JSON.parse(fs.readFileSync(OA_PATH, "utf-8"));
+  const officialMarkets = JSON.parse(fs.readFileSync(OFFICIAL_MARKETS_PATH, "utf-8")).features;
   const isInDaejeon = buildDaejeonContainsCheck(oaData);
 
   const schools = dedupe(mapData.features.filter((f) => isSchool(f.properties || {})), (p) => p.name)
@@ -167,10 +197,23 @@ function main() {
       }))
     )
   );
+  let officialMatchCount = 0;
   fs.writeFileSync(
     path.join(OUTPUT_DIR, "daejeon_markets.geojson"),
-    JSON.stringify(toGeoJSON(markets, (p) => ({ operator: p.operator || null })))
+    JSON.stringify(
+      toGeoJSON(markets, (p, coords) => {
+        const official = findOfficialMarket(coords, officialMarkets);
+        if (official) officialMatchCount++;
+        return {
+          operator: p.operator || null,
+          ...(official
+            ? { officialName: official.name.trim(), address: official.address, stores: official.stores, workers: official.workers, year: official.year }
+            : {}),
+        };
+      })
+    )
   );
+  console.log(`전통시장 중 공식 통계(점포수·종사자수) 매칭된 곳: ${officialMatchCount}/${markets.length}개`);
   fs.writeFileSync(
     path.join(OUTPUT_DIR, "daejeon_government_offices.geojson"),
     JSON.stringify(toGeoJSON(govOffices, () => ({})))

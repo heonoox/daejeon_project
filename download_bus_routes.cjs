@@ -43,9 +43,7 @@ const MAX_PAGES = 1000;
 // API 목록
 const API = {
     routeInfoAll: "getRouteInfoAll",
-    stationByRouteAll: "getStaionByRouteAll",
-    routeInfo: "getRouteInfo",
-    stationByRoute: "getStaionByRoute"
+    stationByRouteAll: "getStaionByRouteAll"
 };
 
 
@@ -289,7 +287,9 @@ async function downloadAllPages(endpoint, folder) {
 
 
 // ========================================
-// 노선 ID 추출
+// 노선 ID 추출 - route_info_all 다운로드가 제대로 됐는지 확인하는 용도로만
+// 씀(노선별로 또 따로 받던 route_info/station_by_route는 내용이 완전히
+// 같은 중복이라 폐기함 - 2026-11-14)
 // ========================================
 
 function extractRouteIds() {
@@ -335,67 +335,6 @@ function extractRouteIds() {
 
 
 // ========================================
-// 노선별 API 다운로드
-// ========================================
-
-async function downloadByRoute(endpoint, folder, routeIds) {
-    console.log(`\n[${endpoint}] 다운로드 시작`);
-    console.log(`대상 노선: ${routeIds.length}개`);
-
-    let success = 0;
-    let failed = [];
-
-    for (let i = 0; i < routeIds.length; i++) {
-        const routeId = routeIds[i];
-
-        try {
-            const xml = await requestAPI(endpoint, {
-                busRouteId: routeId
-            });
-
-            const filename = `${routeId.replace(/[^a-zA-Z0-9_-]/g, "_")}.xml`;
-
-            saveXML(folder, filename, xml);
-
-            success++;
-
-        } catch (error) {
-            failed.push({
-                routeId,
-                error: error.message
-            });
-
-            console.error(
-                `실패: ${routeId} - ${error.message}`
-            );
-        }
-
-        console.log(
-            `[${i + 1}/${routeIds.length}] ${routeId}`
-        );
-
-        await sleep(DELAY_MS);
-    }
-
-    if (failed.length > 0) {
-        const errorText = failed
-            .map(item => `${item.routeId}: ${item.error}`)
-            .join("\n");
-
-        saveXML(
-            folder,
-            "failed_routes.txt",
-            errorText
-        );
-    }
-
-    console.log(`\n[${endpoint}] 결과`);
-    console.log(`성공: ${success}`);
-    console.log(`실패: ${failed.length}`);
-}
-
-
-// ========================================
 // 전체 실행
 // ========================================
 
@@ -432,20 +371,6 @@ async function main() {
             "노선 ID를 추출하지 못했습니다. route_info_all 폴더의 XML 태그를 확인하세요."
         );
     }
-
-    // 4. 노선별 기본정보
-    await downloadByRoute(
-        API.routeInfo,
-        "route_info",
-        routeIds
-    );
-
-    // 5. 노선별 경유 정류소
-    await downloadByRoute(
-        API.stationByRoute,
-        "station_by_route",
-        routeIds
-    );
 
     console.log("\n====================================");
     console.log("전체 다운로드 작업 종료");
