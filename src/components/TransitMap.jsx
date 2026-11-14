@@ -55,8 +55,6 @@ const SUBWAY_STATION_RIDERSHIP_URL = '/data/subway/subway_station_ridership.json
 // 대전교통공사 공식 열차시각표(2025.08.31)에서 뽑은 열차별 기점 출발 시각(분) - build_subway_timetable_official.py
 const SUBWAY_TIMETABLE_OFFICIAL_URL = '/data/subway/subway_timetable_official.json'
 
-const SUBWAY_RIDERSHIP_BY_AGE_URL = '/data/subway/subway_station_ridership_by_age.json'
-
 const POPULATION_URL = '/data/population/daejeon_population_oa.geojson'
 const BUSINESS_URL = '/data/population/daejeon_business_oa.geojson'
 const OD_FLOWS_URL = '/data/population/daejeon_od_flows.json'
@@ -114,13 +112,9 @@ const LAYER_GROUPS = ['대중교통', '도로·지형', '인구·시설', '분�
 
 const LAYER_ITEMS = [
   { id: 'subway', label: '지하철(OSM 추정, 역 정보 포함)', color: '#2684ff', group: '대중교통' },
-  { id: 'subwayTrains', label: '지하철 운행 시뮬레이션', color: '#60a5fa', group: '대중교통' },
   { id: 'tram', label: '트램(OSM 태그 기반, 정거장 포함)', color: '#00d9c0', group: '대중교통' },
-  { id: 'tramTrains', label: '트램 운행 시뮬레이션(OSM 공사중 선형 기반)', color: '#fdba74', group: '대중교통' },
   { id: 'officialBusStops', label: '버스정류소(공식)', color: '#ffb020', group: '대중교통' },
   { id: 'busRouteLines', label: '버스 노선(공식)', color: '#22d3ee', group: '대중교통' },
-  { id: 'busTrains', label: '버스 운행 시뮬레이션(선택한 노선)', color: '#facc15', group: '대중교통' },
-  { id: 'busTrainsAll', label: '버스 운행 시뮬레이션(전체 노선)', color: '#facc15', group: '대중교통' },
   { id: 'railway', label: '철도', color: '#a855f7', group: '대중교통' },
 
   { id: 'motorway', label: '고속도로', color: '#e34b4b', group: '도로·지형' },
@@ -164,7 +158,7 @@ const LAYER_ITEMS = [
 // 처음 열 때 전부 켜면 아이콘이 겹쳐 지도가 안 보여서, 기본으로는 핵심 레이어만 켠다
 // (나머지는 오른쪽 패널에서 켜면 됨)
 const DEFAULT_ON_LAYERS = new Set([
-  'subway', 'subwayTrains', 'tram', 'tramTrains', 'busTrainsAll',
+  'subway', 'tram',
   'motorway', 'majorRoad', 'secondaryRoad', 'waterways',
 ])
 const INITIAL_LAYER_STATE = Object.fromEntries(
@@ -1148,72 +1142,6 @@ function getSubwayTrainPosition(stationsSorted, elapsedMin, direction, lineShape
   return interpolateAlongStations(reversed, offsets, elapsedMin, lineShape.toPanam)
 }
 
-function SubwayTrainSimulation({ zoom = 15, stations, lineShape, headway, timetable, dayType, day, clockMin, visible, subwayRidership, subwayRidershipByAge }) {
-  const stationsSorted = useMemo(() => {
-    if (!stations) return []
-    return [...stations.features].sort(
-      (a, b) => Number(a.properties.stationNo) - Number(b.properties.stationNo)
-    )
-  }, [stations])
-
-  // 공식 열차시각표(실제 출발 시각)가 있으면 그걸 쓰고, 없을 때만 예전처럼
-  // 첫차~막차를 운행 횟수로 똑같이 나눈 시각(synthesizeDepartures)을 쓴다.
-  // 균등 배분은 출퇴근 시간(5~6분 간격)과 낮(10분 간격)의 차이가 사라져서
-  // 출퇴근 시간 열차 수가 적게 잡히고, 그만큼 1대당 탑승 인원이 많게 나왔다.
-  const schedules = useMemo(() => {
-    const official = timetable?.[dayType]
-    const dayHeadway = headway?.[dayType]
-    const result = {}
-    for (const dir of SUBWAY_DIRECTIONS) {
-      if (official?.[dir]?.length) result[dir] = official[dir]
-      else if (dayHeadway?.[dir]) result[dir] = synthesizeDepartures(dayHeadway[dir])
-    }
-    return result
-  }, [headway, timetable, dayType])
-
-  if (!visible || stationsSorted.length === 0 || !lineShape) return null
-
-  const trains = []
-  for (const dir of SUBWAY_DIRECTIONS) {
-    const orderedForDir = dir === '반석(칠성대)' ? stationsSorted : [...stationsSorted].reverse()
-    const offsetsForDir = dir === '반석(칠성대)'
-      ? orderedForDir.map((s) => s.properties.offsetFromPanamMin)
-      : orderedForDir.map((s) => s.properties.offsetFromBanseokMin)
-    const deps = schedules[dir] || []
-    for (const dep of deps) {
-      const elapsed = clockMin - dep
-      if (elapsed < 0 || elapsed > 40) continue
-      const info = getSubwayTrainPosition(stationsSorted, elapsed, dir, lineShape)
-      if (!info) continue
-      const occupancy = estimateSubwayOccupancy(orderedForDir, offsetsForDir, info.stationOrderIndex, dep, subwayRidership, day, deps)
-      const elderlyRatio = estimateSubwayElderlyRatio(orderedForDir, offsetsForDir, info.stationOrderIndex, dep, subwayRidershipByAge, day, deps)
-      trains.push({ key: `${dir}-${dep}`, ...info, occupancy, elderlyRatio })
-    }
-  }
-
-  return (
-    <>
-      {trains.map((t) => (
-        <Marker key={t.key} position={t.position} icon={getVehicleIcon('🚇', occupancyColor(t.occupancy, SUBWAY_CAPACITY), zoom < 13)} interactive pane="railTrainPane">
-          <Popup>
-            지하철 1호선
-            <br />
-            다음 역: {t.nextStationName}
-            <br />
-            속도: 약 {t.speedKmh}km/h (시각표 기반 추정)
-            <br />
-            탑승 인원: {t.occupancy != null ? `약 ${t.occupancy}명 (정원 ${SUBWAY_CAPACITY}명 기준 추정)` : '승하차 데이터 없음'}
-            <br />
-            노인 비율: {t.elderlyRatio != null ? `약 ${t.elderlyRatio}%` : '데이터 없음'}
-            <br />
-            <span style={{ color: '#888', fontSize: 11 }}>※ 역마다 탄 인원을 이후 역 하차 비중대로 나눠 추정</span>
-          </Popup>
-        </Marker>
-      ))}
-    </>
-  )
-}
-
 // ==========================================
 // 트램 운행 시뮬레이션 (2호선, 아직 미개통 - 역 순서/분기점은 공식
 // 자료로 확인했고 선형은 OSM에 올라온 공사중 선형(건설 중인 실제 궤도)
@@ -1275,24 +1203,6 @@ function positionInCycle(branch, cycleElapsed, isLoop, reverse) {
   return getTramTrainPosition(branch, cycleElapsed - branch.totalMin, true)
 }
 
-// positionInCycle/getTramTrainPosition이 내부적으로 고르는 "역 순서/오프셋"을
-// 탑승인원 추정(estimateTramOccupancy)에서도 그대로 써야 해서 똑같은
-// 분기를 다시 계산함(렌더링 로직은 안 건드리고 그 옆에 복제).
-function resolveTramLegOrderOffsets(branch, cycleElapsed, isLoop, reverse) {
-  if (isLoop) {
-    const order = reverse ? [...branch.stationOrder].reverse() : branch.stationOrder
-    const offsets = order.map((name) =>
-      reverse ? branch.totalMin - branch.stationOffsetMin[name] : branch.stationOffsetMin[name]
-    )
-    return { order, offsets }
-  }
-  if (cycleElapsed <= branch.totalMin) {
-    return { order: branch.stationOrder, offsets: branch.stationOrder.map((n) => branch.stationOffsetMin[n]) }
-  }
-  const order = [...branch.stationOrder].reverse()
-  return { order, offsets: order.map((n) => branch.totalMin - branch.stationOffsetMin[n]) }
-}
-
 // headway만큼 간격을 두고 도는 열차 여러 대를 한 번에 계산. 각 열차는
 // 서비스 시작(05:30) 시각에 자기 순번만큼(k*headway) 늦게 종점에서
 // 출발하고, 그 뒤로는 절대 사라지지 않고 계속 순환/왕복함(그래서 05:30
@@ -1318,86 +1228,6 @@ function getCirculatingTrains(branch, effectiveClock, headwayMin, isLoop, revers
     if (position) positions.push({ ...position, trainId: k, entryTime })
   }
   return positions
-}
-
-function TramTrainSimulation({ lineShape, clockMin, visible, subwayRidership, tramRidershipData }) {
-  if (!visible || !lineShape) return null
-
-  const effectiveClock = clockMin < TRAM_SERVICE_START_MIN ? clockMin + 1440 : clockMin
-  if (effectiveClock > TRAM_SERVICE_END_MIN) return null
-
-  const mainlineHeadway = isTramMainlinePeak(effectiveClock)
-    ? TRAM_MAINLINE_PEAK_HEADWAY
-    : TRAM_MAINLINE_OFFPEAK_HEADWAY
-
-  const hourlyFrac = subwayHourlyFrac(subwayRidership)
-  const tramRidershipByName = tramRidershipData
-    ? new Map(
-        tramRidershipData.features.map((f) => [
-          f.properties.name,
-          { dailyTotal: f.properties.realisticEstimate, peakSharePct: f.properties.boardPeakSharePct },
-        ])
-      )
-    : null
-
-  // cycleElapsed를 다시 구해서(positionInCycle이 position 계산할 때 쓴 것과 같은 식)
-  // 지금 이 열차가 상행/하행 중 어느 구간에 있는지 판단 - 탑승인원 추정에 역 순서/
-  // 오프셋이 position 계산 때와 똑같아야 해서(resolveTramLegOrderOffsets)
-  function occupancyFor(branch, isLoop, reverse, info, headwayMin) {
-    const period = isLoop ? branch.totalMin : branch.totalMin * 2
-    const cycleElapsed = (((effectiveClock - info.entryTime) % period) + period) % period
-    const { order, offsets } = resolveTramLegOrderOffsets(branch, cycleElapsed, isLoop, reverse)
-    const uptoIndex = info.stationOrderIndex
-    // 정확한 분 단위 통과시각 대신 "지금 시각 - 현재 역까지 오프셋"으로 근사
-    // (역간 사이 보간 오차 몇 분 정도는 시간대(시) 단위 조회엔 영향 없음)
-    const dep = effectiveClock - (offsets[uptoIndex] ?? 0)
-    return estimateTramOccupancy(tramOrderedStations(order, branch), offsets, uptoIndex, dep, tramRidershipByName, headwayMin, hourlyFrac)
-  }
-
-  const trains = []
-  for (const reverse of [false, true]) {
-    for (const info of getCirculatingTrains(lineShape.mainline, effectiveClock, mainlineHeadway, true, reverse)) {
-      trains.push({
-        key: `mainline-${reverse}-${info.trainId}`,
-        label: '트램 본선',
-        occupancy: occupancyFor(lineShape.mainline, true, reverse, info, mainlineHeadway),
-        ...info,
-      })
-    }
-  }
-  for (const branchName of ['yeonchuk', 'jinjam']) {
-    for (const info of getCirculatingTrains(lineShape[branchName], effectiveClock, TRAM_BRANCH_HEADWAY, false, false)) {
-      trains.push({
-        key: `${branchName}-${info.trainId}`,
-        label: branchName === 'yeonchuk' ? '트램 연축지선' : '트램 진잠지선',
-        occupancy: occupancyFor(lineShape[branchName], false, false, info, TRAM_BRANCH_HEADWAY),
-        ...info,
-      })
-    }
-  }
-
-  return (
-    <>
-      {trains.map((t) => (
-        <Marker key={t.key} position={t.position} icon={getVehicleIcon('🚊', occupancyColor(t.occupancy, TRAM_CAPACITY))} interactive pane="railTrainPane">
-          <Popup>
-            {t.label}
-            <br />
-            다음 역: {t.nextStationName}
-            <br />
-            속도: 약 {t.speedKmh}km/h (계획 배차 기반 추정)
-            <br />
-            탑승 인원: {t.occupancy != null ? `약 ${t.occupancy}명 (정원 ${TRAM_CAPACITY}명, 최대 ${TRAM_MAX_CAPACITY}명 기준 추정)` : `정원 ${TRAM_CAPACITY}명 (최대 ${TRAM_MAX_CAPACITY}명)`}
-            <br />
-            <span style={{ color: '#888', fontSize: 11 }}>
-              ※ 개통 전이라 실측 없음 - 트램 역별 예상 승차인원(tram_ridership_estimate) × 지하철1호선
-              시간대별 비중(역마다 승차량-피크비중 회귀로 보정)으로 추정한 공학적 근사치
-            </span>
-          </Popup>
-        </Marker>
-      ))}
-    </>
-  )
 }
 
 // ==========================================
@@ -1800,29 +1630,6 @@ function TramRidershipLayer({ data, visible, zoom }) {
   )
 }
 
-const vehicleIconCache = new Map()
-
-// 축소해서 볼 때(확대 레벨 14 미만)는 이모지 배지 대신 혼잡도 색 작은 점으로 그려 겹침을 줄인다
-function getVehicleIcon(emoji, color, compact = false) {
-  const key = `${emoji}|${color}|${compact}`
-  if (!vehicleIconCache.has(key)) {
-    vehicleIconCache.set(key, compact
-      ? L.divIcon({
-          className: 'traffic-car-container',
-          html: `<div style="width:9px;height:9px;border-radius:50%;background:${color};border:1px solid #fff;box-shadow:0 0 1px #000"></div>`,
-          iconSize: [9, 9],
-          iconAnchor: [4.5, 4.5],
-        })
-      : L.divIcon({
-          className: 'traffic-car-container',
-          html: `<div class="traffic-car-badge" style="background:${color}"><span class="traffic-car">${emoji}</span></div>`,
-          iconSize: [22, 22],
-          iconAnchor: [11, 11],
-        }))
-  }
-  return vehicleIconCache.get(key)
-}
-
 const BUS_DWELL_MIN = 0.3
 
 // "600"/"2230" 같은 HHMM 숫자문자열(공식 API 원본 포맷)을 분으로 변환
@@ -2001,67 +1808,6 @@ function resolveBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryTi
   }
 }
 
-// 트램은 아직 미개통이라 역별 시간대 실측이 없음 - 원단위 계산 때(build_tram_ridership.cjs)와
-// 같은 논리로, 지하철1호선 22개역 평일 실측을 다 합쳐 "시간대별 비중(%)"을 만들어서
-// 트램 역의 하루 총 추정치(tram_ridership_estimate.geojson)에 곱해 쓴다.
-function subwayHourlyFrac(subwayRidership) {
-  const stations = subwayRidership?.stations
-  if (!stations) return null
-  const boardSum = {}, alightSum = {}
-  for (let h = 0; h < 24; h++) {
-    const k = `${String(h).padStart(2, '0')}:00`
-    boardSum[k] = 0
-    alightSum[k] = 0
-  }
-  for (const s of Object.values(stations)) {
-    for (const [h, v] of Object.entries(s.byDay?.['평일'] || {})) {
-      if (boardSum[h] == null) continue
-      boardSum[h] += v.board || 0
-      alightSum[h] += v.alight || 0
-    }
-  }
-  const totalBoard = Object.values(boardSum).reduce((a, b) => a + b, 0)
-  const totalAlight = Object.values(alightSum).reduce((a, b) => a + b, 0)
-  const boardFrac = {}, alightFrac = {}
-  for (const h of Object.keys(boardSum)) {
-    boardFrac[h] = totalBoard > 0 ? boardSum[h] / totalBoard : 0
-    alightFrac[h] = totalAlight > 0 ? alightSum[h] / totalAlight : 0
-  }
-  return { boardFrac, alightFrac }
-}
-
-// 지하철1호선 실측 회귀(승차 많은 역일수록 피크비중이 오히려 낮다, r=-0.527 -
-// build_tram_ridership.cjs 6번 보정)로 역마다 다르게 구한 피크비중
-// (boardPeakSharePct)을 적용 - 시 전체 평균 시간대 모양(hourlyFrac)은
-// 유지하되, "피크시간 4개 vs 나머지" 비중만 역마다 다시 배분함.
-const TRAM_PEAK_HOURS = new Set(['07:00', '08:00', '17:00', '18:00'])
-
-function peakAdjustedBoardFrac(hourLabel, peakSharePct, hourlyFrac, cityPeakShare) {
-  const cityFrac = hourlyFrac.boardFrac[hourLabel] || 0
-  if (peakSharePct == null || cityPeakShare <= 0 || cityPeakShare >= 1) return cityFrac
-  if (TRAM_PEAK_HOURS.has(hourLabel)) return peakSharePct * (cityFrac / cityPeakShare)
-  return (1 - peakSharePct) * (cityFrac / (1 - cityPeakShare))
-}
-
-// 트램역 하루 총 추정치(tram_ridership_estimate.geojson)를 hourlyFrac(+역별
-// 피크비중 보정)으로 시간대별로 쪼개고, 그 시간대에 도는 편성 수(상행+하행
-// 합, 배차간격 기반)로 나눠 1편성 몫을 구함.
-function estimateTramOccupancy(orderedStations, offsets, uptoIndex, dep, tramRidershipByName, headwayMin, hourlyFrac) {
-  if (!tramRidershipByName || !hourlyFrac) return null
-  const cityPeakShare = [...TRAM_PEAK_HOURS].reduce((s, h) => s + (hourlyFrac.boardFrac[h] || 0), 0)
-  const visitsPerHour = Math.max(1, (60 / headwayMin) * 2) // 상행+하행 번갈아 옴
-  const boards = [], alights = []
-  for (let i = 0; i < orderedStations.length; i++) {
-    const hourLabel = hourSlotLabel(dep + (offsets[i] ?? 0))
-    const entry = tramRidershipByName.get(orderedStations[i].properties.name)
-    const dailyTotal = entry?.dailyTotal || 0
-    const boardFrac = peakAdjustedBoardFrac(hourLabel, entry?.peakSharePct, hourlyFrac, cityPeakShare)
-    boards.push((dailyTotal * boardFrac) / visitsPerHour)
-    alights.push((dailyTotal * (hourlyFrac.alightFrac[hourLabel] || 0)) / visitsPerHour)
-  }
-  return Math.round(proportionalOnboard(boards, alights, uptoIndex))
-}
-
 // 지하철: 역별 승하차(양방향 합계)를 그 시간대 이 방향 출발 열차 수로 나눠 1대 몫으로 쓴다.
 function estimateSubwayOccupancy(orderedStations, offsets, uptoIndex, dep, ridership, day, deps) {
   const stations = ridership?.stations
@@ -2080,24 +1826,6 @@ function estimateSubwayOccupancy(orderedStations, offsets, uptoIndex, dep, rider
 
 // 같은 비례 배분으로 노인/전체 차내 인원을 따로 구해 노인 비율(%)을 낸다.
 // subway_station_ridership_by_age.json은 13일치(평일9/토2/일2)라 보조 지표로만 쓴다.
-function estimateSubwayElderlyRatio(orderedStations, offsets, uptoIndex, dep, ridershipByAge, day, deps) {
-  const stations = ridershipByAge?.stations
-  if (!stations) return null
-  const dayType = dayToSpeedDayType(day)
-  const bE = [], aE = [], bT = [], aT = []
-  for (let i = 0; i < orderedStations.length; i++) {
-    const hourLabel = hourSlotLabel(dep + (offsets[i] ?? 0))
-    const divisor = Math.max(1, tripsInHour(deps, Number(hourLabel.slice(0, 2))))
-    const bucket = stations[orderedStations[i].properties.stationNo]?.byDay?.[dayType]?.[hourLabel]
-    bE.push(bucket ? bucket.board.elderly / divisor : 0); aE.push(bucket ? bucket.alight.elderly / divisor : 0)
-    bT.push(bucket ? bucket.board.total / divisor : 0); aT.push(bucket ? bucket.alight.total / divisor : 0)
-  }
-  const elderly = proportionalOnboard(bE, aE, uptoIndex)
-  const total = proportionalOnboard(bT, aT, uptoIndex)
-  if (total <= 0) return null
-  return Math.max(0, Math.min(100, Math.round((elderly / total) * 1000) / 10))
-}
-
 // 트램 본선 루프와 같은 영구 순환 모델: 첫차 시각에 1대만 출발, 이후
 // 배차간격만큼씩 순서대로 출발해서 막차 시각까지 계속 왕복(기점→종점→
 // 기점이 이미 한 선형 안에 다 들어있어서 그대로 한 바퀴 = totalMin).
@@ -2206,93 +1934,6 @@ function getBusPositionsForRoute(routeLine, route, shape, day, clockMin, routeSe
   )
 }
 
-function BusSimulation({ zoom = 15, routeLine, route, shape, day, clockMin, visible, routeStops, routeSegmentSpeed, routeStopRidership, routeStopOnboardReal }) {
-  if (!visible) return null
-
-  const infos = getBusPositionsForRoute(routeLine, route, shape, day, clockMin, routeSegmentSpeed)
-  const timeLabel = timeSlotLabel(clockMin)
-  const headwayMin = route ? getBusHeadwayMin(route, day) : null
-  const stopNameById = new Map((routeStops || []).map((s) => [s.stopId, s.name]))
-
-  return (
-    <>
-      {infos.map((info) => {
-        const { speedKmh, isReal } = resolveBusSpeed(route.routeId, info, routeSegmentSpeed, day, timeLabel)
-        const { occupancy, isReal: occIsReal } = resolveBusOccupancy(route.routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, getBusTurnIndex(shape, routeLine?.geometry?.coordinates), routeStopOnboardReal)
-        return (
-          <Marker key={`bus-${info.trainId}`} position={info.position} icon={getVehicleIcon('🚌', occupancyColor(occupancy, BUS_CAPACITY), zoom < 14)} interactive pane="busTrainPane">
-            <Popup>
-              {routeDisplayName(route)} 버스
-              <br />
-              다음 정류장: {stopNameById.get(info.toStopId) || info.toStopId}
-              <br />
-              속도: 약 {speedKmh}km/h ({isReal ? '실측' : '배차표 기반 추정'})
-              <br />
-              탑승 인원: {occupancy != null ? `약 ${occupancy}명 (정원 ${BUS_CAPACITY}명 기준 ${occIsReal ? '실측' : '추정'})` : '승하차 데이터 없음'}
-              <br />
-              <span style={{ color: '#888', fontSize: 11 }}>※ 정류소마다 탄 인원을 이후 정류소 하차 비중대로 나눠 추정(회차점에서 왕복 분리)</span>
-            </Popup>
-          </Marker>
-        )
-      })}
-    </>
-  )
-}
-
-// 전체 노선(141개) 동시 운행 - 노선마다 배차간격이 다 달라서 몇 대가
-// 뜰진 미리 알 수 없음(배차 짧은 노선은 많이, 긴 노선은 적게).
-function AllBusSimulation({ zoom = 15, routeLines, routeList, lineShapeMap, day, clockMin, visible, routeStops, routeSegmentSpeed, routeStopRidership, routeStopOnboardReal, onlyRouteId = null }) {
-  if (!visible || !routeLines || !lineShapeMap) return null
-
-  const lineById = new Map(routeLines.features.map((f) => [f.properties.routeId, f]))
-  const routeById = new Map(routeList.map((r) => [r.routeId, r]))
-  const timeLabel = timeSlotLabel(clockMin)
-
-  const buses = []
-  for (const routeId of Object.keys(lineShapeMap)) {
-    if (onlyRouteId && routeId !== onlyRouteId) continue // 노선을 고르면 그 노선 버스만
-    const route = routeById.get(routeId)
-    const shape = lineShapeMap[routeId]
-    const infos = getBusPositionsForRoute(lineById.get(routeId), route, shape, day, clockMin, routeSegmentSpeed)
-    const headwayMin = route ? getBusHeadwayMin(route, day) : null
-    const stopNameById = new Map((routeStops?.[routeId] || []).map((s) => [s.stopId, s.name]))
-    infos.forEach((info) => {
-      const { speedKmh, isReal } = resolveBusSpeed(routeId, info, routeSegmentSpeed, day, timeLabel)
-      const { occupancy, isReal: occIsReal } = resolveBusOccupancy(routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, getBusTurnIndex(shape, lineById.get(routeId)?.geometry?.coordinates), routeStopOnboardReal)
-      buses.push({
-        key: `${routeId}-${info.trainId}`,
-        position: info.position,
-        routeNo: route?.routeNo,
-        routeName: routeDisplayName(route),
-        nextStopName: stopNameById.get(info.toStopId) || info.toStopId,
-        speedKmh,
-        isReal,
-        occupancy,
-        occIsReal,
-      })
-    })
-  }
-
-  return (
-    <>
-      {buses.map((b) => (
-        <Marker key={b.key} position={b.position} icon={getVehicleIcon('🚌', occupancyColor(b.occupancy, BUS_CAPACITY), zoom < 14)} interactive pane="busTrainPane">
-          <Popup>
-            {b.routeName || `${b.routeNo}번`} 버스
-            <br />
-            다음 정류장: {b.nextStopName}
-            <br />
-            속도: 약 {b.speedKmh}km/h ({b.isReal ? '실측' : '배차표 기반 추정'})
-            <br />
-            탑승 인원: {b.occupancy != null ? `약 ${b.occupancy}명 (정원 ${BUS_CAPACITY}명 기준 ${b.occIsReal ? '실측' : '추정'})` : '승하차 데이터 없음'}
-            <br />
-            <span style={{ color: '#888', fontSize: 11 }}>※ 정류소마다 탄 인원을 이후 정류소 하차 비중대로 나눠 추정(회차점에서 왕복 분리)</span>
-          </Popup>
-        </Marker>
-      ))}
-    </>
-  )
-}
 
 // ==========================================
 // 현재 화면 신호등 개수
@@ -2910,7 +2551,6 @@ export default function TransitMap() {
   const [routeStopRidership, setRouteStopRidership] = useState(null)
   const [routeStopOnboardReal, setRouteStopOnboardReal] = useState(null)
   const [subwayRidership, setSubwayRidership] = useState(null)
-  const [subwayRidershipByAge, setSubwayRidershipByAge] = useState(null)
   const [busPanelOpen, setBusPanelOpen] = useState(false)
   // 왼쪽 아래 패널: 'subway' | 'tram' | null (버스는 busPanelOpen) - 한 번에 하나만 연다
   const [railPanel, setRailPanel] = useState(null)
@@ -3044,7 +2684,6 @@ export default function TransitMap() {
   useOptionalGeoJSON(ROUTE_STOP_ONBOARD_REAL_URL, '노선별 차내 재차인원(실측)', setRouteStopOnboardReal)
   useOptionalGeoJSON(SUBWAY_STATION_RIDERSHIP_URL, '지하철역 승하차 인원', setSubwayRidership)
   useOptionalGeoJSON(SUBWAY_TIMETABLE_OFFICIAL_URL, '지하철 공식 열차시각표', setSubwayTimetableOfficial)
-  useOptionalGeoJSON(SUBWAY_RIDERSHIP_BY_AGE_URL, '지하철역 연령별 승하차 인원', setSubwayRidershipByAge)
   useOptionalGeoJSON(POPULATION_URL, '고령인구 분포', setPopulationData)
   useOptionalGeoJSON(ELDERLY_AREA_URL, '행정동·구 고령인구', setElderlyArea)
   useOptionalGeoJSON(STOP_CENTRALITY_URL, '정류장 중심성', setStopCentrality)
@@ -4449,62 +4088,6 @@ export default function TransitMap() {
                   zoom={zoom}
                 />
               )}
-            </Pane>
-
-            {/* 버스가 800대 가까이 떠서 지하철/트램(10대 안팎)이 같은 pane이면
-                화면 위치에 따라 버스 마커 밑에 깔려 클릭이 안 되는 경우가
-                있었음 - 지하철/트램을 더 높은 zIndex의 별도 pane으로 분리 */}
-            <Pane name="railTrainPane" style={{ zIndex: 702 }}>
-              <SubwayTrainSimulation
-                zoom={zoom}
-                stations={subwayStationsOfficial}
-                lineShape={subwayLineShape}
-                headway={subwayRouteOfficial?.features?.[0]?.properties?.headway}
-                timetable={subwayTimetableOfficial}
-                dayType={dayToHeadwayType(subwayDay)}
-                day={subwayDay}
-                clockMin={subwayClockMin}
-                visible={layers.subwayTrains}
-                subwayRidership={subwayRidership}
-                subwayRidershipByAge={subwayRidershipByAge}
-              />
-              <TramTrainSimulation
-                lineShape={tramLineShape}
-                clockMin={subwayClockMin}
-                visible={layers.tramTrains}
-                subwayRidership={subwayRidership}
-                tramRidershipData={tramRidershipData}
-              />
-            </Pane>
-
-            <Pane name="busTrainPane" style={{ zIndex: 701 }}>
-              <BusSimulation
-                zoom={zoom}
-                routeLine={getSelectedRouteLine(busRouteLines, selectedRouteId)}
-                route={busRouteList.find((r) => r.routeId === selectedRouteId)}
-                shape={busLineShape?.[selectedRouteId]}
-                day={subwayDay}
-                clockMin={subwayClockMin}
-                visible={layers.busTrains}
-                routeStops={busRouteStops[selectedRouteId]}
-                routeSegmentSpeed={routeSegmentSpeed}
-                routeStopRidership={routeStopRidershipMapped}
-                routeStopOnboardReal={routeStopOnboardReal}
-              />
-              <AllBusSimulation
-                zoom={zoom}
-                routeLines={busRouteLines}
-                routeList={busRouteList}
-                lineShapeMap={busLineShape}
-                day={subwayDay}
-                clockMin={subwayClockMin}
-                visible={layers.busTrainsAll && !(layers.busTrains && busPanelOpen && selectedRouteId)}
-                onlyRouteId={busPanelOpen ? selectedRouteId : null}
-                routeStops={busRouteStops}
-                routeSegmentSpeed={routeSegmentSpeed}
-                routeStopRidership={routeStopRidershipMapped}
-                routeStopOnboardReal={routeStopOnboardReal}
-              />
             </Pane>
 
           </MapContainer>
