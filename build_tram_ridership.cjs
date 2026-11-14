@@ -38,6 +38,20 @@
  *     주거지)일수록 피크비중이 높음(상관계수 -0.527). 이 회귀식을 그대로
  *     트램 역의 현실적 추정치에 적용해 역마다 다른 피크비중을 부여함
  *     (무조건 올리는 게 아니라 역 성격에 따라 올리거나 내림).
+ *  7. 차로축소 전환 보정: 트램 공구별 공사정보(tram_construction_lanes.json,
+ *     대전시 공식 트램 홈페이지)로 "차로가 줄어드는 역"(확정 4+추정 22+
+ *     일반차로만 확정 1 = 27개)을 추려서, 그 역의 hubAdjusted(1·2번
+ *     결과)에만 증분로짓 보정을 곱함. 승용차 효용 변화만 반영
+ *     (ΔV=대전광역권 통행시간계수×Δt, 2012년 KDI 예타보고서 표Ⅳ-14,
+ *     한국교통연구원 2007 국가교통DB 대전광역권 원자료 - 실제 대전
+ *     데이터)하고, 버스/택시/도시철도 효용은 그대로 둔 채 2019년 대전
+ *     광역권 기준 수단분담률(표Ⅳ-15)로 재분배함. 단 "역 근처 승용차
+ *     평균 통행시간 10분"은 근거 있는 실측치가 아니라 명시적 가정임
+ *     (역세권 규모(500~1000m)에 맞춰 잡은 값). 같은 2012년 보고서가
+ *     실제 2호선(구형 자기부상 설계) 건설로 추정한 대전시 "전체" 도시철도
+ *     분담률 증가(+4.68~4.97%p, 표Ⅳ-15)를 메타데이터에 참고선으로만
+ *     같이 적어서, 역 단위 보정 결과(+9.4%)가 공식 전체효과와 방향이
+ *     맞는지 교차검증할 수 있게 함(이 참고선으로 계산을 바꾸진 않음).
  *
  * 버스→트램 전환율(몇 %가 버스에서 온다)은 국내에 검증된 숫자가 없음 -
  * 비수도권 트램은 국가교통DB(KTDB)에 버스 O/D 자료 자체가 구조적으로
@@ -63,6 +77,7 @@ const STOP_CENTRALITY_PATH = path.join(ROOT_DIR, "public/data/bus/stop_centralit
 const BUS_STOPS_PATH = path.join(ROOT_DIR, "public/data/bus/bus_stops.geojson");
 const OVERLAP_PATH = path.join(ROOT_DIR, "public/data/analysis/bus_tram_overlap.json");
 const ROUTE_STOP_RIDERSHIP_PATH = path.join(ROOT_DIR, "public/data/bus/route_stop_ridership.json");
+const TRAM_CONSTRUCTION_LANES_PATH = path.join(ROOT_DIR, "public/data/tram/tram_construction_lanes.json");
 const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/tram/tram_ridership_estimate.geojson");
 
 const URBAN_RADIUS_M = 500;
@@ -81,6 +96,17 @@ const DAE_GWANG_WI_MIN_DAILY = 40000;
 const BUS_DECLINE_ANCHOR_PCT = 11;
 const BUS_DECLINE_SANITY_RANGE = [5, 20];
 const PEAK_HOURS = ["07:00", "08:00", "17:00", "18:00"]; // 피크비중 회귀에 쓰는 시간대(6번)
+
+// 7번(차로축소 전환 보정) 재료 - 2012년 KDI 예타보고서 표Ⅳ-14,
+// 대전광역권 수단선택 효용함수(한국교통연구원 2007 국가교통DB 원자료)
+const DAEJEON_TTIME_COEF = -0.05069; // 승용차 통행시간 계수(분당)
+const DAEJEON_BASELINE_CAR_SHARE = 0.5614; // 표Ⅳ-15, 2019년 사업시행전 승용차 분담률
+const LANE_REDUCTION_TIME_MULTIPLIER = 1.6; // 3차로이상→2차로이상 구간 통행시간 배수(2025 KDI 차로축소 보고서 표1 중간값)
+const ASSUMED_LOCAL_CAR_TRIP_MIN = 10; // 역 인근 단거리 승용차 통행시간 가정(분) - 실측 아님, 역세권 규모에 맞춰 잡은 가정값
+const AFFECTED_LANE_STATUSES = new Set(["confirmed_reduction", "estimate_needed", "final_general_lanes_known"]);
+// 같은 2012년 보고서가 실제 2호선 건설로 추정한 "대전시 전체" 도시철도 분담률
+// 증가분(표Ⅳ-15, 2019~2036년 범위) - 계산엔 안 쓰고 메타데이터 참고선으로만 기록
+const DAEJEON_2012_CITYWIDE_RAIL_SHARE_GAIN_PCT = [4.68, 4.97];
 
 // 지하철1호선 22개역 실측으로 "총승차 -> 피크비중" 단순선형회귀를 적합(OLS).
 // x=totalBoard, y=peakSharePct. 관측 범위 밖으로 너무 벗어나지 않게 관측된
@@ -210,6 +236,19 @@ function main() {
     return Math.min(peakShareReg.maxPct, Math.max(peakShareReg.minPct, raw));
   }
 
+  // 7. 차로축소 전환 보정(위 설명 참고) - 증분로짓: 승용차 효용만
+  // ΔV=시간계수×Δt만큼 줄이고, 나머지 수단은 그대로 둔 채 재정규화.
+  // 도시철도(철도) 몫의 상대적 배수를 구해서 영향받는 역의 hubAdjusted에 곱함.
+  const laneData = JSON.parse(fs.readFileSync(TRAM_CONSTRUCTION_LANES_PATH, "utf-8"));
+  const deltaLocalCarMin = ASSUMED_LOCAL_CAR_TRIP_MIN * (LANE_REDUCTION_TIME_MULTIPLIER - 1);
+  const deltaV = DAEJEON_TTIME_COEF * deltaLocalCarMin;
+  const laneReductionDenominator = DAEJEON_BASELINE_CAR_SHARE * Math.exp(deltaV) + (1 - DAEJEON_BASELINE_CAR_SHARE);
+  const laneReductionRailBoost = 1 / laneReductionDenominator;
+  console.log(
+    `차로축소 보정: Δt=${deltaLocalCarMin.toFixed(1)}분 가정 -> 도시철도 몫 배수 ${laneReductionRailBoost.toFixed(4)}` +
+      ` (대전시 전체 공식 참고선: 도시철도 분담률 +${DAEJEON_2012_CITYWIDE_RAIL_SHARE_GAIN_PCT.join("~")}%p, 2012년 KDI 표Ⅳ-15)`
+  );
+
   // 2. 허브 보정 재료 - 트램역 300m 안 버스정류장 매개중심성 합
   const centrality = JSON.parse(fs.readFileSync(STOP_CENTRALITY_PATH, "utf-8"));
   const centralityPoints = centrality.features.map((f) => ({
@@ -260,6 +299,7 @@ function main() {
   const features = [];
   let totalRaw = 0;
   let totalRealistic = 0;
+  let ridershipLaneAffectedCount = 0;
 
   tramStations.features.forEach((f, i) => {
     const [lng, lat] = f.geometry.coordinates;
@@ -267,7 +307,10 @@ function main() {
     const baseEstimate = catchment * globalRatio;
 
     const hubMultiplier = 1 + HUB_BONUS_MAX * (hubRawByStation[i] / maxHubRaw);
-    const hubAdjusted = baseEstimate * hubMultiplier;
+    const laneStatus = laneData.byStationId[String(f.properties.stationId)]?.laneStatus ?? null;
+    const laneReductionAffected = AFFECTED_LANE_STATUSES.has(laneStatus);
+    if (laneReductionAffected) ridershipLaneAffectedCount++;
+    const hubAdjusted = baseEstimate * hubMultiplier * (laneReductionAffected ? laneReductionRailBoost : 1);
 
     let busOverlapRiders = 0;
     let nearbyBusTotalBoarding = 0; // 겹침 여부 안 가리고 300m 안 전체 노선 승차량 합(참고용 분모)
@@ -311,6 +354,8 @@ function main() {
         catchmentRadiusM: tramRadii[i],
         catchmentWeight: Math.round(catchment),
         hubMultiplier: Number(hubMultiplier.toFixed(3)),
+        laneStatus,
+        laneReductionAffected,
         busOverlapRiders: Math.round(busOverlapRiders),
         nearbyBusTotalBoarding: Math.round(nearbyBusTotalBoarding),
         busOverlapSharePct: busOverlapSharePct == null ? null : Number(busOverlapSharePct.toFixed(1)),
@@ -322,7 +367,8 @@ function main() {
     });
   });
 
-  console.log(`\n45개 역 합계: 낙관적(원단위+허브+버스중첩) ${totalRaw.toFixed(0)}명/일, 현실화계수(${REALISM_FACTOR}) 적용 ${totalRealistic.toFixed(0)}명/일`);
+  console.log(`\n차로축소 영향 역: ${ridershipLaneAffectedCount}/45개`);
+  console.log(`45개 역 합계: 낙관적(원단위+허브+버스중첩+차로축소) ${totalRaw.toFixed(0)}명/일, 현실화계수(${REALISM_FACTOR}) 적용 ${totalRealistic.toFixed(0)}명/일`);
   console.log(
     `대광위 최소기준(${DAE_GWANG_WI_MIN_DAILY.toLocaleString()}명/일) 대비: 낙관적 ${((totalRaw / DAE_GWANG_WI_MIN_DAILY) * 100).toFixed(0)}%, 현실적 ${((totalRealistic / DAE_GWANG_WI_MIN_DAILY) * 100).toFixed(0)}%`
   );
@@ -335,7 +381,7 @@ function main() {
       name: "daejeon_tram_ridership_estimate",
       generatedAt: new Date().toISOString(),
       methodology:
-        "1.지하철1호선 원단위(역세권 인구+종사자수 대비 실측 승차인원 비율, 역세권은 역간거리 900m 기준 도심형500m/외곽형1000m 구분, 집계구는 최근접 역 1곳에만 배정해 중복집계 방지) 2.정류장 허브보정(매개중심성) 3.버스중첩보정(겹침 10%+ 노선의 실측 승차인원, 1·2번과 더하지 않고 max) 4.현실화계수(국내 경전철 실제/예측 비율 평균) 5.대광위 최소기준(4만명/일) 대비 검증 6.피크시간 집중도 보정(지하철1호선 실측 회귀식 - 많이 타는 역일수록 피크비중이 낮다는 상관관계 r=-0.527을 역별로 적용)",
+        "1.지하철1호선 원단위(역세권 인구+종사자수 대비 실측 승차인원 비율, 역세권은 역간거리 900m 기준 도심형500m/외곽형1000m 구분, 집계구는 최근접 역 1곳에만 배정해 중복집계 방지) 2.정류장 허브보정(매개중심성) 3.버스중첩보정(겹침 10%+ 노선의 실측 승차인원, 1·2번과 더하지 않고 max) 4.현실화계수(국내 경전철 실제/예측 비율 평균) 5.대광위 최소기준(4만명/일) 대비 검증 6.피크시간 집중도 보정(지하철1호선 실측 회귀식 - 많이 타는 역일수록 피크비중이 낮다는 상관관계 r=-0.527을 역별로 적용) 7.차로축소 전환 보정(공구별 차로감소 역 27개에, 대전광역권 실측 수단선택계수로 증분로짓 적용 - 역 근처 승용차 통행시간 10분은 가정값)",
       urbanRadiusM: URBAN_RADIUS_M,
       suburbanRadiusM: SUBURBAN_RADIUS_M,
       suburbanSpacingThresholdM: SUBURBAN_SPACING_THRESHOLD_M,
@@ -347,13 +393,27 @@ function main() {
       daeGwangWiMinDaily: DAE_GWANG_WI_MIN_DAILY,
       busDeclineAnchorPct: BUS_DECLINE_ANCHOR_PCT,
       busDeclineSanityRange: BUS_DECLINE_SANITY_RANGE,
+      laneReduction: {
+        ttimeCoef: DAEJEON_TTIME_COEF,
+        baselineCarSharePct: DAEJEON_BASELINE_CAR_SHARE * 100,
+        laneTimeMultiplier: LANE_REDUCTION_TIME_MULTIPLIER,
+        assumedLocalCarTripMin: ASSUMED_LOCAL_CAR_TRIP_MIN,
+        railBoostFactor: Number(laneReductionRailBoost.toFixed(4)),
+        affectedStationCount: ridershipLaneAffectedCount,
+        citywideReferenceRailShareGainPct: DAEJEON_2012_CITYWIDE_RAIL_SHARE_GAIN_PCT,
+        note:
+          "역 근처 승용차 평균 통행시간 10분은 실측이 아니라 역세권 규모(500~1000m)에 맞춰 잡은 가정값. " +
+          "citywideReferenceRailShareGainPct는 2012년 KDI 예타보고서(표Ⅳ-15)가 실제 2호선(구형 설계) 건설로 추정한 " +
+          "대전시 '전체' 도시철도 분담률 증가분 - 역 단위 보정 결과가 공식 전체효과와 방향이 맞는지 보는 참고선일 뿐, 계산엔 안 씀.",
+      },
       totalRawEstimate: Math.round(totalRaw),
       totalRealisticEstimate: Math.round(totalRealistic),
       note:
         "모두 공학적 근사치(검증된 수요예측 아님) - 가정을 바꾸면 결과가 어떻게 달라지는지 보여주는 비교/공론화 목적. " +
         "버스→트램 전환율은 국내 검증된 수치가 없음(비수도권 트램은 KTDB에 버스O/D 자료가 구조적으로 빠져있다는 게 선행연구 지적) - " +
         "busOverlapSharePct/busOverlapSanity는 전환율이 아니라 우이신설선 개통 후 실측 버스승차량 감소율(약 11%)과 같은 자리에서 " +
-        "비교해보는 참고선일 뿐, 이 값으로 계산을 바꾸지는 않음.",
+        "비교해보는 참고선일 뿐, 이 값으로 계산을 바꾸지는 않음. 차로축소 전환 보정(7번)도 대전 실측 수단선택계수를 쓰지만 " +
+        "역 근처 승용차 통행시간(10분)은 가정값임 - laneReduction 메타데이터 참고.",
       features,
     })
   );
