@@ -39,6 +39,16 @@
   `toPanam`) 위를 보간 (거리 비례가 아니라 실제 역간 소요시간 비례).
 - 배차는 요일별 `avgHeadwayMin`을 그대로 써서 등간격으로 열차를 배치.
 
+### 승하차 인원(탑승인원 추정 원단위)
+- **역별 시간대 승하차 인원**: 사용자 업로드 CSV(EUC-KR), 22개역 ×
+  2026-01-01~10-31(304일) (`build_subway_ridership.cjs` →
+  `subway_station_ridership.json`).
+- **역별 노인 승하차 비율**: 대전교통포털 "도시철도 승하차" xls(HTML 표)
+  26개(13일 × 승차/하차) (`build_subway_ridership_by_age.cjs` →
+  `subway_station_ridership_by_age.json`).
+- 이 두 데이터로 만든 "도보권 인구+종사자수 대비 승차인원 비율"(원단위)을
+  트램 역 추정에도 그대로 적용 - `TRAM_RIDERSHIP_METHODOLOGY.md` 2절 참고.
+
 ## 트램(2호선, 공사 중 — 아직 개통 전)
 
 ### 역/노선 데이터
