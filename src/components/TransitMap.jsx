@@ -98,6 +98,7 @@ const INTERSECTION_TRAFFIC_URL = '/data/traffic/intersection_traffic_volume.geoj
 const ROAD_SEGMENT_VOLUME_URL = '/data/traffic/road_segment_volume.geojson'
 const TG_VOLUME_URL = '/data/traffic/tg_volume.geojson'
 const CAR_SPEED_SURVEY_URL = '/data/traffic/car_speed_survey.geojson'
+const TRAM_RIDERSHIP_ESTIMATE_URL = '/data/tram/tram_ridership_estimate.geojson'
 
 const SUBWAY_LINE_SHAPE_URL = '/data/subway/daejeon_subway_line_shape.json'
 
@@ -157,6 +158,7 @@ const LAYER_ITEMS = [
   { id: 'roadSegmentVolume', label: '간선·시계유출입 도로 교통량(실측)', color: '#dc2626', group: '분석·기타' },
   { id: 'tgVolume', label: '고속도로 TG 교통량(실측)', color: '#0ea5e9', group: '분석·기타' },
   { id: 'carSpeed', label: '승용차 통행속도(실측, 8개 도로)', color: '#22c55e', group: '분석·기타' },
+  { id: 'tramRidership', label: '트램 역별 예상 승차인원(추정)', color: '#f472b6', group: '분석·기타' },
 ]
 
 // 처음 열 때 전부 켜면 아이콘이 겹쳐 지도가 안 보여서, 기본으로는 핵심 레이어만 켠다
@@ -1684,6 +1686,57 @@ function CarSpeedLayer({ data, day, visible, zoom }) {
   )
 }
 
+// 현실화 계수 적용한 추정 승차인원(명/일) 색 - 많을수록 진한 분홍
+function tramRidershipColor(value) {
+  const ratio = Math.max(0, Math.min(1, value / 4000))
+  const r = Math.round(254 - (254 - 190) * ratio)
+  const g = Math.round(242 - (242 - 24) * ratio)
+  const b = Math.round(242 - (242 - 93) * ratio)
+  return `rgb(${r},${g},${b})`
+}
+
+function TramRidershipLayer({ data, visible, zoom }) {
+  if (!visible || !data || zoom < 11) return null
+  return (
+    <>
+      {data.features.map((f) => {
+        const p = f.properties
+        const [lng, lat] = f.geometry.coordinates
+        return (
+          <CircleMarker
+            key={`tram-ridership-${p.stationId}`}
+            center={[lat, lng]}
+            radius={odNodeRadius(p.realisticEstimate)}
+            color="#1e293b"
+            weight={1}
+            fillColor={tramRidershipColor(p.realisticEstimate)}
+            fillOpacity={0.85}
+          >
+            <Popup>
+              <strong>{p.name}</strong> ({p.lineType})
+              <br />
+              현실적 추정: 약 {p.realisticEstimate.toLocaleString()}명/일
+              <br />
+              낙관적 추정(현실화계수 적용 전): 약 {p.rawEstimate.toLocaleString()}명/일
+              <br />
+              도보권(500m) 인구+종사자수: {p.catchmentWeight.toLocaleString()}
+              <br />
+              허브(정류장 중심성) 보정: ×{p.hubMultiplier}
+              <br />
+              버스 중첩 전환 추정: 약 {p.busOverlapRiders.toLocaleString()}명/일
+              <br />
+              <span style={{ color: '#888', fontSize: 11 }}>
+                ※ 지하철1호선 원단위+허브보정+버스중첩보정(1·2번과 더하지 않고 max) 후 국내 경전철
+                실제/예측 비율(우이신설선46%·신림선29.6% 평균)로 보정 - 검증된 수요예측 아닌 공학적 근사치
+              </span>
+            </Popup>
+          </CircleMarker>
+        )
+      })}
+    </>
+  )
+}
+
 const vehicleIconCache = new Map()
 
 // 축소해서 볼 때(확대 레벨 14 미만)는 이모지 배지 대신 혼잡도 색 작은 점으로 그려 겹침을 줄인다
@@ -2713,6 +2766,7 @@ export default function TransitMap() {
   const [roadSegmentVolumeData, setRoadSegmentVolumeData] = useState(null)
   const [tgVolumeData, setTgVolumeData] = useState(null)
   const [carSpeedData, setCarSpeedData] = useState(null)
+  const [tramRidershipData, setTramRidershipData] = useState(null)
   const [governmentOffices, setGovernmentOffices] = useState(null)
   const [buswayOfficial, setBuswayOfficial] = useState(null)
   const [buildingsOfficial, setBuildingsOfficial] = useState(null)
@@ -2876,6 +2930,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(ROAD_SEGMENT_VOLUME_URL, '간선·시계유출입 도로 교통량', setRoadSegmentVolumeData)
   useOptionalGeoJSON(TG_VOLUME_URL, '고속도로 TG 교통량', setTgVolumeData)
   useOptionalGeoJSON(CAR_SPEED_SURVEY_URL, '승용차 통행속도(실측)', setCarSpeedData)
+  useOptionalGeoJSON(TRAM_RIDERSHIP_ESTIMATE_URL, '트램 역별 예상 승차인원(추정)', setTramRidershipData)
   useOptionalGeoJSON(SUBWAY_STATIONS_URL, '지하철역(공식)', setSubwayStationsOfficial)
   useOptionalGeoJSON(SUBWAY_ROUTE_URL, '지하철 노선(공식)', setSubwayRouteOfficial)
   useOptionalGeoJSON(TRAM_STATIONS_URL, '트램 정거장(계획)', setTramStationsOfficial)
@@ -4191,6 +4246,10 @@ export default function TransitMap() {
 
             <Pane name="carSpeedPane" style={{ zIndex: 469 }}>
               <CarSpeedLayer data={carSpeedData} day={subwayDay} visible={layers.carSpeed} zoom={zoom} />
+            </Pane>
+
+            <Pane name="tramRidershipPane" style={{ zIndex: 470 }}>
+              <TramRidershipLayer data={tramRidershipData} visible={layers.tramRidership} zoom={zoom} />
             </Pane>
 
             <Pane name="governmentOfficesPane" style={{ zIndex: 460 }}>

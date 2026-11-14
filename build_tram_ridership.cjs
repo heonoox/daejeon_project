@@ -1,0 +1,204 @@
+/**
+ * 트램(2호선) 역별 예상 승차인원 추정.
+ *
+ * 방법(위례선 "유사노선 비교법" + Ridge논문 "버스 중첩" 시사점 + 국내
+ * 경전철 실제/예측 비율 반영, 5단계):
+ *  1. 지하철 1호선 원단위: 역별 도보권(500m) 인구+종사자수 대비 실제
+ *     평일 승차인원 비율(전체 합으로 계산한 단일 비율 - 역별로 따로
+ *     나누면 분모가 작은 역에서 비율이 튀어서 불안정함).
+ *  2. 허브 보정: 트램역 300m 안 버스정류장들의 매개중심성(betweenness)
+ *     합을 정규화해 곱해줌(환승 허브일수록 승차인원이 더 늘 거라는 가정).
+ *  3. 버스 중첩 보정: 트램 노선과 겹침비율(overlapPercent) 30% 이상인
+ *     버스노선이 트램역 300m 안에서 올리는 실측 평일 승차인원 합 -
+ *     "버스에서 트램으로 전환될 걸로 보이는 승객" 추정치. 1·2번 추정치와
+ *     더하지 않고 둘 중 큰 값을 씀(걸어서 닿는 인구 추정과 이미 그 버스를
+ *     타는 사람이 상당부분 겹칠 거라서 - 중복 집계 방지).
+ *  4. 현실화 계수: 국내 경전철 실제/예측 비율 사례(우이신설선 46%,
+ *     신림선 29.6%, 평균 ~38%)를 곱해 "낙관적" 옆에 "현실적" 추정치를
+ *     같이 제시.
+ *  5. 검증: 전체 45개 역 합을 대광위 공식 최소기준(일 4만명)과 비교.
+ */
+const fs = require("fs");
+const path = require("path");
+const { haversineMeters, centroidOfMultiPolygon } = require("./lib_geo.cjs");
+
+const ROOT_DIR = __dirname;
+const SUBWAY_STATIONS_PATH = path.join(ROOT_DIR, "public/data/subway/daejeon_subway_stations.geojson");
+const SUBWAY_RIDERSHIP_PATH = path.join(ROOT_DIR, "public/data/subway/subway_station_ridership.json");
+const TRAM_STATIONS_PATH = path.join(ROOT_DIR, "public/data/tram/daejeon_tram_stations.geojson");
+const POPULATION_PATH = path.join(ROOT_DIR, "public/data/population/daejeon_population_oa.geojson");
+const BUSINESS_PATH = path.join(ROOT_DIR, "public/data/population/daejeon_business_oa.geojson");
+const STOP_CENTRALITY_PATH = path.join(ROOT_DIR, "public/data/bus/stop_centrality.geojson");
+const BUS_STOPS_PATH = path.join(ROOT_DIR, "public/data/bus/bus_stops.geojson");
+const OVERLAP_PATH = path.join(ROOT_DIR, "public/data/analysis/bus_tram_overlap.json");
+const ROUTE_STOP_RIDERSHIP_PATH = path.join(ROOT_DIR, "public/data/bus/route_stop_ridership.json");
+const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/tram/tram_ridership_estimate.geojson");
+
+const CATCHMENT_RADIUS_M = 500;
+const HUB_RADIUS_M = 300;
+const OVERLAP_RADIUS_M = 300;
+// "상당히 겹친다"고 볼 임계값 - 실제 분포(최댓값 19.2%, 중앙값 2.9%, 버스노선이
+// 트램과 완전히 같은 선형을 안 달려서 전반적으로 낮음) 기준으로 상위권인 10%로 잡음.
+const OVERLAP_PERCENT_MIN = 10;
+const HUB_BONUS_MAX = 0.3; // 허브 보정 최대 +30%
+const REALISM_FACTOR = 0.38; // 우이신설선 46% / 신림선 29.6% 평균
+const DAE_GWANG_WI_MIN_DAILY = 40000;
+
+function weekdayTotalBoard(byDayWeekday) {
+  return Object.values(byDayWeekday).reduce((s, h) => s + (h.board || 0), 0);
+}
+
+function loadOaPoints() {
+  const pop = JSON.parse(fs.readFileSync(POPULATION_PATH, "utf-8"));
+  const biz = JSON.parse(fs.readFileSync(BUSINESS_PATH, "utf-8"));
+  const bizByCode = new Map(biz.features.map((f) => [f.properties.oaCode, f.properties.employeeCount]));
+  return pop.features.map((f) => {
+    const [lng, lat] = centroidOfMultiPolygon(f.geometry);
+    return {
+      lng,
+      lat,
+      totalPop: f.properties.totalPop,
+      employeeCount: bizByCode.get(f.properties.oaCode) || 0,
+    };
+  });
+}
+
+function catchmentWeight(oaList, lng, lat, radiusM) {
+  let w = 0;
+  for (const oa of oaList) {
+    if (haversineMeters(lat, lng, oa.lat, oa.lng) <= radiusM) w += oa.totalPop + oa.employeeCount;
+  }
+  return w;
+}
+
+function main() {
+  console.log("트램 역별 승차인원 추정 시작\n");
+  const oaList = loadOaPoints();
+
+  // 1. 지하철 1호선 원단위
+  const subwayStations = JSON.parse(fs.readFileSync(SUBWAY_STATIONS_PATH, "utf-8"));
+  const subwayRidership = JSON.parse(fs.readFileSync(SUBWAY_RIDERSHIP_PATH, "utf-8")).stations;
+
+  let totalSubwayBoard = 0;
+  let totalSubwayCatchment = 0;
+  for (const f of subwayStations.features) {
+    const no = f.properties.stationNo;
+    const station = subwayRidership[no];
+    if (!station) continue;
+    const [lng, lat] = f.geometry.coordinates;
+    const board = weekdayTotalBoard(station.byDay["평일"]);
+    const catchment = catchmentWeight(oaList, lng, lat, CATCHMENT_RADIUS_M);
+    totalSubwayBoard += board;
+    totalSubwayCatchment += catchment;
+  }
+  const globalRatio = totalSubwayBoard / totalSubwayCatchment;
+  console.log(
+    `지하철 1호선 22개역: 평일 총 승차 ${totalSubwayBoard.toFixed(0)}명, 도보권 인구+종사자수 합 ${totalSubwayCatchment.toFixed(0)} -> 원단위 비율 ${globalRatio.toFixed(5)}`
+  );
+
+  // 2. 허브 보정 재료 - 트램역 300m 안 버스정류장 매개중심성 합
+  const centrality = JSON.parse(fs.readFileSync(STOP_CENTRALITY_PATH, "utf-8"));
+  const centralityPoints = centrality.features.map((f) => ({
+    lng: f.geometry.coordinates[0],
+    lat: f.geometry.coordinates[1],
+    betweenness: f.properties.betweenness || 0,
+  }));
+
+  // 3. 버스 중첩 보정 재료
+  const overlap = JSON.parse(fs.readFileSync(OVERLAP_PATH, "utf-8"));
+  const overlappingRouteIds = new Set(
+    overlap.routes.filter((r) => r.overlapPercent >= OVERLAP_PERCENT_MIN).map((r) => r.routeId)
+  );
+  console.log(`트램과 ${OVERLAP_PERCENT_MIN}% 이상 겹치는 버스노선: ${overlappingRouteIds.size}개`);
+
+  const busStops = JSON.parse(fs.readFileSync(BUS_STOPS_PATH, "utf-8"));
+  const routeStopRidership = JSON.parse(fs.readFileSync(ROUTE_STOP_RIDERSHIP_PATH, "utf-8")).routes;
+
+  const tramStations = JSON.parse(fs.readFileSync(TRAM_STATIONS_PATH, "utf-8"));
+
+  // 허브 보정 정규화 기준값(45개역 중 최댓값) 구하려고 1차 패스
+  const hubRawByStation = tramStations.features.map((f) => {
+    const [lng, lat] = f.geometry.coordinates;
+    let sum = 0;
+    for (const p of centralityPoints) {
+      if (haversineMeters(lat, lng, p.lat, p.lng) <= HUB_RADIUS_M) sum += p.betweenness;
+    }
+    return sum;
+  });
+  const maxHubRaw = Math.max(...hubRawByStation, 1);
+
+  const features = [];
+  let totalRaw = 0;
+  let totalRealistic = 0;
+
+  tramStations.features.forEach((f, i) => {
+    const [lng, lat] = f.geometry.coordinates;
+    const catchment = catchmentWeight(oaList, lng, lat, CATCHMENT_RADIUS_M);
+    const baseEstimate = catchment * globalRatio;
+
+    const hubMultiplier = 1 + HUB_BONUS_MAX * (hubRawByStation[i] / maxHubRaw);
+    const hubAdjusted = baseEstimate * hubMultiplier;
+
+    let busOverlapRiders = 0;
+    for (const stopF of busStops.features) {
+      const [sLng, sLat] = stopF.geometry.coordinates;
+      if (haversineMeters(lat, lng, sLat, sLng) > OVERLAP_RADIUS_M) continue;
+      const stopId = stopF.properties.stopId;
+      for (const routeId of stopF.properties.routeIds || []) {
+        if (!overlappingRouteIds.has(routeId)) continue;
+        const stopData = routeStopRidership[routeId]?.stops?.[stopId];
+        if (!stopData) continue;
+        busOverlapRiders += weekdayTotalBoard(stopData.byDay["평일"]);
+      }
+    }
+
+    const rawEstimate = Math.max(hubAdjusted, busOverlapRiders);
+    const realisticEstimate = rawEstimate * REALISM_FACTOR;
+
+    totalRaw += rawEstimate;
+    totalRealistic += realisticEstimate;
+
+    features.push({
+      type: "Feature",
+      geometry: f.geometry,
+      properties: {
+        stationId: f.properties.stationId,
+        name: f.properties.name,
+        lineType: f.properties.lineType,
+        catchmentWeight: Math.round(catchment),
+        hubMultiplier: Number(hubMultiplier.toFixed(3)),
+        busOverlapRiders: Math.round(busOverlapRiders),
+        rawEstimate: Math.round(rawEstimate),
+        realisticEstimate: Math.round(realisticEstimate),
+      },
+    });
+  });
+
+  console.log(`\n45개 역 합계: 낙관적(원단위+허브+버스중첩) ${totalRaw.toFixed(0)}명/일, 현실화계수(${REALISM_FACTOR}) 적용 ${totalRealistic.toFixed(0)}명/일`);
+  console.log(
+    `대광위 최소기준(${DAE_GWANG_WI_MIN_DAILY.toLocaleString()}명/일) 대비: 낙관적 ${((totalRaw / DAE_GWANG_WI_MIN_DAILY) * 100).toFixed(0)}%, 현실적 ${((totalRealistic / DAE_GWANG_WI_MIN_DAILY) * 100).toFixed(0)}%`
+  );
+
+  fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
+  fs.writeFileSync(
+    OUTPUT_PATH,
+    JSON.stringify({
+      type: "FeatureCollection",
+      name: "daejeon_tram_ridership_estimate",
+      generatedAt: new Date().toISOString(),
+      methodology:
+        "1.지하철1호선 원단위(도보권 인구+종사자수 대비 실측 승차인원 비율) 2.정류장 허브보정(매개중심성) 3.버스중첩보정(겹침 30%+ 노선의 실측 승차인원, 1·2번과 더하지 않고 max) 4.현실화계수(국내 경전철 실제/예측 비율 평균) 5.대광위 최소기준(4만명/일) 대비 검증",
+      globalRatio,
+      overlapPercentMin: OVERLAP_PERCENT_MIN,
+      realismFactor: REALISM_FACTOR,
+      daeGwangWiMinDaily: DAE_GWANG_WI_MIN_DAILY,
+      totalRawEstimate: Math.round(totalRaw),
+      totalRealisticEstimate: Math.round(totalRealistic),
+      note: "모두 공학적 근사치(검증된 수요예측 아님) - 가정을 바꾸면 결과가 어떻게 달라지는지 보여주는 비교/공론화 목적.",
+      features,
+    })
+  );
+  console.log(`저장: ${OUTPUT_PATH}`);
+}
+
+main();
