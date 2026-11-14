@@ -8,7 +8,7 @@
  *     나누면 분모가 작은 역에서 비율이 튀어서 불안정함).
  *  2. 허브 보정: 트램역 300m 안 버스정류장들의 매개중심성(betweenness)
  *     합을 정규화해 곱해줌(환승 허브일수록 승차인원이 더 늘 거라는 가정).
- *  3. 버스 중첩 보정: 트램 노선과 겹침비율(overlapPercent) 30% 이상인
+ *  3. 버스 중첩 보정: 트램 노선과 겹침비율(overlapPercent) 10% 이상인
  *     버스노선이 트램역 300m 안에서 올리는 실측 평일 승차인원 합 -
  *     "버스에서 트램으로 전환될 걸로 보이는 승객" 추정치. 1·2번 추정치와
  *     더하지 않고 둘 중 큰 값을 씀(걸어서 닿는 인구 추정과 이미 그 버스를
@@ -17,6 +17,15 @@
  *     신림선 29.6%, 평균 ~38%)를 곱해 "낙관적" 옆에 "현실적" 추정치를
  *     같이 제시.
  *  5. 검증: 전체 45개 역 합을 대광위 공식 최소기준(일 4만명)과 비교.
+ *
+ * 버스→트램 전환율(몇 %가 버스에서 온다)은 국내에 검증된 숫자가 없음 -
+ * 비수도권 트램은 국가교통DB(KTDB)에 버스 O/D 자료 자체가 구조적으로
+ * 빠져있어 표준 방법으로 못 구한다는 게 선행연구(비수도권 트램 수요예측
+ * 연구, 2021)의 지적. 그래서 3번 "버스중첩보정"은 전환율이 아니라
+ * 공학적 근사치임을 분명히 하고, 대신 우이신설선 개통 후 실측(역 500m
+ * 버스승차량 약 11% 감소, 서울시 자료)을 "이 근사치가 그럴듯한 범위
+ * 안에 있는지" 보는 참고선(sanity check)으로만 같이 보여줌 - 이 수치로
+ * 계산을 바꾸진 않음.
  */
 const fs = require("fs");
 const path = require("path");
@@ -43,6 +52,10 @@ const OVERLAP_PERCENT_MIN = 10;
 const HUB_BONUS_MAX = 0.3; // 허브 보정 최대 +30%
 const REALISM_FACTOR = 0.38; // 우이신설선 46% / 신림선 29.6% 평균
 const DAE_GWANG_WI_MIN_DAILY = 40000;
+// 우이신설선 개통 후 역 500m 버스승차량 감소율(서울시 자료) - 전환율로
+// 쓰는 게 아니라, 버스중첩보정 비율이 "그럴듯한 범위"에 있는지 참고용
+const BUS_DECLINE_ANCHOR_PCT = 11;
+const BUS_DECLINE_SANITY_RANGE = [5, 20];
 
 function weekdayTotalBoard(byDayWeekday) {
   return Object.values(byDayWeekday).reduce((s, h) => s + (h.board || 0), 0);
@@ -140,17 +153,28 @@ function main() {
     const hubAdjusted = baseEstimate * hubMultiplier;
 
     let busOverlapRiders = 0;
+    let nearbyBusTotalBoarding = 0; // 겹침 여부 안 가리고 300m 안 전체 노선 승차량 합(참고용 분모)
     for (const stopF of busStops.features) {
       const [sLng, sLat] = stopF.geometry.coordinates;
       if (haversineMeters(lat, lng, sLat, sLng) > OVERLAP_RADIUS_M) continue;
       const stopId = stopF.properties.stopId;
       for (const routeId of stopF.properties.routeIds || []) {
-        if (!overlappingRouteIds.has(routeId)) continue;
         const stopData = routeStopRidership[routeId]?.stops?.[stopId];
         if (!stopData) continue;
-        busOverlapRiders += weekdayTotalBoard(stopData.byDay["평일"]);
+        const board = weekdayTotalBoard(stopData.byDay["평일"]);
+        nearbyBusTotalBoarding += board;
+        if (overlappingRouteIds.has(routeId)) busOverlapRiders += board;
       }
     }
+    // 버스중첩보정이 "주변 버스 승차량 중 몇 %"인지 - 우이신설선 11%
+    // 감소 사례와 같은 자리에서 비교해보기 위한 참고 비율(계산엔 안 씀)
+    const busOverlapSharePct = nearbyBusTotalBoarding > 0 ? (busOverlapRiders / nearbyBusTotalBoarding) * 100 : null;
+    const busOverlapSanity =
+      busOverlapSharePct == null
+        ? "주변버스없음"
+        : busOverlapSharePct >= BUS_DECLINE_SANITY_RANGE[0] && busOverlapSharePct <= BUS_DECLINE_SANITY_RANGE[1]
+          ? "참고범위안"
+          : "참고범위밖";
 
     const rawEstimate = Math.max(hubAdjusted, busOverlapRiders);
     const realisticEstimate = rawEstimate * REALISM_FACTOR;
@@ -168,6 +192,9 @@ function main() {
         catchmentWeight: Math.round(catchment),
         hubMultiplier: Number(hubMultiplier.toFixed(3)),
         busOverlapRiders: Math.round(busOverlapRiders),
+        nearbyBusTotalBoarding: Math.round(nearbyBusTotalBoarding),
+        busOverlapSharePct: busOverlapSharePct == null ? null : Number(busOverlapSharePct.toFixed(1)),
+        busOverlapSanity,
         rawEstimate: Math.round(rawEstimate),
         realisticEstimate: Math.round(realisticEstimate),
       },
@@ -187,14 +214,20 @@ function main() {
       name: "daejeon_tram_ridership_estimate",
       generatedAt: new Date().toISOString(),
       methodology:
-        "1.지하철1호선 원단위(도보권 인구+종사자수 대비 실측 승차인원 비율) 2.정류장 허브보정(매개중심성) 3.버스중첩보정(겹침 30%+ 노선의 실측 승차인원, 1·2번과 더하지 않고 max) 4.현실화계수(국내 경전철 실제/예측 비율 평균) 5.대광위 최소기준(4만명/일) 대비 검증",
+        "1.지하철1호선 원단위(도보권 인구+종사자수 대비 실측 승차인원 비율) 2.정류장 허브보정(매개중심성) 3.버스중첩보정(겹침 10%+ 노선의 실측 승차인원, 1·2번과 더하지 않고 max) 4.현실화계수(국내 경전철 실제/예측 비율 평균) 5.대광위 최소기준(4만명/일) 대비 검증",
       globalRatio,
       overlapPercentMin: OVERLAP_PERCENT_MIN,
       realismFactor: REALISM_FACTOR,
       daeGwangWiMinDaily: DAE_GWANG_WI_MIN_DAILY,
+      busDeclineAnchorPct: BUS_DECLINE_ANCHOR_PCT,
+      busDeclineSanityRange: BUS_DECLINE_SANITY_RANGE,
       totalRawEstimate: Math.round(totalRaw),
       totalRealisticEstimate: Math.round(totalRealistic),
-      note: "모두 공학적 근사치(검증된 수요예측 아님) - 가정을 바꾸면 결과가 어떻게 달라지는지 보여주는 비교/공론화 목적.",
+      note:
+        "모두 공학적 근사치(검증된 수요예측 아님) - 가정을 바꾸면 결과가 어떻게 달라지는지 보여주는 비교/공론화 목적. " +
+        "버스→트램 전환율은 국내 검증된 수치가 없음(비수도권 트램은 KTDB에 버스O/D 자료가 구조적으로 빠져있다는 게 선행연구 지적) - " +
+        "busOverlapSharePct/busOverlapSanity는 전환율이 아니라 우이신설선 개통 후 실측 버스승차량 감소율(약 11%)과 같은 자리에서 " +
+        "비교해보는 참고선일 뿐, 이 값으로 계산을 바꾸지는 않음.",
       features,
     })
   );

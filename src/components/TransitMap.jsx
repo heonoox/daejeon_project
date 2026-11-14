@@ -1724,10 +1724,19 @@ function TramRidershipLayer({ data, visible, zoom }) {
               허브(정류장 중심성) 보정: ×{p.hubMultiplier}
               <br />
               버스 중첩 전환 추정: 약 {p.busOverlapRiders.toLocaleString()}명/일
+              {p.nearbyBusTotalBoarding > 0 && (
+                <>
+                  {' '}
+                  (주변 버스 전체 승차량의 {p.busOverlapSharePct}% · 우이신설선 개통후 감소율 11%와 비교{' '}
+                  {p.busOverlapSanity === '참고범위안' ? '범위 안' : '범위 밖'})
+                </>
+              )}
               <br />
               <span style={{ color: '#888', fontSize: 11 }}>
                 ※ 지하철1호선 원단위+허브보정+버스중첩보정(1·2번과 더하지 않고 max) 후 국내 경전철
-                실제/예측 비율(우이신설선46%·신림선29.6% 평균)로 보정 - 검증된 수요예측 아닌 공학적 근사치
+                실제/예측 비율(우이신설선46%·신림선29.6% 평균)로 보정 - 검증된 수요예측 아닌 공학적 근사치.
+                버스→트램 전환율은 국내 검증된 수치 없음(비수도권 트램은 버스O/D 자료가 KTDB에 구조적으로
+                없다는 선행연구 지적) - 11% 비교는 참고선일 뿐 계산엔 반영 안 함
               </span>
             </Popup>
           </CircleMarker>
