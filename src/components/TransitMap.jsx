@@ -1275,6 +1275,24 @@ function positionInCycle(branch, cycleElapsed, isLoop, reverse) {
   return getTramTrainPosition(branch, cycleElapsed - branch.totalMin, true)
 }
 
+// positionInCycle/getTramTrainPosition이 내부적으로 고르는 "역 순서/오프셋"을
+// 탑승인원 추정(estimateTramOccupancy)에서도 그대로 써야 해서 똑같은
+// 분기를 다시 계산함(렌더링 로직은 안 건드리고 그 옆에 복제).
+function resolveTramLegOrderOffsets(branch, cycleElapsed, isLoop, reverse) {
+  if (isLoop) {
+    const order = reverse ? [...branch.stationOrder].reverse() : branch.stationOrder
+    const offsets = order.map((name) =>
+      reverse ? branch.totalMin - branch.stationOffsetMin[name] : branch.stationOffsetMin[name]
+    )
+    return { order, offsets }
+  }
+  if (cycleElapsed <= branch.totalMin) {
+    return { order: branch.stationOrder, offsets: branch.stationOrder.map((n) => branch.stationOffsetMin[n]) }
+  }
+  const order = [...branch.stationOrder].reverse()
+  return { order, offsets: order.map((n) => branch.totalMin - branch.stationOffsetMin[n]) }
+}
+
 // headway만큼 간격을 두고 도는 열차 여러 대를 한 번에 계산. 각 열차는
 // 서비스 시작(05:30) 시각에 자기 순번만큼(k*headway) 늦게 종점에서
 // 출발하고, 그 뒤로는 절대 사라지지 않고 계속 순환/왕복함(그래서 05:30
@@ -1295,13 +1313,14 @@ function getCirculatingTrains(branch, effectiveClock, headwayMin, isLoop, revers
     const position = positionInCycle(branch, cycleElapsed, isLoop, reverse)
     // trainId(k, 출발 순번)를 같이 넘겨서 React key가 "몇 번째로 그려졌는지"가
     // 아니라 "어느 열차인지"로 고정되게 함 - 안 그러면 운행 중인 열차 수가
-    // 바뀔 때(05:30 이후 점점 늘어남) 팝업이 다른 열차로 튀어버림
-    if (position) positions.push({ ...position, trainId: k })
+    // 바뀔 때(05:30 이후 점점 늘어남) 팝업이 다른 열차로 튀어버림.
+    // entryTime도 같이 넘겨서(탑승인원 추정 때 cycleElapsed 다시 구하는 데 씀)
+    if (position) positions.push({ ...position, trainId: k, entryTime })
   }
   return positions
 }
 
-function TramTrainSimulation({ lineShape, clockMin, visible }) {
+function TramTrainSimulation({ lineShape, clockMin, visible, subwayRidership, tramRidershipData }) {
   if (!visible || !lineShape) return null
 
   const effectiveClock = clockMin < TRAM_SERVICE_START_MIN ? clockMin + 1440 : clockMin
@@ -1311,10 +1330,34 @@ function TramTrainSimulation({ lineShape, clockMin, visible }) {
     ? TRAM_MAINLINE_PEAK_HEADWAY
     : TRAM_MAINLINE_OFFPEAK_HEADWAY
 
+  const hourlyFrac = subwayHourlyFrac(subwayRidership)
+  const tramRidershipByName = tramRidershipData
+    ? new Map(tramRidershipData.features.map((f) => [f.properties.name, f.properties.realisticEstimate]))
+    : null
+
+  // cycleElapsed를 다시 구해서(positionInCycle이 position 계산할 때 쓴 것과 같은 식)
+  // 지금 이 열차가 상행/하행 중 어느 구간에 있는지 판단 - 탑승인원 추정에 역 순서/
+  // 오프셋이 position 계산 때와 똑같아야 해서(resolveTramLegOrderOffsets)
+  function occupancyFor(branch, isLoop, reverse, info, headwayMin) {
+    const period = isLoop ? branch.totalMin : branch.totalMin * 2
+    const cycleElapsed = (((effectiveClock - info.entryTime) % period) + period) % period
+    const { order, offsets } = resolveTramLegOrderOffsets(branch, cycleElapsed, isLoop, reverse)
+    const uptoIndex = info.stationOrderIndex
+    // 정확한 분 단위 통과시각 대신 "지금 시각 - 현재 역까지 오프셋"으로 근사
+    // (역간 사이 보간 오차 몇 분 정도는 시간대(시) 단위 조회엔 영향 없음)
+    const dep = effectiveClock - (offsets[uptoIndex] ?? 0)
+    return estimateTramOccupancy(tramOrderedStations(order, branch), offsets, uptoIndex, dep, tramRidershipByName, headwayMin, hourlyFrac)
+  }
+
   const trains = []
   for (const reverse of [false, true]) {
     for (const info of getCirculatingTrains(lineShape.mainline, effectiveClock, mainlineHeadway, true, reverse)) {
-      trains.push({ key: `mainline-${reverse}-${info.trainId}`, label: '트램 본선', ...info })
+      trains.push({
+        key: `mainline-${reverse}-${info.trainId}`,
+        label: '트램 본선',
+        occupancy: occupancyFor(lineShape.mainline, true, reverse, info, mainlineHeadway),
+        ...info,
+      })
     }
   }
   for (const branchName of ['yeonchuk', 'jinjam']) {
@@ -1322,6 +1365,7 @@ function TramTrainSimulation({ lineShape, clockMin, visible }) {
       trains.push({
         key: `${branchName}-${info.trainId}`,
         label: branchName === 'yeonchuk' ? '트램 연축지선' : '트램 진잠지선',
+        occupancy: occupancyFor(lineShape[branchName], false, false, info, TRAM_BRANCH_HEADWAY),
         ...info,
       })
     }
@@ -1330,7 +1374,7 @@ function TramTrainSimulation({ lineShape, clockMin, visible }) {
   return (
     <>
       {trains.map((t) => (
-        <Marker key={t.key} position={t.position} icon={tramTrainIcon} interactive pane="railTrainPane">
+        <Marker key={t.key} position={t.position} icon={getVehicleIcon('🚊', occupancyColor(t.occupancy, TRAM_CAPACITY))} interactive pane="railTrainPane">
           <Popup>
             {t.label}
             <br />
@@ -1338,9 +1382,12 @@ function TramTrainSimulation({ lineShape, clockMin, visible }) {
             <br />
             속도: 약 {t.speedKmh}km/h (계획 배차 기반 추정)
             <br />
-            정원: {TRAM_CAPACITY}명 (최대 {TRAM_MAX_CAPACITY}명)
+            탑승 인원: {t.occupancy != null ? `약 ${t.occupancy}명 (정원 ${TRAM_CAPACITY}명, 최대 ${TRAM_MAX_CAPACITY}명 기준 추정)` : `정원 ${TRAM_CAPACITY}명 (최대 ${TRAM_MAX_CAPACITY}명)`}
             <br />
-            <span style={{ color: '#888', fontSize: 11 }}>※ 개통 전이라 탑승 인원 자료 없음</span>
+            <span style={{ color: '#888', fontSize: 11 }}>
+              ※ 개통 전이라 실측 없음 - 트램 역별 예상 승차인원(tram_ridership_estimate) × 지하철1호선
+              시간대별 비중으로 추정한 공학적 근사치
+            </span>
           </Popup>
         </Marker>
       ))}
@@ -1945,6 +1992,50 @@ function resolveBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryTi
     occupancy: estimateBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryTime, ridership, day, headwayMin, turnIdx),
     isReal: false,
   }
+}
+
+// 트램은 아직 미개통이라 역별 시간대 실측이 없음 - 원단위 계산 때(build_tram_ridership.cjs)와
+// 같은 논리로, 지하철1호선 22개역 평일 실측을 다 합쳐 "시간대별 비중(%)"을 만들어서
+// 트램 역의 하루 총 추정치(tram_ridership_estimate.geojson)에 곱해 쓴다.
+function subwayHourlyFrac(subwayRidership) {
+  const stations = subwayRidership?.stations
+  if (!stations) return null
+  const boardSum = {}, alightSum = {}
+  for (let h = 0; h < 24; h++) {
+    const k = `${String(h).padStart(2, '0')}:00`
+    boardSum[k] = 0
+    alightSum[k] = 0
+  }
+  for (const s of Object.values(stations)) {
+    for (const [h, v] of Object.entries(s.byDay?.['평일'] || {})) {
+      if (boardSum[h] == null) continue
+      boardSum[h] += v.board || 0
+      alightSum[h] += v.alight || 0
+    }
+  }
+  const totalBoard = Object.values(boardSum).reduce((a, b) => a + b, 0)
+  const totalAlight = Object.values(alightSum).reduce((a, b) => a + b, 0)
+  const boardFrac = {}, alightFrac = {}
+  for (const h of Object.keys(boardSum)) {
+    boardFrac[h] = totalBoard > 0 ? boardSum[h] / totalBoard : 0
+    alightFrac[h] = totalAlight > 0 ? alightSum[h] / totalAlight : 0
+  }
+  return { boardFrac, alightFrac }
+}
+
+// 트램역 하루 총 추정치(tram_ridership_estimate.geojson)를 hourlyFrac으로 시간대별로
+// 쪼개고, 그 시간대에 도는 편성 수(상행+하행 합, 배차간격 기반)로 나눠 1편성 몫을 구함.
+function estimateTramOccupancy(orderedStations, offsets, uptoIndex, dep, tramRidershipByName, headwayMin, hourlyFrac) {
+  if (!tramRidershipByName || !hourlyFrac) return null
+  const visitsPerHour = Math.max(1, (60 / headwayMin) * 2) // 상행+하행 번갈아 옴
+  const boards = [], alights = []
+  for (let i = 0; i < orderedStations.length; i++) {
+    const hourLabel = hourSlotLabel(dep + (offsets[i] ?? 0))
+    const dailyTotal = tramRidershipByName.get(orderedStations[i].properties.name) || 0
+    boards.push((dailyTotal * (hourlyFrac.boardFrac[hourLabel] || 0)) / visitsPerHour)
+    alights.push((dailyTotal * (hourlyFrac.alightFrac[hourLabel] || 0)) / visitsPerHour)
+  }
+  return Math.round(proportionalOnboard(boards, alights, uptoIndex))
 }
 
 // 지하철: 역별 승하차(양방향 합계)를 그 시간대 이 방향 출발 열차 수로 나눠 1대 몫으로 쓴다.
@@ -4357,6 +4448,8 @@ export default function TransitMap() {
                 lineShape={tramLineShape}
                 clockMin={subwayClockMin}
                 visible={layers.tramTrains}
+                subwayRidership={subwayRidership}
+                tramRidershipData={tramRidershipData}
               />
             </Pane>
 
