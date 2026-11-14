@@ -46,7 +46,7 @@ const ROUTE_SEGMENT_SPEED_URL = '/data/bus/route_segment_speed.json'
 
 const ROUTE_STOP_RIDERSHIP_URL = '/data/bus/route_stop_ridership.json'
 
-// 포털 실측 "노선별 차내 재차인원"(요일마다 실제 날짜 하나, 평균 안 냄 -
+// 포털 실측 "노선별 차내 재차인원"(요일마다 2주치 날짜를 평균 -
 // build_bus_real_onboard.cjs 참고). estimateBusOccupancy의 승하차 누적
 // 추정치보다 우선 사용.
 const ROUTE_STOP_ONBOARD_REAL_URL = '/data/bus/route_stop_onboard_real.json'
@@ -1988,10 +1988,9 @@ function estimateBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryT
   return Math.round(proportionalOnboard(boards.slice(turnIdx), a, uptoIndex - turnIdx))
 }
 
-// route_stop_onboard_real.json(포털 실측 "노선별 차내 재차인원")이 그
-// 노선/정류소/요일/시간대에 값을 갖고 있으면 그걸 그대로 쓰고(평균 안
-// 냄 - 요일마다 실제 날짜 하나의 실측값), 없으면 estimateBusOccupancy의
-// 추정치로 대체한다.
+// route_stop_onboard_real.json(포털 실측 "노선별 차내 재차인원", 요일마다
+// 2주치 평균)이 그 노선/정류소/요일/시간대에 값을 갖고 있으면 그걸 그대로
+// 쓰고, 없으면 estimateBusOccupancy의 추정치로 대체한다.
 function resolveBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryTime, ridership, day, headwayMin, turnIdx, onboardReal) {
   const hourLabel = hourSlotLabel(entryTime + (stopOffsetMin[uptoIndex] ?? 0))
   const real = onboardReal?.routes?.[routeId]?.[day]?.[uptoIndex]?.[hourLabel]

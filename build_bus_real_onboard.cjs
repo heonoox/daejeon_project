@@ -2,10 +2,11 @@
  * 대전교통포털 "노선별 차내 재차인원"(노선·정류장·시간대별 실측 차내
  * 탑승 인원, 2026-10-10~10-23 14일 × 파일 4분할) CSV를 파싱한다.
  *
- * 사용자 지시: 날짜를 평균내지 않는다. 14일 중 같은 요일이 2번씩
- * 있는데(평일 2주치), 그걸 합쳐서 평균내는 대신 요일마다 딱 하루(첫
- * 번째로 나오는 날짜)를 그대로 골라서 그 실측값을 그대로 쓴다
- * (10/10=토, 10/11=일, 10/12=월, 10/13=화, 10/14=수, 10/15=목, 10/16=금).
+ * 14일 중 같은 요일이 2번씩 있음(평일 2주치) - 하루만 쓰면 7일치밖에
+ * 안 돼서 표본이 너무 적다는 지적에 따라, 같은 요일의 두 날짜 값을
+ * 평균(정류소·시간대별로 둘 다 있으면 평균, 한쪽만 있으면 그 값 그대로)
+ * 내서 쓴다 (10/10,17=토, 10/11,18=일, 10/12,19=월, 10/13,20=화,
+ * 10/14,21=수, 10/15,22=목, 10/16,23=금).
  *
  * 표의 "정류장순번"은 1부터 시작하는 왕복 전체 순번이라, bus_route_stops.json/
  * shape.stopIds의 0-base 인덱스와 seq-1로 바로 맞는다(별도 누적 계산 필요 없음 -
@@ -27,9 +28,14 @@ const ROUTE_LIST_PATH = path.join(ROOT_DIR, "public/data/bus/bus_route_list.json
 const ROUTE_STOPS_PATH = path.join(ROOT_DIR, "public/data/bus/bus_route_stops.json");
 const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/bus/route_stop_onboard_real.json");
 
-// 요일마다 쓸 딱 하루(평균 안 냄) - 2026-10-10이 토요일인 주
-const DATE_FOR_DAY = { 토: "1010", 일: "1011", 월: "1012", 화: "1013", 수: "1014", 목: "1015", 금: "1016" };
-const DAY_FOR_DATE = Object.fromEntries(Object.entries(DATE_FOR_DAY).map(([d, m]) => [m, d]));
+// 요일마다 2주치 날짜(평균용) - 2026-10-10이 토요일인 주 + 그 다음 주
+const DATES_FOR_DAY = {
+  토: ["1010", "1017"], 일: ["1011", "1018"], 월: ["1012", "1019"], 화: ["1013", "1020"],
+  수: ["1014", "1021"], 목: ["1015", "1022"], 금: ["1016", "1023"],
+};
+const DAY_FOR_DATE = Object.fromEntries(
+  Object.entries(DATES_FOR_DAY).flatMap(([d, mmdds]) => mmdds.map((m) => [m, d]))
+);
 
 function parseCsvLine(line) {
   return line.split(",");
@@ -63,8 +69,8 @@ function main() {
   const files = fs.readdirSync(RAW_DIR).filter((f) => f.endsWith(".csv"));
   console.log(`파일 ${files.length}개 발견`);
 
-  // routeId -> day -> stopSeqIndex(0-base) -> hourLabel -> count
-  const result = {};
+  // routeId -> day -> stopSeqIndex(0-base) -> hourLabel -> {sum, count}
+  const sums = {};
   let matchedRows = 0;
   let unmatchedRoutes = new Set();
   let ambiguousResolved = 0;
@@ -107,11 +113,14 @@ function main() {
       const stops = routeStops[routeId];
       if (!stops || stopSeqIndex < 0 || stopSeqIndex >= stops.length) continue;
 
-      const dayBucket = ((result[routeId] ||= {})[day] ||= {});
+      const dayBucket = ((sums[routeId] ||= {})[day] ||= {});
       const stopBucket = (dayBucket[stopSeqIndex] ||= {});
       hourCols.forEach((hour, i) => {
         const v = Number(values[i]);
-        if (Number.isFinite(v)) stopBucket[hour] = v;
+        if (!Number.isFinite(v)) return;
+        const acc = (stopBucket[hour] ||= { sum: 0, count: 0 });
+        acc.sum += v;
+        acc.count += 1;
       });
       matchedRows++;
     }
@@ -120,12 +129,27 @@ function main() {
   console.log(`매칭된 행: ${matchedRows.toLocaleString()}개 (모호 노선번호 중 겹침으로 해결: ${ambiguousResolved}건)`);
   console.log(`routeId 매칭 실패한 "노선" 값: ${unmatchedRoutes.size}개`);
   if (unmatchedRoutes.size) console.log([...unmatchedRoutes].slice(0, 30).join(", "));
-  console.log(`실측 데이터 확보된 노선 수: ${Object.keys(result).length}개`);
+  console.log(`실측 데이터 확보된 노선 수: ${Object.keys(sums).length}개`);
+
+  // sum/count -> 평균(2주치 중 있는 값들만 평균, 반올림)
+  const result = {};
+  for (const [routeId, dayBucket] of Object.entries(sums)) {
+    result[routeId] = {};
+    for (const [day, stopBucket] of Object.entries(dayBucket)) {
+      result[routeId][day] = {};
+      for (const [stopSeqIndex, hourBucket] of Object.entries(stopBucket)) {
+        result[routeId][day][stopSeqIndex] = {};
+        for (const [hour, { sum, count }] of Object.entries(hourBucket)) {
+          result[routeId][day][stopSeqIndex][hour] = Math.round(sum / count);
+        }
+      }
+    }
+  }
 
   fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
   fs.writeFileSync(
     OUTPUT_PATH,
-    JSON.stringify({ generatedAt: new Date().toISOString(), dateForDay: DATE_FOR_DAY, routes: result })
+    JSON.stringify({ generatedAt: new Date().toISOString(), dateForDay: DATES_FOR_DAY, routes: result })
   );
   console.log(`저장: ${OUTPUT_PATH}`);
 }
