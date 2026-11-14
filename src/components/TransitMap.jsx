@@ -98,6 +98,8 @@ const INTERSECTION_TRAFFIC_URL = '/data/traffic/intersection_traffic_volume.geoj
 const ROAD_SEGMENT_VOLUME_URL = '/data/traffic/road_segment_volume.geojson'
 const TG_VOLUME_URL = '/data/traffic/tg_volume.geojson'
 const CAR_SPEED_SURVEY_URL = '/data/traffic/car_speed_survey.geojson'
+// 환승센터 계획 - build_transfer_centers.cjs (2030 대전광역시 도시교통정비 기본계획)
+const TRANSFER_CENTERS_URL = '/data/transit/transfer_centers.geojson'
 const TRAM_RIDERSHIP_ESTIMATE_URL = '/data/tram/tram_ridership_estimate.geojson'
 
 const SUBWAY_LINE_SHAPE_URL = '/data/subway/daejeon_subway_line_shape.json'
@@ -159,6 +161,7 @@ const LAYER_ITEMS = [
   { id: 'tgVolume', label: '고속도로 TG 교통량(실측)', color: '#0ea5e9', group: '분석·기타' },
   { id: 'carSpeed', label: '승용차 통행속도(실측, 8개 도로)', color: '#22c55e', group: '분석·기타' },
   { id: 'tramRidership', label: '트램 역별 예상 승차인원(추정)', color: '#f472b6', group: '분석·기타' },
+  { id: 'transferCenters', label: '환승센터(계획)', color: '#d946ef', group: '분석·기타' },
 ]
 
 // 처음 열 때 전부 켜면 아이콘이 겹쳐 지도가 안 보여서, 기본으로는 핵심 레이어만 켠다
@@ -789,6 +792,19 @@ function bindFacilityPopup(feature, layer) {
   const extra = p.schoolType || p.operator || ''
   const official = p.stores != null ? `<br/>점포 ${p.stores}개 · 종사자 ${p.workers}명 (${p.year}년 기준, ${p.address})` : ''
   layer.bindPopup(`<strong>${p.name}</strong>${extra ? ` (${extra})` : ''}${official}`)
+}
+
+const TRANSFER_CENTER_STAGE_COLOR = { 복합환승센터: '#c026d3', 도심환승센터: '#e879f9', 광역환승센터: '#a21caf' }
+
+function createTransferCenterMarker(feature, latlng) {
+  const color = TRANSFER_CENTER_STAGE_COLOR[feature.properties?.stage] || '#d946ef'
+  return L.circleMarker(latlng, { radius: 6, color: '#1e293b', weight: 1.5, fillColor: color, fillOpacity: 0.9 })
+}
+
+function bindTransferCenterPopup(feature, layer) {
+  const p = feature.properties || {}
+  const approx = p.approx ? '<br/><em>(정확한 위치 미정 - 근사치)</em>' : ''
+  layer.bindPopup(`<strong>${p.name}</strong> (${p.stage})<br/>${p.note || ''}${approx}`)
 }
 
 function createHospitalMarker(feature, latlng) {
@@ -2884,6 +2900,7 @@ export default function TransitMap() {
   const [tashuUsage, setTashuUsage] = useState(null)
   const [schools, setSchools] = useState(null)
   const [markets, setMarkets] = useState(null)
+  const [transferCenters, setTransferCenters] = useState(null)
   const [intersectionTraffic, setIntersectionTraffic] = useState(null)
   const [businessData, setBusinessData] = useState(null)
   const [odFlows, setOdFlows] = useState(null)
@@ -3066,6 +3083,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(TASHU_USAGE_URL, '타슈 대여·반납', setTashuUsage)
   useOptionalGeoJSON(SCHOOLS_URL, '학교', setSchools)
   useOptionalGeoJSON(MARKETS_URL, '전통시장', setMarkets)
+  useOptionalGeoJSON(TRANSFER_CENTERS_URL, '환승센터(계획)', setTransferCenters)
   useOptionalGeoJSON(GOVERNMENT_OFFICES_URL, '행정기관', setGovernmentOffices)
   useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용도로(공식 구간)', setBuswayOfficial)
   useOptionalGeoJSON(BUILDINGS_URL, '건물(공식)', setBuildingsOfficial)
@@ -4326,6 +4344,17 @@ export default function TransitMap() {
                   data={markets}
                   pointToLayer={createFacilityMarker('#fb923c')}
                   onEachFeature={bindFacilityPopup}
+                />
+              )}
+            </Pane>
+
+            <Pane name="transferCentersPane" style={{ zIndex: 470 }}>
+              {layers.transferCenters && transferCenters && (
+                <GeoJSON
+                  key="transfer-centers-layer"
+                  data={transferCenters}
+                  pointToLayer={createTransferCenterMarker}
+                  onEachFeature={bindTransferCenterPopup}
                 />
               )}
             </Pane>
