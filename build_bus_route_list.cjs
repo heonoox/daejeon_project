@@ -7,13 +7,13 @@ const { XMLParser } = require("fast-xml-parser");
 // 설정
 // ========================================
 //
-// public/data/route_info_all/page_*.xml (getRouteInfoAll 전체 페이지
+// public/data/bus/raw/route_info_all/page_*.xml (getRouteInfoAll 전체 페이지
 // 원본)을 모아서 노선 목록 JSON을 만든다. 버스 목록 탭에서 쓸 노선번호,
 // 정류소 수, 운행거리/시간을 담는다.
 
 const ROOT_DIR = __dirname;
 
-const INPUT_DIR = path.join(ROOT_DIR, "public", "data", "route_info_all");
+const INPUT_DIR = path.join(ROOT_DIR, "public", "data", "bus", "raw", "route_info_all");
 
 const OUTPUT_PATH = path.join(
   ROOT_DIR,

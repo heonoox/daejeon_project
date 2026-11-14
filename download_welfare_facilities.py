@@ -1,5 +1,5 @@
 """대전장애인단체총연합회 정보드림(djid.or.kr) 장애인 편의시설 목록을
-긁어와 public/data/daejeon_welfare_facilities_raw.json으로 저장.
+긁어와 public/data/welfare/raw/daejeon_welfare_facilities_raw.json으로 저장.
 
 다른 데이터는 download_*.cjs(Node)로 받지만 이건 API가 아니라 HTML
 목록 페이지를 긁어야 해서 예외로 Python 사용 (requests/bs4가 샌드박스에
@@ -19,7 +19,7 @@ import requests
 from bs4 import BeautifulSoup
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
-OUTPUT_PATH = f"{ROOT}/public/data/daejeon_welfare_facilities_raw.json"
+OUTPUT_PATH = f"{ROOT}/public/data/welfare/raw/daejeon_welfare_facilities_raw.json"
 
 BASE = "https://www.djid.or.kr/welfare_facility/b_2/list.do"
 

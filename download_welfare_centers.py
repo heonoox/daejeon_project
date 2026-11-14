@@ -1,5 +1,5 @@
 """대전장애인단체총연합회 정보드림(djid.or.kr) 복지시설 목록을 긁어와
-public/data/daejeon_welfare_centers_raw.json으로 저장.
+public/data/welfare/raw/daejeon_welfare_centers_raw.json으로 저장.
 
 download_welfare_facilities.py(b_2, 편의시설 검색)와 같은 사이트의
 다른 목록(b_1, 복지시설 검색)이라 구조가 비슷함 - 컬럼만 다름
@@ -17,7 +17,7 @@ import requests
 from bs4 import BeautifulSoup
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
-OUTPUT_PATH = f"{ROOT}/public/data/daejeon_welfare_centers_raw.json"
+OUTPUT_PATH = f"{ROOT}/public/data/welfare/raw/daejeon_welfare_centers_raw.json"
 
 BASE = "https://www.djid.or.kr/welfare_facility/b_1/list.do"
 

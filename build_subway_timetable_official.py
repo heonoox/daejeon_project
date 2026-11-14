@@ -10,7 +10,7 @@
 """
 import csv, json, os, sys
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(ROOT, 'public', 'data', '대전교통공사_열차시각표_20250831')
+SRC = os.path.join(ROOT, 'public', 'data', 'subway', 'raw', '대전교통공사_열차시각표_20250831')
 STATIONS = os.path.join(ROOT, 'public', 'data', 'subway', 'daejeon_subway_stations.geojson')
 OUT = os.path.join(ROOT, 'public', 'data', 'subway', 'subway_timetable_official.json')
 

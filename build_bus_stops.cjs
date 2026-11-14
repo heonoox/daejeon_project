@@ -8,8 +8,8 @@ const { haversineMeters } = require("./lib_geo.cjs");
 // 설정
 // ========================================
 //
-// public/data/station_by_route_all/page_*.xml (getStaionByRouteAll 전체
-// 페이지 원본)을 모아서 정류소 GeoJSON과 노선별 선형 GeoJSON을 만든다.
+// public/data/bus/raw/station_by_route_all/page_*.xml (getStaionByRouteAll
+// 전체 페이지 원본)을 모아서 정류소 GeoJSON과 노선별 선형 GeoJSON을 만든다.
 
 const ROOT_DIR = __dirname;
 
@@ -17,6 +17,8 @@ const INPUT_DIR = path.join(
   ROOT_DIR,
   "public",
   "data",
+  "bus",
+  "raw",
   "station_by_route_all"
 );
 

@@ -287,13 +287,13 @@ async function downloadAllPages(endpoint, folder) {
 
 
 // ========================================
-// 노선 ID 추출 - route_info_all 다운로드가 제대로 됐는지 확인하는 용도로만
-// 씀(노선별로 또 따로 받던 route_info/station_by_route는 내용이 완전히
-// 같은 중복이라 폐기함 - 2026-11-14)
+// 노선 ID 추출 - bus/raw/route_info_all 다운로드가 제대로 됐는지 확인하는
+// 용도로만 씀(노선별로 또 따로 받던 route_info/station_by_route는 내용이
+// 완전히 같은 중복이라 폐기함 - 2026-11-14)
 // ========================================
 
 function extractRouteIds() {
-    const folder = path.join(OUTPUT_DIR, "route_info_all");
+    const folder = path.join(OUTPUT_DIR, "bus", "raw", "route_info_all");
 
     if (!fs.existsSync(folder)) {
         throw new Error("전체 노선 기본정보 폴더가 없습니다.");
@@ -352,13 +352,13 @@ async function main() {
     // 1. 전체 노선 기본정보
     await downloadAllPages(
         API.routeInfoAll,
-        "route_info_all"
+        "bus/raw/route_info_all"
     );
 
     // 2. 전체 노선 경유 정류소
     await downloadAllPages(
         API.stationByRouteAll,
-        "station_by_route_all"
+        "bus/raw/station_by_route_all"
     );
 
     // 3. 전체 노선 기본정보에서 노선 ID 추출
@@ -368,7 +368,7 @@ async function main() {
 
     if (routeIds.length === 0) {
         throw new Error(
-            "노선 ID를 추출하지 못했습니다. route_info_all 폴더의 XML 태그를 확인하세요."
+            "노선 ID를 추출하지 못했습니다. bus/raw/route_info_all 폴더의 XML 태그를 확인하세요."
         );
     }
 

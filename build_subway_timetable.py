@@ -11,7 +11,7 @@ import pandas as pd
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 
-TIMETABLE_PATH = f"{ROOT}/public/data/daejeon_subway_timetable_raw.xlsx"
+TIMETABLE_PATH = f"{ROOT}/public/data/subway/raw/daejeon_subway_timetable_raw.xlsx"
 ROUTE_PATH = f"{ROOT}/public/data/subway/daejeon_subway_route.geojson"
 
 # 전체 구간을 뛰는 기본 방향만 배차간격 계산에 쓴다 (정부청사/서대전네거리/

@@ -14,7 +14,7 @@ import requests
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 
-INPUT_PATH = f"{ROOT}/public/data/daejeon_welfare_centers_raw.json"
+INPUT_PATH = f"{ROOT}/public/data/welfare/raw/daejeon_welfare_centers_raw.json"
 OUTPUT_PATH = f"{ROOT}/public/data/welfare/daejeon_welfare_centers.geojson"
 
 GEOCODE_URL = "https://dapi.kakao.com/v2/local/search/address.json"

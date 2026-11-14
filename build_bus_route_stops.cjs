@@ -7,8 +7,8 @@ const { XMLParser } = require("fast-xml-parser");
 // 설정
 // ========================================
 //
-// public/data/station_by_route_all/page_*.xml에서 노선별 "정류소를 순서
-// 대로 지나가는 목록"만 뽑는다. bus_route_lines.geojson(도로 스냅 완료)은
+// public/data/bus/raw/station_by_route_all/page_*.xml에서 노선별 "정류소를
+// 순서대로 지나가는 목록"만 뽑는다. bus_route_lines.geojson(도로 스냅 완료)은
 // 건드리지 않는다 - 그거 다시 만들려면 build_bus_route_shapes.cjs를 또
 // 돌려야 해서, 이 스크립트는 완전히 별도 출력만 만든다.
 
@@ -18,6 +18,8 @@ const INPUT_DIR = path.join(
   ROOT_DIR,
   "public",
   "data",
+  "bus",
+  "raw",
   "station_by_route_all"
 );
 

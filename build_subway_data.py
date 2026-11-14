@@ -12,7 +12,7 @@ import pandas as pd
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 
-INPUT_PATH = f"{ROOT}/public/data/daejeon_subway_stations_raw.xlsx"
+INPUT_PATH = f"{ROOT}/public/data/subway/raw/daejeon_subway_stations_raw.xlsx"
 STATIONS_OUTPUT = f"{ROOT}/public/data/subway/daejeon_subway_stations.geojson"
 ROUTE_OUTPUT = f"{ROOT}/public/data/subway/daejeon_subway_route.geojson"
 

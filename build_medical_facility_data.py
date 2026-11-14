@@ -2,8 +2,8 @@
 GeoJSON으로 변환.
 
 원본은 전국 데이터(병원 79,899건/16.8MB, 약국 25,850건/4MB)라 대전만 걸러서
-public/data/daejeon_hospitals_raw.csv, daejeon_pharmacies_raw.csv로 미리
-추출해뒀다 (이 스크립트는 그 결과물을 입력으로 쓴다).
+public/data/medical/raw/daejeon_hospitals_raw.csv, daejeon_pharmacies_raw.csv로
+미리 추출해뒀다 (이 스크립트는 그 결과물을 입력으로 쓴다).
 
 xlsx 대신 csv를 쓰는 이유는 build_subway_data.py와 다름: 원본이 nationwide라
 전체를 리포에 올리기엔 너무 크고, 대전만 추출하고 나면 더 이상 xlsx일 필요가
@@ -17,8 +17,8 @@ import pandas as pd
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "."
 
-HOSPITALS_RAW = f"{ROOT}/public/data/daejeon_hospitals_raw.csv"
-PHARMACIES_RAW = f"{ROOT}/public/data/daejeon_pharmacies_raw.csv"
+HOSPITALS_RAW = f"{ROOT}/public/data/medical/raw/daejeon_hospitals_raw.csv"
+PHARMACIES_RAW = f"{ROOT}/public/data/medical/raw/daejeon_pharmacies_raw.csv"
 
 HOSPITALS_OUTPUT = f"{ROOT}/public/data/medical/daejeon_hospitals.geojson"
 PHARMACIES_OUTPUT = f"{ROOT}/public/data/medical/daejeon_pharmacies.geojson"

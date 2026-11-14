@@ -20,7 +20,7 @@ const proj4 = require("proj4");
 // 같은 proj4 정의 재사용.
 
 const ROOT_DIR = __dirname;
-const SHP_PATH = path.join(ROOT_DIR, "public", "data", "AL_D010_30_20261009.shp");
+const SHP_PATH = path.join(ROOT_DIR, "public", "data", "buildings", "raw", "AL_D010_30_20261009.shp");
 const OUTPUT_PATH = path.join(
   ROOT_DIR,
   "public",

@@ -15,7 +15,7 @@ const proj4 = require("proj4");
 
 const ROOT_DIR = __dirname;
 
-const GPKG_PATH = path.join(ROOT_DIR, "public", "data", "daejeon_tram.gpkg");
+const GPKG_PATH = path.join(ROOT_DIR, "public", "data", "tram", "raw", "daejeon_tram.gpkg");
 
 const STATIONS_OUTPUT = path.join(
   ROOT_DIR,
