@@ -1906,6 +1906,24 @@ function getBusTurnIndex(shape, lineCoords) {
   return best
 }
 
+// 이번 정류장에서 이 버스(1대) 몫으로 타고 내리는 인원 - estimateBusOccupancy
+// 안에서 쓰는 것과 같은 식(그 시간대 실측 ÷ 배차대수)을 재사용. 차내인원이
+// 실측(route_stop_onboard_real)이든 추정이든 상관없이 항상 이걸로 구함
+// (실측 파일엔 누적 차내인원만 있고 정류장별 승/하차 분해는 없어서).
+function busStopFlow(routeId, stopIds, stopOffsetMin, uptoIndex, entryTime, ridership, day, headwayMin) {
+  const stops = ridership?.routes?.[routeId]?.stops
+  if (!stops) return null
+  const dayType = dayToSpeedDayType(day)
+  const tripsPerHour = headwayMin > 0 ? 60 / headwayMin : 1
+  const seen = {}
+  for (const id of stopIds) seen[id] = (seen[id] || 0) + 1
+  const stopId = stopIds[uptoIndex]
+  const hourLabel = hourSlotLabel(entryTime + (stopOffsetMin[uptoIndex] ?? 0))
+  const bucket = stops[stopId]?.byDay?.[dayType]?.[hourLabel]
+  const k = tripsPerHour * (seen[stopId] || 1)
+  return bucket ? { board: bucket.board / k, alight: bucket.alight / k } : { board: 0, alight: 0 }
+}
+
 function estimateBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryTime, ridership, day, headwayMin, turnIdx = -1) {
   const stops = ridership?.routes?.[routeId]?.stops
   if (!stops) return null
@@ -1940,10 +1958,13 @@ function estimateBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryT
 function resolveBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryTime, ridership, day, headwayMin, turnIdx, onboardReal) {
   const hourLabel = hourSlotLabel(entryTime + (stopOffsetMin[uptoIndex] ?? 0))
   const real = onboardReal?.routes?.[routeId]?.[day]?.[uptoIndex]?.[hourLabel]
-  if (real != null) return { occupancy: real, isReal: true }
+  const flow = busStopFlow(routeId, stopIds, stopOffsetMin, uptoIndex, entryTime, ridership, day, headwayMin)
+  if (real != null) return { occupancy: real, isReal: true, board: flow?.board, alight: flow?.alight }
   return {
     occupancy: estimateBusOccupancy(routeId, stopIds, stopOffsetMin, uptoIndex, entryTime, ridership, day, headwayMin, turnIdx),
     isReal: false,
+    board: flow?.board,
+    alight: flow?.alight,
   }
 }
 
@@ -2103,7 +2124,7 @@ function BusSimulation({ zoom = 15, routeLine, route, shape, day, clockMin, visi
     <>
       {infos.map((info) => {
         const { speedKmh, isReal } = resolveBusSpeed(route.routeId, info, routeSegmentSpeed, day, timeLabel)
-        const { occupancy, isReal: occIsReal } = resolveBusOccupancy(route.routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, getBusTurnIndex(shape, routeLine?.geometry?.coordinates), routeStopOnboardReal)
+        const { occupancy, isReal: occIsReal, board, alight } = resolveBusOccupancy(route.routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, getBusTurnIndex(shape, routeLine?.geometry?.coordinates), routeStopOnboardReal)
         return (
           <Marker key={`bus-${info.trainId}`} position={info.position} icon={getVehicleIcon('🚌', occupancyColor(occupancy, BUS_CAPACITY), zoom < 14)} interactive pane="busTrainPane">
             <Popup>
@@ -2114,8 +2135,17 @@ function BusSimulation({ zoom = 15, routeLine, route, shape, day, clockMin, visi
               속도: 약 {speedKmh}km/h ({isReal ? '실측' : '배차표 기반 추정'})
               <br />
               탑승 인원: {occupancy != null ? `약 ${occupancy}명 (정원 ${BUS_CAPACITY}명 기준 ${occIsReal ? '실측' : '추정'})` : '승하차 데이터 없음'}
+              {board != null && (
+                <>
+                  <br />
+                  이번 정류장: 승차 약 {board.toFixed(1)}명, 하차 약 {alight.toFixed(1)}명(이 버스 1대 몫)
+                </>
+              )}
               <br />
-              <span style={{ color: '#888', fontSize: 11 }}>※ 정류소마다 탄 인원을 이후 정류소 하차 비중대로 나눠 추정(회차점에서 왕복 분리)</span>
+              <span style={{ color: '#888', fontSize: 11 }}>
+                ※ 정류소마다 탄 인원을 이후 정류소 하차 비중대로 나눠 추정(회차점에서 왕복 분리). 승차/하차는 그 시간대
+                정류소 전체 실측을 배차대수로 나눈 1대 몫 추정치
+              </span>
             </Popup>
           </Marker>
         )
@@ -2143,7 +2173,7 @@ function AllBusSimulation({ zoom = 15, routeLines, routeList, lineShapeMap, day,
     const stopNameById = new Map((routeStops?.[routeId] || []).map((s) => [s.stopId, s.name]))
     infos.forEach((info) => {
       const { speedKmh, isReal } = resolveBusSpeed(routeId, info, routeSegmentSpeed, day, timeLabel)
-      const { occupancy, isReal: occIsReal } = resolveBusOccupancy(routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, getBusTurnIndex(shape, lineById.get(routeId)?.geometry?.coordinates), routeStopOnboardReal)
+      const { occupancy, isReal: occIsReal, board, alight } = resolveBusOccupancy(routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, getBusTurnIndex(shape, lineById.get(routeId)?.geometry?.coordinates), routeStopOnboardReal)
       buses.push({
         key: `${routeId}-${info.trainId}`,
         position: info.position,
@@ -2154,6 +2184,8 @@ function AllBusSimulation({ zoom = 15, routeLines, routeList, lineShapeMap, day,
         isReal,
         occupancy,
         occIsReal,
+        board,
+        alight,
       })
     })
   }
@@ -2170,8 +2202,17 @@ function AllBusSimulation({ zoom = 15, routeLines, routeList, lineShapeMap, day,
             속도: 약 {b.speedKmh}km/h ({b.isReal ? '실측' : '배차표 기반 추정'})
             <br />
             탑승 인원: {b.occupancy != null ? `약 ${b.occupancy}명 (정원 ${BUS_CAPACITY}명 기준 ${b.occIsReal ? '실측' : '추정'})` : '승하차 데이터 없음'}
+            {b.board != null && (
+              <>
+                <br />
+                이번 정류장: 승차 약 {b.board.toFixed(1)}명, 하차 약 {b.alight.toFixed(1)}명(이 버스 1대 몫)
+              </>
+            )}
             <br />
-            <span style={{ color: '#888', fontSize: 11 }}>※ 정류소마다 탄 인원을 이후 정류소 하차 비중대로 나눠 추정(회차점에서 왕복 분리)</span>
+            <span style={{ color: '#888', fontSize: 11 }}>
+              ※ 정류소마다 탄 인원을 이후 정류소 하차 비중대로 나눠 추정(회차점에서 왕복 분리). 승차/하차는 그 시간대
+              정류소 전체 실측을 배차대수로 나눈 1대 몫 추정치
+            </span>
           </Popup>
         </Marker>
       ))}
@@ -2586,11 +2627,11 @@ function BusLiveStopList({ route, stops, routeLine, shape, day, clockMin, routeS
   const timeLabel = timeSlotLabel(clockMin)
   const busesBySeg = new Map()
   for (const info of infos) {
-    const occ = shape
-      ? resolveBusOccupancy(routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, turnIdx, routeStopOnboardReal).occupancy
-      : null
+    const { occupancy: occ, board, alight } = shape
+      ? resolveBusOccupancy(routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, turnIdx, routeStopOnboardReal)
+      : {}
     const list = busesBySeg.get(info.stopSeqIndex) || []
-    list.push({ key: info.trainId, occ })
+    list.push({ key: info.trainId, occ, board, alight })
     busesBySeg.set(info.stopSeqIndex, list)
   }
   const ids = shape?.stopIds || stops.map((s) => s.stopId)
@@ -2637,6 +2678,9 @@ function BusLiveStopList({ route, stops, routeLine, shape, day, clockMin, routeS
                     <span className="live-bus-icon" style={{ background: occupancyColor(b.occ, BUS_CAPACITY) }}>🚌</span>
                     {stops[i + 1] ? `${stops[i + 1].name} 가는 중` : '종점 도착'}
                     <b>{b.occ != null ? ` 약 ${b.occ}명` : ' 인원 정보 없음'}</b>
+                    {b.board != null && (
+                      <span className="live-bus-flow"> (승 {b.board.toFixed(1)}/하 {b.alight.toFixed(1)})</span>
+                    )}
                   </div>
                 ))}
               </div>
