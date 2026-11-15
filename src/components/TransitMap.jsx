@@ -93,6 +93,7 @@ const SCHOOLS_URL = '/data/facilities/daejeon_schools.geojson'
 const MARKETS_URL = '/data/facilities/daejeon_markets.geojson'
 const GOVERNMENT_OFFICES_URL = '/data/facilities/daejeon_government_offices.geojson'
 const POSTPARTUM_CENTERS_URL = '/data/facilities/daejeon_postpartum_centers.geojson'
+const LARGE_RETAIL_STORES_URL = '/data/facilities/daejeon_large_retail_stores.geojson'
 
 const BUSWAY_OFFICIAL_URL = '/data/bus/busway_official.geojson'
 
@@ -164,6 +165,7 @@ const LAYER_ITEMS = [
   { id: 'markets', label: '전통시장(공식)', color: '#fb923c', group: '인구·시설' },
   { id: 'governmentOffices', label: '관공서(공식)', color: '#94a3b8', group: '인구·시설' },
   { id: 'postpartumCenters', label: '산후조리원(공식)', color: '#fb7185', group: '인구·시설' },
+  { id: 'largeRetailStores', label: '대형마트·백화점·쇼핑몰(공식)', color: '#eab308', group: '인구·시설' },
   { id: 'buildings', label: '건물(공식)', color: '#aab2bd', group: '인구·시설' },
 
   { id: 'stopCentrality', label: '정류장 중심성(연결)', color: '#a3e635', group: '분석·기타' },
@@ -1035,6 +1037,16 @@ function bindPostpartumCenterPopup(feature, layer) {
       : ''
   layer.bindPopup(
     `<strong>${p.name}</strong><br/>${p.address || ''}<br/>${p.phone || '전화번호 정보 없음'}${capacity}`
+  )
+}
+
+// 지방행정인허가데이터개방시스템(LOCALDATA) 대규모점포 현황 - 전통시장
+// 레이어와 겹치는 건 뺌(build_large_retail_stores.py)
+function bindLargeRetailStorePopup(feature, layer) {
+  const p = feature.properties || {}
+  const approx = p.approx ? ' <em>(위치 근사치)</em>' : ''
+  layer.bindPopup(
+    `<strong>${p.name}</strong> (${p.storeType})<br/>${p.address || ''}${approx}<br/>${p.phone || '전화번호 정보 없음'}`
   )
 }
 
@@ -3381,6 +3393,7 @@ export default function TransitMap() {
   const [tramRidershipData, setTramRidershipData] = useState(null)
   const [governmentOffices, setGovernmentOffices] = useState(null)
   const [postpartumCenters, setPostpartumCenters] = useState(null)
+  const [largeRetailStores, setLargeRetailStores] = useState(null)
   const [buswayOfficial, setBuswayOfficial] = useState(null)
   const [buildingsOfficial, setBuildingsOfficial] = useState(null)
   const [subwayDay, setSubwayDay] = useState('월')
@@ -3567,6 +3580,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(SIDEWALKS_URL, '인도', setSidewalks)
   useOptionalGeoJSON(GOVERNMENT_OFFICES_URL, '행정기관', setGovernmentOffices)
   useOptionalGeoJSON(POSTPARTUM_CENTERS_URL, '산후조리원', setPostpartumCenters)
+  useOptionalGeoJSON(LARGE_RETAIL_STORES_URL, '대형마트·백화점·쇼핑몰', setLargeRetailStores)
   useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용도로(공식 구간)', setBuswayOfficial)
   useOptionalGeoJSON(BUILDINGS_URL, '건물(공식)', setBuildingsOfficial)
   useOptionalGeoJSON(SUBWAY_LINE_SHAPE_URL, '지하철 선형', setSubwayLineShape)
@@ -4963,6 +4977,17 @@ export default function TransitMap() {
                   data={postpartumCenters}
                   pointToLayer={createFacilityMarker('#fb7185')}
                   onEachFeature={bindPostpartumCenterPopup}
+                />
+              )}
+            </Pane>
+
+            <Pane name="largeRetailStoresPane" style={{ zIndex: 462 }}>
+              {layers.largeRetailStores && zoom >= POINT_MIN_ZOOM && largeRetailStores && (
+                <GeoJSON
+                  key="large-retail-stores-layer"
+                  data={largeRetailStores}
+                  pointToLayer={createFacilityMarker('#eab308')}
+                  onEachFeature={bindLargeRetailStorePopup}
                 />
               )}
             </Pane>
