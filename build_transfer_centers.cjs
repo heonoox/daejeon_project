@@ -14,6 +14,7 @@ const ROOT_DIR = __dirname;
 const SUBWAY_PATH = path.join(ROOT_DIR, "public/data/subway/daejeon_subway_stations.geojson");
 const TRAM_PATH = path.join(ROOT_DIR, "public/data/tram/daejeon_tram_stations.geojson");
 const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/transit/transfer_centers.geojson");
+const ACCESS_SURVEY_PATH = path.join(ROOT_DIR, "public/data/transit/terminal_access_survey.json");
 
 const key = fs.readFileSync(path.join(ROOT_DIR, ".env"), "utf8").match(/KAKAO_REST_API_KEY=(.+)/)[1].trim();
 
@@ -78,6 +79,11 @@ function main() {
   console.log("환승센터 지오코딩 시작");
   const subway = buildStationLookup(SUBWAY_PATH);
   const tram = buildStationLookup(TRAM_PATH);
+  // build_terminal_access_survey.py(KTDB 2021 여객교통시설물 이용실태조사)가
+  // 확실히 매칭되는 지점만 만들어둔 실측 접근수단 비율 - 없으면 undefined로 둠
+  const accessSurveyByName = fs.existsSync(ACCESS_SURVEY_PATH)
+    ? JSON.parse(fs.readFileSync(ACCESS_SURVEY_PATH, "utf8")).centers
+    : {};
 
   const features = [];
   for (const [name, stage, note] of CENTERS) {
@@ -123,10 +129,11 @@ function main() {
       approx = Boolean(QUERY_OVERRIDE[name]);
     }
 
+    const accessSurvey = accessSurveyByName[name];
     features.push({
       type: "Feature",
       geometry: { type: "Point", coordinates: coords },
-      properties: { name, stage, note, coordSource: source, approx },
+      properties: { name, stage, note, coordSource: source, approx, accessSurvey },
     });
     console.log(`  ${name}(${stage}) -> [${coords[0].toFixed(5)}, ${coords[1].toFixed(5)}] (${source})${approx ? " [근사치]" : ""}`);
   }

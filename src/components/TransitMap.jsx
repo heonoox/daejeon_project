@@ -810,10 +810,22 @@ function createTransferCenterMarker(feature, latlng) {
   return L.circleMarker(latlng, { radius: 6, color: '#1e293b', weight: 1.5, fillColor: color, fillOpacity: 0.9 })
 }
 
+function accessSurveyHtml(label, pctMap, n) {
+  if (!pctMap) return ''
+  const breakdown = Object.entries(pctMap)
+    .map(([mode, pct]) => `${mode} ${pct}%`)
+    .join(' · ')
+  return `${label}(표본 ${n}건): ${breakdown}<br/>`
+}
+
 function bindTransferCenterPopup(feature, layer) {
   const p = feature.properties || {}
   const approx = p.approx ? '<br/><em>(정확한 위치 미정 - 근사치)</em>' : ''
-  layer.bindPopup(`<strong>${p.name}</strong> (${p.stage})<br/>${p.note || ''}${approx}`)
+  const s = p.accessSurvey
+  const surveyHtml = s
+    ? `<br/><span style="font-size:11px">${accessSurveyHtml('접근수단(올 때)', s.arrivingAccessModePct, s.arrivingSampleN)}${accessSurveyHtml('이탈수단(갈 때)', s.leavingAccessModePct, s.leavingSampleN)}※ KTDB 2021년 여객교통시설물 이용실태조사 실측(전국조사 중 이 지점 표본만)</span>`
+    : ''
+  layer.bindPopup(`<strong>${p.name}</strong> (${p.stage})<br/>${p.note || ''}${approx}${surveyHtml}`)
 }
 
 function createHospitalMarker(feature, latlng) {

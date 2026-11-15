@@ -1,0 +1,98 @@
+{
+ "source": "KTDB 2021년 여객교통시설물 이용실태조사(전국, 시외고속버스+철도) - 사용자 제공, 대전 환승센터(계획) 5곳과 확실히 매칭되는 지점만 집계",
+ "note": "arrivingAccessModePct: 그 터미널/역에 '접근할 때' 쓴 교통수단 비율(%). leavingAccessModePct: 그 터미널/역에서 내려서 최종목적지까지 '이동할 때' 쓴 교통수단 비율(%). 표본이 적은 지점(특히 신탄진역 등)은 수십 건 수준이라 통계적으로 약함 - 참고용.",
+ "centers": {
+  "대전역": {
+   "arrivingAccessModePct": {
+    "버스": 36,
+    "택시": 25,
+    "지하철/철도": 20,
+    "도보": 10,
+    "승용차": 9
+   },
+   "arrivingSampleN": 134,
+   "leavingAccessModePct": {
+    "버스": 26,
+    "택시": 23,
+    "지하철/철도": 21,
+    "승용차": 16,
+    "도보": 14
+   },
+   "leavingSampleN": 347
+  },
+  "대전복합터미널": {
+   "arrivingAccessModePct": {
+    "버스": 42,
+    "승용차": 31,
+    "택시": 15,
+    "도보": 10,
+    "지하철/철도": 3
+   },
+   "arrivingSampleN": 62,
+   "leavingAccessModePct": {
+    "버스": 41,
+    "택시": 25,
+    "승용차": 15,
+    "도보": 12,
+    "지하철/철도": 7,
+    "기타": 0
+   },
+   "leavingSampleN": 415
+  },
+  "유성복합터미널": {
+   "arrivingAccessModePct": {
+    "택시": 29,
+    "버스": 24,
+    "승용차": 22,
+    "도보": 19,
+    "지하철/철도": 6
+   },
+   "arrivingSampleN": 63,
+   "leavingAccessModePct": {
+    "버스": 35,
+    "승용차": 23,
+    "택시": 20,
+    "지하철/철도": 12,
+    "도보": 8,
+    "기타": 1
+   },
+   "leavingSampleN": 99
+  },
+  "서대전역": {
+   "arrivingAccessModePct": {
+    "버스": 43,
+    "택시": 20,
+    "지하철/철도": 14,
+    "승용차": 12,
+    "도보": 12
+   },
+   "arrivingSampleN": 51,
+   "leavingAccessModePct": {
+    "버스": 44,
+    "택시": 20,
+    "도보": 17,
+    "지하철/철도": 14,
+    "승용차": 6
+   },
+   "leavingSampleN": 71
+  },
+  "신탄진역": {
+   "arrivingAccessModePct": {
+    "버스": 44,
+    "도보": 22,
+    "택시": 16,
+    "승용차": 16,
+    "지하철/철도": 3
+   },
+   "arrivingSampleN": 32,
+   "leavingAccessModePct": {
+    "버스": 37,
+    "택시": 37,
+    "도보": 11,
+    "승용차": 11,
+    "지하철/철도": 5
+   },
+   "leavingSampleN": 19
+  }
+ }
+}
