@@ -95,6 +95,8 @@ const BUILDINGS_URL = '/data/buildings/daejeon_buildings_official.geojson'
 // 2025년 대전광역시 교통현황조사 보고서(2025.10.23 조사) 주요 교차로 68개소
 // 실측 교통량 - build_intersection_traffic_volume.cjs
 const INTERSECTION_TRAFFIC_URL = '/data/traffic/intersection_traffic_volume.geojson'
+// 교통량 조사지점(TVOS, 2010-10-20 단일조사일, 19개 지점) - build_tvos_2010.py
+const TVOS_VOLUME_URL = '/data/traffic/tvos_2010_volume.geojson'
 const ROAD_SEGMENT_VOLUME_URL = '/data/traffic/road_segment_volume.geojson'
 const TG_VOLUME_URL = '/data/traffic/tg_volume.geojson'
 const CAR_SPEED_SURVEY_URL = '/data/traffic/car_speed_survey.geojson'
@@ -158,6 +160,7 @@ const LAYER_ITEMS = [
   { id: 'stopCentrality', label: '정류장 중심성(연결)', color: '#a3e635', group: '분석·기타' },
   { id: 'stopBetweenness', label: '정류장 중심성(매개)', color: '#dc2626', group: '분석·기타' },
   { id: 'intersectionTraffic', label: '교차로 교통량(실측)', color: '#ef4444', group: '분석·기타' },
+  { id: 'tvos2010', label: '교통량 조사지점(TVOS, 2010-10-20 단일조사일)', color: '#f97316', group: '분석·기타' },
   { id: 'business', label: '사업체 종사자수(집계구)', color: '#38bdf8', group: '인구·시설' },
   { id: 'odNodes', label: '동별 통행 발생량(실측)', color: '#a78bfa', group: '분석·기타' },
   { id: 'odFlows', label: '주요 통행 흐름(실측 상위 300)', color: '#facc15', group: '분석·기타' },
@@ -1546,6 +1549,80 @@ function IntersectionCongestionLayer({ data, clockMin, visible, zoom, scenarioPc
               <span style={{ color: '#888', fontSize: 11 }}>
                 ※ 2025.10.23(목) 실측(영상촬영·스마트교차로) - 07/08/12/13/17/18시 샘플 선형보간. 용량은 교차로
                 유형별 추정치, 지연배수는 BPR 표준계수(α=0.15,β=4) 적용 - 둘 다 검증된 수치 아닌 공학적 근사치
+              </span>
+            </Popup>
+          </CircleMarker>
+        )
+      })}
+    </>
+  )
+}
+
+// TVOS 엑셀의 시간대 표기("00~01")를 지금 시뮬레이션 시각(clockMin)에서 구함
+function tvosHourLabel(clockMin) {
+  const h = Math.floor((((clockMin % 1440) + 1440) % 1440) / 60)
+  return `${String(h).padStart(2, '0')}~${String((h + 1) % 24).padStart(2, '0')}`
+}
+
+// TVOS LANES는 양방향 합(표준노드링크 LANES는 편도)인 게 가까운 링크와
+// 대조해서 확인됨 - 1,800대/시/차로(편도 기준과 동일 가정) × 양방향
+// 차로수 그대로 곱하면 "그 지점 양방향 합산 용량"이 나옴
+function tvosCapacity(lanesFromShapefile) {
+  return (lanesFromShapefile || 2) * 1800
+}
+
+function TvosVolumeLayer({ data, clockMin, visible, zoom }) {
+  if (!visible || !data || zoom < 11) return null
+  const hourLabel = tvosHourLabel(clockMin)
+  return (
+    <>
+      {data.features.map((f) => {
+        const p = f.properties
+        const [lng, lat] = f.geometry.coordinates
+        const dirEntries = Object.entries(p.byDirection)
+        const hourByDir = dirEntries.map(([dir, hours]) => hours[hourLabel])
+        const hourTotal = hourByDir.reduce((sum, h) => sum + (h?.total || 0), 0)
+        const dayTotal = dirEntries.reduce(
+          (sum, [, hours]) => sum + Object.values(hours).reduce((s, h) => s + h.total, 0),
+          0
+        )
+        // 시간대별 양방향 합계 중 최댓값(당일 첨두시)
+        const hourTotals = {}
+        dirEntries.forEach(([, hours]) => {
+          Object.entries(hours).forEach(([hr, h]) => {
+            hourTotals[hr] = (hourTotals[hr] || 0) + h.total
+          })
+        })
+        const peakHour = Object.entries(hourTotals).sort((a, b) => b[1] - a[1])[0]
+        const capacity = tvosCapacity(p.lanesFromShapefile)
+        const color = occupancyColor(hourTotal, capacity)
+        const heavyCount = hourByDir.reduce((sum, h) => sum + (h ? h.truckS + h.truckM + h.truckL + h.trailer : 0), 0)
+        const heavyPct = hourTotal > 0 ? Math.round((heavyCount / hourTotal) * 100) : 0
+        return (
+          <CircleMarker
+            key={`tvos-${p.stationNo}`}
+            center={[lat, lng]}
+            radius={intersectionRadius(hourTotal)}
+            color="#1e293b"
+            weight={1}
+            fillColor={color}
+            fillOpacity={0.85}
+          >
+            <Popup>
+              <strong>{p.roadName || `지점 ${p.no}`}</strong> (TVOS {p.stationNo})
+              <br />
+              현재 시간대({hourLabel}시) 교통량: 약 {hourTotal.toLocaleString()}대/시 (양방향 합, 용량 {capacity.toLocaleString()}대/시 가정, 중차량비 {heavyPct}%)
+              <br />
+              당일 최고시간대: {peakHour?.[0]}시 약 {peakHour?.[1]?.toLocaleString()}대
+              <br />
+              당일(24시간) 총 통행량: 약 {dayTotal.toLocaleString()}대
+              <br />
+              차로수(TVOS, 양방향): {p.lanesFromShapefile}차로
+              <br />
+              <span style={{ color: '#888', fontSize: 11 }}>
+                ※ 2010-10-20(수) 단 하루 24시간 실측 - 평균/보간 없이 그 날짜 그 시각 숫자 그대로(요일·연도
+                상관없이 지금 시뮬레이션 시각의 시간대만 가져옴). Shapefile에 좌표계 정의가 없어 "한밭대로
+                (한밭대교)" 실좌표로 역산 보정한 좌표라 오차가 있을 수 있음.
               </span>
             </Popup>
           </CircleMarker>
@@ -3084,6 +3161,7 @@ export default function TransitMap() {
   const [signalPhaseData, setSignalPhaseData] = useState(null)
   const [roadLanes, setRoadLanes] = useState(null)
   const [intersectionTraffic, setIntersectionTraffic] = useState(null)
+  const [tvosVolume, setTvosVolume] = useState(null)
   const [businessData, setBusinessData] = useState(null)
   const [odFlows, setOdFlows] = useState(null)
   const [roadSegmentVolumeData, setRoadSegmentVolumeData] = useState(null)
@@ -3249,6 +3327,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(ELDERLY_AREA_URL, '행정동·구 고령인구', setElderlyArea)
   useOptionalGeoJSON(STOP_CENTRALITY_URL, '정류장 중심성', setStopCentrality)
   useOptionalGeoJSON(INTERSECTION_TRAFFIC_URL, '교차로 교통량(실측)', setIntersectionTraffic)
+  useOptionalGeoJSON(TVOS_VOLUME_URL, '교통량 조사지점(TVOS 2010)', setTvosVolume)
   useOptionalGeoJSON(BUSINESS_URL, '사업체 종사자수', setBusinessData)
   useOptionalGeoJSON(OD_FLOWS_URL, '동별 통행 흐름(OD)', setOdFlows)
   useOptionalGeoJSON(ROAD_SEGMENT_VOLUME_URL, '간선·시계유출입 도로 교통량', setRoadSegmentVolumeData)
@@ -4566,6 +4645,10 @@ export default function TransitMap() {
                 zoom={zoom}
                 scenarioPct={scenarioPct}
               />
+            </Pane>
+
+            <Pane name="tvosVolumePane" style={{ zIndex: 465 }}>
+              <TvosVolumeLayer data={tvosVolume} clockMin={subwayClockMin} visible={layers.tvos2010} zoom={zoom} />
             </Pane>
 
             <Pane name="businessPane" style={{ zIndex: 406 }}>
