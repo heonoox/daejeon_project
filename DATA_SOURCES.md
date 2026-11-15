@@ -90,6 +90,16 @@ Shapefile에 좌표계 정의(.prj)가 없어서, 19개 지점 중 이름이 고
 
 `build_signal_phase_timing.py`가 현시-방위각을 표준노드링크에 매칭할 때(기존 95.3% 매칭) 그 링크의 ROAD_RANK도 같이 가져와서 이 표로 `capacityVehPerHour`를 조회 - 표에 없는 조합(드묾)만 기존 1,800대/시 가정으로 대체. 지도 쪽(`TransitMap.jsx`)은 이 값에 초록시간 비율만 곱함.
 
+### MATSim 네트워크 변환(`public/data/matsim/network.xml`)
+
+`build_matsim_network.py`가 `2024_DAEJEON_도로.in`(대전세종충청권 전체 - 노드 89,816개·링크 214,382개, 센트로이드 커넥터 포함)을 MATSim network_v2 DTD 형식으로 그대로 변환. 노드 좌표는 EMME 원본의 미터 단위 투영좌표(지역좌표계)를 그대로 씀(MATSim은 특정 좌표계를 요구하지 않음 - 위경도 변환 불필요). 필드 매핑: length(km→m), freeSpeed(km/h→m/s), capacity(veh/h 그대로, capperiod 기본값 1시간과 단위 일치), lanes→permlanes, modes는 전부 "car" 고정.
+
+XML well-formed 확인, 모든 링크의 from/to가 실제 존재하는 노드인지(참조 무결성) 확인 완료.
+
+**이것만으로 MATSim을 바로 못 돌림** - 아직 두 가지가 더 필요:
+- **대중교통 스케줄**(버스/트램/지하철을 MATSim이 인식하는 transit schedule) - 이 레포에 이미 있는 상세 버스/트램 데이터나 GTFS를 pt2matsim(matsim-org/pt2matsim, 별도 오픈소스 변환 도구) 등으로 변환해야 함, 아직 안 함.
+- **수요(인구/통행계획, plans.xml)** - KTDB OD는 존(읍면동) 단위 집계치라 "에이전트 한 명 한 명"으로 바꾸는 인구 합성(population synthesis)이 따로 필요, 아직 안 함.
+
 ### KTDB 존ID ↔ 행정동 경계 join → `KTDB 교통존 경계(대전세종충청권)` 레이어
 
 KTDB의 OD 파일(접근수단OD 등)은 출발존/도착존이 숫자 ID(1~683)뿐이라 그 자체로는 지도에 못 올림. `03_네트워크.../03. 부가자료/03. 대전세종충청권 존체계(2024).xlsx`가 "존ID ↔ 시도/시군구/행정동 이름" 대응표라서, 이걸 [admdongkor](https://github.com/vuski/admdongkor)(통계청 통계지리정보서비스 행정동 경계 가공물, 공공누리1유형 - 출처표시 조건, GitHub에서 바로 clone 가능·가입 불필요) ver20241001의 행정동 폴리곤과 이름으로 합쳐서 `build_dong_zone_boundaries.py`로 `public/data/zones/daejeon_sejong_chungcheong_zones.geojson`(467개 전부 매칭)을 만듦 → **KTDB 교통존 경계(대전세종충청권)** 레이어.
