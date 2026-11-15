@@ -81,6 +81,7 @@ const PHARMACIES_URL = '/data/medical/daejeon_pharmacies.geojson'
 const WELFARE_FACILITIES_URL = '/data/welfare/daejeon_welfare_facilities.geojson'
 
 const WELFARE_CENTERS_URL = '/data/welfare/daejeon_welfare_centers.geojson'
+const PARKS_URL = '/data/park/daejeon_parks.geojson'
 // 타슈(공영자전거) 대여소 위치와 2026년 10월 대여·반납 평균(평일/토/일, 1시간 단위) - build_tashu_ridership.cjs
 // 대전광역시 전통시장 현황(2022.6.30, 공공데이터포털) - 좌표는 OSM 주소/이름 매칭 추정(approx=true면 대략 위치)
 const TASHU_STATIONS_URL = '/data/tashu/tashu_stations.geojson'
@@ -153,6 +154,7 @@ const LAYER_ITEMS = [
   { id: 'pharmacies', label: '약국(공식)', color: '#4ade80', group: '인구·시설' },
   { id: 'welfareFacilities', label: '장애인 편의시설(공식)', color: '#c084fc', group: '인구·시설' },
   { id: 'welfareCenters', label: '복지시설(공식)', color: '#f472b6', group: '인구·시설' },
+  { id: 'parks', label: '도시공원(5개구)', color: '#4ade80', group: '인구·시설' },
   { id: 'tashu', label: '타슈 대여소(공식)', color: '#2dd4bf', group: '인구·시설' },
   { id: 'schools', label: '학교(OSM 추정)', color: '#818cf8', group: '인구·시설' },
   { id: 'markets', label: '전통시장(OSM 추정)', color: '#fb923c', group: '인구·시설' },
@@ -961,6 +963,30 @@ function bindWelfareCenterPopup(feature, layer) {
     `<strong>${p.name}</strong> (${p.orgType})<br/>` +
       `${p.address || ''}<br/>` +
       `${p.phone || '전화번호 정보 없음'}`
+  )
+}
+
+// 대전 5개 구청 도시공원 현황(전국도시공원정보표준데이터) - 구별로 받아 합침.
+// 폴리곤 경계는 없고 점 좌표+면적만 있음(스코어링엔 점으로 충분).
+function createParkMarker(feature, latlng) {
+  return L.circleMarker(latlng, {
+    radius: 4,
+    color: '#166534',
+    weight: 1,
+    fillColor: '#4ade80',
+    fillOpacity: 0.85,
+  })
+}
+
+function bindParkPopup(feature, layer) {
+  const p = feature.properties || {}
+  const facilities = (p.facilities || []).join(', ')
+  const area = p.areaM2 ? `${p.areaM2.toLocaleString()}㎡` : '면적 정보 없음'
+  layer.bindPopup(
+    `<strong>${p.name}</strong> (${p.parkType}, ${p.district})<br/>` +
+      `${area}<br/>` +
+      `${p.address || ''}` +
+      (facilities ? `<br/>보유시설: ${facilities}` : '')
   )
 }
 
@@ -3238,6 +3264,7 @@ export default function TransitMap() {
   const [pharmacies, setPharmacies] = useState(null)
   const [welfareFacilities, setWelfareFacilities] = useState(null)
   const [welfareCenters, setWelfareCenters] = useState(null)
+  const [parks, setParks] = useState(null)
   const [tashuStations, setTashuStations] = useState(null)
   const [tashuUsage, setTashuUsage] = useState(null)
   const [schools, setSchools] = useState(null)
@@ -3427,6 +3454,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(PHARMACIES_URL, '약국(공식)', setPharmacies)
   useOptionalGeoJSON(WELFARE_FACILITIES_URL, '장애인 편의시설(공식)', setWelfareFacilities)
   useOptionalGeoJSON(WELFARE_CENTERS_URL, '복지시설(공식)', setWelfareCenters)
+  useOptionalGeoJSON(PARKS_URL, '도시공원(5개구)', setParks)
   useOptionalGeoJSON(TASHU_STATIONS_URL, '타슈 대여소', setTashuStations)
   useOptionalGeoJSON(TASHU_USAGE_URL, '타슈 대여·반납', setTashuUsage)
   useOptionalGeoJSON(SCHOOLS_URL, '학교', setSchools)
@@ -4667,6 +4695,17 @@ export default function TransitMap() {
                   data={welfareCenters}
                   pointToLayer={createWelfareCenterMarker}
                   onEachFeature={bindWelfareCenterPopup}
+                />
+              )}
+            </Pane>
+
+            <Pane name="parksPane" style={{ zIndex: 458 }}>
+              {layers.parks && zoom >= POINT_MIN_ZOOM && parks && (
+                <GeoJSON
+                  key="parks-layer"
+                  data={parks}
+                  pointToLayer={createParkMarker}
+                  onEachFeature={bindParkPopup}
                 />
               )}
             </Pane>
