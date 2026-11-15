@@ -32,7 +32,9 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RAW_DIR = os.path.join(ROOT, "public/data/traffic/raw/signal")
 NODELINK_PATH = os.path.join(ROOT, "public/data/nodelink/daejeon_link.geojson")
+CAPACITY_LOOKUP_PATH = os.path.join(ROOT, "public/data/traffic/emme_capacity_lookup.json")
 OUTPUT_PATH = os.path.join(ROOT, "public/data/traffic/signal_phase_timing.json")
+SATURATION_FLOW_PER_LANE_FALLBACK = 1800  # EMME 표에 그 (도로등급,차로수) 조합이 없을 때만 씀
 
 RING_PREFIXES = ["A_RING", "B_RING"]
 PHASE_CODE_RE = re.compile(r"^([A-Z])(\d{3})(\d{3})?$")
@@ -49,7 +51,7 @@ def build_lane_index():
     그리드 인덱스. 25m 이하로 잘게 쪼개서 그리드 버킷(100m) 3x3 조회로 가까운
     세그먼트만 추려낸 뒤 방향(코사인)까지 맞는 것 중 최대 차로수를 쓴다."""
     data = json.load(open(NODELINK_PATH, encoding="utf-8"))
-    sa, sb, lanes = [], [], []
+    sa, sb, lanes, road_rank = [], [], [], []
     for f in data["features"]:
         geom = f["geometry"]
         coords = geom["coordinates"] if geom["type"] == "LineString" else [c for part in geom["coordinates"] for c in part]
@@ -64,20 +66,24 @@ def build_lane_index():
                 sa.append((x0 + (x1 - x0) * t0, y0 + (y1 - y0) * t0))
                 sb.append((x0 + (x1 - x0) * t1, y0 + (y1 - y0) * t1))
                 lanes.append(f["properties"]["LANES"])
+                road_rank.append(f["properties"]["ROAD_RANK"])
     sa = np.array(sa)
     sb = np.array(sb)
     lanes = np.array(lanes)
+    road_rank = np.array(road_rank)
     ab = sb - sa
     ab_norm = ab / np.maximum(np.hypot(*ab.T), 1e-9)[:, None]
     mid = (sa + sb) / 2
     buckets = defaultdict(list)
     for i, (cx, cy) in enumerate(np.floor(mid / CELL_M).astype(int)):
         buckets[(cx, cy)].append(i)
-    return sa, ab, ab_norm, lanes, buckets
+    return sa, ab, ab_norm, lanes, road_rank, buckets
 
 
 def lanes_at_bearing(lng, lat, bearing_deg, link_index):
-    sa, ab, ab_norm, lanes, buckets = link_index
+    """그 방위각으로 정렬된 세그먼트 중 차로수가 가장 큰 것의 (차로수, 도로등급)를
+    반환 - 둘 다 같은 세그먼트에서 나와야 EMME 용량표 조회가 맞음."""
+    sa, ab, ab_norm, lanes, road_rank, buckets = link_index
     p = np.array([lng * KX, lat * KY])
     cx, cy = int(p[0] // CELL_M), int(p[1] // CELL_M)
     idx = []
@@ -85,17 +91,28 @@ def lanes_at_bearing(lng, lat, bearing_deg, link_index):
         for dy in (-1, 0, 1):
             idx += buckets.get((cx + dx, cy + dy), [])
     if not idx:
-        return None
+        return None, None
     idx = np.array(idx)
     dv = np.array([math.sin(math.radians(bearing_deg)), math.cos(math.radians(bearing_deg))])
-    sa_c, ab_c, abn_c, lanes_c = sa[idx], ab[idx], ab_norm[idx], lanes[idx]
+    sa_c, ab_c, abn_c, lanes_c, rank_c = sa[idx], ab[idx], ab_norm[idx], lanes[idx], road_rank[idx]
     t = np.clip(((p - sa_c) * ab_c).sum(1) / np.maximum((ab_c * ab_c).sum(1), 1e-9), 0, 1)
     q = sa_c + ab_c * t[:, None]
     dist = np.hypot(*(q - p).T)
     aligned = (dist < LANE_MATCH_RADIUS_M) & (np.abs(abn_c @ dv) > 0.85)
     if not aligned.any():
+        return None, None
+    best = np.argmax(np.where(aligned, lanes_c, -1))
+    return int(lanes_c[best]), str(rank_c[best])
+
+
+def capacity_for(lanes, road_rank, capacity_table):
+    if lanes is None:
         return None
-    return int(lanes_c[aligned].max())
+    if road_rank is not None:
+        entry = capacity_table.get(f"{road_rank}_{lanes}")
+        if entry:
+            return entry["capacityVehPerHour"]
+    return lanes * SATURATION_FLOW_PER_LANE_FALLBACK
 
 
 def decode_phase_code(code):
@@ -164,6 +181,7 @@ def main():
 
     print("표준노드링크 차로수 인덱스 구축 중...")
     link_index = build_lane_index()
+    capacity_table = json.load(open(CAPACITY_LOOKUP_PATH, encoding="utf-8"))["table"]
 
     def attach_lanes(meaning, lng, lat):
         out = {}
@@ -174,7 +192,9 @@ def main():
                     new_phases.append(None)
                     continue
                 ph2 = dict(ph)
-                ph2["lanes"] = [lanes_at_bearing(lng, lat, b, link_index) for b in ph["bearings"]]
+                matches = [lanes_at_bearing(lng, lat, b, link_index) for b in ph["bearings"]]
+                ph2["lanes"] = [m[0] for m in matches]
+                ph2["capacityVehPerHour"] = [capacity_for(m[0], m[1], capacity_table) for m in matches]
                 new_phases.append(ph2)
             out[ring_key] = new_phases
         return out
@@ -226,7 +246,10 @@ def main():
                     "세부 데이터)는 weekday_plan과 안전하게 매칭할 공식 키를 못 찾아서 이번엔 제외함. "
                     "ringMeaning의 각 현시 lanes: 방위각과 같은 순서로, 표준노드링크(국가교통정보센터, "
                     "daejeon_link.geojson) LANES를 40m 반경 방향매칭으로 붙임(매칭 안 되면 null). "
-                    "용량(대/시) = lanes × 1800(차로당 포화교통류율 가정) × (그 현시 초록시간/주기).",
+                    "capacityVehPerHour: 그 매칭된 링크의 (도로등급,차로수)로 KTDB EMME 네트워크 "
+                    "공식 용량표(build_emme_capacity_lookup.py)를 조회한 값(veh/h) - 표에 없는 "
+                    "조합만 차로당 1800대/시 가정으로 대체. 신호 현시 용량(대/시) = "
+                    "capacityVehPerHour × (그 현시 초록시간/주기).",
             "features": features,
         }, f, ensure_ascii=False)
     print(f"저장: {OUTPUT_PATH}")

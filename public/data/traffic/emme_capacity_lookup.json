@@ -1,0 +1,281 @@
+{
+ "source": "KTDB 2025년 네트워크(EMME 형식, 대전세종충청권 도로) 2024년 기준 - (도로등급코드_차로수)별 링크 용량(veh/h)·자유속도(km/h) 중앙값",
+ "note": "도로등급코드는 표준노드링크 ROAD_RANK와 동일 체계(101=고속국도...108=고속도로연결램프)",
+ "table": {
+  "107_2": {
+   "capacityVehPerHour": 831,
+   "freeSpeedKmh": 52.3,
+   "sampleCount": 24051
+  },
+  "107_3": {
+   "capacityVehPerHour": 936,
+   "freeSpeedKmh": 42.0,
+   "sampleCount": 7342
+  },
+  "107_4": {
+   "capacityVehPerHour": 936,
+   "freeSpeedKmh": 42.0,
+   "sampleCount": 1428
+  },
+  "105_3": {
+   "capacityVehPerHour": 936,
+   "freeSpeedKmh": 45.6,
+   "sampleCount": 650
+  },
+  "105_2": {
+   "capacityVehPerHour": 971,
+   "freeSpeedKmh": 64.2,
+   "sampleCount": 3103
+  },
+  "103_2": {
+   "capacityVehPerHour": 1188,
+   "freeSpeedKmh": 65.0,
+   "sampleCount": 20137
+  },
+  "107_5": {
+   "capacityVehPerHour": 936,
+   "freeSpeedKmh": 45.6,
+   "sampleCount": 222
+  },
+  "108_1": {
+   "capacityVehPerHour": 1000,
+   "freeSpeedKmh": 46.8,
+   "sampleCount": 4573
+  },
+  "108_3": {
+   "capacityVehPerHour": 1000,
+   "freeSpeedKmh": 46.8,
+   "sampleCount": 250
+  },
+  "101_1": {
+   "capacityVehPerHour": 1786,
+   "freeSpeedKmh": 97.7,
+   "sampleCount": 145
+  },
+  "107_1": {
+   "capacityVehPerHour": 1090,
+   "freeSpeedKmh": 51.2,
+   "sampleCount": 79028
+  },
+  "106_1": {
+   "capacityVehPerHour": 1090,
+   "freeSpeedKmh": 53.5,
+   "sampleCount": 13737
+  },
+  "103_1": {
+   "capacityVehPerHour": 1090,
+   "freeSpeedKmh": 53.5,
+   "sampleCount": 7584
+  },
+  "106_2": {
+   "capacityVehPerHour": 936,
+   "freeSpeedKmh": 64.1,
+   "sampleCount": 4576
+  },
+  "106_3": {
+   "capacityVehPerHour": 936,
+   "freeSpeedKmh": 57.5,
+   "sampleCount": 821
+  },
+  "102_3": {
+   "capacityVehPerHour": 2182,
+   "freeSpeedKmh": 91.4,
+   "sampleCount": 377
+  },
+  "105_1": {
+   "capacityVehPerHour": 1090,
+   "freeSpeedKmh": 53.5,
+   "sampleCount": 3413
+  },
+  "108_2": {
+   "capacityVehPerHour": 1000,
+   "freeSpeedKmh": 46.8,
+   "sampleCount": 2698
+  },
+  "104_1": {
+   "capacityVehPerHour": 1100,
+   "freeSpeedKmh": 38.8,
+   "sampleCount": 10470
+  },
+  "103_3": {
+   "capacityVehPerHour": 936,
+   "freeSpeedKmh": 45.6,
+   "sampleCount": 3863
+  },
+  "101_2": {
+   "capacityVehPerHour": 1786,
+   "freeSpeedKmh": 97.7,
+   "sampleCount": 2190
+  },
+  "101_3": {
+   "capacityVehPerHour": 1987,
+   "freeSpeedKmh": 98.3,
+   "sampleCount": 657
+  },
+  "103_5": {
+   "capacityVehPerHour": 985,
+   "freeSpeedKmh": 45.6,
+   "sampleCount": 471
+  },
+  "101_4": {
+   "capacityVehPerHour": 2028,
+   "freeSpeedKmh": 98.3,
+   "sampleCount": 416
+  },
+  "101_5": {
+   "capacityVehPerHour": 2028,
+   "freeSpeedKmh": 98.3,
+   "sampleCount": 133
+  },
+  "104_2": {
+   "capacityVehPerHour": 936,
+   "freeSpeedKmh": 42.0,
+   "sampleCount": 7136
+  },
+  "104_5": {
+   "capacityVehPerHour": 985,
+   "freeSpeedKmh": 45.6,
+   "sampleCount": 782
+  },
+  "104_4": {
+   "capacityVehPerHour": 936,
+   "freeSpeedKmh": 42.0,
+   "sampleCount": 2287
+  },
+  "104_3": {
+   "capacityVehPerHour": 936,
+   "freeSpeedKmh": 42.0,
+   "sampleCount": 5566
+  },
+  "102_4": {
+   "capacityVehPerHour": 2182,
+   "freeSpeedKmh": 91.4,
+   "sampleCount": 256
+  },
+  "103_4": {
+   "capacityVehPerHour": 985,
+   "freeSpeedKmh": 45.6,
+   "sampleCount": 1418
+  },
+  "106_4": {
+   "capacityVehPerHour": 936,
+   "freeSpeedKmh": 45.6,
+   "sampleCount": 105
+  },
+  "102_2": {
+   "capacityVehPerHour": 1773,
+   "freeSpeedKmh": 84.5,
+   "sampleCount": 260
+  },
+  "106_5": {
+   "capacityVehPerHour": 936,
+   "freeSpeedKmh": 64.1,
+   "sampleCount": 33
+  },
+  "103_6": {
+   "capacityVehPerHour": 985,
+   "freeSpeedKmh": 45.6,
+   "sampleCount": 46
+  },
+  "102_5": {
+   "capacityVehPerHour": 2182,
+   "freeSpeedKmh": 91.4,
+   "sampleCount": 77
+  },
+  "104_8": {
+   "capacityVehPerHour": 985,
+   "freeSpeedKmh": 45.6,
+   "sampleCount": 5
+  },
+  "102_1": {
+   "capacityVehPerHour": 1773,
+   "freeSpeedKmh": 84.5,
+   "sampleCount": 48
+  },
+  "108_4": {
+   "capacityVehPerHour": 1000,
+   "freeSpeedKmh": 46.8,
+   "sampleCount": 91
+  },
+  "104_6": {
+   "capacityVehPerHour": 985,
+   "freeSpeedKmh": 45.6,
+   "sampleCount": 39
+  },
+  "108_5": {
+   "capacityVehPerHour": 1000,
+   "freeSpeedKmh": 46.8,
+   "sampleCount": 10
+  },
+  "105_4": {
+   "capacityVehPerHour": 936,
+   "freeSpeedKmh": 45.6,
+   "sampleCount": 168
+  },
+  "108_6": {
+   "capacityVehPerHour": 1000,
+   "freeSpeedKmh": 46.8,
+   "sampleCount": 2
+  },
+  "101_6": {
+   "capacityVehPerHour": 2028,
+   "freeSpeedKmh": 98.3,
+   "sampleCount": 2
+  },
+  "107_6": {
+   "capacityVehPerHour": 985,
+   "freeSpeedKmh": 45.6,
+   "sampleCount": 7
+  },
+  "104_7": {
+   "capacityVehPerHour": 1420,
+   "freeSpeedKmh": 64.2,
+   "sampleCount": 5
+  },
+  "105_5": {
+   "capacityVehPerHour": 960,
+   "freeSpeedKmh": 43.8,
+   "sampleCount": 16
+  },
+  "101_7": {
+   "capacityVehPerHour": 2028,
+   "freeSpeedKmh": 98.3,
+   "sampleCount": 1
+  },
+  "105_6": {
+   "capacityVehPerHour": 985,
+   "freeSpeedKmh": 45.6,
+   "sampleCount": 2
+  },
+  "108_8": {
+   "capacityVehPerHour": 1000,
+   "freeSpeedKmh": 46.8,
+   "sampleCount": 1
+  },
+  "108_7": {
+   "capacityVehPerHour": 1000,
+   "freeSpeedKmh": 46.8,
+   "sampleCount": 1
+  },
+  "103_7": {
+   "capacityVehPerHour": 985,
+   "freeSpeedKmh": 45.6,
+   "sampleCount": 8
+  },
+  "102_6": {
+   "capacityVehPerHour": 2182,
+   "freeSpeedKmh": 91.4,
+   "sampleCount": 3
+  },
+  "106_8": {
+   "capacityVehPerHour": 936,
+   "freeSpeedKmh": 42.0,
+   "sampleCount": 1
+  },
+  "102_7": {
+   "capacityVehPerHour": 2182,
+   "freeSpeedKmh": 91.4,
+   "sampleCount": 1
+  }
+ }
+}

@@ -1857,11 +1857,17 @@ function findActiveRingPhase(ringDurations, elapsedSec) {
   return null
 }
 
-// 차로당 포화교통류율 가정(국내 신호교차로 설계에서 흔히 쓰는 1,800pcu/h/차로)
-const SATURATION_FLOW_PER_LANE = 1800
-function phaseCapacityPerHour(lanes, durationSec, cycleSec) {
+// capacityVehPerHour는 build_signal_phase_timing.py가 매칭된 링크의
+// (도로등급,차로수)로 KTDB EMME 네트워크 공식 용량표를 조회해 미리 계산해둔
+// 값(veh/h) - 차로당 1,800대/시 가정보다 도로등급별 실제 차이를 반영함.
+// 그 표에 없는 조합만 lanes×1800으로 대체(둘 다 없으면 null).
+const SATURATION_FLOW_PER_LANE_FALLBACK = 1800
+function phaseCapacityPerHour(lanes, capacityVehPerHour, durationSec, cycleSec) {
   if (!lanes || !cycleSec) return null
-  return lanes.map((l) => (l == null ? null : Math.round(l * SATURATION_FLOW_PER_LANE * (durationSec / cycleSec))))
+  return lanes.map((l, i) => {
+    const base = capacityVehPerHour?.[i] ?? (l == null ? null : l * SATURATION_FLOW_PER_LANE_FALLBACK)
+    return base == null ? null : Math.round(base * (durationSec / cycleSec))
+  })
 }
 
 function getSignalState(feature, day, clockMin) {
@@ -1885,7 +1891,7 @@ function getSignalState(feature, day, clockMin) {
 function describeMovement(mov, cycleSec) {
   if (!mov) return '전환/정보없음'
   const label = SIGNAL_MOVEMENT_LABEL[mov.type] || '미상'
-  const capacities = phaseCapacityPerHour(mov.lanes, mov.durationSec, cycleSec)
+  const capacities = phaseCapacityPerHour(mov.lanes, mov.capacityVehPerHour, mov.durationSec, cycleSec)
   const bearings = (mov.bearings || [])
     .map((b, i) => {
       const lanes = mov.lanes?.[i]
@@ -1927,8 +1933,8 @@ function SignalPhaseLayer({ data, day, clockMin, visible, zoom }) {
               <span style={{ color: '#888', fontSize: 11 }}>
                 ※ UTIC 신호 개방 데이터(대전) 교차로 운영계획 원본 그대로(평균 없음) - 현시 방향
                 해석은 공식 문서 없이 데이터 패턴(직진=180도 차이 접근로 쌍)으로 추정한 것. 차로수는
-                표준노드링크(국가교통정보센터) 40m 반경 방향매칭(95.3% 매칭), 용량은 차로당
-                1,800대/시 가정 × 초록시간 비율 - 추정치
+                표준노드링크(국가교통정보센터) 40m 반경 방향매칭(95.3% 매칭), 용량은 매칭된
+                도로등급·차로수로 KTDB EMME 네트워크 공식 용량표 조회 × 초록시간 비율 - 추정치
               </span>
             </Popup>
           </CircleMarker>
