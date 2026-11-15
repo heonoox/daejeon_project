@@ -111,6 +111,7 @@ const TRANSFER_CENTERS_URL = '/data/transit/transfer_centers.geojson'
 const SIGNAL_PHASE_TIMING_URL = '/data/traffic/signal_phase_timing.json'
 // 도로 차로수 라벨(최대 확대시) - build_road_lanes.py (표준노드링크)
 const ROAD_LANES_URL = '/data/nodelink/road_lanes.json'
+const SIDEWALKS_URL = '/data/pedestrian/daejeon_sidewalks.geojson'
 const TRAM_RIDERSHIP_ESTIMATE_URL = '/data/tram/tram_ridership_estimate.geojson'
 
 const SUBWAY_LINE_SHAPE_URL = '/data/subway/daejeon_subway_line_shape.json'
@@ -180,6 +181,7 @@ const LAYER_ITEMS = [
   { id: 'transferCenters', label: '환승센터(계획)', color: '#d946ef', group: '분석·기타' },
   { id: 'signalPhases', label: '교통신호 현시(실측, 1,463개 교차로)', color: '#16a34a', group: '분석·기타' },
   { id: 'roadLanes', label: '도로 차로(표준노드링크, 줌 18+)', color: '#0ea5e9', group: '분석·기타' },
+  { id: 'sidewalks', label: '인도(국토지리정보원, 줌 17+)', color: '#a855f7', group: '분석·기타' },
 ]
 
 // 처음 열 때 전부 켜면 아이콘이 겹쳐 지도가 안 보여서, 기본으로는 핵심 레이어만 켠다
@@ -1955,6 +1957,30 @@ function RoadLaneLines({ data, visible, zoom, bounds }) {
   )
 }
 
+// 국토지리정보원 연속수치지형도 인도(build_sidewalk_data.py, 24,214개) -
+// 도로 차로수 레이어(RoadLaneLines)와 같은 이유로(피처가 많음) 줌·현재
+// 화면 범위 안에서만 그림. MultiLineString이라 positions을 중첩 배열로
+// 넘기면 Leaflet이 알아서 여러 선으로 그려줌.
+const SIDEWALK_MIN_ZOOM = 17
+function SidewalkLines({ data, visible, zoom, bounds }) {
+  if (!visible || !data || zoom < SIDEWALK_MIN_ZOOM || !bounds) return null
+  return (
+    <>
+      {data
+        .filter((f) => f.geometry.coordinates.some((line) => line.some(([lng, lat]) => bounds.contains([lat, lng]))))
+        .map((f, i) => (
+          <Polyline
+            key={`sidewalk-${i}`}
+            positions={f.geometry.coordinates.map((line) => line.map(([lng, lat]) => [lat, lng]))}
+            color="#a855f7"
+            weight={2}
+            opacity={0.7}
+          />
+        ))}
+    </>
+  )
+}
+
 // 요일 버튼(subwayDay, '월'~'일')이 토/일이면 주말 평균, 아니면 평일 평균을 씀 -
 // OD 데이터 자체 날짜 평균(평일 10일/주말 4일, build_od_flows.cjs)과 그대로 연결
 function isWeekendDay(day) {
@@ -3330,6 +3356,7 @@ export default function TransitMap() {
   const [transferCenters, setTransferCenters] = useState(null)
   const [signalPhaseData, setSignalPhaseData] = useState(null)
   const [roadLanes, setRoadLanes] = useState(null)
+  const [sidewalks, setSidewalks] = useState(null)
   const [intersectionTraffic, setIntersectionTraffic] = useState(null)
   const [tvosVolume, setTvosVolume] = useState(null)
   const [businessData, setBusinessData] = useState(null)
@@ -3522,6 +3549,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(TRANSFER_CENTERS_URL, '환승센터(계획)', setTransferCenters)
   useOptionalGeoJSON(SIGNAL_PHASE_TIMING_URL, '교통신호 현시(실측)', setSignalPhaseData)
   useOptionalGeoJSON(ROAD_LANES_URL, '도로 차로수', setRoadLanes)
+  useOptionalGeoJSON(SIDEWALKS_URL, '인도', setSidewalks)
   useOptionalGeoJSON(GOVERNMENT_OFFICES_URL, '행정기관', setGovernmentOffices)
   useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용도로(공식 구간)', setBuswayOfficial)
   useOptionalGeoJSON(BUILDINGS_URL, '건물(공식)', setBuildingsOfficial)
@@ -4848,6 +4876,7 @@ export default function TransitMap() {
 
             <Pane name="roadLanesPane" style={{ zIndex: 472 }}>
               <RoadLaneLines data={roadLanes} visible={layers.roadLanes} zoom={zoom} bounds={mapBounds} />
+              <SidewalkLines data={sidewalks?.features} visible={layers.sidewalks} zoom={zoom} bounds={mapBounds} />
             </Pane>
 
             <Pane name="intersectionTrafficPane" style={{ zIndex: 464 }}>
