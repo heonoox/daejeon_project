@@ -44,7 +44,7 @@ OSM `highway=traffic_signals` 포인트는 `isSignal()` 필터로 도로 분류�
 | 데이터 | 출처 | 스크립트 | 쓰인 곳 |
 |---|---|---|---|
 | 구간별 소통정보(소통원활/지체/정체) | data.go.kr "대전광역시_소통정보"(`getTrafficInfoAll`) | `download_traffic.cjs` | 소통정보 레이어 원본 |
-| 표준노드링크(도로망, 좌표) | 국가교통정보센터 표준노드링크(수집 스크립트 없음 - 직접 전달받은 파일) | - | `build_traffic_links.cjs`에서 소통정보와 결합할 때 좌표 매칭용 |
+| 표준노드링크(도로망, 좌표) | 국가교통정보센터 표준노드링크(수집 스크립트 없음 - 직접 전달받은 파일) | - | `build_traffic_links.cjs`에서 소통정보와 결합할 때 좌표 매칭용, `build_road_lanes.py`에서 차로수(LANES) 라벨 추출 |
 | 소통정보 + 도로망 결합 | 위 둘을 구간 ID로 합침 | `build_traffic_links.cjs` | 소통정보 레이어(지도에 그려지는 최종 형태) |
 | 소통정보 검증(OSM 도로 길이와 대조) | 위 결과를 OSM 도로 길이와 비교해서 매칭이 맞는지 확인 | `inspect_traffic.cjs` | 검증 전용, UI 아님 |
 | 공식 코드 정의(1=소통원활/2=지체/3=정체) | data.go.kr Swagger 문서(데이터셋 ID 15157924, `getTrafficInfoAll`) | - | 범례 라벨/색상 |

@@ -102,6 +102,8 @@ const CAR_SPEED_SURVEY_URL = '/data/traffic/car_speed_survey.geojson'
 const TRANSFER_CENTERS_URL = '/data/transit/transfer_centers.geojson'
 // 교통신호 현시(실측) - build_signal_phase_timing.py (UTIC 신호 개방 데이터)
 const SIGNAL_PHASE_TIMING_URL = '/data/traffic/signal_phase_timing.json'
+// 도로 차로수 라벨(최대 확대시) - build_road_lanes.py (표준노드링크)
+const ROAD_LANES_URL = '/data/nodelink/road_lanes.json'
 const TRAM_RIDERSHIP_ESTIMATE_URL = '/data/tram/tram_ridership_estimate.geojson'
 
 const SUBWAY_LINE_SHAPE_URL = '/data/subway/daejeon_subway_line_shape.json'
@@ -165,6 +167,7 @@ const LAYER_ITEMS = [
   { id: 'tramRidership', label: '트램 역별 예상 승차인원(추정)', color: '#f472b6', group: '분석·기타' },
   { id: 'transferCenters', label: '환승센터(계획)', color: '#d946ef', group: '분석·기타' },
   { id: 'signalPhases', label: '교통신호 현시(실측, 1,463개 교차로)', color: '#16a34a', group: '분석·기타' },
+  { id: 'roadLanes', label: '도로 차로수(표준노드링크, 줌 18+)', color: '#0ea5e9', group: '분석·기타' },
 ]
 
 // 처음 열 때 전부 켜면 아이콘이 겹쳐 지도가 안 보여서, 기본으로는 핵심 레이어만 켠다
@@ -1664,6 +1667,26 @@ function SignalPhaseLayer({ data, day, clockMin, visible, zoom }) {
   )
 }
 
+// 표준노드링크(daejeon_link.geojson) 48,752개 전부를 한꺼번에 그리면 무거워서,
+// 최대 확대(줌 18 이상)일 때 현재 화면 범위 안에 있는 것만 라벨로 보여준다.
+const ROAD_LANE_MIN_ZOOM = 18
+function RoadLaneLabels({ data, visible, zoom, bounds }) {
+  if (!visible || !data || zoom < ROAD_LANE_MIN_ZOOM || !bounds) return null
+  return (
+    <>
+      {data
+        .filter((r) => bounds.contains([r.lat, r.lng]))
+        .map((r, i) => (
+          <CircleMarker key={`lane-${i}`} center={[r.lat, r.lng]} radius={0} opacity={0} fillOpacity={0}>
+            <Tooltip permanent direction="center" className="road-lane-label">
+              {r.lanes}차로
+            </Tooltip>
+          </CircleMarker>
+        ))}
+    </>
+  )
+}
+
 // 요일 버튼(subwayDay, '월'~'일')이 토/일이면 주말 평균, 아니면 평일 평균을 씀 -
 // OD 데이터 자체 날짜 평균(평일 10일/주말 4일, build_od_flows.cjs)과 그대로 연결
 function isWeekendDay(day) {
@@ -2429,11 +2452,12 @@ function AllBusSimulation({ zoom = 15, routeLines, routeList, lineShapeMap, day,
 // 현재 화면 신호등 개수
 // ==========================================
 
-function ZoomTracker({ onZoomChange }) {
+function ZoomTracker({ onZoomChange, onBoundsChange }) {
   const map = useMap()
 
   const updateCount = () => {
     onZoomChange(map.getZoom())
+    onBoundsChange?.(map.getBounds())
   }
 
   useMapEvents({
@@ -3017,6 +3041,7 @@ export default function TransitMap() {
   const [markets, setMarkets] = useState(null)
   const [transferCenters, setTransferCenters] = useState(null)
   const [signalPhaseData, setSignalPhaseData] = useState(null)
+  const [roadLanes, setRoadLanes] = useState(null)
   const [intersectionTraffic, setIntersectionTraffic] = useState(null)
   const [businessData, setBusinessData] = useState(null)
   const [odFlows, setOdFlows] = useState(null)
@@ -3062,6 +3087,7 @@ export default function TransitMap() {
   const [error, setError] = useState('')
 
   const [zoom, setZoom] = useState(12)
+  const [mapBounds, setMapBounds] = useState(null)
 
   const [layers, setLayers] = useState(INITIAL_LAYER_STATE)
 
@@ -3201,6 +3227,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(MARKETS_URL, '전통시장', setMarkets)
   useOptionalGeoJSON(TRANSFER_CENTERS_URL, '환승센터(계획)', setTransferCenters)
   useOptionalGeoJSON(SIGNAL_PHASE_TIMING_URL, '교통신호 현시(실측)', setSignalPhaseData)
+  useOptionalGeoJSON(ROAD_LANES_URL, '도로 차로수', setRoadLanes)
   useOptionalGeoJSON(GOVERNMENT_OFFICES_URL, '행정기관', setGovernmentOffices)
   useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용도로(공식 구간)', setBuswayOfficial)
   useOptionalGeoJSON(BUILDINGS_URL, '건물(공식)', setBuildingsOfficial)
@@ -4109,7 +4136,7 @@ export default function TransitMap() {
             zoomControl={true}
             preferCanvas={true}
           >
-            <ZoomTracker onZoomChange={setZoom} />
+            <ZoomTracker onZoomChange={setZoom} onBoundsChange={setMapBounds} />
 
             <FitBoundsOnRouteSelect
               routeId={selectedRouteId}
@@ -4484,6 +4511,10 @@ export default function TransitMap() {
                 visible={layers.signalPhases}
                 zoom={zoom}
               />
+            </Pane>
+
+            <Pane name="roadLanesPane" style={{ zIndex: 472 }}>
+              <RoadLaneLabels data={roadLanes} visible={layers.roadLanes} zoom={zoom} bounds={mapBounds} />
             </Pane>
 
             <Pane name="intersectionTrafficPane" style={{ zIndex: 464 }}>
