@@ -100,6 +100,8 @@ const TG_VOLUME_URL = '/data/traffic/tg_volume.geojson'
 const CAR_SPEED_SURVEY_URL = '/data/traffic/car_speed_survey.geojson'
 // 환승센터 계획 - build_transfer_centers.cjs (2030 대전광역시 도시교통정비 기본계획)
 const TRANSFER_CENTERS_URL = '/data/transit/transfer_centers.geojson'
+// 교통신호 현시(실측) - build_signal_phase_timing.py (UTIC 신호 개방 데이터)
+const SIGNAL_PHASE_TIMING_URL = '/data/traffic/signal_phase_timing.json'
 const TRAM_RIDERSHIP_ESTIMATE_URL = '/data/tram/tram_ridership_estimate.geojson'
 
 const SUBWAY_LINE_SHAPE_URL = '/data/subway/daejeon_subway_line_shape.json'
@@ -162,6 +164,7 @@ const LAYER_ITEMS = [
   { id: 'carSpeed', label: '승용차 통행속도(실측, 8개 도로)', color: '#22c55e', group: '분석·기타' },
   { id: 'tramRidership', label: '트램 역별 예상 승차인원(추정)', color: '#f472b6', group: '분석·기타' },
   { id: 'transferCenters', label: '환승센터(계획)', color: '#d946ef', group: '분석·기타' },
+  { id: 'signalPhases', label: '교통신호 현시(실측, 1,463개 교차로)', color: '#16a34a', group: '분석·기타' },
 ]
 
 // 처음 열 때 전부 켜면 아이콘이 겹쳐 지도가 안 보여서, 기본으로는 핵심 레이어만 켠다
@@ -1549,6 +1552,100 @@ function IntersectionCongestionLayer({ data, clockMin, visible, zoom, scenarioPc
   )
 }
 
+// 공식 PLAN_DY 코드(1=월~7=일, UTIC 신호 개방 데이터 코드정의서 확인)
+const DAY_TO_PLAN_DY = { 월: 1, 화: 2, 수: 3, 목: 4, 금: 5, 토: 6, 일: 7 }
+const SIGNAL_MOVEMENT_COLOR = { through: '#16a34a', left: '#f59e0b', ped: '#38bdf8' }
+const SIGNAL_MOVEMENT_LABEL = { through: '직진', left: '좌회전', ped: '보행', unknown: '미상' }
+const BEARING_NAME = ['북', '북동', '동', '남동', '남', '남서', '서', '북서']
+function bearingLabel(deg) {
+  return BEARING_NAME[Math.round(deg / 45) % 8]
+}
+
+// 요일×시간대별 현시 테이블(build_signal_phase_timing.py)에서 "지금 이 순간"의
+// 듀얼링 현시 상태를 찾는다 - 평균 없이 원본 운영계획 그대로 따라감.
+function findActiveSignalPeriod(periods, clockMin) {
+  let active = periods[periods.length - 1]
+  for (const p of periods) {
+    if (p.startMin <= clockMin) active = p
+    else break
+  }
+  return active
+}
+
+function findActiveRingPhase(ringDurations, elapsedSec) {
+  let acc = 0
+  for (let i = 0; i < ringDurations.length; i++) {
+    const d = ringDurations[i]
+    if (d <= 0) continue
+    acc += d
+    if (elapsedSec < acc) return { index: i, remainingSec: Math.round(acc - elapsedSec) }
+  }
+  return null
+}
+
+function getSignalState(feature, day, clockMin) {
+  const dayNum = DAY_TO_PLAN_DY[day]
+  const planNo = feature.weekdayPlan[dayNum]
+  const periods = planNo != null ? feature.plans[planNo] : null
+  if (!periods || !periods.length) return null
+  const period = findActiveSignalPeriod(periods, clockMin)
+  if (!period.cycleSec) return null
+  const secSinceMidnight = clockMin * 60
+  const elapsed = (((secSinceMidnight - period.offsetSec) % period.cycleSec) + period.cycleSec) % period.cycleSec
+  const ringA = findActiveRingPhase(period.ringA, elapsed)
+  const ringB = findActiveRingPhase(period.ringB, elapsed)
+  return {
+    cycleSec: period.cycleSec,
+    movA: ringA ? { ...feature.ringMeaning.ringA[ringA.index], remainingSec: ringA.remainingSec } : null,
+    movB: ringB ? { ...feature.ringMeaning.ringB[ringB.index], remainingSec: ringB.remainingSec } : null,
+  }
+}
+
+function describeMovement(mov) {
+  if (!mov) return '전환/정보없음'
+  const label = SIGNAL_MOVEMENT_LABEL[mov.type] || '미상'
+  const bearings = (mov.bearings || []).map((b) => `${bearingLabel(b)}(${b}°)`).join('·')
+  return `${label} ${bearings} - 약 ${mov.remainingSec}초 후 전환`
+}
+
+function SignalPhaseLayer({ data, day, clockMin, visible, zoom }) {
+  if (!visible || !data || zoom < 14) return null
+  return (
+    <>
+      {data.features.map((f) => {
+        const state = getSignalState(f, day, clockMin)
+        const color = state?.movA ? SIGNAL_MOVEMENT_COLOR[state.movA.type] || '#9aa3ad' : '#9aa3ad'
+        return (
+          <CircleMarker
+            key={`signal-${f.intNo}`}
+            center={[f.lat, f.lng]}
+            radius={5}
+            color="#1e293b"
+            weight={1}
+            fillColor={color}
+            fillOpacity={0.9}
+          >
+            <Popup>
+              <strong>{f.name}</strong> (교차로 번호 {f.intNo})
+              <br />
+              주기: {state?.cycleSec ?? '?'}초
+              <br />
+              A링: {describeMovement(state?.movA)}
+              <br />
+              B링: {describeMovement(state?.movB)}
+              <br />
+              <span style={{ color: '#888', fontSize: 11 }}>
+                ※ UTIC 신호 개방 데이터(대전) 교차로 운영계획 원본 그대로(평균 없음) - 현시 방향
+                해석은 공식 문서 없이 데이터 패턴(직진=180도 차이 접근로 쌍)으로 추정한 것
+              </span>
+            </Popup>
+          </CircleMarker>
+        )
+      })}
+    </>
+  )
+}
+
 // 요일 버튼(subwayDay, '월'~'일')이 토/일이면 주말 평균, 아니면 평일 평균을 씀 -
 // OD 데이터 자체 날짜 평균(평일 10일/주말 4일, build_od_flows.cjs)과 그대로 연결
 function isWeekendDay(day) {
@@ -2901,6 +2998,7 @@ export default function TransitMap() {
   const [schools, setSchools] = useState(null)
   const [markets, setMarkets] = useState(null)
   const [transferCenters, setTransferCenters] = useState(null)
+  const [signalPhaseData, setSignalPhaseData] = useState(null)
   const [intersectionTraffic, setIntersectionTraffic] = useState(null)
   const [businessData, setBusinessData] = useState(null)
   const [odFlows, setOdFlows] = useState(null)
@@ -3084,6 +3182,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(SCHOOLS_URL, '학교', setSchools)
   useOptionalGeoJSON(MARKETS_URL, '전통시장', setMarkets)
   useOptionalGeoJSON(TRANSFER_CENTERS_URL, '환승센터(계획)', setTransferCenters)
+  useOptionalGeoJSON(SIGNAL_PHASE_TIMING_URL, '교통신호 현시(실측)', setSignalPhaseData)
   useOptionalGeoJSON(GOVERNMENT_OFFICES_URL, '행정기관', setGovernmentOffices)
   useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용도로(공식 구간)', setBuswayOfficial)
   useOptionalGeoJSON(BUILDINGS_URL, '건물(공식)', setBuildingsOfficial)
@@ -4357,6 +4456,16 @@ export default function TransitMap() {
                   onEachFeature={bindTransferCenterPopup}
                 />
               )}
+            </Pane>
+
+            <Pane name="signalPhasePane" style={{ zIndex: 471 }}>
+              <SignalPhaseLayer
+                data={signalPhaseData}
+                day={subwayDay}
+                clockMin={subwayClockMin}
+                visible={layers.signalPhases}
+                zoom={zoom}
+              />
             </Pane>
 
             <Pane name="intersectionTrafficPane" style={{ zIndex: 464 }}>
