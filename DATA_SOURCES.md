@@ -28,12 +28,16 @@
 
 ## 교통신호등
 
-| 데이터 | 출처 | 스크립트 | 쓰인 곳 |
-|---|---|---|---|
-| 공식 신호등 위치(20,132개) | data.go.kr "대전광역시_교통신호정보"(`GetTrsnListService1/getTrsnList1`) | `download_signals.cjs` | 교통 신호등 레이어(공식) |
-| 통합 신호등(20,421개) | 위 공식 데이터 + OSM(`daejeon_map.geojson`)의 `highway=traffic_signals` 포인트를 좌표로 합쳐서 중복 제거 | TransitMap.jsx `combineSignalData()`(클라이언트에서 실시간 병합, 별도 빌드 산출물 없음) | 교통 신호등 레이어(통합 개수 표시) |
-| 신호 주기/현시/옵셋(TOD)·시그널맵 | 경찰청·도로교통공단 UTIC "신호 개방 데이터"(`tsihub.utic.go.kr`, 인천·대전·대구 3개 시만 제공, REST API/JSON, 일 1회 갱신) - 지역코드 대전=`L30`. 운영/요일/특수일/예약계획 4종(`PlanCrossRoadInfoService`) + 시그널맵(`SigMapCrossRoadInfoService`) + 교차로기초/현시구성정보(`CrossRoadInfoService`, 파일 다운로드 방식) | `signal_open_data_explore.ipynb` | 받는 중 - 아직 UI 미연결, 받히면 교차로별 실제 신호 시뮬레이션/BPR 용량 보정에 쓸 예정 |
-| 신호등 위치(장식용, 참고) | OSM `highway=traffic_signals` (map 레이어 안에 포함) | - | `isSignal()` 필터로 지도에 표시만 |
+공식 신호등 위치(data.go.kr) + OSM 통합 신호등 레이어(위치점만, 현시 정보 없음)는
+2026-11-09에 전체 삭제함(`f3d6467`) - 당시엔 "UTIC 신호 개방 데이터가 인천·대구
+전용이라 대전은 못 받는다"고 잘못 판단해서, 아무 정보 없는 장식용 점 레이어를
+정리했었음. 그런데 실제로는 대전도 `L30` 코드로 지원돼서, 아래 UTIC 데이터로
+위치+실제 현시 방향+차로수+용량까지 있는 레이어를 다시 만듦(그 옛 레이어의
+완전한 상위호환) → "## UTIC 신호 개방 데이터" 절 참고.
+
+OSM `highway=traffic_signals` 포인트는 `isSignal()` 필터로 도로 분류에서
+제외하는 용도로만 코드에 남아있고(사용자에게 보이는 레이어 아님), 지도에
+별도 표시는 안 함.
 
 ## 소통정보(교통 혼잡도)
 
