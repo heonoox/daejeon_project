@@ -1578,9 +1578,16 @@ function findActiveRingPhase(ringDurations, elapsedSec) {
     const d = ringDurations[i]
     if (d <= 0) continue
     acc += d
-    if (elapsedSec < acc) return { index: i, remainingSec: Math.round(acc - elapsedSec) }
+    if (elapsedSec < acc) return { index: i, remainingSec: Math.round(acc - elapsedSec), durationSec: d }
   }
   return null
+}
+
+// 차로당 포화교통류율 가정(국내 신호교차로 설계에서 흔히 쓰는 1,800pcu/h/차로)
+const SATURATION_FLOW_PER_LANE = 1800
+function phaseCapacityPerHour(lanes, durationSec, cycleSec) {
+  if (!lanes || !cycleSec) return null
+  return lanes.map((l) => (l == null ? null : Math.round(l * SATURATION_FLOW_PER_LANE * (durationSec / cycleSec))))
 }
 
 function getSignalState(feature, day, clockMin) {
@@ -1596,16 +1603,25 @@ function getSignalState(feature, day, clockMin) {
   const ringB = findActiveRingPhase(period.ringB, elapsed)
   return {
     cycleSec: period.cycleSec,
-    movA: ringA ? { ...feature.ringMeaning.ringA[ringA.index], remainingSec: ringA.remainingSec } : null,
-    movB: ringB ? { ...feature.ringMeaning.ringB[ringB.index], remainingSec: ringB.remainingSec } : null,
+    movA: ringA ? { ...feature.ringMeaning.ringA[ringA.index], remainingSec: ringA.remainingSec, durationSec: ringA.durationSec } : null,
+    movB: ringB ? { ...feature.ringMeaning.ringB[ringB.index], remainingSec: ringB.remainingSec, durationSec: ringB.durationSec } : null,
   }
 }
 
-function describeMovement(mov) {
+function describeMovement(mov, cycleSec) {
   if (!mov) return '전환/정보없음'
   const label = SIGNAL_MOVEMENT_LABEL[mov.type] || '미상'
-  const bearings = (mov.bearings || []).map((b) => `${bearingLabel(b)}(${b}°)`).join('·')
-  return `${label} ${bearings} - 약 ${mov.remainingSec}초 후 전환`
+  const capacities = phaseCapacityPerHour(mov.lanes, mov.durationSec, cycleSec)
+  const bearings = (mov.bearings || [])
+    .map((b, i) => {
+      const lanes = mov.lanes?.[i]
+      const cap = capacities?.[i]
+      const laneTxt = lanes != null ? `${lanes}차로` : '차로미상'
+      const capTxt = cap != null ? `, 용량 약 ${cap.toLocaleString()}대/시` : ''
+      return `${bearingLabel(b)}(${b}°) ${laneTxt}${capTxt}`
+    })
+    .join(' / ')
+  return `${label} - ${bearings} - 약 ${mov.remainingSec}초 후 전환`
 }
 
 function SignalPhaseLayer({ data, day, clockMin, visible, zoom }) {
@@ -1630,13 +1646,15 @@ function SignalPhaseLayer({ data, day, clockMin, visible, zoom }) {
               <br />
               주기: {state?.cycleSec ?? '?'}초
               <br />
-              A링: {describeMovement(state?.movA)}
+              A링: {describeMovement(state?.movA, state?.cycleSec)}
               <br />
-              B링: {describeMovement(state?.movB)}
+              B링: {describeMovement(state?.movB, state?.cycleSec)}
               <br />
               <span style={{ color: '#888', fontSize: 11 }}>
                 ※ UTIC 신호 개방 데이터(대전) 교차로 운영계획 원본 그대로(평균 없음) - 현시 방향
-                해석은 공식 문서 없이 데이터 패턴(직진=180도 차이 접근로 쌍)으로 추정한 것
+                해석은 공식 문서 없이 데이터 패턴(직진=180도 차이 접근로 쌍)으로 추정한 것. 차로수는
+                표준노드링크(국가교통정보센터) 40m 반경 방향매칭(95.3% 매칭), 용량은 차로당
+                1,800대/시 가정 × 초록시간 비율 - 추정치
               </span>
             </Popup>
           </CircleMarker>
