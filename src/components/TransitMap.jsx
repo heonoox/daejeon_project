@@ -64,6 +64,7 @@ const OD_FLOWS_URL = '/data/population/daejeon_od_flows.json'
 const ELDERLY_AREA_URL = '/data/population/daejeon_elderly_dong_gu.json'
 // KTDB 교통존 경계(대전세종충청권 467개 행정동, 존ID 포함) - build_dong_zone_boundaries.py
 const KTDB_ZONES_URL = '/data/zones/daejeon_sejong_chungcheong_zones.geojson'
+const TRANSIT_VULNERABILITY_URL = '/data/analysis/transit_vulnerability.geojson'
 
 const STOP_CENTRALITY_URL = '/data/bus/stop_centrality.geojson'
 
@@ -168,6 +169,7 @@ const LAYER_ITEMS = [
   { id: 'business', label: '사업체 종사자수(집계구)', color: '#38bdf8', group: '인구·시설' },
   { id: 'odNodes', label: '동별 통행 발생량(실측)', color: '#a78bfa', group: '분석·기타' },
   { id: 'ktdbZones', label: 'KTDB 교통존별 통행량(2024, 발생+도착)', color: '#0d9488', group: '분석·기타' },
+  { id: 'transitVulnerability', label: '대중교통 취약지역(집계구 중심 500m 안에 버스·지하철 없음)', color: '#dc2626', group: '분석·기타' },
   { id: 'odFlows', label: '주요 통행 흐름(실측 상위 300)', color: '#facc15', group: '분석·기타' },
   { id: 'roadSegmentVolume', label: '간선·시계유출입 도로 교통량(실측)', color: '#dc2626', group: '분석·기타' },
   { id: 'tgVolume', label: '고속도로 TG 교통량(실측)', color: '#0ea5e9', group: '분석·기타' },
@@ -680,6 +682,37 @@ function bindZonePopup(feature, layer) {
   )
   layer.on('mouseover', () => layer.setStyle({ weight: 2.5, color: '#ffffff' }))
   layer.on('mouseout', () => layer.setStyle(getZoneStyle(feature)))
+}
+
+// 대중교통 취약지역 - 집계구 중심점에서 가장 가까운 버스정류장/지하철역까지
+// 직선거리가 500m 넘으면 "취약"(build_transit_vulnerability.cjs). 취약한
+// 곳만 인구 비례 빨간색 음영, 나머지는 투명 처리(비취약 지역까지 칠하면
+// 지도가 지저분해짐 - 취약지역만 두드러지게 보여주는 게 목적).
+const VULNERABILITY_POP_BINS = [
+  { max: 400, color: '#fecaca' },
+  { max: 600, color: '#f87171' },
+  { max: 1000, color: '#ef4444' },
+  { max: Infinity, color: '#b91c1c' },
+]
+function getTransitVulnerabilityStyle(feature) {
+  const p = feature.properties || {}
+  if (!p.vulnerable) return { color: '#0f172a', weight: 0, fillOpacity: 0 }
+  const color = VULNERABILITY_POP_BINS.find((b) => p.totalPop < b.max).color
+  return { color: '#7f1d1d', weight: 0.8, fillColor: color, fillOpacity: 0.75 }
+}
+
+function bindTransitVulnerabilityPopup(feature, layer) {
+  const p = feature.properties || {}
+  if (!p.vulnerable) return
+  const tramNote = p.vulnerableWithTram
+    ? '트램(45개 정류장) 개통 후에도 여전히 취약 - 트램 노선이 이 지역을 지나지 않음'
+    : `트램 개통 시 해소됨(정류장까지 ${p.nearestStopWithTramM}m로 단축)`
+  layer.bindPopup(
+    `<strong>집계구 ${p.oaCode}</strong> - 대중교통 취약<br/>` +
+      `인구 ${p.totalPop.toLocaleString()}명(65세이상 ${p.elderlyPop.toLocaleString()}명)<br/>` +
+      `가장 가까운 버스·지하철역: ${p.nearestStopM}m<br/>` +
+      `<span style="font-size:11px">${tramNote}</span>`
+  )
 }
 
 // 집계구 종사자수(2024 SGIS) 색 구간 - 분포가 많이 치우쳐 있어서(중앙값 36명,
@@ -3262,6 +3295,7 @@ export default function TransitMap() {
   const [populationData, setPopulationData] = useState(null)
   const [elderlyArea, setElderlyArea] = useState(null)
   const [ktdbZones, setKtdbZones] = useState(null)
+  const [transitVulnerability, setTransitVulnerability] = useState(null)
   const [stopCentrality, setStopCentrality] = useState(null)
   const [subwayStationsOfficial, setSubwayStationsOfficial] = useState(null)
   const [subwayRouteOfficial, setSubwayRouteOfficial] = useState(null)
@@ -3445,6 +3479,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(POPULATION_URL, '고령인구 분포', setPopulationData)
   useOptionalGeoJSON(ELDERLY_AREA_URL, '행정동·구 고령인구', setElderlyArea)
   useOptionalGeoJSON(KTDB_ZONES_URL, 'KTDB 교통존 경계', setKtdbZones)
+  useOptionalGeoJSON(TRANSIT_VULNERABILITY_URL, '대중교통 취약지역', setTransitVulnerability)
   useOptionalGeoJSON(STOP_CENTRALITY_URL, '정류장 중심성', setStopCentrality)
   useOptionalGeoJSON(INTERSECTION_TRAFFIC_URL, '교차로 교통량(실측)', setIntersectionTraffic)
   useOptionalGeoJSON(TVOS_VOLUME_URL, '교통량 조사지점(TVOS 2010)', setTvosVolume)
@@ -4459,6 +4494,17 @@ export default function TransitMap() {
             <Pane name="ktdbZonesPane" style={{ zIndex: 405 }}>
               {layers.ktdbZones && ktdbZones && (
                 <GeoJSON key="ktdb-zones-layer" data={ktdbZones} style={getZoneStyle} onEachFeature={bindZonePopup} />
+              )}
+            </Pane>
+
+            <Pane name="transitVulnerabilityPane" style={{ zIndex: 406 }}>
+              {layers.transitVulnerability && transitVulnerability && (
+                <GeoJSON
+                  key="transit-vulnerability-layer"
+                  data={transitVulnerability}
+                  style={getTransitVulnerabilityStyle}
+                  onEachFeature={bindTransitVulnerabilityPopup}
+                />
               )}
             </Pane>
 
