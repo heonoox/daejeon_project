@@ -157,7 +157,7 @@ const LAYER_ITEMS = [
   { id: 'parks', label: '도시공원(5개구)', color: '#4ade80', group: '인구·시설' },
   { id: 'tashu', label: '타슈 대여소(공식)', color: '#2dd4bf', group: '인구·시설' },
   { id: 'schools', label: '학교(공식)', color: '#818cf8', group: '인구·시설' },
-  { id: 'markets', label: '전통시장(OSM 추정)', color: '#fb923c', group: '인구·시설' },
+  { id: 'markets', label: '전통시장(공식)', color: '#fb923c', group: '인구·시설' },
   { id: 'governmentOffices', label: '관공서(공식)', color: '#94a3b8', group: '인구·시설' },
   { id: 'buildings', label: '건물(공식)', color: '#aab2bd', group: '인구·시설' },
 
@@ -852,7 +852,10 @@ function createFacilityMarker(color) {
 function bindFacilityPopup(feature, layer) {
   const p = feature.properties || {}
   const extra = p.facilityType || p.operator || ''
-  const official = p.stores != null ? `<br/>점포 ${p.stores}개 · 종사자 ${p.workers}명 (${p.year}년 기준, ${p.address})` : ''
+  const official =
+    p.stores != null
+      ? `<br/>점포 ${p.stores}개 · 종사자 ${p.workers}명 (${p.year}년 기준, ${p.address})${p.approx ? ' <em>(위치 근사치)</em>' : ''}`
+      : ''
   const area = p.areaM2 ? `<br/>용도지역 면적: ${p.areaM2.toLocaleString()}㎡` : ''
   layer.bindPopup(`<strong>${p.name}</strong>${extra && extra !== p.name ? ` (${extra})` : ''}${official}${area}`)
 }

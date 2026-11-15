@@ -1,9 +1,19 @@
 /**
- * 트램-버스 공간 분석 제안서(3.3 활용 데이터)의 "주요 생활시설" 중
- * 전통시장을 OSM(daejeon_map.geojson)에서 뽑는다. 학교/행정기관은 전에
- * 여기서 OSM 추정으로 뽑았었는데, 디지털트윈국토 공식 데이터(C_UQ155)로
- * 교체함(build_official_facilities.py) - 이 파일에서는 뺌.
- * 병원·약국·복지시설은 이미 별도 공식 출처로 있어서 안 건드림.
+ * 전통시장: 공식 전통시장·상점가 통계(daejeon_markets_official.geojson, 52곳 -
+ * 점포수/종사자수/주소/기준연도, 이미 geocode_markets_kakao.py로 좌표까지
+ * 있음)를 그대로 쓴다. 전에는 OSM 마켓(11개)을 기준 삼아 그중 100m 안에서
+ * 매칭되는 것만 공식 통계를 "덧붙이는" 식이라, OSM에 안 잡힌 공식 목록 44곳이
+ * 지도에서 통째로 빠지는 버그가 있었음 - 공식 목록이 이미 주소 기반으로
+ * 좌표를 갖고 있으니 그게 기준이어야 함.
+ *
+ * 단, 농수산물/축산물도매시장처럼 OSM에는 있는데 공식 52곳 목록엔 없는
+ * 곳(다른 범주라 빠진 듯)도 3곳 있어서, OSM 마켓 중 공식 목록 100m 안에
+ * 매칭 안 되는 것만 추가로 덧붙인다(학교/행정기관과 달리 전통시장은 OSM도
+ * 일부 보완 가치가 있음).
+ *
+ * 학교/행정기관은 전에 여기서 OSM 추정으로 뽑았었는데, 디지털트윈국토
+ * 공식 데이터(C_UQ155)로 교체함(build_official_facilities.py) - 이
+ * 파일에서는 뺌. 병원·약국·복지시설은 이미 별도 공식 출처로 있어서 안 건드림.
  *
  * OSM은 같은 시설을 Point/LineString/MultiPolygon 여러 지오메트리로 중복
  * 기록해놔서(건물 윤곽 + 점 등), 이름(또는 농수산물도매시장처럼 여러
@@ -13,11 +23,8 @@
  * 버스정류장 비교 때도 같은 문제 확인함) 대전시 집계구(인구데이터, 대전만
  * 커버) 폴리곤 안에 들어오는 것만 남긴다.
  *
- * 시장은 공식 전통시장·상점가 통계(daejeon_markets_official.geojson, 52곳 -
- * 점포수/종사자수/주소/기준연도)를 100m 안에서 좌표로 매칭해 교집합만
- * 덧붙인다(이름이 "신 중 앙"처럼 띄어써서 이름매칭 대신 거리매칭 - 실제
- * 매칭 거리는 0~43m, 매칭 안 되는 건 600m+ 떨어져있어서 분리가 뚜렷함).
- * 농수산물/축산물도매시장처럼 공식 목록에 없는 곳은 그대로 operator만 남음.
+ * 공식 52곳 vs OSM 11곳 좌표를 대조해보니 같은 시장끼리는 0~43m, 다른
+ * 시장끼리는 전부 600m+ 떨어져있어서 100m면 안전하게 교집합을 가를 수 있음.
  */
 
 const fs = require("fs");
@@ -151,17 +158,6 @@ function buildDaejeonContainsCheck(oaData) {
   };
 }
 
-function toGeoJSON(entries, extraProps) {
-  return {
-    type: "FeatureCollection",
-    features: entries.map((e) => ({
-      type: "Feature",
-      geometry: { type: "Point", coordinates: e.coords },
-      properties: { name: e.name, ...extraProps(e.properties, e.coords) },
-    })),
-  };
-}
-
 function main() {
   console.log("주요 생활시설(전통시장) 추출 시작");
 
@@ -170,32 +166,37 @@ function main() {
   const officialMarkets = JSON.parse(fs.readFileSync(OFFICIAL_MARKETS_PATH, "utf-8")).features;
   const isInDaejeon = buildDaejeonContainsCheck(oaData);
 
-  const markets = dedupe(
+  const osmMarkets = dedupe(
     mapData.features.filter((f) => isMarket(f.properties || {})),
     (p) => p.operator || p.name
   ).filter((e) => isInDaejeon(e.coords));
 
-  console.log(`전통시장/도매시장: ${markets.length}개`);
+  const osmOnly = osmMarkets.filter((e) => !findOfficialMarket(e.coords, officialMarkets));
+  console.log(`공식 전통시장 목록: ${officialMarkets.length}개, OSM에만 있는 도매시장 등: ${osmOnly.length}개`);
+
+  const features = [
+    ...officialMarkets.map((f) => ({
+      type: "Feature",
+      geometry: f.geometry,
+      properties: {
+        name: f.properties.name.trim(),
+        address: f.properties.address,
+        stores: f.properties.stores,
+        workers: f.properties.workers,
+        year: f.properties.year,
+        approx: f.properties.approx,
+      },
+    })),
+    ...osmOnly.map((e) => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: e.coords },
+      properties: { name: e.name, operator: e.properties.operator || null },
+    })),
+  ];
 
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-
-  let officialMatchCount = 0;
-  fs.writeFileSync(
-    path.join(OUTPUT_DIR, "daejeon_markets.geojson"),
-    JSON.stringify(
-      toGeoJSON(markets, (p, coords) => {
-        const official = findOfficialMarket(coords, officialMarkets);
-        if (official) officialMatchCount++;
-        return {
-          operator: p.operator || null,
-          ...(official
-            ? { officialName: official.name.trim(), address: official.address, stores: official.stores, workers: official.workers, year: official.year }
-            : {}),
-        };
-      })
-    )
-  );
-  console.log(`전통시장 중 공식 통계(점포수·종사자수) 매칭된 곳: ${officialMatchCount}/${markets.length}개`);
+  fs.writeFileSync(path.join(OUTPUT_DIR, "daejeon_markets.geojson"), JSON.stringify({ type: "FeatureCollection", features }));
+  console.log(`전통시장 총 ${features.length}개 저장`);
 
   console.log(`저장: ${OUTPUT_DIR}`);
 }
