@@ -165,7 +165,7 @@ const LAYER_ITEMS = [
   { id: 'tvos2010', label: '교통량 조사지점(TVOS, 2010-10-20 단일조사일)', color: '#f97316', group: '분석·기타' },
   { id: 'business', label: '사업체 종사자수(집계구)', color: '#38bdf8', group: '인구·시설' },
   { id: 'odNodes', label: '동별 통행 발생량(실측)', color: '#a78bfa', group: '분석·기타' },
-  { id: 'ktdbZones', label: 'KTDB 교통존 경계(대전세종충청권)', color: '#0d9488', group: '분석·기타' },
+  { id: 'ktdbZones', label: 'KTDB 교통존별 통행량(2024, 발생+도착)', color: '#0d9488', group: '분석·기타' },
   { id: 'odFlows', label: '주요 통행 흐름(실측 상위 300)', color: '#facc15', group: '분석·기타' },
   { id: 'roadSegmentVolume', label: '간선·시계유출입 도로 교통량(실측)', color: '#dc2626', group: '분석·기타' },
   { id: 'tgVolume', label: '고속도로 TG 교통량(실측)', color: '#0ea5e9', group: '분석·기타' },
@@ -636,23 +636,48 @@ function makeBindElderlyAreaPopup(collection, isGu, mode = 'ratio') {
 }
 
 // KTDB 교통존(대전세종충청권) - build_dong_zone_boundaries.py가 행정동
-// 경계(admdongkor)에 KTDB 존ID를 붙인 것. 지금은 값을 색칠할 OD 수치가
-// 없어서 테두리만 보여줌 - zoneId가 KTDB OD 파일의 출발존/도착존 번호와
-// 바로 맞아서, 나중에 OD를 받으면 이 폴리곤에 join하면 됨.
-function getZoneStyle() {
-  return { color: '#0d9488', weight: 1, fillColor: '#0d9488', fillOpacity: 0.05 }
+// 경계(admdongkor)에 KTDB 존ID를 붙이고, build_ktdb_od_zones.py가 KTDB
+// 2024년 주수단/목적 OD(존별 발생+도착 통행량)를 마저 붙였음. 색은
+// 발생+도착 합계(통행/일) 기준.
+const ZONE_VOLUME_BINS = [
+  { max: 20000, color: '#f0fdfa' },
+  { max: 60000, color: '#99f6e4' },
+  { max: 120000, color: '#2dd4bf' },
+  { max: 200000, color: '#0d9488' },
+  { max: 350000, color: '#115e59' },
+  { max: Infinity, color: '#042f2e' },
+]
+function zoneVolume(p) {
+  const od = p.od2024
+  if (!od) return null
+  return od.producedByMode.total + od.attractedByMode.total
+}
+function getZoneStyle(feature) {
+  const v = zoneVolume(feature.properties || {})
+  const color = v == null ? '#cbd5e1' : ZONE_VOLUME_BINS.find((b) => v < b.max).color
+  return { color: '#0f172a', weight: 0.6, fillColor: color, fillOpacity: 0.65 }
 }
 
 function bindZonePopup(feature, layer) {
   const p = feature.properties || {}
+  const od = p.od2024
+  const v = zoneVolume(p)
+  const odHtml = od
+    ? `통행량(발생+도착 합): <strong>약 ${v.toLocaleString()}통행/일</strong><br/>` +
+      `발생(이 동에서 출발): ${od.producedByMode.total.toLocaleString()} ` +
+      `(승용차 ${od.producedByMode['승용차'].toLocaleString()} · 버스 ${od.producedByMode['버스'].toLocaleString()} · ` +
+      `도시철도 ${od.producedByMode['도시철도'].toLocaleString()})<br/>` +
+      `도착(이 동이 목적지): ${od.attractedByMode.total.toLocaleString()}<br/>` +
+      `목적별 발생: 출근 ${od.producedByPurpose['출근'].toLocaleString()} · 귀가 ${od.producedByPurpose['귀가'].toLocaleString()} · 기타 ${od.producedByPurpose['기타'].toLocaleString()}<br/>` +
+      `<span style="color:#888;font-size:11px">KTDB 2025년 전국 여객O/D 보완갱신, 2024년 기준(통행/일)</span>`
+    : `<span style="color:#888;font-size:11px">OD 미매칭(외부존)</span>`
   layer.bindPopup(
     `<strong>${p.dong}</strong><br/>` +
       `KTDB 존ID: ${p.zoneId ?? '외부존(없음)'}<br/>` +
-      `시군구 존ID: ${p.sggZoneId ?? '-'}<br/>` +
-      `<span style="color:#888;font-size:11px">행정동 경계: admdongkor(통계청 가공, 공공누리1유형) ver20241001</span>`
+      odHtml
   )
-  layer.on('mouseover', () => layer.setStyle({ weight: 2.5, fillOpacity: 0.2 }))
-  layer.on('mouseout', () => layer.setStyle(getZoneStyle()))
+  layer.on('mouseover', () => layer.setStyle({ weight: 2.5, color: '#ffffff' }))
+  layer.on('mouseout', () => layer.setStyle(getZoneStyle(feature)))
 }
 
 // 집계구 종사자수(2024 SGIS) 색 구간 - 분포가 많이 치우쳐 있어서(중앙값 36명,
