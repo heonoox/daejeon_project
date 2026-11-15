@@ -66,6 +66,7 @@ const ELDERLY_AREA_URL = '/data/population/daejeon_elderly_dong_gu.json'
 const KTDB_ZONES_URL = '/data/zones/daejeon_sejong_chungcheong_zones.geojson'
 const TRANSIT_VULNERABILITY_URL = '/data/analysis/transit_vulnerability.geojson'
 const COMMERCIAL_DISTRICTS_URL = '/data/commerce/daejeon_commercial_districts.geojson'
+const HUB_CANDIDATES_URL = '/data/analysis/hub_candidates.geojson'
 
 const STOP_CENTRALITY_URL = '/data/bus/stop_centrality.geojson'
 
@@ -183,6 +184,7 @@ const LAYER_ITEMS = [
   { id: 'carSpeed', label: '승용차 통행속도(실측, 8개 도로)', color: '#22c55e', group: '분석·기타' },
   { id: 'tramRidership', label: '트램 역별 예상 승차인원(추정)', color: '#f472b6', group: '분석·기타' },
   { id: 'transferCenters', label: '환승센터(계획)', color: '#d946ef', group: '분석·기타' },
+  { id: 'hubCandidates', label: '허브 후보지(자체 스코어링, 상위 20)', color: '#16a34a', group: '분석·기타' },
   { id: 'signalPhases', label: '교통신호 현시(실측, 1,463개 교차로)', color: '#16a34a', group: '분석·기타' },
   { id: 'roadLanes', label: '도로 차로(표준노드링크, 줌 18+)', color: '#0ea5e9', group: '분석·기타' },
   { id: 'sidewalks', label: '인도(국토지리정보원, 줌 17+)', color: '#a855f7', group: '분석·기타' },
@@ -735,6 +737,38 @@ function bindCommercialDistrictPopup(feature, layer) {
   layer.bindPopup(`<strong>${p.name}</strong> (${p.type.trim()}, ${p.district})`)
   layer.on('mouseover', () => layer.setStyle({ fillOpacity: 0.5 }))
   layer.on('mouseout', () => layer.setStyle(getCommercialDistrictStyle()))
+}
+
+// 허브 후보지 자체 스코어링(build_hub_candidates.py) - 순위가 높을수록 크고
+// 진하게. "환승센터(계획)" 레이어(대전시 계획을 그대로 가져온 것)와 달리
+// 우리 데이터(정류장 중심성/인구/생활시설/대중교통 취약지역/고령인구)로
+// 직접 계산한 새 후보지 - 이미 계획된 환승센터·지하철역 300m 안은 제외됨.
+function hubCandidateRadius(rank) {
+  return Math.max(7, 16 - rank * 0.4)
+}
+
+function createHubCandidateMarker(feature, latlng) {
+  const rank = feature.properties?.rank || 20
+  return L.circleMarker(latlng, {
+    radius: hubCandidateRadius(rank),
+    color: '#14532d',
+    weight: 1.5,
+    fillColor: '#16a34a',
+    fillOpacity: 0.85,
+  })
+}
+
+function bindHubCandidatePopup(feature, layer) {
+  const p = feature.properties || {}
+  const b = p.scoreBreakdown || {}
+  layer.bindPopup(
+    `<strong>#${p.rank} ${p.name}</strong> - 종합점수 ${p.score}<br/>` +
+      `버스 ${p.routeCount}개 노선 · 인구 ${p.totalPop.toLocaleString()}명(65세이상 ${p.elderlyPop.toLocaleString()}명) · ` +
+      `생활시설 ${p.facilityCount}개 · 취약지역 인구 ${p.vulnerablePopNearby.toLocaleString()}명<br/>` +
+      `<span style="font-size:11px">세부점수(0~1): 연결성 ${b.connectivity} · 인구 ${b.population} · ` +
+      `시설 ${b.facilities} · 형평성 ${b.equity} · 고령인구 ${b.elderly}<br/>` +
+      `반경 500m 집계, 기존 환승센터·지하철역 300m 안 제외 - 검증된 가중치 아닌 1차 근사</span>`
+  )
 }
 
 // 집계구 종사자수(2024 SGIS) 색 구간 - 분포가 많이 치우쳐 있어서(중앙값 36명,
@@ -3386,6 +3420,7 @@ export default function TransitMap() {
   const [schools, setSchools] = useState(null)
   const [markets, setMarkets] = useState(null)
   const [transferCenters, setTransferCenters] = useState(null)
+  const [hubCandidates, setHubCandidates] = useState(null)
   const [signalPhaseData, setSignalPhaseData] = useState(null)
   const [roadLanes, setRoadLanes] = useState(null)
   const [sidewalks, setSidewalks] = useState(null)
@@ -3581,6 +3616,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(SCHOOLS_URL, '학교', setSchools)
   useOptionalGeoJSON(MARKETS_URL, '전통시장', setMarkets)
   useOptionalGeoJSON(TRANSFER_CENTERS_URL, '환승센터(계획)', setTransferCenters)
+  useOptionalGeoJSON(HUB_CANDIDATES_URL, '허브 후보지', setHubCandidates)
   useOptionalGeoJSON(SIGNAL_PHASE_TIMING_URL, '교통신호 현시(실측)', setSignalPhaseData)
   useOptionalGeoJSON(ROAD_LANES_URL, '도로 차로수', setRoadLanes)
   useOptionalGeoJSON(SIDEWALKS_URL, '인도', setSidewalks)
@@ -4896,6 +4932,17 @@ export default function TransitMap() {
                   data={transferCenters}
                   pointToLayer={createTransferCenterMarker}
                   onEachFeature={bindTransferCenterPopup}
+                />
+              )}
+            </Pane>
+
+            <Pane name="hubCandidatesPane" style={{ zIndex: 473 }}>
+              {layers.hubCandidates && hubCandidates && (
+                <GeoJSON
+                  key="hub-candidates-layer"
+                  data={hubCandidates}
+                  pointToLayer={createHubCandidateMarker}
+                  onEachFeature={bindHubCandidatePopup}
                 />
               )}
             </Pane>
