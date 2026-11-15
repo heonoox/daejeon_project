@@ -2,24 +2,6 @@
  "source": "KTDB GTFS(2025년 3월 평일 기준, 전국) - 대전권역(위도36.1~36.6,경도127.1~127.7) 정류장을 하나라도 지나는 노선만, 좌표로 검증해서 추림",
  "note": "dailyTrips/firstDeparture/lastDeparture는 2025-03 평일 1일 기준(토/일 구분 없이 모든 요일 동일 운행으로 코딩돼 있음 - KTDB 자체 설명자료 참고)",
  "routes": {
-  "BR_TAGO_DJB30300079": {
-   "shortName": "615",
-   "longName": "615번(대한통운-정림동종점)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 83,
-   "firstDeparture": "05:45:00",
-   "lastDeparture": "22:35:00"
-  },
-  "BR_TAGO_DJB30300091": {
-   "shortName": "711",
-   "longName": "711번(신탄진-대전역)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 64,
-   "firstDeparture": "05:45:00",
-   "lastDeparture": "22:30:00"
-  },
   "BR_ACC3_1100-2500-01_01D": {
    "shortName": "서울경부-대전",
    "longName": "-",
@@ -29,68 +11,23 @@
    "firstDeparture": "06:00:00",
    "lastDeparture": "23:35:00"
   },
-  "BR_TAGO_DJB30300081": {
-   "shortName": "617",
-   "longName": "617번(비래동-변동5가)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 65,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:35:00"
-  },
-  "BR_ACC3_2500-3105-02_01D": {
-   "shortName": "대전-부천",
+  "BR_ACC3_1100-2500-01_01U": {
+   "shortName": "대전-서울경부",
    "longName": "-",
    "type": "3",
    "typeLabel": "시외버스",
-   "dailyTrips": 4,
-   "firstDeparture": "08:00:00",
-   "lastDeparture": "19:20:00"
-  },
-  "BR_ACC3_2500-3408-01_01D": {
-   "shortName": "대전-당진",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 15,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "21:10:00"
-  },
-  "BR_TAGO_DJB30300004": {
-   "shortName": "5",
-   "longName": "5번(마을.봉산동-목련아파트)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 42,
+   "dailyTrips": 62,
    "firstDeparture": "06:00:00",
-   "lastDeparture": "22:35:10"
+   "lastDeparture": "23:30:00"
   },
-  "BR_ACC3_2500-3203-01_01U": {
-   "shortName": "강릉<고속>-대전",
+  "BR_ACC3_1100-2500-02_01D": {
+   "shortName": "서울경부-대전청사<고속>",
    "longName": "-",
    "type": "3",
    "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "09:30:00",
-   "lastDeparture": "19:40:00"
-  },
-  "BR_ACC3_2500-3402-02_01D": {
-   "shortName": "대전-공주",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 13,
-   "firstDeparture": "07:45:00",
-   "lastDeparture": "21:00:00"
-  },
-  "RR_ACC4_NAT0003_U": {
-   "shortName": "[일반]1경부서울대전",
-   "longName": "상행",
-   "type": "4",
-   "typeLabel": "일반철도",
-   "dailyTrips": 1,
-   "firstDeparture": "06:14:00",
-   "lastDeparture": "06:14:00"
+   "dailyTrips": 28,
+   "firstDeparture": "06:01:00",
+   "lastDeparture": "23:01:00"
   },
   "BR_ACC3_1100-2500-02_01U": {
    "shortName": "대전청사<고속>-서울경부",
@@ -101,51 +38,6 @@
    "firstDeparture": "06:01:00",
    "lastDeparture": "23:01:00"
   },
-  "BR_TAGO_DJB30300077": {
-   "shortName": "613",
-   "longName": "613번(비래동-갈마아파트)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 70,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:35:00"
-  },
-  "BR_ACC3_2500-3405-01_01U": {
-   "shortName": "서산-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 15,
-   "firstDeparture": "06:30:00",
-   "lastDeparture": "20:30:00"
-  },
-  "BR_ACC3_2500-3458-01_01U": {
-   "shortName": "태안-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 8,
-   "firstDeparture": "06:30:00",
-   "lastDeparture": "19:10:00"
-  },
-  "BR_TAGO_DJB30300017": {
-   "shortName": "41",
-   "longName": "41번(서남부터미널-성북동)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 16,
-   "firstDeparture": "05:55:00",
-   "lastDeparture": "22:20:00"
-  },
-  "BR_TAGO_DJB30300089": {
-   "shortName": "705",
-   "longName": "705번(신탄진-대전시청)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 72,
-   "firstDeparture": "05:45:00",
-   "lastDeparture": "22:30:00"
-  },
   "BR_ACC3_1100-2500-04_01D": {
    "shortName": "동서울-대전",
    "longName": "-",
@@ -155,113 +47,32 @@
    "firstDeparture": "06:00:00",
    "lastDeparture": "22:10:00"
   },
-  "BR_ACC3_2500-3501-02_01D": {
-   "shortName": "서대전-전주<시외>",
-   "longName": "서대전/여산-전주(완행)",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "08:30:00",
-   "lastDeparture": "16:30:00"
-  },
-  "BR_ACC3_2500-3403-02_02D": {
-   "shortName": "서대전-보령",
-   "longName": "직통",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "06:50:00",
-   "lastDeparture": "18:30:00"
-  },
-  "BR_ACC3_2500-3457-01_01U": {
-   "shortName": "예산-서대전",
-   "longName": "공주.청양.홍성",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 1,
-   "firstDeparture": "10:22:00",
-   "lastDeparture": "10:22:00"
-  },
-  "BR_ACC3_2500-3809-01_01U": {
-   "shortName": "거제고현-대전",
+  "BR_ACC3_1100-2500-04_01U": {
+   "shortName": "대전-동서울",
    "longName": "-",
    "type": "3",
    "typeLabel": "시외버스",
-   "dailyTrips": 14,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "19:30:00"
-  },
-  "BR_TAGO_DJB30300065": {
-   "shortName": "512",
-   "longName": "512번(대한통운-구도동)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 51,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:35:00"
-  },
-  "BR_TAGO_DJB30300137": {
-   "shortName": "20",
-   "longName": "20번(대전역동광장-장태산종점)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 11,
-   "firstDeparture": "06:10:00",
-   "lastDeparture": "22:20:00"
-  },
-  "BR_TAGO_DJB30300035": {
-   "shortName": "75",
-   "longName": "75번(세종고속시외버스터미널-보훈병원종점)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 8,
+   "dailyTrips": 17,
    "firstDeparture": "06:00:00",
-   "lastDeparture": "22:10:00"
+   "lastDeparture": "22:00:00"
   },
-  "BR_TAGO_DJB30300015": {
-   "shortName": "32",
-   "longName": "32번(서남부터미널-백암리)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 10,
-   "firstDeparture": "06:20:00",
-   "lastDeparture": "22:10:00"
-  },
-  "BR_ACC3_2500-3202-01_01U": {
-   "shortName": "원주-대전",
-   "longName": "충주-대전직통",
+  "BR_ACC3_1100-3859-02_01D": {
+   "shortName": "서울남부-거창",
+   "longName": "대전경유",
    "type": "3",
    "typeLabel": "시외버스",
-   "dailyTrips": 4,
-   "firstDeparture": "10:40:00",
-   "lastDeparture": "18:35:00"
+   "dailyTrips": 8,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "20:10:00"
   },
-  "BR_ACC3_2500-3354-01_01D": {
-   "shortName": "대전-영동",
-   "longName": "-",
+  "BR_ACC3_1100-3859-02_01U": {
+   "shortName": "거창-서울남부",
+   "longName": "대전경유",
    "type": "3",
    "typeLabel": "시외버스",
-   "dailyTrips": 1,
-   "firstDeparture": "11:30:00",
-   "lastDeparture": "11:30:00"
-  },
-  "BR_ACC3_2500-3458-02_03D": {
-   "shortName": "서대전-태안",
-   "longName": "공주.유구.예산.홍성.해미",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 6,
-   "firstDeparture": "06:51:00",
-   "lastDeparture": "19:15:00"
-  },
-  "BR_TAGO_DJB30300095": {
-   "shortName": "916",
-   "longName": "916번(서남부터미널-만년동)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 48,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
+   "dailyTrips": 11,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "21:25:00"
   },
   "BR_ACC3_2300-2500-01_01D": {
    "shortName": "인천-대전",
@@ -272,14 +83,59 @@
    "firstDeparture": "06:00:00",
    "lastDeparture": "22:00:00"
   },
-  "BR_ACC3_2500-3709-01_01D": {
-   "shortName": "대전-점촌",
+  "BR_ACC3_2300-2500-01_01U": {
+   "shortName": "대전-인천",
    "longName": "-",
    "type": "3",
    "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "09:40:00",
-   "lastDeparture": "17:40:00"
+   "dailyTrips": 20,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "22:00:00"
+  },
+  "BR_ACC3_2300-2500-03_01D": {
+   "shortName": "인천공항-서대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 15,
+   "firstDeparture": "07:30:00",
+   "lastDeparture": "21:20:00"
+  },
+  "BR_ACC3_2300-2500-03_01U": {
+   "shortName": "서대전-인천공항",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 15,
+   "firstDeparture": "04:30:00",
+   "lastDeparture": "27:40:00"
+  },
+  "BR_ACC3_2300-2500-04_01D": {
+   "shortName": "인천공항-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 63,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "23:00:00"
+  },
+  "BR_ACC3_2300-2500-04_01U": {
+   "shortName": "대전-인천공항",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 63,
+   "firstDeparture": "04:00:00",
+   "lastDeparture": "27:50:00"
+  },
+  "BR_ACC3_2400-2500-01_01D": {
+   "shortName": "광주-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 24,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "22:00:00"
   },
   "BR_ACC3_2400-2500-01_01U": {
    "shortName": "대전-광주",
@@ -290,149 +146,41 @@
    "firstDeparture": "06:00:00",
    "lastDeparture": "22:00:00"
   },
-  "BR_ACC3_2500-3458-01_03D": {
-   "shortName": "대전-태안",
-   "longName": "예산(직).홍성.해미",
+  "BR_ACC3_2400-2500-01_02D": {
+   "shortName": "광주-대전",
+   "longName": "대전-무주-장계-남원-(직)-광주",
    "type": "3",
    "typeLabel": "시외버스",
    "dailyTrips": 5,
-   "firstDeparture": "06:30:00",
-   "lastDeparture": "18:40:00"
+   "firstDeparture": "07:05:00",
+   "lastDeparture": "17:00:00"
   },
-  "BR_ACC3_2500-3357-01_01D": {
-   "shortName": "대전-감곡",
-   "longName": "-",
+  "BR_ACC3_2400-2500-01_02U": {
+   "shortName": "대전-광주",
+   "longName": "대전-무주-장계-남원-(직)-광주",
    "type": "3",
    "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "07:10:00",
-   "lastDeparture": "16:20:00"
-  },
-  "BR_ACC3_2500-3403-02_01U": {
-   "shortName": "보령-서대전",
-   "longName": "공주.청양",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 9,
-   "firstDeparture": "07:02:00",
-   "lastDeparture": "19:10:00"
-  },
-  "BR_ACC3_2500-3403-02_03D": {
-   "shortName": "서대전-보령",
-   "longName": "연산.논산.부여",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "07:25:00",
-   "lastDeparture": "16:00:00"
-  },
-  "BR_ACC3_2500-3501-01_01D": {
-   "shortName": "대전-전주<고속>",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 24,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300027": {
-   "shortName": "61-1",
-   "longName": "61-1번(냉천.대전대-냉천)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 4,
-   "firstDeparture": "07:30:00",
-   "lastDeparture": "18:30:00"
-  },
-  "BR_ACC3_2500-3203-01_01D": {
-   "shortName": "대전-강릉<고속>",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "10:00:00",
-   "lastDeparture": "19:40:00"
-  },
-  "BR_ACC3_2500-3206-01_01U": {
-   "shortName": "속초<시외>-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 1,
-   "firstDeparture": "11:45:00",
-   "lastDeparture": "11:45:00"
-  },
-  "BR_TAGO_DJB30300047": {
-   "shortName": "115",
-   "longName": "115번(오월드기점지-충대농대)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 74,
-   "firstDeparture": "05:38:00",
-   "lastDeparture": "22:35:00"
-  },
-  "BR_TAGO_DJB30300119": {
-   "shortName": "71-2",
-   "longName": "71-2번(용호동-직동종점)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 2,
-   "firstDeparture": "14:20:00",
-   "lastDeparture": "20:55:00"
-  },
-  "BR_ACC3_2500-3553-01_01D": {
-   "shortName": "대전-구천동",
-   "longName": "대전-무주/구천동",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 15,
-   "firstDeparture": "07:10:00",
-   "lastDeparture": "21:00:00"
-  },
-  "BR_TAGO_DJB30300149": {
-   "shortName": "특구1",
-   "longName": "특구1번(한국과학기술원북문-한국과학기술원북문)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 24,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "22:00:00"
-  },
-  "BR_TAGO_DJB30300100": {
-   "shortName": "1",
-   "longName": "1번(급행.원내동-신안동)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 110,
-   "firstDeparture": "05:25:00",
-   "lastDeparture": "22:35:00"
-  },
-  "BR_ACC3_2500-3304-03_01D": {
-   "shortName": "대전-청주<시외>",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 26,
-   "firstDeparture": "07:24:00",
-   "lastDeparture": "22:20:00"
-  },
-  "BR_TAGO_DJB30300028": {
-   "shortName": "61-2",
-   "longName": "61-2번(천개동.대전대-천개동)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
    "dailyTrips": 5,
-   "firstDeparture": "06:30:00",
-   "lastDeparture": "20:25:00"
+   "firstDeparture": "06:45:00",
+   "lastDeparture": "16:50:00"
   },
-  "BR_TAGO_DJB30300088": {
-   "shortName": "704",
-   "longName": "704번(원내동-보훈병원)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 82,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
+  "BR_ACC3_2500-3102-02_01D": {
+   "shortName": "대전-성남",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 17,
+   "firstDeparture": "06:30:00",
+   "lastDeparture": "20:30:00"
+  },
+  "BR_ACC3_2500-3102-02_01U": {
+   "shortName": "성남-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 17,
+   "firstDeparture": "06:20:00",
+   "lastDeparture": "20:30:00"
   },
   "BR_ACC3_2500-3103-01_01D": {
    "shortName": "대전-의정부",
@@ -443,6 +191,861 @@
    "firstDeparture": "06:50:00",
    "lastDeparture": "19:50:00"
   },
+  "BR_ACC3_2500-3103-01_01U": {
+   "shortName": "의정부-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 6,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "20:00:00"
+  },
+  "BR_ACC3_2500-3104-01_01D": {
+   "shortName": "대전-안양역",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 4,
+   "firstDeparture": "07:20:00",
+   "lastDeparture": "18:30:00"
+  },
+  "BR_ACC3_2500-3104-01_01U": {
+   "shortName": "안양역-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 4,
+   "firstDeparture": "06:40:00",
+   "lastDeparture": "19:00:00"
+  },
+  "BR_ACC3_2500-3105-02_01D": {
+   "shortName": "대전-부천",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 4,
+   "firstDeparture": "08:00:00",
+   "lastDeparture": "19:20:00"
+  },
+  "BR_ACC3_2500-3105-02_01U": {
+   "shortName": "부천-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 4,
+   "firstDeparture": "07:20:00",
+   "lastDeparture": "19:40:00"
+  },
+  "BR_ACC3_2500-3109-01_01D": {
+   "shortName": "대전-안산",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 9,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "20:20:00"
+  },
+  "BR_ACC3_2500-3109-01_01U": {
+   "shortName": "안산-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 9,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "20:00:00"
+  },
+  "BR_ACC3_2500-3118-01_01D": {
+   "shortName": "대전-하남",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 7,
+   "firstDeparture": "07:05:00",
+   "lastDeparture": "19:30:00"
+  },
+  "BR_ACC3_2500-3118-01_01U": {
+   "shortName": "하남-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 7,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "19:30:00"
+  },
+  "BR_ACC3_2500-3122-01_01D": {
+   "shortName": "대전-안성",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 4,
+   "firstDeparture": "07:10:00",
+   "lastDeparture": "18:50:00"
+  },
+  "BR_ACC3_2500-3122-01_01U": {
+   "shortName": "안성-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 4,
+   "firstDeparture": "09:10:00",
+   "lastDeparture": "20:40:00"
+  },
+  "BR_ACC3_2500-3128-01_01D": {
+   "shortName": "대전-여주",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 12,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "20:00:00"
+  },
+  "BR_ACC3_2500-3128-01_01U": {
+   "shortName": "여주-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 12,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "20:00:00"
+  },
+  "BR_ACC3_2500-3201-01_01D": {
+   "shortName": "대전-춘천<시외>",
+   "longName": "원주경유",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 10,
+   "firstDeparture": "08:30:00",
+   "lastDeparture": "18:00:00"
+  },
+  "BR_ACC3_2500-3201-01_01U": {
+   "shortName": "춘천<시외>-대전",
+   "longName": "원주경유",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 11,
+   "firstDeparture": "08:30:00",
+   "lastDeparture": "20:00:00"
+  },
+  "BR_ACC3_2500-3201-01_02D": {
+   "shortName": "대전-춘천<시외>",
+   "longName": "직통/세종경유",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "07:10:00",
+   "lastDeparture": "16:10:00"
+  },
+  "BR_ACC3_2500-3201-01_02U": {
+   "shortName": "춘천<시외>-대전",
+   "longName": "직통/세종경유",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "07:10:00",
+   "lastDeparture": "16:10:00"
+  },
+  "BR_ACC3_2500-3202-01_01D": {
+   "shortName": "대전-원주",
+   "longName": "충주-대전직통",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 5,
+   "firstDeparture": "08:05:00",
+   "lastDeparture": "18:40:00"
+  },
+  "BR_ACC3_2500-3202-01_01U": {
+   "shortName": "원주-대전",
+   "longName": "충주-대전직통",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 4,
+   "firstDeparture": "10:40:00",
+   "lastDeparture": "18:35:00"
+  },
+  "BR_ACC3_2500-3203-01_01D": {
+   "shortName": "대전-강릉<고속>",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "10:00:00",
+   "lastDeparture": "19:40:00"
+  },
+  "BR_ACC3_2500-3203-01_01U": {
+   "shortName": "강릉<고속>-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "09:30:00",
+   "lastDeparture": "19:40:00"
+  },
+  "BR_ACC3_2500-3206-01_01D": {
+   "shortName": "대전-속초<시외>",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 2,
+   "firstDeparture": "09:20:00",
+   "lastDeparture": "16:00:00"
+  },
+  "BR_ACC3_2500-3206-01_01U": {
+   "shortName": "속초<시외>-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 1,
+   "firstDeparture": "11:45:00",
+   "lastDeparture": "11:45:00"
+  },
+  "BR_ACC3_2500-3207-01_01D": {
+   "shortName": "대전-삼척<시외>",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 7,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "18:30:00"
+  },
+  "BR_ACC3_2500-3207-01_01U": {
+   "shortName": "삼척<시외>-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 7,
+   "firstDeparture": "07:03:00",
+   "lastDeparture": "17:48:00"
+  },
+  "BR_ACC3_2500-3304-01_01D": {
+   "shortName": "대전-청주공항",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 5,
+   "firstDeparture": "06:35:00",
+   "lastDeparture": "16:30:00"
+  },
+  "BR_ACC3_2500-3304-01_01U": {
+   "shortName": "청주공항-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 6,
+   "firstDeparture": "07:10:00",
+   "lastDeparture": "19:35:00"
+  },
+  "BR_ACC3_2500-3304-03_01D": {
+   "shortName": "대전-청주<시외>",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 26,
+   "firstDeparture": "07:24:00",
+   "lastDeparture": "22:20:00"
+  },
+  "BR_ACC3_2500-3304-03_01U": {
+   "shortName": "청주<시외>-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 31,
+   "firstDeparture": "06:20:00",
+   "lastDeparture": "22:00:00"
+  },
+  "BR_ACC3_2500-3352-01_01D": {
+   "shortName": "대전-속리산",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 5,
+   "firstDeparture": "06:50:00",
+   "lastDeparture": "20:10:00"
+  },
+  "BR_ACC3_2500-3352-01_01U": {
+   "shortName": "속리산-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 5,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "17:40:00"
+  },
+  "BR_ACC3_2500-3354-01_01D": {
+   "shortName": "대전-영동",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 1,
+   "firstDeparture": "11:30:00",
+   "lastDeparture": "11:30:00"
+  },
+  "BR_ACC3_2500-3354-01_01U": {
+   "shortName": "영동-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 1,
+   "firstDeparture": "10:00:00",
+   "lastDeparture": "10:00:00"
+  },
+  "BR_ACC3_2500-3357-01_01D": {
+   "shortName": "대전-감곡",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "07:10:00",
+   "lastDeparture": "16:20:00"
+  },
+  "BR_ACC3_2500-3357-01_01U": {
+   "shortName": "감곡-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "09:35:00",
+   "lastDeparture": "18:30:00"
+  },
+  "BR_ACC3_2500-3357-03_01D": {
+   "shortName": "대전-충북혁신도시",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 7,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "19:00:00"
+  },
+  "BR_ACC3_2500-3357-03_01U": {
+   "shortName": "충북혁신도시-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 7,
+   "firstDeparture": "07:10:00",
+   "lastDeparture": "19:00:00"
+  },
+  "BR_ACC3_2500-3401-01_01D": {
+   "shortName": "대전-천안<시외>",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 27,
+   "firstDeparture": "06:30:00",
+   "lastDeparture": "21:50:00"
+  },
+  "BR_ACC3_2500-3401-01_01U": {
+   "shortName": "천안<시외>-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 27,
+   "firstDeparture": "06:30:00",
+   "lastDeparture": "21:50:00"
+  },
+  "BR_ACC3_2500-3401-02_01D": {
+   "shortName": "서대전-천안<시외>",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 1,
+   "firstDeparture": "06:55:00",
+   "lastDeparture": "06:55:00"
+  },
+  "BR_ACC3_2500-3401-02_01U": {
+   "shortName": "천안<시외>-서대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 1,
+   "firstDeparture": "19:00:00",
+   "lastDeparture": "19:00:00"
+  },
+  "BR_ACC3_2500-3402-01_01D": {
+   "shortName": "서대전-공주",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 13,
+   "firstDeparture": "07:27:00",
+   "lastDeparture": "21:30:00"
+  },
+  "BR_ACC3_2500-3402-01_01U": {
+   "shortName": "공주-서대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 11,
+   "firstDeparture": "07:20:00",
+   "lastDeparture": "21:30:00"
+  },
+  "BR_ACC3_2500-3402-02_01D": {
+   "shortName": "대전-공주",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 13,
+   "firstDeparture": "07:45:00",
+   "lastDeparture": "21:00:00"
+  },
+  "BR_ACC3_2500-3402-02_01U": {
+   "shortName": "공주-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 14,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "20:50:00"
+  },
+  "BR_ACC3_2500-3403-01_01D": {
+   "shortName": "대전-보령",
+   "longName": "공주.청양",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "07:30:00",
+   "lastDeparture": "15:47:00"
+  },
+  "BR_ACC3_2500-3403-01_01U": {
+   "shortName": "보령-대전",
+   "longName": "공주.청양",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 2,
+   "firstDeparture": "09:08:00",
+   "lastDeparture": "16:52:00"
+  },
+  "BR_ACC3_2500-3403-01_02D": {
+   "shortName": "대전-보령",
+   "longName": "직통",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 11,
+   "firstDeparture": "08:00:00",
+   "lastDeparture": "19:30:00"
+  },
+  "BR_ACC3_2500-3403-01_02U": {
+   "shortName": "보령-대전",
+   "longName": "직통",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 11,
+   "firstDeparture": "07:30:00",
+   "lastDeparture": "19:10:00"
+  },
+  "BR_ACC3_2500-3403-02_01D": {
+   "shortName": "서대전-보령",
+   "longName": "공주.청양",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 9,
+   "firstDeparture": "07:14:00",
+   "lastDeparture": "18:43:00"
+  },
+  "BR_ACC3_2500-3403-02_01U": {
+   "shortName": "보령-서대전",
+   "longName": "공주.청양",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 9,
+   "firstDeparture": "07:02:00",
+   "lastDeparture": "19:10:00"
+  },
+  "BR_ACC3_2500-3403-02_02D": {
+   "shortName": "서대전-보령",
+   "longName": "직통",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "06:50:00",
+   "lastDeparture": "18:30:00"
+  },
+  "BR_ACC3_2500-3403-02_02U": {
+   "shortName": "보령-서대전",
+   "longName": "직통",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 4,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "19:30:00"
+  },
+  "BR_ACC3_2500-3403-02_03D": {
+   "shortName": "서대전-보령",
+   "longName": "연산.논산.부여",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "07:25:00",
+   "lastDeparture": "16:00:00"
+  },
+  "BR_ACC3_2500-3403-02_03U": {
+   "shortName": "보령-서대전",
+   "longName": "연산.논산.부여",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "10:30:00",
+   "lastDeparture": "18:20:00"
+  },
+  "BR_ACC3_2500-3405-01_01D": {
+   "shortName": "대전-서산",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 15,
+   "firstDeparture": "06:50:00",
+   "lastDeparture": "20:50:00"
+  },
+  "BR_ACC3_2500-3405-01_01U": {
+   "shortName": "서산-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 15,
+   "firstDeparture": "06:30:00",
+   "lastDeparture": "20:30:00"
+  },
+  "BR_ACC3_2500-3406-01_01D": {
+   "shortName": "서대전-양촌",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 2,
+   "firstDeparture": "10:30:00",
+   "lastDeparture": "15:30:00"
+  },
+  "BR_ACC3_2500-3406-01_01U": {
+   "shortName": "양촌-서대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 2,
+   "firstDeparture": "11:30:00",
+   "lastDeparture": "16:30:00"
+  },
+  "BR_ACC3_2500-3408-01_01D": {
+   "shortName": "대전-당진",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 15,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "21:10:00"
+  },
+  "BR_ACC3_2500-3408-01_01U": {
+   "shortName": "당진-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 15,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "21:00:00"
+  },
+  "BR_ACC3_2500-3451-01_01D": {
+   "shortName": "대전-금산",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 34,
+   "firstDeparture": "06:30:00",
+   "lastDeparture": "21:30:00"
+  },
+  "BR_ACC3_2500-3451-01_01U": {
+   "shortName": "금산-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 34,
+   "firstDeparture": "06:10:00",
+   "lastDeparture": "21:20:00"
+  },
+  "BR_ACC3_2500-3453-01_01D": {
+   "shortName": "서대전-부여",
+   "longName": "연산.논산",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 12,
+   "firstDeparture": "06:55:00",
+   "lastDeparture": "20:40:00"
+  },
+  "BR_ACC3_2500-3453-01_01U": {
+   "shortName": "부여-서대전",
+   "longName": "연산.논산",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 13,
+   "firstDeparture": "07:10:00",
+   "lastDeparture": "20:30:00"
+  },
+  "BR_ACC3_2500-3453-01_02D": {
+   "shortName": "서대전-부여",
+   "longName": "연무.논산",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 5,
+   "firstDeparture": "07:30:00",
+   "lastDeparture": "21:00:00"
+  },
+  "BR_ACC3_2500-3453-01_02U": {
+   "shortName": "부여-서대전",
+   "longName": "연무.논산",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 5,
+   "firstDeparture": "07:25:00",
+   "lastDeparture": "19:30:00"
+  },
+  "BR_ACC3_2500-3457-01_01D": {
+   "shortName": "서대전-예산",
+   "longName": "공주.청양.홍성",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 1,
+   "firstDeparture": "06:30:00",
+   "lastDeparture": "06:30:00"
+  },
+  "BR_ACC3_2500-3457-01_01U": {
+   "shortName": "예산-서대전",
+   "longName": "공주.청양.홍성",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 1,
+   "firstDeparture": "10:22:00",
+   "lastDeparture": "10:22:00"
+  },
+  "BR_ACC3_2500-3458-01_01D": {
+   "shortName": "대전-태안",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 8,
+   "firstDeparture": "07:40:00",
+   "lastDeparture": "20:40:00"
+  },
+  "BR_ACC3_2500-3458-01_01U": {
+   "shortName": "태안-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 8,
+   "firstDeparture": "06:30:00",
+   "lastDeparture": "19:10:00"
+  },
+  "BR_ACC3_2500-3458-01_02D": {
+   "shortName": "대전-태안",
+   "longName": "신창.예산.홍성.해미",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 1,
+   "firstDeparture": "09:20:00",
+   "lastDeparture": "09:20:00"
+  },
+  "BR_ACC3_2500-3458-01_02U": {
+   "shortName": "태안-대전",
+   "longName": "신창.예산.홍성.해미",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 1,
+   "firstDeparture": "08:30:00",
+   "lastDeparture": "08:30:00"
+  },
+  "BR_ACC3_2500-3458-01_03D": {
+   "shortName": "대전-태안",
+   "longName": "예산(직).홍성.해미",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 5,
+   "firstDeparture": "06:30:00",
+   "lastDeparture": "18:40:00"
+  },
+  "BR_ACC3_2500-3458-01_03U": {
+   "shortName": "태안-대전",
+   "longName": "예산(직).홍성.해미",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 4,
+   "firstDeparture": "06:30:00",
+   "lastDeparture": "18:40:00"
+  },
+  "BR_ACC3_2500-3458-01_04D": {
+   "shortName": "대전-태안",
+   "longName": "합덕(직).당진",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 1,
+   "firstDeparture": "19:30:00",
+   "lastDeparture": "19:30:00"
+  },
+  "BR_ACC3_2500-3458-01_04U": {
+   "shortName": "태안-대전",
+   "longName": "합덕(직).당진",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 1,
+   "firstDeparture": "16:05:00",
+   "lastDeparture": "16:05:00"
+  },
+  "BR_ACC3_2500-3458-02_01D": {
+   "shortName": "서대전-태안",
+   "longName": "공주.유구.예산.삽교.내포.한서대.해미",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 2,
+   "firstDeparture": "07:30:00",
+   "lastDeparture": "07:59:00"
+  },
+  "BR_ACC3_2500-3458-02_01U": {
+   "shortName": "태안-서대전",
+   "longName": "공주.유구.예산.삽교.내포.한서대.해미",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 2,
+   "firstDeparture": "19:25:00",
+   "lastDeparture": "20:15:00"
+  },
+  "BR_ACC3_2500-3458-02_02D": {
+   "shortName": "서대전-태안",
+   "longName": "공주.유구.예산.합덕.당진",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 2,
+   "firstDeparture": "12:47:00",
+   "lastDeparture": "15:35:00"
+  },
+  "BR_ACC3_2500-3458-02_02U": {
+   "shortName": "태안-서대전",
+   "longName": "공주.유구.예산.합덕.당진",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 2,
+   "firstDeparture": "07:25:00",
+   "lastDeparture": "13:35:00"
+  },
+  "BR_ACC3_2500-3458-02_03D": {
+   "shortName": "서대전-태안",
+   "longName": "공주.유구.예산.홍성.해미",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 6,
+   "firstDeparture": "06:51:00",
+   "lastDeparture": "19:15:00"
+  },
+  "BR_ACC3_2500-3458-02_03U": {
+   "shortName": "태안-서대전",
+   "longName": "공주.유구.예산.홍성.해미",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 6,
+   "firstDeparture": "07:22:00",
+   "lastDeparture": "18:08:00"
+  },
+  "BR_ACC3_2500-3501-01_01D": {
+   "shortName": "대전-전주<고속>",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 24,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_ACC3_2500-3501-01_01U": {
+   "shortName": "전주<고속>-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 24,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_ACC3_2500-3501-02_01D": {
+   "shortName": "서대전-전주<시외>",
+   "longName": "서대전/여산-전주(완행)",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "08:30:00",
+   "lastDeparture": "16:30:00"
+  },
+  "BR_ACC3_2500-3501-02_01U": {
+   "shortName": "전주<시외>-서대전",
+   "longName": "서대전/여산-전주(완행)",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "07:32:00",
+   "lastDeparture": "15:30:00"
+  },
+  "BR_ACC3_2500-3502-01_01D": {
+   "shortName": "서대전-군산<시외>",
+   "longName": "연산.논산.부여.홍산.서천",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 2,
+   "firstDeparture": "11:00:00",
+   "lastDeparture": "19:00:00"
+  },
+  "BR_ACC3_2500-3502-01_01U": {
+   "shortName": "군산<시외>-서대전",
+   "longName": "연산.논산.부여.홍산.서천",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "07:20:00",
+   "lastDeparture": "14:25:00"
+  },
+  "BR_ACC3_2500-3502-02_01D": {
+   "shortName": "대전-군산<시외>",
+   "longName": "연무.논산.부여.홍산.서천",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 9,
+   "firstDeparture": "07:20:00",
+   "lastDeparture": "20:30:00"
+  },
+  "BR_ACC3_2500-3502-02_01U": {
+   "shortName": "군산<시외>-대전",
+   "longName": "연무.논산.부여.홍산.서천",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 6,
+   "firstDeparture": "07:30:00",
+   "lastDeparture": "18:40:00"
+  },
+  "BR_ACC3_2500-3502-02_02D": {
+   "shortName": "대전-군산<시외>",
+   "longName": "직통",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 10,
+   "firstDeparture": "08:30:00",
+   "lastDeparture": "19:00:00"
+  },
+  "BR_ACC3_2500-3502-02_02U": {
+   "shortName": "군산<시외>-대전",
+   "longName": "직통",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 10,
+   "firstDeparture": "08:05:00",
+   "lastDeparture": "18:30:00"
+  },
+  "BR_ACC3_2500-3553-01_01D": {
+   "shortName": "대전-구천동",
+   "longName": "대전-무주/구천동",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 15,
+   "firstDeparture": "07:10:00",
+   "lastDeparture": "21:00:00"
+  },
+  "BR_ACC3_2500-3553-01_01U": {
+   "shortName": "구천동-대전",
+   "longName": "대전-무주/구천동",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 14,
+   "firstDeparture": "07:00:00",
+   "lastDeparture": "18:40:00"
+  },
   "BR_ACC3_2500-3602-01_01D": {
    "shortName": "대전-여수",
    "longName": "-",
@@ -452,58 +1055,76 @@
    "firstDeparture": "17:10:00",
    "lastDeparture": "17:10:00"
   },
-  "BR_TAGO_DJB30300062": {
-   "shortName": "318",
-   "longName": "318번(오월드-대덕대학)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 58,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:35:00"
-  },
-  "BR_TAGO_DJB30300098": {
-   "shortName": "72-2",
-   "longName": "72-2번(달전동-대청댐)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 3,
-   "firstDeparture": "09:35:00",
-   "lastDeparture": "14:25:00"
-  },
-  "BR_TAGO_DJB30300147": {
-   "shortName": "33-1",
-   "longName": "33-1번(대전역동광장종점-구완동)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 4,
-   "firstDeparture": "06:10:00",
-   "lastDeparture": "18:15:00"
-  },
-  "BR_TAGO_DJB30300092": {
-   "shortName": "712",
-   "longName": "712번(탑립동-철도공착장)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 34,
-   "firstDeparture": "05:50:00",
-   "lastDeparture": "22:25:00"
-  },
-  "BR_TAGO_DJB30300013": {
-   "shortName": "30",
-   "longName": "30번(낭월차고지-대전역동광장)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 10,
-   "firstDeparture": "06:30:00",
-   "lastDeparture": "22:10:00"
-  },
-  "BR_ACC3_2500-3128-01_01U": {
-   "shortName": "여주-대전",
+  "BR_ACC3_2500-3602-01_01U": {
+   "shortName": "여수-대전",
    "longName": "-",
    "type": "3",
    "typeLabel": "시외버스",
-   "dailyTrips": 12,
+   "dailyTrips": 1,
+   "firstDeparture": "11:10:00",
+   "lastDeparture": "11:10:00"
+  },
+  "BR_ACC3_2500-3706-01_01D": {
+   "shortName": "대전-영주",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "08:00:00",
+   "lastDeparture": "17:30:00"
+  },
+  "BR_ACC3_2500-3706-01_01U": {
+   "shortName": "영주-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "07:10:00",
+   "lastDeparture": "15:10:00"
+  },
+  "BR_ACC3_2500-3709-01_01D": {
+   "shortName": "대전-점촌",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "09:40:00",
+   "lastDeparture": "17:40:00"
+  },
+  "BR_ACC3_2500-3709-01_01U": {
+   "shortName": "점촌-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 3,
+   "firstDeparture": "08:23:00",
+   "lastDeparture": "16:51:00"
+  },
+  "BR_ACC3_2500-3809-01_01D": {
+   "shortName": "대전-거제고현",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 14,
+   "firstDeparture": "06:30:00",
+   "lastDeparture": "22:10:00"
+  },
+  "BR_ACC3_2500-3809-01_01U": {
+   "shortName": "거제고현-대전",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 14,
    "firstDeparture": "07:00:00",
+   "lastDeparture": "19:30:00"
+  },
+  "BR_ACC3_2500-3811-01_01D": {
+   "shortName": "대전-창원",
+   "longName": "-",
+   "type": "3",
+   "typeLabel": "시외버스",
+   "dailyTrips": 8,
+   "firstDeparture": "08:00:00",
    "lastDeparture": "20:00:00"
   },
   "BR_ACC3_2500-3811-01_01U": {
@@ -515,410 +1136,14 @@
    "firstDeparture": "08:00:00",
    "lastDeparture": "20:00:00"
   },
-  "BR_ACC3_2500-3453-01_01D": {
-   "shortName": "서대전-부여",
-   "longName": "연산.논산",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 12,
-   "firstDeparture": "06:55:00",
-   "lastDeparture": "20:40:00"
-  },
-  "BR_ACC3_2500-3453-01_02U": {
-   "shortName": "부여-서대전",
-   "longName": "연무.논산",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 5,
-   "firstDeparture": "07:25:00",
-   "lastDeparture": "19:30:00"
-  },
-  "BR_TAGO_DJB30300066": {
-   "shortName": "513",
-   "longName": "513번(낭월차고지-검바위)",
+  "BR_TAGO_DJB30300001": {
+   "shortName": "1",
+   "longName": "1번(마을.충대농대종점-청벽산공원)",
    "type": "0",
    "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 49,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:35:00"
-  },
-  "RR_ACC4_NAT0003_D": {
-   "shortName": "[일반]1경부서울대전",
-   "longName": "하행",
-   "type": "4",
-   "typeLabel": "일반철도",
-   "dailyTrips": 1,
-   "firstDeparture": "22:33:00",
-   "lastDeparture": "22:33:00"
-  },
-  "BR_ACC3_2500-3401-01_01D": {
-   "shortName": "대전-천안<시외>",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 27,
-   "firstDeparture": "06:30:00",
-   "lastDeparture": "21:50:00"
-  },
-  "BR_TAGO_DJB30300150": {
-   "shortName": "첨단2",
-   "longName": "첨단2번(신구교-바이오오케스트라)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 41,
+   "dailyTrips": 35,
    "firstDeparture": "06:00:00",
-   "lastDeparture": "22:20:00"
-  },
-  "BR_ACC3_2500-3403-01_02D": {
-   "shortName": "대전-보령",
-   "longName": "직통",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 11,
-   "firstDeparture": "08:00:00",
-   "lastDeparture": "19:30:00"
-  },
-  "BR_TAGO_DJB30300005": {
-   "shortName": "11",
-   "longName": "11번(수통골-용계동)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 8,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "20:40:00"
-  },
-  "BR_ACC3_2500-3501-01_01U": {
-   "shortName": "전주<고속>-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 24,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300043": {
-   "shortName": "108",
-   "longName": "108번(충대농대-낭월공영차고지)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 100,
-   "firstDeparture": "05:35:00",
-   "lastDeparture": "22:40:00"
-  },
-  "BR_TAGO_DJB30300055": {
-   "shortName": "311",
-   "longName": "311번(신대차고지-오월드기점지)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 150,
-   "firstDeparture": "05:45:00",
-   "lastDeparture": "22:40:00"
-  },
-  "BR_TAGO_DJB30300049": {
-   "shortName": "119",
-   "longName": "119번(안산동-효동네거리)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 61,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300072": {
-   "shortName": "605",
-   "longName": "605번(대전대동문-갈마아파트)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 97,
-   "firstDeparture": "05:45:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_ACC3_1100-3859-02_01D": {
-   "shortName": "서울남부-거창",
-   "longName": "대전경유",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 8,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "20:10:00"
-  },
-  "BR_TAGO_DJB30300051": {
-   "shortName": "201",
-   "longName": "201번(원내동-비래동)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 123,
-   "firstDeparture": "05:45:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300148": {
-   "shortName": "33-2",
-   "longName": "33-2번(대전역동광장종점-구완동)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 3,
-   "firstDeparture": "11:15:00",
-   "lastDeparture": "20:35:00"
-  },
-  "BR_ACC3_2500-3406-01_01D": {
-   "shortName": "서대전-양촌",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 2,
-   "firstDeparture": "10:30:00",
-   "lastDeparture": "15:30:00"
-  },
-  "BR_ACC3_2300-2500-04_01U": {
-   "shortName": "대전-인천공항",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 63,
-   "firstDeparture": "04:00:00",
-   "lastDeparture": "27:50:00"
-  },
-  "BR_TAGO_DJB30300038": {
-   "shortName": "103",
-   "longName": "103번(수통골-동춘당)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 88,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300104": {
-   "shortName": "3",
-   "longName": "3번(급.원내동-DCC)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 86,
-   "firstDeparture": "05:30:00",
-   "lastDeparture": "22:40:00"
-  },
-  "BR_ACC3_2500-3201-01_01U": {
-   "shortName": "춘천<시외>-대전",
-   "longName": "원주경유",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 11,
-   "firstDeparture": "08:30:00",
-   "lastDeparture": "20:00:00"
-  },
-  "BR_TAGO_DJB30300030": {
-   "shortName": "63",
-   "longName": "63번(대전역-회남리)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 17,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "22:10:00"
-  },
-  "BR_TAGO_DJB30300099": {
-   "shortName": "73",
-   "longName": "73번(금탄동-대청댐종점)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 8,
-   "firstDeparture": "06:20:00",
-   "lastDeparture": "22:00:00"
-  },
-  "BR_ACC3_2500-3458-02_03U": {
-   "shortName": "태안-서대전",
-   "longName": "공주.유구.예산.홍성.해미",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 6,
-   "firstDeparture": "07:22:00",
-   "lastDeparture": "18:08:00"
-  },
-  "BR_ACC3_2500-3502-02_01D": {
-   "shortName": "대전-군산<시외>",
-   "longName": "연무.논산.부여.홍산.서천",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 9,
-   "firstDeparture": "07:20:00",
-   "lastDeparture": "20:30:00"
-  },
-  "BR_ACC3_2500-3352-01_01D": {
-   "shortName": "대전-속리산",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 5,
-   "firstDeparture": "06:50:00",
-   "lastDeparture": "20:10:00"
-  },
-  "BR_TAGO_DJB30300059": {
-   "shortName": "315",
-   "longName": "315번(오월드-향촌아파트)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 55,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:35:00"
-  },
-  "BR_ACC3_2500-3102-02_01D": {
-   "shortName": "대전-성남",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 17,
-   "firstDeparture": "06:30:00",
-   "lastDeparture": "20:30:00"
-  },
-  "BR_ACC3_2500-3458-01_02D": {
-   "shortName": "대전-태안",
-   "longName": "신창.예산.홍성.해미",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 1,
-   "firstDeparture": "09:20:00",
-   "lastDeparture": "09:20:00"
-  },
-  "BR_ACC3_2500-3401-01_01U": {
-   "shortName": "천안<시외>-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 27,
-   "firstDeparture": "06:30:00",
-   "lastDeparture": "21:50:00"
-  },
-  "BR_TAGO_DJB30300029": {
-   "shortName": "62",
-   "longName": "62번(대전역/중앙시장-항곡리)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 7,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "21:10:00"
-  },
-  "BR_ACC3_1100-3859-02_01U": {
-   "shortName": "거창-서울남부",
-   "longName": "대전경유",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 11,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "21:25:00"
-  },
-  "BR_ACC3_2500-3458-01_01D": {
-   "shortName": "대전-태안",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 8,
-   "firstDeparture": "07:40:00",
-   "lastDeparture": "20:40:00"
-  },
-  "BR_ACC3_2500-3809-01_01D": {
-   "shortName": "대전-거제고현",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 14,
-   "firstDeparture": "06:30:00",
-   "lastDeparture": "22:10:00"
-  },
-  "BR_ACC3_2500-3502-01_01D": {
-   "shortName": "서대전-군산<시외>",
-   "longName": "연산.논산.부여.홍산.서천",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 2,
-   "firstDeparture": "11:00:00",
-   "lastDeparture": "19:00:00"
-  },
-  "BR_TAGO_DJB30300146": {
-   "shortName": "213",
-   "longName": "213번(목원대학교-원내차고지)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 69,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_ACC3_2500-3502-02_02U": {
-   "shortName": "군산<시외>-대전",
-   "longName": "직통",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 10,
-   "firstDeparture": "08:05:00",
-   "lastDeparture": "18:30:00"
-  },
-  "RR_ACC6_NAT1833_D": {
-   "shortName": "[고속]용산서대전익산여수",
-   "longName": "하행",
-   "type": "6",
-   "typeLabel": "고속철도",
-   "dailyTrips": 3,
-   "firstDeparture": "07:43:00",
-   "lastDeparture": "14:38:00"
-  },
-  "BR_TAGO_DJB30300021": {
-   "shortName": "46",
-   "longName": "46번(서남부터미널-송정동)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 18,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "22:20:00"
-  },
-  "BR_TAGO_DJB30300087": {
-   "shortName": "703",
-   "longName": "703번(신탄진-정림동종점)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 99,
-   "firstDeparture": "05:45:00",
-   "lastDeparture": "22:25:00"
-  },
-  "BR_ACC3_2500-3451-01_01D": {
-   "shortName": "대전-금산",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 34,
-   "firstDeparture": "06:30:00",
-   "lastDeparture": "21:30:00"
-  },
-  "BR_TAGO_DJB30300006": {
-   "shortName": "21",
-   "longName": "21번(서남부터미널-대둔산수락계곡)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 16,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "21:55:00"
-  },
-  "BR_ACC3_2500-3402-02_01U": {
-   "shortName": "공주-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 14,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "20:50:00"
-  },
-  "BR_ACC3_2500-3458-01_04U": {
-   "shortName": "태안-대전",
-   "longName": "합덕(직).당진",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 1,
-   "firstDeparture": "16:05:00",
-   "lastDeparture": "16:05:00"
-  },
-  "BR_ACC3_2500-3403-01_01D": {
-   "shortName": "대전-보령",
-   "longName": "공주.청양",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "07:30:00",
-   "lastDeparture": "15:47:00"
+   "lastDeparture": "22:30:10"
   },
   "BR_TAGO_DJB30300002": {
    "shortName": "2",
@@ -929,12 +1154,363 @@
    "firstDeparture": "05:45:00",
    "lastDeparture": "22:30:00"
   },
+  "BR_TAGO_DJB30300003": {
+   "shortName": "3",
+   "longName": "3번(마을.군인아파트-한아름아파트)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 31,
+   "firstDeparture": "05:55:00",
+   "lastDeparture": "22:10:10"
+  },
+  "BR_TAGO_DJB30300004": {
+   "shortName": "5",
+   "longName": "5번(마을.봉산동-목련아파트)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 42,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "22:35:10"
+  },
+  "BR_TAGO_DJB30300005": {
+   "shortName": "11",
+   "longName": "11번(수통골-용계동)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 8,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "20:40:00"
+  },
+  "BR_TAGO_DJB30300006": {
+   "shortName": "21",
+   "longName": "21번(서남부터미널-대둔산수락계곡)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 16,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "21:55:00"
+  },
+  "BR_TAGO_DJB30300007": {
+   "shortName": "22",
+   "longName": "22번(서남부터미널-장안동종점)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 15,
+   "firstDeparture": "06:30:00",
+   "lastDeparture": "22:20:00"
+  },
+  "BR_TAGO_DJB30300008": {
+   "shortName": "23",
+   "longName": "23번(서남부터미널-무도리종점)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 15,
+   "firstDeparture": "06:10:00",
+   "lastDeparture": "22:20:00"
+  },
+  "BR_TAGO_DJB30300009": {
+   "shortName": "24",
+   "longName": "24번(서남부터미널-우명동종점)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 16,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "22:00:00"
+  },
+  "BR_TAGO_DJB30300010": {
+   "shortName": "25",
+   "longName": "25번(서남부터미널-봉곡동종점)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 17,
+   "firstDeparture": "05:50:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300011": {
+   "shortName": "26",
+   "longName": "26번(서남부터미널-평촌동종점)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 16,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "22:20:00"
+  },
+  "BR_TAGO_DJB30300012": {
+   "shortName": "27",
+   "longName": "27번(서남부터미널-흑석)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 9,
+   "firstDeparture": "06:10:00",
+   "lastDeparture": "22:10:00"
+  },
+  "BR_TAGO_DJB30300013": {
+   "shortName": "30",
+   "longName": "30번(낭월차고지-대전역동광장)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 10,
+   "firstDeparture": "06:30:00",
+   "lastDeparture": "22:10:00"
+  },
+  "BR_TAGO_DJB30300014": {
+   "shortName": "31",
+   "longName": "31번(서남부터미널-원동네거리)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 5,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "20:20:00"
+  },
+  "BR_TAGO_DJB30300015": {
+   "shortName": "32",
+   "longName": "32번(서남부터미널-백암리)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 10,
+   "firstDeparture": "06:20:00",
+   "lastDeparture": "22:10:00"
+  },
+  "BR_TAGO_DJB30300016": {
+   "shortName": "34",
+   "longName": "34번(서남부터미널-진산면)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 24,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "22:00:00"
+  },
+  "BR_TAGO_DJB30300017": {
+   "shortName": "41",
+   "longName": "41번(서남부터미널-성북동)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 16,
+   "firstDeparture": "05:55:00",
+   "lastDeparture": "22:20:00"
+  },
+  "BR_TAGO_DJB30300018": {
+   "shortName": "42",
+   "longName": "42번(서남부터미널-세동)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 14,
+   "firstDeparture": "06:10:00",
+   "lastDeparture": "22:10:00"
+  },
+  "BR_TAGO_DJB30300021": {
+   "shortName": "46",
+   "longName": "46번(서남부터미널-송정동)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 18,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "22:20:00"
+  },
+  "BR_TAGO_DJB30300025": {
+   "shortName": "52",
+   "longName": "52번(대전역동광장-상소룡골)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 6,
+   "firstDeparture": "05:50:00",
+   "lastDeparture": "21:00:00"
+  },
+  "BR_TAGO_DJB30300026": {
+   "shortName": "60",
+   "longName": "60번(대전역-직동종점)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 15,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "22:20:00"
+  },
+  "BR_TAGO_DJB30300027": {
+   "shortName": "61-1",
+   "longName": "61-1번(냉천.대전대-냉천)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 4,
+   "firstDeparture": "07:30:00",
+   "lastDeparture": "18:30:00"
+  },
+  "BR_TAGO_DJB30300028": {
+   "shortName": "61-2",
+   "longName": "61-2번(천개동.대전대-천개동)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 5,
+   "firstDeparture": "06:30:00",
+   "lastDeparture": "20:25:00"
+  },
+  "BR_TAGO_DJB30300029": {
+   "shortName": "62",
+   "longName": "62번(대전역/중앙시장-항곡리)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 7,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "21:10:00"
+  },
+  "BR_TAGO_DJB30300030": {
+   "shortName": "63",
+   "longName": "63번(대전역-회남리)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 17,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "22:10:00"
+  },
+  "BR_TAGO_DJB30300034": {
+   "shortName": "74",
+   "longName": "74번(대한통운-장동2구)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 27,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300035": {
+   "shortName": "75",
+   "longName": "75번(세종고속시외버스터미널-보훈병원종점)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 8,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "22:10:00"
+  },
+  "BR_TAGO_DJB30300036": {
+   "shortName": "101",
+   "longName": "101번(안산동-대성여고)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 54,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300037": {
+   "shortName": "102",
+   "longName": "102번(수통골-대전역)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 162,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:35:00"
+  },
+  "BR_TAGO_DJB30300038": {
+   "shortName": "103",
+   "longName": "103번(수통골-동춘당)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 88,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300039": {
+   "shortName": "104",
+   "longName": "104번(수통골-탄방역)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 54,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300040": {
+   "shortName": "105",
+   "longName": "105번(충대농대-비래삼호A)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 117,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:35:00"
+  },
+  "BR_TAGO_DJB30300041": {
+   "shortName": "106",
+   "longName": "106번(목원대-비래동)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 102,
+   "firstDeparture": "05:45:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300042": {
+   "shortName": "107",
+   "longName": "107번(대전역-동학사)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 51,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:10:00"
+  },
+  "BR_TAGO_DJB30300043": {
+   "shortName": "108",
+   "longName": "108번(충대농대-낭월공영차고지)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 100,
+   "firstDeparture": "05:35:00",
+   "lastDeparture": "22:40:00"
+  },
+  "BR_TAGO_DJB30300045": {
+   "shortName": "113",
+   "longName": "113번(서남부터미널-학의뜰아파트)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 44,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:40:00"
+  },
+  "BR_TAGO_DJB30300046": {
+   "shortName": "114",
+   "longName": "114번(원내동-노은휴먼시아4단지)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 61,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300047": {
+   "shortName": "115",
+   "longName": "115번(오월드기점지-충대농대)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 74,
+   "firstDeparture": "05:38:00",
+   "lastDeparture": "22:35:00"
+  },
+  "BR_TAGO_DJB30300048": {
+   "shortName": "116",
+   "longName": "116번(안산동-월평주공)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 45,
+   "firstDeparture": "05:50:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300049": {
+   "shortName": "119",
+   "longName": "119번(안산동-효동네거리)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 61,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
   "BR_TAGO_DJB30300050": {
    "shortName": "121",
    "longName": "121번(탑립동-대덕대학)",
    "type": "0",
    "typeLabel": "시내/마을/농어촌버스",
    "dailyTrips": 49,
+   "firstDeparture": "05:45:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300051": {
+   "shortName": "201",
+   "longName": "201번(원내동-비래동)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 123,
    "firstDeparture": "05:45:00",
    "lastDeparture": "22:30:00"
   },
@@ -947,78 +1523,6 @@
    "firstDeparture": "05:40:00",
    "lastDeparture": "22:21:00"
   },
-  "BR_ACC3_2500-3453-01_01U": {
-   "shortName": "부여-서대전",
-   "longName": "연산.논산",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 13,
-   "firstDeparture": "07:10:00",
-   "lastDeparture": "20:30:00"
-  },
-  "BR_TAGO_DJB30300009": {
-   "shortName": "24",
-   "longName": "24번(서남부터미널-우명동종점)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 16,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "22:00:00"
-  },
-  "BR_TAGO_DJB30300016": {
-   "shortName": "34",
-   "longName": "34번(서남부터미널-진산면)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 24,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "22:00:00"
-  },
-  "RR_ACC1_S-5-01-1D": {
-   "shortName": "대전1호선",
-   "longName": "대전1호선<하행>",
-   "type": "1",
-   "typeLabel": "도시철도/경전철",
-   "dailyTrips": 121,
-   "firstDeparture": "05:30:00",
-   "lastDeparture": "23:39:00"
-  },
-  "BR_ACC3_2500-3357-03_01U": {
-   "shortName": "충북혁신도시-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 7,
-   "firstDeparture": "07:10:00",
-   "lastDeparture": "19:00:00"
-  },
-  "BR_ACC3_2500-3451-01_01U": {
-   "shortName": "금산-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 34,
-   "firstDeparture": "06:10:00",
-   "lastDeparture": "21:20:00"
-  },
-  "BR_TAGO_DJB30300001": {
-   "shortName": "1",
-   "longName": "1번(마을.충대농대종점-청벽산공원)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 35,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "22:30:10"
-  },
-  "BR_ACC3_2500-3403-01_02U": {
-   "shortName": "보령-대전",
-   "longName": "직통",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 11,
-   "firstDeparture": "07:30:00",
-   "lastDeparture": "19:10:00"
-  },
   "BR_TAGO_DJB30300053": {
    "shortName": "211",
    "longName": "211번(한샘근린공원-정부청사)",
@@ -1028,122 +1532,23 @@
    "firstDeparture": "05:40:00",
    "lastDeparture": "22:40:00"
   },
-  "BR_TAGO_DJB30300012": {
-   "shortName": "27",
-   "longName": "27번(서남부터미널-흑석)",
+  "BR_TAGO_DJB30300054": {
+   "shortName": "301",
+   "longName": "301번(봉산동-오월드기점지)",
    "type": "0",
    "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 9,
-   "firstDeparture": "06:10:00",
-   "lastDeparture": "22:10:00"
-  },
-  "BR_ACC3_2500-3453-01_02D": {
-   "shortName": "서대전-부여",
-   "longName": "연무.논산",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 5,
-   "firstDeparture": "07:30:00",
-   "lastDeparture": "21:00:00"
-  },
-  "BR_ACC3_2500-3458-02_02U": {
-   "shortName": "태안-서대전",
-   "longName": "공주.유구.예산.합덕.당진",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 2,
-   "firstDeparture": "07:25:00",
-   "lastDeparture": "13:35:00"
-  },
-  "BR_ACC3_2500-3458-02_01D": {
-   "shortName": "서대전-태안",
-   "longName": "공주.유구.예산.삽교.내포.한서대.해미",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 2,
-   "firstDeparture": "07:30:00",
-   "lastDeparture": "07:59:00"
-  },
-  "BR_ACC3_2500-3109-01_01D": {
-   "shortName": "대전-안산",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 9,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "20:20:00"
-  },
-  "BR_TAGO_DJB30300036": {
-   "shortName": "101",
-   "longName": "101번(안산동-대성여고)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 54,
+   "dailyTrips": 140,
    "firstDeparture": "05:40:00",
    "lastDeparture": "22:30:00"
   },
-  "BR_TAGO_DJB30300074": {
-   "shortName": "607",
-   "longName": "607번(비래동종점-옥천)",
+  "BR_TAGO_DJB30300055": {
+   "shortName": "311",
+   "longName": "311번(신대차고지-오월드기점지)",
    "type": "0",
    "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 70,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:25:00"
-  },
-  "BR_ACC3_2500-3122-01_01U": {
-   "shortName": "안성-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 4,
-   "firstDeparture": "09:10:00",
-   "lastDeparture": "20:40:00"
-  },
-  "BR_ACC3_2500-3201-01_02D": {
-   "shortName": "대전-춘천<시외>",
-   "longName": "직통/세종경유",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "07:10:00",
-   "lastDeparture": "16:10:00"
-  },
-  "BR_ACC3_2500-3402-01_01U": {
-   "shortName": "공주-서대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 11,
-   "firstDeparture": "07:20:00",
-   "lastDeparture": "21:30:00"
-  },
-  "BR_ACC3_2500-3207-01_01D": {
-   "shortName": "대전-삼척<시외>",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 7,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "18:30:00"
-  },
-  "BR_ACC3_2500-3405-01_01D": {
-   "shortName": "대전-서산",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 15,
-   "firstDeparture": "06:50:00",
-   "lastDeparture": "20:50:00"
-  },
-  "BR_ACC3_2500-3408-01_01U": {
-   "shortName": "당진-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 15,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "21:00:00"
+   "dailyTrips": 150,
+   "firstDeparture": "05:45:00",
+   "lastDeparture": "22:40:00"
   },
   "BR_TAGO_DJB30300056": {
    "shortName": "312",
@@ -1154,888 +1559,6 @@
    "firstDeparture": "05:45:00",
    "lastDeparture": "22:30:00"
   },
-  "BR_TAGO_DJB30300071": {
-   "shortName": "604",
-   "longName": "604번(대전동신과학고-충렬사삼거리)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 96,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_ACC3_2300-2500-04_01D": {
-   "shortName": "인천공항-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 63,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "23:00:00"
-  },
-  "BR_ACC3_2500-3401-02_01D": {
-   "shortName": "서대전-천안<시외>",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 1,
-   "firstDeparture": "06:55:00",
-   "lastDeparture": "06:55:00"
-  },
-  "BR_ACC3_2500-3304-03_01U": {
-   "shortName": "청주<시외>-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 31,
-   "firstDeparture": "06:20:00",
-   "lastDeparture": "22:00:00"
-  },
-  "BR_TAGO_DJB30300041": {
-   "shortName": "106",
-   "longName": "106번(목원대-비래동)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 102,
-   "firstDeparture": "05:45:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300078": {
-   "shortName": "614",
-   "longName": "614번(대한통운-어덕마을)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 53,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_ACC3_2500-3304-01_01U": {
-   "shortName": "청주공항-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 6,
-   "firstDeparture": "07:10:00",
-   "lastDeparture": "19:35:00"
-  },
-  "BR_TAGO_DJB30300069": {
-   "shortName": "602",
-   "longName": "602번(비래동-월평주공)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 61,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:40:00"
-  },
-  "BR_ACC3_2500-3709-01_01U": {
-   "shortName": "점촌-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "08:23:00",
-   "lastDeparture": "16:51:00"
-  },
-  "BR_ACC3_2500-3104-01_01U": {
-   "shortName": "안양역-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 4,
-   "firstDeparture": "06:40:00",
-   "lastDeparture": "19:00:00"
-  },
-  "BR_TAGO_DJB30300018": {
-   "shortName": "42",
-   "longName": "42번(서남부터미널-세동)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 14,
-   "firstDeparture": "06:10:00",
-   "lastDeparture": "22:10:00"
-  },
-  "RR_ACC1_S-5-01-1U": {
-   "shortName": "대전1호선",
-   "longName": "대전1호선<상행>",
-   "type": "1",
-   "typeLabel": "도시철도/경전철",
-   "dailyTrips": 121,
-   "firstDeparture": "05:30:00",
-   "lastDeparture": "23:42:00"
-  },
-  "BR_ACC3_2500-3109-01_01U": {
-   "shortName": "안산-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 9,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "20:00:00"
-  },
-  "BR_TAGO_DJB30300080": {
-   "shortName": "616",
-   "longName": "616번(대전역-대전역)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 57,
-   "firstDeparture": "05:45:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_ACC3_2500-3501-02_01U": {
-   "shortName": "전주<시외>-서대전",
-   "longName": "서대전/여산-전주(완행)",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "07:32:00",
-   "lastDeparture": "15:30:00"
-  },
-  "BR_TAGO_DJB30300073": {
-   "shortName": "606",
-   "longName": "606번(대전동신과학고-충렬사삼거리)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 49,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:40:00"
-  },
-  "BR_ACC3_2500-3201-01_01D": {
-   "shortName": "대전-춘천<시외>",
-   "longName": "원주경유",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 10,
-   "firstDeparture": "08:30:00",
-   "lastDeparture": "18:00:00"
-  },
-  "BR_TAGO_DJB30300064": {
-   "shortName": "511",
-   "longName": "511번(낭월공영차고지-중촌주공2)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 86,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:50:00"
-  },
-  "BR_TAGO_DJB30300130": {
-   "shortName": "608",
-   "longName": "608번(서남부터미널-은어송마을3단지후문)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 47,
-   "firstDeparture": "05:35:00",
-   "lastDeparture": "22:35:00"
-  },
-  "BR_TAGO_DJB30300046": {
-   "shortName": "114",
-   "longName": "114번(원내동-노은휴먼시아4단지)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 61,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300118": {
-   "shortName": "71-1",
-   "longName": "71-1번(비룡동입구-용호동)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 7,
-   "firstDeparture": "05:50:00",
-   "lastDeparture": "20:00:00"
-  },
-  "BR_ACC3_2500-3401-02_01U": {
-   "shortName": "천안<시외>-서대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 1,
-   "firstDeparture": "19:00:00",
-   "lastDeparture": "19:00:00"
-  },
-  "BR_ACC3_2300-2500-01_01U": {
-   "shortName": "대전-인천",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 20,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "22:00:00"
-  },
-  "BR_TAGO_DJB30300094": {
-   "shortName": "911",
-   "longName": "911번(충대농대-DCC종점)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 43,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_ACC3_2500-3406-01_01U": {
-   "shortName": "양촌-서대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 2,
-   "firstDeparture": "11:30:00",
-   "lastDeparture": "16:30:00"
-  },
-  "BR_ACC3_2500-3458-02_01U": {
-   "shortName": "태안-서대전",
-   "longName": "공주.유구.예산.삽교.내포.한서대.해미",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 2,
-   "firstDeparture": "19:25:00",
-   "lastDeparture": "20:15:00"
-  },
-  "BR_ACC3_2500-3128-01_01D": {
-   "shortName": "대전-여주",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 12,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "20:00:00"
-  },
-  "BR_TAGO_DJB30300068": {
-   "shortName": "601",
-   "longName": "601번(비래동-구암동기점지)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 54,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:45:00"
-  },
-  "BR_ACC3_2300-2500-03_01D": {
-   "shortName": "인천공항-서대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 15,
-   "firstDeparture": "07:30:00",
-   "lastDeparture": "21:20:00"
-  },
-  "BR_ACC3_2500-3403-02_02U": {
-   "shortName": "보령-서대전",
-   "longName": "직통",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 4,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "19:30:00"
-  },
-  "BR_TAGO_DJB30300014": {
-   "shortName": "31",
-   "longName": "31번(서남부터미널-원동네거리)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 5,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "20:20:00"
-  },
-  "BR_ACC3_2500-3201-01_02U": {
-   "shortName": "춘천<시외>-대전",
-   "longName": "직통/세종경유",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "07:10:00",
-   "lastDeparture": "16:10:00"
-  },
-  "BR_ACC3_2500-3206-01_01D": {
-   "shortName": "대전-속초<시외>",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 2,
-   "firstDeparture": "09:20:00",
-   "lastDeparture": "16:00:00"
-  },
-  "BR_ACC3_2500-3357-03_01D": {
-   "shortName": "대전-충북혁신도시",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 7,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "19:00:00"
-  },
-  "BR_TAGO_DJB30300008": {
-   "shortName": "23",
-   "longName": "23번(서남부터미널-무도리종점)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 15,
-   "firstDeparture": "06:10:00",
-   "lastDeparture": "22:20:00"
-  },
-  "BR_TAGO_DJB30300096": {
-   "shortName": "918",
-   "longName": "918번(탑립동-시청)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 50,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300131": {
-   "shortName": "203",
-   "longName": "203번(원내동-시청)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 68,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:40:00"
-  },
-  "BR_ACC3_2500-3458-01_04D": {
-   "shortName": "대전-태안",
-   "longName": "합덕(직).당진",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 1,
-   "firstDeparture": "19:30:00",
-   "lastDeparture": "19:30:00"
-  },
-  "BR_ACC3_2500-3202-01_01D": {
-   "shortName": "대전-원주",
-   "longName": "충주-대전직통",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 5,
-   "firstDeparture": "08:05:00",
-   "lastDeparture": "18:40:00"
-  },
-  "BR_ACC3_1100-2500-02_01D": {
-   "shortName": "서울경부-대전청사<고속>",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 28,
-   "firstDeparture": "06:01:00",
-   "lastDeparture": "23:01:00"
-  },
-  "BR_TAGO_DJB30300061": {
-   "shortName": "317",
-   "longName": "317번(대전역동광장-대전역동광장)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 42,
-   "firstDeparture": "05:45:00",
-   "lastDeparture": "22:40:00"
-  },
-  "BR_TAGO_DJB30300108": {
-   "shortName": "117",
-   "longName": "117번(충대농대-학의뜰아파트)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 52,
-   "firstDeparture": "05:50:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_ACC3_2500-3403-02_01D": {
-   "shortName": "서대전-보령",
-   "longName": "공주.청양",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 9,
-   "firstDeparture": "07:14:00",
-   "lastDeparture": "18:43:00"
-  },
-  "BR_ACC3_2500-3352-01_01U": {
-   "shortName": "속리산-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 5,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "17:40:00"
-  },
-  "BR_TAGO_DJB30300010": {
-   "shortName": "25",
-   "longName": "25번(서남부터미널-봉곡동종점)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 17,
-   "firstDeparture": "05:50:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_ACC3_2300-2500-03_01U": {
-   "shortName": "서대전-인천공항",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 15,
-   "firstDeparture": "04:30:00",
-   "lastDeparture": "27:40:00"
-  },
-  "BR_TAGO_DJB30300048": {
-   "shortName": "116",
-   "longName": "116번(안산동-월평주공)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 45,
-   "firstDeparture": "05:50:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300090": {
-   "shortName": "706",
-   "longName": "706번(대한통운-목원대학교)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 73,
-   "firstDeparture": "05:45:00",
-   "lastDeparture": "22:35:00"
-  },
-  "BR_TAGO_DJB30300007": {
-   "shortName": "22",
-   "longName": "22번(서남부터미널-장안동종점)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 15,
-   "firstDeparture": "06:30:00",
-   "lastDeparture": "22:20:00"
-  },
-  "BR_ACC3_2500-3458-02_02D": {
-   "shortName": "서대전-태안",
-   "longName": "공주.유구.예산.합덕.당진",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 2,
-   "firstDeparture": "12:47:00",
-   "lastDeparture": "15:35:00"
-  },
-  "BR_ACC3_2500-3706-01_01U": {
-   "shortName": "영주-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "07:10:00",
-   "lastDeparture": "15:10:00"
-  },
-  "BR_TAGO_DJB30300025": {
-   "shortName": "52",
-   "longName": "52번(대전역동광장-상소룡골)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 6,
-   "firstDeparture": "05:50:00",
-   "lastDeparture": "21:00:00"
-  },
-  "RR_ACC6_NAT1833_U": {
-   "shortName": "[고속]용산서대전익산여수",
-   "longName": "상행",
-   "type": "6",
-   "typeLabel": "고속철도",
-   "dailyTrips": 3,
-   "firstDeparture": "12:09:00",
-   "lastDeparture": "18:53:00"
-  },
-  "BR_ACC3_2500-3403-02_03U": {
-   "shortName": "보령-서대전",
-   "longName": "연산.논산.부여",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "10:30:00",
-   "lastDeparture": "18:20:00"
-  },
-  "BR_ACC3_2500-3304-01_01D": {
-   "shortName": "대전-청주공항",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 5,
-   "firstDeparture": "06:35:00",
-   "lastDeparture": "16:30:00"
-  },
-  "BR_TAGO_DJB30300086": {
-   "shortName": "701",
-   "longName": "701번(탑립동-대전고등학교)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 62,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_ACC3_2500-3104-01_01D": {
-   "shortName": "대전-안양역",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 4,
-   "firstDeparture": "07:20:00",
-   "lastDeparture": "18:30:00"
-  },
-  "BR_TAGO_DJB30300042": {
-   "shortName": "107",
-   "longName": "107번(대전역-동학사)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 51,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:10:00"
-  },
-  "BR_TAGO_DJB30300093": {
-   "shortName": "802",
-   "longName": "802번(봉산동-보문산공원)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 65,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300153": {
-   "shortName": "4",
-   "longName": "급행4번(낭월차고지-비래동)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 81,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:40:00"
-  },
-  "BR_ACC3_2500-3457-01_01D": {
-   "shortName": "서대전-예산",
-   "longName": "공주.청양.홍성",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 1,
-   "firstDeparture": "06:30:00",
-   "lastDeparture": "06:30:00"
-  },
-  "BR_ACC3_2500-3502-01_01U": {
-   "shortName": "군산<시외>-서대전",
-   "longName": "연산.논산.부여.홍산.서천",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "07:20:00",
-   "lastDeparture": "14:25:00"
-  },
-  "BR_TAGO_DJB30300083": {
-   "shortName": "619",
-   "longName": "619번(대전동신과학고-서대전여고)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 53,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:40:00"
-  },
-  "BR_TAGO_DJB30300151": {
-   "shortName": "1001",
-   "longName": "1001번(집현동-시청환승지)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 88,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:40:00"
-  },
-  "BR_ACC3_2400-2500-01_02U": {
-   "shortName": "대전-광주",
-   "longName": "대전-무주-장계-남원-(직)-광주",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 5,
-   "firstDeparture": "06:45:00",
-   "lastDeparture": "16:50:00"
-  },
-  "BR_ACC3_2500-3118-01_01U": {
-   "shortName": "하남-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 7,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "19:30:00"
-  },
-  "RR_ACC4_NAT1564_D": {
-   "shortName": "[일반]1호남대전광주",
-   "longName": "하행",
-   "type": "4",
-   "typeLabel": "일반철도",
-   "dailyTrips": 3,
-   "firstDeparture": "06:13:00",
-   "lastDeparture": "19:35:00"
-  },
-  "BR_ACC3_2500-3207-01_01U": {
-   "shortName": "삼척<시외>-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 7,
-   "firstDeparture": "07:03:00",
-   "lastDeparture": "17:48:00"
-  },
-  "BR_ACC3_2400-2500-01_02D": {
-   "shortName": "광주-대전",
-   "longName": "대전-무주-장계-남원-(직)-광주",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 5,
-   "firstDeparture": "07:05:00",
-   "lastDeparture": "17:00:00"
-  },
-  "BR_TAGO_DJB30300026": {
-   "shortName": "60",
-   "longName": "60번(대전역-직동종점)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 15,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "22:20:00"
-  },
-  "BR_ACC3_2500-3354-01_01U": {
-   "shortName": "영동-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 1,
-   "firstDeparture": "10:00:00",
-   "lastDeparture": "10:00:00"
-  },
-  "BR_TAGO_DJB30300063": {
-   "shortName": "501",
-   "longName": "501번(비래동-마전)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 77,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
-  },
-  "RR_ACC4_NAT2495_D": {
-   "shortName": "[일반]1충북대전강릉",
-   "longName": "하행",
-   "type": "4",
-   "typeLabel": "일반철도",
-   "dailyTrips": 8,
-   "firstDeparture": "06:05:00",
-   "lastDeparture": "21:11:00"
-  },
-  "BR_ACC3_2500-3105-02_01U": {
-   "shortName": "부천-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 4,
-   "firstDeparture": "07:20:00",
-   "lastDeparture": "19:40:00"
-  },
-  "BR_ACC3_2500-3102-02_01U": {
-   "shortName": "성남-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 17,
-   "firstDeparture": "06:20:00",
-   "lastDeparture": "20:30:00"
-  },
-  "BR_TAGO_DJB30300060": {
-   "shortName": "316",
-   "longName": "316번(대한통운-검바위)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 53,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300103": {
-   "shortName": "첨단1",
-   "longName": "첨단1번(탑립동-동화중학교앞)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 42,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300084": {
-   "shortName": "620",
-   "longName": "620번(낭월차고지-대한통운)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 41,
-   "firstDeparture": "05:45:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_ACC3_2500-3402-01_01D": {
-   "shortName": "서대전-공주",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 13,
-   "firstDeparture": "07:27:00",
-   "lastDeparture": "21:30:00"
-  },
-  "BR_ACC3_2500-3403-01_01U": {
-   "shortName": "보령-대전",
-   "longName": "공주.청양",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 2,
-   "firstDeparture": "09:08:00",
-   "lastDeparture": "16:52:00"
-  },
-  "BR_ACC3_2500-3602-01_01U": {
-   "shortName": "여수-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 1,
-   "firstDeparture": "11:10:00",
-   "lastDeparture": "11:10:00"
-  },
-  "BR_ACC3_2400-2500-01_01D": {
-   "shortName": "광주-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 24,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "22:00:00"
-  },
-  "BR_ACC3_1100-2500-04_01U": {
-   "shortName": "대전-동서울",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 17,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "22:00:00"
-  },
-  "BR_ACC3_2500-3118-01_01D": {
-   "shortName": "대전-하남",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 7,
-   "firstDeparture": "07:05:00",
-   "lastDeparture": "19:30:00"
-  },
-  "BR_TAGO_GRB69690116": {
-   "shortName": "2002",
-   "longName": "2002번(대전역동광장-신도안아파트)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 32,
-   "firstDeparture": "05:30:00",
-   "lastDeparture": "22:40:00"
-  },
-  "BR_ACC3_2500-3458-01_02U": {
-   "shortName": "태안-대전",
-   "longName": "신창.예산.홍성.해미",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 1,
-   "firstDeparture": "08:30:00",
-   "lastDeparture": "08:30:00"
-  },
-  "BR_TAGO_DJB30300011": {
-   "shortName": "26",
-   "longName": "26번(서남부터미널-평촌동종점)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 16,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "22:20:00"
-  },
-  "BR_ACC3_2500-3706-01_01D": {
-   "shortName": "대전-영주",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "08:00:00",
-   "lastDeparture": "17:30:00"
-  },
-  "BR_TAGO_DJB30300145": {
-   "shortName": "912",
-   "longName": "912번(충대농대-수운교입구)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 56,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300141": {
-   "shortName": "66",
-   "longName": "66번(비래동-판암역)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 32,
-   "firstDeparture": "05:50:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_ACC3_2500-3553-01_01U": {
-   "shortName": "구천동-대전",
-   "longName": "대전-무주/구천동",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 14,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "18:40:00"
-  },
-  "BR_TAGO_DJB30300040": {
-   "shortName": "105",
-   "longName": "105번(충대농대-비래삼호A)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 117,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:35:00"
-  },
-  "BR_ACC3_2500-3103-01_01U": {
-   "shortName": "의정부-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 6,
-   "firstDeparture": "07:00:00",
-   "lastDeparture": "20:00:00"
-  },
-  "RR_ACC4_NAT2495_U": {
-   "shortName": "[일반]1충북대전강릉",
-   "longName": "상행",
-   "type": "4",
-   "typeLabel": "일반철도",
-   "dailyTrips": 8,
-   "firstDeparture": "05:44:00",
-   "lastDeparture": "21:40:00"
-  },
-  "BR_ACC3_2500-3502-02_02D": {
-   "shortName": "대전-군산<시외>",
-   "longName": "직통",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 10,
-   "firstDeparture": "08:30:00",
-   "lastDeparture": "19:00:00"
-  },
-  "BR_ACC3_2500-3357-01_01U": {
-   "shortName": "감곡-대전",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 3,
-   "firstDeparture": "09:35:00",
-   "lastDeparture": "18:30:00"
-  },
-  "BR_TAGO_DJB30300070": {
-   "shortName": "603",
-   "longName": "603번(목원대학교-대전대학교)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 82,
-   "firstDeparture": "05:35:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_ACC3_2500-3811-01_01D": {
-   "shortName": "대전-창원",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 8,
-   "firstDeparture": "08:00:00",
-   "lastDeparture": "20:00:00"
-  },
   "BR_TAGO_DJB30300057": {
    "shortName": "313",
    "longName": "313번(대전동신과학고-효문화마을)",
@@ -2043,51 +1566,6 @@
    "typeLabel": "시내/마을/농어촌버스",
    "dailyTrips": 44,
    "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300082": {
-   "shortName": "618",
-   "longName": "618번(대전동신과학고-스마트시티)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 62,
-   "firstDeparture": "05:45:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300034": {
-   "shortName": "74",
-   "longName": "74번(대한통운-장동2구)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 27,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300120": {
-   "shortName": "72-1",
-   "longName": "72-1번(달전동-대청댐)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 5,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "21:35:00"
-  },
-  "BR_TAGO_DJB30300003": {
-   "shortName": "3",
-   "longName": "3번(마을.군인아파트-한아름아파트)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 31,
-   "firstDeparture": "05:55:00",
-   "lastDeparture": "22:10:10"
-  },
-  "BR_TAGO_DJB30300101": {
-   "shortName": "216",
-   "longName": "216번(원내동-시청)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 63,
-   "firstDeparture": "05:45:00",
    "lastDeparture": "22:30:00"
   },
   "BR_TAGO_DJB30300058": {
@@ -2099,6 +1577,150 @@
    "firstDeparture": "05:40:00",
    "lastDeparture": "22:35:00"
   },
+  "BR_TAGO_DJB30300059": {
+   "shortName": "315",
+   "longName": "315번(오월드-향촌아파트)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 55,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:35:00"
+  },
+  "BR_TAGO_DJB30300060": {
+   "shortName": "316",
+   "longName": "316번(대한통운-검바위)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 53,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300061": {
+   "shortName": "317",
+   "longName": "317번(대전역동광장-대전역동광장)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 42,
+   "firstDeparture": "05:45:00",
+   "lastDeparture": "22:40:00"
+  },
+  "BR_TAGO_DJB30300062": {
+   "shortName": "318",
+   "longName": "318번(오월드-대덕대학)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 58,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:35:00"
+  },
+  "BR_TAGO_DJB30300063": {
+   "shortName": "501",
+   "longName": "501번(비래동-마전)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 77,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300064": {
+   "shortName": "511",
+   "longName": "511번(낭월공영차고지-중촌주공2)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 86,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:50:00"
+  },
+  "BR_TAGO_DJB30300065": {
+   "shortName": "512",
+   "longName": "512번(대한통운-구도동)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 51,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:35:00"
+  },
+  "BR_TAGO_DJB30300066": {
+   "shortName": "513",
+   "longName": "513번(낭월차고지-검바위)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 49,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:35:00"
+  },
+  "BR_TAGO_DJB30300067": {
+   "shortName": "514",
+   "longName": "514번(낭월차고지-만년동)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 70,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300068": {
+   "shortName": "601",
+   "longName": "601번(비래동-구암동기점지)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 54,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:45:00"
+  },
+  "BR_TAGO_DJB30300069": {
+   "shortName": "602",
+   "longName": "602번(비래동-월평주공)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 61,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:40:00"
+  },
+  "BR_TAGO_DJB30300070": {
+   "shortName": "603",
+   "longName": "603번(목원대학교-대전대학교)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 82,
+   "firstDeparture": "05:35:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300071": {
+   "shortName": "604",
+   "longName": "604번(대전동신과학고-충렬사삼거리)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 96,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300072": {
+   "shortName": "605",
+   "longName": "605번(대전대동문-갈마아파트)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 97,
+   "firstDeparture": "05:45:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300073": {
+   "shortName": "606",
+   "longName": "606번(대전동신과학고-충렬사삼거리)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 49,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:40:00"
+  },
+  "BR_TAGO_DJB30300074": {
+   "shortName": "607",
+   "longName": "607번(비래동종점-옥천)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 70,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:25:00"
+  },
   "BR_TAGO_DJB30300075": {
    "shortName": "611",
    "longName": "611번(신대차고지-세천공원)",
@@ -2106,15 +1728,6 @@
    "typeLabel": "시내/마을/농어촌버스",
    "dailyTrips": 60,
    "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
-  },
-  "BR_TAGO_DJB30300152": {
-   "shortName": "707",
-   "longName": "707번(대전시청-대전컨벤션센터종점)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 53,
-   "firstDeparture": "05:45:00",
    "lastDeparture": "22:30:00"
   },
   "BR_TAGO_DJB30300076": {
@@ -2126,95 +1739,266 @@
    "firstDeparture": "05:40:00",
    "lastDeparture": "22:35:00"
   },
-  "BR_TAGO_DJB30300144": {
-   "shortName": "622",
-   "longName": "622번(비래동-서대전역)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 36,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:35:00"
-  },
-  "BR_ACC3_2500-3122-01_01D": {
-   "shortName": "대전-안성",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 4,
-   "firstDeparture": "07:10:00",
-   "lastDeparture": "18:50:00"
-  },
-  "BR_TAGO_DJB30300129": {
-   "shortName": "1002",
-   "longName": "1002번(충대농대-새나루마을9.10단지)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 51,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:40:00"
-  },
-  "BR_ACC3_1100-2500-01_01U": {
-   "shortName": "대전-서울경부",
-   "longName": "-",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 62,
-   "firstDeparture": "06:00:00",
-   "lastDeparture": "23:30:00"
-  },
-  "BR_TAGO_DJB30300128": {
-   "shortName": "B1",
-   "longName": "B1번(대전역동광장-오송역)",
-   "type": "0",
-   "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 143,
-   "firstDeparture": "05:25:00",
-   "lastDeparture": "23:40:00"
-  },
-  "BR_ACC3_2500-3458-01_03U": {
-   "shortName": "태안-대전",
-   "longName": "예산(직).홍성.해미",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 4,
-   "firstDeparture": "06:30:00",
-   "lastDeparture": "18:40:00"
-  },
-  "RR_ACC4_NAT1564_U": {
-   "shortName": "[일반]1호남대전광주",
-   "longName": "상행",
-   "type": "4",
-   "typeLabel": "일반철도",
-   "dailyTrips": 3,
-   "firstDeparture": "05:37:00",
-   "lastDeparture": "21:20:00"
-  },
-  "BR_TAGO_DJB30300067": {
-   "shortName": "514",
-   "longName": "514번(낭월차고지-만년동)",
+  "BR_TAGO_DJB30300077": {
+   "shortName": "613",
+   "longName": "613번(비래동-갈마아파트)",
    "type": "0",
    "typeLabel": "시내/마을/농어촌버스",
    "dailyTrips": 70,
    "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
+   "lastDeparture": "22:35:00"
   },
-  "BR_ACC3_2500-3502-02_01U": {
-   "shortName": "군산<시외>-대전",
-   "longName": "연무.논산.부여.홍산.서천",
-   "type": "3",
-   "typeLabel": "시외버스",
-   "dailyTrips": 6,
-   "firstDeparture": "07:30:00",
-   "lastDeparture": "18:40:00"
-  },
-  "BR_TAGO_DJB30300037": {
-   "shortName": "102",
-   "longName": "102번(수통골-대전역)",
+  "BR_TAGO_DJB30300078": {
+   "shortName": "614",
+   "longName": "614번(대한통운-어덕마을)",
    "type": "0",
    "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 162,
+   "dailyTrips": 53,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300079": {
+   "shortName": "615",
+   "longName": "615번(대한통운-정림동종점)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 83,
+   "firstDeparture": "05:45:00",
+   "lastDeparture": "22:35:00"
+  },
+  "BR_TAGO_DJB30300080": {
+   "shortName": "616",
+   "longName": "616번(대전역-대전역)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 57,
+   "firstDeparture": "05:45:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300081": {
+   "shortName": "617",
+   "longName": "617번(비래동-변동5가)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 65,
    "firstDeparture": "05:40:00",
    "lastDeparture": "22:35:00"
+  },
+  "BR_TAGO_DJB30300082": {
+   "shortName": "618",
+   "longName": "618번(대전동신과학고-스마트시티)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 62,
+   "firstDeparture": "05:45:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300083": {
+   "shortName": "619",
+   "longName": "619번(대전동신과학고-서대전여고)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 53,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:40:00"
+  },
+  "BR_TAGO_DJB30300084": {
+   "shortName": "620",
+   "longName": "620번(낭월차고지-대한통운)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 41,
+   "firstDeparture": "05:45:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300086": {
+   "shortName": "701",
+   "longName": "701번(탑립동-대전고등학교)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 62,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300087": {
+   "shortName": "703",
+   "longName": "703번(신탄진-정림동종점)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 99,
+   "firstDeparture": "05:45:00",
+   "lastDeparture": "22:25:00"
+  },
+  "BR_TAGO_DJB30300088": {
+   "shortName": "704",
+   "longName": "704번(원내동-보훈병원)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 82,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300089": {
+   "shortName": "705",
+   "longName": "705번(신탄진-대전시청)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 72,
+   "firstDeparture": "05:45:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300090": {
+   "shortName": "706",
+   "longName": "706번(대한통운-목원대학교)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 73,
+   "firstDeparture": "05:45:00",
+   "lastDeparture": "22:35:00"
+  },
+  "BR_TAGO_DJB30300091": {
+   "shortName": "711",
+   "longName": "711번(신탄진-대전역)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 64,
+   "firstDeparture": "05:45:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300092": {
+   "shortName": "712",
+   "longName": "712번(탑립동-철도공착장)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 34,
+   "firstDeparture": "05:50:00",
+   "lastDeparture": "22:25:00"
+  },
+  "BR_TAGO_DJB30300093": {
+   "shortName": "802",
+   "longName": "802번(봉산동-보문산공원)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 65,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300094": {
+   "shortName": "911",
+   "longName": "911번(충대농대-DCC종점)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 43,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300095": {
+   "shortName": "916",
+   "longName": "916번(서남부터미널-만년동)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 48,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300096": {
+   "shortName": "918",
+   "longName": "918번(탑립동-시청)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 50,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300098": {
+   "shortName": "72-2",
+   "longName": "72-2번(달전동-대청댐)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 3,
+   "firstDeparture": "09:35:00",
+   "lastDeparture": "14:25:00"
+  },
+  "BR_TAGO_DJB30300099": {
+   "shortName": "73",
+   "longName": "73번(금탄동-대청댐종점)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 8,
+   "firstDeparture": "06:20:00",
+   "lastDeparture": "22:00:00"
+  },
+  "BR_TAGO_DJB30300100": {
+   "shortName": "1",
+   "longName": "1번(급행.원내동-신안동)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 110,
+   "firstDeparture": "05:25:00",
+   "lastDeparture": "22:35:00"
+  },
+  "BR_TAGO_DJB30300101": {
+   "shortName": "216",
+   "longName": "216번(원내동-시청)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 63,
+   "firstDeparture": "05:45:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300103": {
+   "shortName": "첨단1",
+   "longName": "첨단1번(탑립동-동화중학교앞)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 42,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300104": {
+   "shortName": "3",
+   "longName": "3번(급.원내동-DCC)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 86,
+   "firstDeparture": "05:30:00",
+   "lastDeparture": "22:40:00"
+  },
+  "BR_TAGO_DJB30300108": {
+   "shortName": "117",
+   "longName": "117번(충대농대-학의뜰아파트)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 52,
+   "firstDeparture": "05:50:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300118": {
+   "shortName": "71-1",
+   "longName": "71-1번(비룡동입구-용호동)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 7,
+   "firstDeparture": "05:50:00",
+   "lastDeparture": "20:00:00"
+  },
+  "BR_TAGO_DJB30300119": {
+   "shortName": "71-2",
+   "longName": "71-2번(용호동-직동종점)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 2,
+   "firstDeparture": "14:20:00",
+   "lastDeparture": "20:55:00"
+  },
+  "BR_TAGO_DJB30300120": {
+   "shortName": "72-1",
+   "longName": "72-1번(달전동-대청댐)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 5,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "21:35:00"
   },
   "BR_TAGO_DJB30300127": {
    "shortName": "212",
@@ -2225,32 +2009,248 @@
    "firstDeparture": "05:45:00",
    "lastDeparture": "22:30:00"
   },
-  "BR_TAGO_DJB30300054": {
-   "shortName": "301",
-   "longName": "301번(봉산동-오월드기점지)",
+  "BR_TAGO_DJB30300128": {
+   "shortName": "B1",
+   "longName": "B1번(대전역동광장-오송역)",
    "type": "0",
    "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 140,
-   "firstDeparture": "05:40:00",
-   "lastDeparture": "22:30:00"
+   "dailyTrips": 143,
+   "firstDeparture": "05:25:00",
+   "lastDeparture": "23:40:00"
   },
-  "BR_TAGO_DJB30300045": {
-   "shortName": "113",
-   "longName": "113번(서남부터미널-학의뜰아파트)",
+  "BR_TAGO_DJB30300129": {
+   "shortName": "1002",
+   "longName": "1002번(충대농대-새나루마을9.10단지)",
    "type": "0",
    "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 44,
+   "dailyTrips": 51,
    "firstDeparture": "05:40:00",
    "lastDeparture": "22:40:00"
   },
-  "BR_TAGO_DJB30300039": {
-   "shortName": "104",
-   "longName": "104번(수통골-탄방역)",
+  "BR_TAGO_DJB30300130": {
+   "shortName": "608",
+   "longName": "608번(서남부터미널-은어송마을3단지후문)",
    "type": "0",
    "typeLabel": "시내/마을/농어촌버스",
-   "dailyTrips": 54,
+   "dailyTrips": 47,
+   "firstDeparture": "05:35:00",
+   "lastDeparture": "22:35:00"
+  },
+  "BR_TAGO_DJB30300131": {
+   "shortName": "203",
+   "longName": "203번(원내동-시청)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 68,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:40:00"
+  },
+  "BR_TAGO_DJB30300137": {
+   "shortName": "20",
+   "longName": "20번(대전역동광장-장태산종점)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 11,
+   "firstDeparture": "06:10:00",
+   "lastDeparture": "22:20:00"
+  },
+  "BR_TAGO_DJB30300141": {
+   "shortName": "66",
+   "longName": "66번(비래동-판암역)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 32,
+   "firstDeparture": "05:50:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300144": {
+   "shortName": "622",
+   "longName": "622번(비래동-서대전역)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 36,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:35:00"
+  },
+  "BR_TAGO_DJB30300145": {
+   "shortName": "912",
+   "longName": "912번(충대농대-수운교입구)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 56,
    "firstDeparture": "05:40:00",
    "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300146": {
+   "shortName": "213",
+   "longName": "213번(목원대학교-원내차고지)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 69,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300147": {
+   "shortName": "33-1",
+   "longName": "33-1번(대전역동광장종점-구완동)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 4,
+   "firstDeparture": "06:10:00",
+   "lastDeparture": "18:15:00"
+  },
+  "BR_TAGO_DJB30300148": {
+   "shortName": "33-2",
+   "longName": "33-2번(대전역동광장종점-구완동)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 3,
+   "firstDeparture": "11:15:00",
+   "lastDeparture": "20:35:00"
+  },
+  "BR_TAGO_DJB30300149": {
+   "shortName": "특구1",
+   "longName": "특구1번(한국과학기술원북문-한국과학기술원북문)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 24,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "22:00:00"
+  },
+  "BR_TAGO_DJB30300150": {
+   "shortName": "첨단2",
+   "longName": "첨단2번(신구교-바이오오케스트라)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 41,
+   "firstDeparture": "06:00:00",
+   "lastDeparture": "22:20:00"
+  },
+  "BR_TAGO_DJB30300151": {
+   "shortName": "1001",
+   "longName": "1001번(집현동-시청환승지)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 88,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:40:00"
+  },
+  "BR_TAGO_DJB30300152": {
+   "shortName": "707",
+   "longName": "707번(대전시청-대전컨벤션센터종점)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 53,
+   "firstDeparture": "05:45:00",
+   "lastDeparture": "22:30:00"
+  },
+  "BR_TAGO_DJB30300153": {
+   "shortName": "4",
+   "longName": "급행4번(낭월차고지-비래동)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 81,
+   "firstDeparture": "05:40:00",
+   "lastDeparture": "22:40:00"
+  },
+  "BR_TAGO_GRB69690116": {
+   "shortName": "2002",
+   "longName": "2002번(대전역동광장-신도안아파트)",
+   "type": "0",
+   "typeLabel": "시내/마을/농어촌버스",
+   "dailyTrips": 32,
+   "firstDeparture": "05:30:00",
+   "lastDeparture": "22:40:00"
+  },
+  "RR_ACC1_S-5-01-1D": {
+   "shortName": "대전1호선",
+   "longName": "대전1호선<하행>",
+   "type": "1",
+   "typeLabel": "도시철도/경전철",
+   "dailyTrips": 121,
+   "firstDeparture": "05:30:00",
+   "lastDeparture": "23:39:00"
+  },
+  "RR_ACC1_S-5-01-1U": {
+   "shortName": "대전1호선",
+   "longName": "대전1호선<상행>",
+   "type": "1",
+   "typeLabel": "도시철도/경전철",
+   "dailyTrips": 121,
+   "firstDeparture": "05:30:00",
+   "lastDeparture": "23:42:00"
+  },
+  "RR_ACC4_NAT0003_D": {
+   "shortName": "[일반]1경부서울대전",
+   "longName": "하행",
+   "type": "4",
+   "typeLabel": "일반철도",
+   "dailyTrips": 1,
+   "firstDeparture": "22:33:00",
+   "lastDeparture": "22:33:00"
+  },
+  "RR_ACC4_NAT0003_U": {
+   "shortName": "[일반]1경부서울대전",
+   "longName": "상행",
+   "type": "4",
+   "typeLabel": "일반철도",
+   "dailyTrips": 1,
+   "firstDeparture": "06:14:00",
+   "lastDeparture": "06:14:00"
+  },
+  "RR_ACC4_NAT1564_D": {
+   "shortName": "[일반]1호남대전광주",
+   "longName": "하행",
+   "type": "4",
+   "typeLabel": "일반철도",
+   "dailyTrips": 3,
+   "firstDeparture": "06:13:00",
+   "lastDeparture": "19:35:00"
+  },
+  "RR_ACC4_NAT1564_U": {
+   "shortName": "[일반]1호남대전광주",
+   "longName": "상행",
+   "type": "4",
+   "typeLabel": "일반철도",
+   "dailyTrips": 3,
+   "firstDeparture": "05:37:00",
+   "lastDeparture": "21:20:00"
+  },
+  "RR_ACC4_NAT2495_D": {
+   "shortName": "[일반]1충북대전강릉",
+   "longName": "하행",
+   "type": "4",
+   "typeLabel": "일반철도",
+   "dailyTrips": 8,
+   "firstDeparture": "06:05:00",
+   "lastDeparture": "21:11:00"
+  },
+  "RR_ACC4_NAT2495_U": {
+   "shortName": "[일반]1충북대전강릉",
+   "longName": "상행",
+   "type": "4",
+   "typeLabel": "일반철도",
+   "dailyTrips": 8,
+   "firstDeparture": "05:44:00",
+   "lastDeparture": "21:40:00"
+  },
+  "RR_ACC6_NAT1833_D": {
+   "shortName": "[고속]용산서대전익산여수",
+   "longName": "하행",
+   "type": "6",
+   "typeLabel": "고속철도",
+   "dailyTrips": 3,
+   "firstDeparture": "07:43:00",
+   "lastDeparture": "14:38:00"
+  },
+  "RR_ACC6_NAT1833_U": {
+   "shortName": "[고속]용산서대전익산여수",
+   "longName": "상행",
+   "type": "6",
+   "typeLabel": "고속철도",
+   "dailyTrips": 3,
+   "firstDeparture": "12:09:00",
+   "lastDeparture": "18:53:00"
   }
  }
 }

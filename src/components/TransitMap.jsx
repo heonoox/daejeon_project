@@ -885,7 +885,7 @@ function gtfsIntercityHtml(g) {
     .join('<br/>')
   return (
     `<br/><span style="font-size:11px">가장 가까운 시외/철도 정류장 "${g.nearestStop}"(${g.distanceM}m) ` +
-    `기준 ${g.routeCount}개 노선<br/>${lines}<br/>※ KTDB GTFS(2025년 3월 평일 기준)</span>`
+    `기준 ${g.routeCount}개 노선(왕복 합산, 상행·하행 각각 별도 집계 아님)<br/>${lines}<br/>※ KTDB GTFS(2025년 3월 평일 기준)</span>`
   )
 }
 

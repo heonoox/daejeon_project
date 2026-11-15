@@ -108,7 +108,7 @@ def main():
 
     route_name = {r[0]: {"shortName": r[2], "longName": r[3], "type": r[4]} for r in routes_rows[1:]}
     route_summary = {}
-    for route_id in verified_routes:
+    for route_id in sorted(verified_routes):
         trip_ids = trips_by_route.get(route_id, [])
         times = sorted(first_stop_time[t] for t in trip_ids if t in first_stop_time)
         info = route_name.get(route_id, {})
@@ -136,14 +136,41 @@ def main():
     # 가장 가까운 GTFS 정류장(300m 이내)을 찾아서, 그 정류장 지나는 시외버스/
     # 철도 노선 요약을 붙임(시내버스는 기존 데이터와 중복이라 제외)
     centers = json.load(open(TRANSFER_CENTERS_PATH, encoding="utf-8"))
-    stop_routes = {}  # stop_id -> set(route_id)
+
+    # 시외버스/철도는 상행·하행이 route_id 끝 글자(U/D)만 다른 별개 route로
+    # 잡혀있음(예: BR_ACC3_1100-2500-01_01U/...01D = 서울-대전 왕복) - 둘을
+    # 합쳐서 "노선 1개(왕복)"로 보여줌(안 그러면 왕복인 걸 노선 2개로 세서
+    # 개수가 실제의 2배로 부풀려짐 - 도시철도 1호선 상행/하행을 "노선 2개"로
+    # 셌던 것과 같은 함정).
+    def base_route_id(route_id):
+        return route_id[:-1] if route_id[-1] in ("U", "D") else route_id
+
+    stop_routes = {}  # stop_id -> set(base_route_id)
+    base_to_raw = {}  # base_route_id -> set(raw route_id)
     for row in stop_times_clean:
         route_id = re.sub(r"_Ord\d+$", "", row[0])
         # 시내버스(0)·도시철도(1)는 기존 데이터(버스 시뮬레이션, 지하철 시뮬레이션)와
         # 그대로 중복이라 제외 - 시외버스/일반철도/고속철도만 새로운 정보
         if route_summary.get(route_id, {}).get("type") in ("0", "1"):
             continue
-        stop_routes.setdefault(row[3], set()).add(route_id)
+        base = base_route_id(route_id)
+        stop_routes.setdefault(row[3], set()).add(base)
+        base_to_raw.setdefault(base, set()).add(route_id)
+
+    def merge_directions(raw_ids):
+        infos = [route_summary[r] for r in sorted(raw_ids)]
+        times = [t for info in infos for t in (info["firstDeparture"], info["lastDeparture"]) if t]
+        short = next((i["shortName"] for i in infos if i["shortName"] and i["shortName"] != "-"), infos[0]["shortName"])
+        return {
+            "shortName": short,
+            "longName": infos[0]["longName"],
+            "type": infos[0]["type"],
+            "typeLabel": infos[0]["typeLabel"],
+            "directions": len(infos),
+            "dailyTrips": sum(i["dailyTrips"] for i in infos),
+            "firstDeparture": min(times) if times else None,
+            "lastDeparture": max(times) if times else None,
+        }
 
     def haversine_m(lat1, lon1, lat2, lon2):
         import math
@@ -165,8 +192,8 @@ def main():
                 nearest_dist, nearest_stop = d, stop_id
         if nearest_stop is None:
             continue
-        route_ids = sorted(stop_routes[nearest_stop])
-        routes_here = [route_summary[r] for r in route_ids]
+        base_ids = sorted(stop_routes[nearest_stop])
+        routes_here = [merge_directions(base_to_raw[b]) for b in base_ids]
         matched += 1
         f["properties"]["gtfsIntercity"] = {
             "nearestStop": stop_name[nearest_stop],
