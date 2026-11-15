@@ -167,7 +167,7 @@ const LAYER_ITEMS = [
   { id: 'tramRidership', label: '트램 역별 예상 승차인원(추정)', color: '#f472b6', group: '분석·기타' },
   { id: 'transferCenters', label: '환승센터(계획)', color: '#d946ef', group: '분석·기타' },
   { id: 'signalPhases', label: '교통신호 현시(실측, 1,463개 교차로)', color: '#16a34a', group: '분석·기타' },
-  { id: 'roadLanes', label: '도로 차로수(표준노드링크, 줌 18+)', color: '#0ea5e9', group: '분석·기타' },
+  { id: 'roadLanes', label: '도로 차로(표준노드링크, 줌 18+)', color: '#0ea5e9', group: '분석·기타' },
 ]
 
 // 처음 열 때 전부 켜면 아이콘이 겹쳐 지도가 안 보여서, 기본으로는 핵심 레이어만 켠다
@@ -1667,22 +1667,47 @@ function SignalPhaseLayer({ data, day, clockMin, visible, zoom }) {
   )
 }
 
+// 위경도 1도당 미터(대전 위도 36.35도 기준) - 차로 offset 계산용
+const LANE_KX = 111320 * Math.cos((36.35 * Math.PI) / 180)
+const LANE_KY = 110540
+const LANE_WIDTH_M = 3.2 // 국내 도로 설계기준 표준 차로폭 가정
+
+// coords([lng,lat] 배열)를 각 점의 국소 진행방향에 수직으로 offsetM만큼
+// 민 좌표열을 만든다 - 차로 1개 폭만큼씩 옆으로 민 선을 차로수만큼 그려서
+// "2차로/3차로"를 실제 나란한 줄로 보여주는 용도.
+function offsetLineCoords(coords, offsetM) {
+  if (!offsetM) return coords
+  const n = coords.length
+  return coords.map((c, i) => {
+    const [lngA, latA] = coords[Math.max(0, i - 1)]
+    const [lngB, latB] = coords[Math.min(n - 1, i + 1)]
+    const dx = (lngB - lngA) * LANE_KX
+    const dy = (latB - latA) * LANE_KY
+    const len = Math.hypot(dx, dy) || 1
+    const px = -dy / len
+    const py = dx / len
+    return [c[0] + (px * offsetM) / LANE_KX, c[1] + (py * offsetM) / LANE_KY]
+  })
+}
+
 // 표준노드링크(daejeon_link.geojson) 48,752개 전부를 한꺼번에 그리면 무거워서,
-// 최대 확대(줌 18 이상)일 때 현재 화면 범위 안에 있는 것만 라벨로 보여준다.
+// 최대 확대(줌 18 이상)일 때 현재 화면 범위 안에 걸치는 것만 차로수만큼
+// 나란한 선으로 그려준다.
 const ROAD_LANE_MIN_ZOOM = 18
-function RoadLaneLabels({ data, visible, zoom, bounds }) {
+function RoadLaneLines({ data, visible, zoom, bounds }) {
   if (!visible || !data || zoom < ROAD_LANE_MIN_ZOOM || !bounds) return null
   return (
     <>
       {data
-        .filter((r) => bounds.contains([r.lat, r.lng]))
-        .map((r, i) => (
-          <CircleMarker key={`lane-${i}`} center={[r.lat, r.lng]} radius={0} opacity={0} fillOpacity={0}>
-            <Tooltip permanent direction="center" className="road-lane-label">
-              {r.lanes}차로
-            </Tooltip>
-          </CircleMarker>
-        ))}
+        .filter((r) => r.coords.some(([lng, lat]) => bounds.contains([lat, lng])))
+        .flatMap((r, i) => {
+          const lanes = r.lanes || 1
+          return Array.from({ length: lanes }, (_, laneIdx) => {
+            const offsetM = (laneIdx - (lanes - 1) / 2) * LANE_WIDTH_M
+            const positions = offsetLineCoords(r.coords, offsetM).map(([lng, lat]) => [lat, lng])
+            return <Polyline key={`lane-${i}-${laneIdx}`} positions={positions} color="#0ea5e9" weight={2.5} opacity={0.85} />
+          })
+        })}
     </>
   )
 }
@@ -1992,6 +2017,20 @@ function getBusHeadwayMin(route, day) {
   return route.intervalMin
 }
 
+// 버스가 도로 중앙선이 아니라 진행방향 기준 우측(자기 차로 쪽)에 보이게
+// 살짝 옆으로 민다 - 정확한 차로 위치가 아니라 "차로 위를 달린다"는 시각
+// 보정(shortcut: 구간 양끝 방향으로만 계산, 구간 중간의 굴곡은 안 봄).
+const BUS_LANE_OFFSET_M = 1.6
+function offsetRightOfTravel([lat, lng], [lngA, latA], [lngB, latB], meters) {
+  const dx = (lngB - lngA) * LANE_KX
+  const dy = (latB - latA) * LANE_KY
+  const len = Math.hypot(dx, dy)
+  if (!len) return [lat, lng]
+  const rx = dy / len
+  const ry = -dx / len
+  return [lat + (ry * meters) / LANE_KY, lng + (rx * meters) / LANE_KX]
+}
+
 // 지하철/트램의 interpolateAlongStations와 같은 구조지만, 정류소를
 // 이름이 아니라 stopId로 구분(왕복이라 같은 이름이 양쪽에 다 나올 수 있음).
 // shape.stopIndex/stopOffsetMin은 정류소 ID가 아니라 "몇 번째 정류소인지"
@@ -2031,7 +2070,9 @@ function getBusPosition(lineCoords, shape, elapsedMin) {
     // 데이터가 없을 때만 이 추정치로 대체함
     const estSpeedKmh = travelSpan > 0 ? Math.round((distM / 1000 / (travelSpan / 60)) * 10) / 10 : 0
 
-    return { position: pointAtDistanceAlong(segment, distM * frac), fromStopId, toStopId, stopSeqIndex: i, estSpeedKmh }
+    const rawPosition = pointAtDistanceAlong(segment, distM * frac)
+    const position = offsetRightOfTravel(rawPosition, segment[0], segment[segment.length - 1], BUS_LANE_OFFSET_M)
+    return { position, fromStopId, toStopId, stopSeqIndex: i, estSpeedKmh }
   }
   return null
 }
@@ -4514,7 +4555,7 @@ export default function TransitMap() {
             </Pane>
 
             <Pane name="roadLanesPane" style={{ zIndex: 472 }}>
-              <RoadLaneLabels data={roadLanes} visible={layers.roadLanes} zoom={zoom} bounds={mapBounds} />
+              <RoadLaneLines data={roadLanes} visible={layers.roadLanes} zoom={zoom} bounds={mapBounds} />
             </Pane>
 
             <Pane name="intersectionTrafficPane" style={{ zIndex: 464 }}>
