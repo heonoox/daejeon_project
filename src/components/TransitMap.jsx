@@ -65,6 +65,7 @@ const ELDERLY_AREA_URL = '/data/population/daejeon_elderly_dong_gu.json'
 // KTDB 교통존 경계(대전세종충청권 467개 행정동, 존ID 포함) - build_dong_zone_boundaries.py
 const KTDB_ZONES_URL = '/data/zones/daejeon_sejong_chungcheong_zones.geojson'
 const TRANSIT_VULNERABILITY_URL = '/data/analysis/transit_vulnerability.geojson'
+const COMMERCIAL_DISTRICTS_URL = '/data/commerce/daejeon_commercial_districts.geojson'
 
 const STOP_CENTRALITY_URL = '/data/bus/stop_centrality.geojson'
 
@@ -170,6 +171,7 @@ const LAYER_ITEMS = [
   { id: 'odNodes', label: '동별 통행 발생량(실측)', color: '#a78bfa', group: '분석·기타' },
   { id: 'ktdbZones', label: 'KTDB 교통존별 통행량(2024, 발생+도착)', color: '#0d9488', group: '분석·기타' },
   { id: 'transitVulnerability', label: '대중교통 취약지역(집계구 중심 500m 안에 버스·지하철 없음)', color: '#dc2626', group: '분석·기타' },
+  { id: 'commercialDistricts', label: '주요상권(소상공인시장진흥공단)', color: '#f59e0b', group: '인구·시설' },
   { id: 'odFlows', label: '주요 통행 흐름(실측 상위 300)', color: '#facc15', group: '분석·기타' },
   { id: 'roadSegmentVolume', label: '간선·시계유출입 도로 교통량(실측)', color: '#dc2626', group: '분석·기타' },
   { id: 'tgVolume', label: '고속도로 TG 교통량(실측)', color: '#0ea5e9', group: '분석·기타' },
@@ -713,6 +715,20 @@ function bindTransitVulnerabilityPopup(feature, layer) {
       `가장 가까운 버스·지하철역: ${p.nearestStopM}m<br/>` +
       `<span style="font-size:11px">${tramNote}</span>`
   )
+}
+
+// 소상공인시장진흥공단 주요상권 현황(공공데이터포털, 전국) - 대전 37개만
+// 추출(build_commercial_districts.py). 상권 하나가 여러 블록으로 나뉜
+// 경우 MultiPolygon.
+function getCommercialDistrictStyle() {
+  return { color: '#b45309', weight: 1, fillColor: '#fbbf24', fillOpacity: 0.25 }
+}
+
+function bindCommercialDistrictPopup(feature, layer) {
+  const p = feature.properties || {}
+  layer.bindPopup(`<strong>${p.name}</strong> (${p.type.trim()}, ${p.district})`)
+  layer.on('mouseover', () => layer.setStyle({ fillOpacity: 0.5 }))
+  layer.on('mouseout', () => layer.setStyle(getCommercialDistrictStyle()))
 }
 
 // 집계구 종사자수(2024 SGIS) 색 구간 - 분포가 많이 치우쳐 있어서(중앙값 36명,
@@ -3296,6 +3312,7 @@ export default function TransitMap() {
   const [elderlyArea, setElderlyArea] = useState(null)
   const [ktdbZones, setKtdbZones] = useState(null)
   const [transitVulnerability, setTransitVulnerability] = useState(null)
+  const [commercialDistricts, setCommercialDistricts] = useState(null)
   const [stopCentrality, setStopCentrality] = useState(null)
   const [subwayStationsOfficial, setSubwayStationsOfficial] = useState(null)
   const [subwayRouteOfficial, setSubwayRouteOfficial] = useState(null)
@@ -3480,6 +3497,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(ELDERLY_AREA_URL, '행정동·구 고령인구', setElderlyArea)
   useOptionalGeoJSON(KTDB_ZONES_URL, 'KTDB 교통존 경계', setKtdbZones)
   useOptionalGeoJSON(TRANSIT_VULNERABILITY_URL, '대중교통 취약지역', setTransitVulnerability)
+  useOptionalGeoJSON(COMMERCIAL_DISTRICTS_URL, '주요상권', setCommercialDistricts)
   useOptionalGeoJSON(STOP_CENTRALITY_URL, '정류장 중심성', setStopCentrality)
   useOptionalGeoJSON(INTERSECTION_TRAFFIC_URL, '교차로 교통량(실측)', setIntersectionTraffic)
   useOptionalGeoJSON(TVOS_VOLUME_URL, '교통량 조사지점(TVOS 2010)', setTvosVolume)
@@ -4504,6 +4522,17 @@ export default function TransitMap() {
                   data={transitVulnerability}
                   style={getTransitVulnerabilityStyle}
                   onEachFeature={bindTransitVulnerabilityPopup}
+                />
+              )}
+            </Pane>
+
+            <Pane name="commercialDistrictsPane" style={{ zIndex: 407 }}>
+              {layers.commercialDistricts && commercialDistricts && (
+                <GeoJSON
+                  key="commercial-districts-layer"
+                  data={commercialDistricts}
+                  style={getCommercialDistrictStyle}
+                  onEachFeature={bindCommercialDistrictPopup}
                 />
               )}
             </Pane>
