@@ -1,0 +1,94 @@
+c EMME/2 Module:  4.14(v9.03)  Date: 07-07-13 17:01   User: EA29/KOTI/B10.3.12
+c Project:        Validation                                                  
+t  functions  init
+a fd1 = 60 * (length / ul1) * (1 + 0.5600 * ((volau + volad) / (ul2/ 0.078
+  * lanes)) ^ 1.8000)
+a fd2 = 60 * (length / ul1) * (1 + 0.5500 * ((volau + volad) / (ul2/ 0.078
+  * lanes)) ^ 2.0900)
+a fd3 = 60 * (length / ul1) * (1 + 0.5700 * ((volau + volad) / (ul2/ 0.078
+  * lanes)) ^ 1.6800)
+a fd4 = 60 * (length / ul1) * (1 + 0.5700 * ((volau + volad) / (ul2/ 0.078
+  * lanes)) ^ 2.0700)
+a fd5 = 60 * (length / ul1) * (1 + 0.4700 * ((volau + volad) / (ul2/ 0.078
+  * lanes)) ^ 2.4300)
+a fd6 = 60 * (length / ul1) * (1 + 0.5200 * ((volau + volad) / (ul2/ 0.078
+  * lanes)) ^ 2.2500)
+a fd7 = 60 * (length / ul1) * (1 + 0.4800 * ((volau + volad) / (ul2/ 0.078
+  * lanes)) ^ 2.4000)
+a fd8 = 60 * (length / ul1) * (1 + 0.5300 * ((volau + volad) / (ul2/ 0.078
+  * lanes)) ^ 2.0100)
+a fd9 = 60 * (length / ul1) * (1 + 0.5100 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 2.6900)
+a fd10 = 60 * (length / ul1) * (1 + 0.5100 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 2.8200)
+a fd11 = 60 * (length / ul1) * (1 + 0.6700 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 2.1600)
+a fd12 = 60 * (length / ul1) * (1 + 0.6500 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 2.2400)
+a fd13 = 60 * (length / ul1) * (1 + 0.5400 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 2.4700)
+a fd14 = 60 * (length / ul1) * (1 + 0.5400 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 2.1600)
+a fd15 = 60 * (length / ul1) * (1 + 0.6800 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 2.0800)
+a fd16 = 60 * (length / ul1) * (1 + 0.7200 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 2.1400)
+a fd17 = 60 * (length / ul1) * (1 + 0.6000 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 2.1500)
+a fd18 = 60 * (length / ul1) * (1 + 0.5900 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 1.8700)
+a fd19 = 60 * (length / ul1) * (1 + 0.6900 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 1.9300)
+a fd20 = 60 * (length / ul1) * (1 + 0.7300 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 1.8200)
+a fd21 = 60 * (length / ul1) * (1 + 0.6000 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 1.9200)
+a fd22 = 60 * (length / ul1) * (1 + 0.6300 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 1.8700)
+a fd23 = 60 * (length / ul1) * (1 + 0.7100 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 1.8000)
+a fd24 = 60 * (length / ul1) * (1 + 0.8000 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 1.8100)
+a fd25 = 60 * (length / ul1) * (1 + 0.6700 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 1.8600)
+a fd26 = 60 * (length / ul1) * (1 + 0.6800 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 1.7900)
+a fd27 = 60 * (length / ul1) * (1 + 0.7200 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 1.7900)
+a fd28 = 60 * (length / ul1) * (1 + 0.8200 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 1.7200)
+a fd29 = 60 * (length / ul1) * (1 + 0.8000 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 1.8200)
+a fd30 = 60 * (length / ul1) * (1 + 0.7200 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 1.7200)
+a fd31 = 60 * (length / ul1) * (1 + 0.8200 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 1.6600)
+a fd32 = 60 * (length / ul1) * (1 + 0.8300 * ((volau + volad) / (ul2/ 0.106
+  * lanes)) ^ 1.7000)
+a fd33 = 60 * (length / ul1) * (1 + 0.150 * ((volau + volad) / (ul2/ 0.078
+  * lanes)) ^ 4.000)
+a fd34 = 60 * (length / ul1) * (1 + 0.150 * ((volau + volad) / (ul2/ 0.078
+  * lanes)) ^ 4.000)
+a fd36 = 60 * (length / ul1) * (1 + 0.5400 * ((volau + volad) / (ul2/ 0.078
+  * lanes)) ^ 2.3300)
+a fd35 =60 * (length / 20)
+a fd40 = 60 * (length / 20)
+a fd99 = 60 * (length / 20) + 20
+a ft50 = 60 * (length / 33) + (.345 * length)
+a ft51 = 60 * (length / 38) + (.345 * length)
+a ft52 = 60 * (length / 43) + (.345 * length)
+a ft53 = 60 * (length / 48) + (.345 * length)
+a ft54 = 60 * (length / 53) + (.345 * length)
+a ft55 = 60 * (length / 58) + (.345 * length)
+a ft56 = 60 * (length / 63) + (.345 * length)
+a ft57 = 60 * (length / 68) + (.345 * length)
+a ft58 = 60 * (length / 73) + (.345 * length)
+a ft59 = 60 * (length / 78) + (.345 * length)
+a ft60 = 60 * (length / 83) + (.345 * length)
+a ft61 = 60 * (length / 88) + (.345 * length)
+a ft62 = 60 * (length / 93) + (.345 * length)
+a ft63 = 60 * (length / 98) + (.345 * length)
+a ft64 = 60 * (length / 103) + (.345 * length)
+a ft65 = 60 * (length / 108) + (.345 * length)
+a ft66 = 60 * (length / 113) + (.345 * length)
+a ft70 = 60 * (length / 200) + (.98 * length)

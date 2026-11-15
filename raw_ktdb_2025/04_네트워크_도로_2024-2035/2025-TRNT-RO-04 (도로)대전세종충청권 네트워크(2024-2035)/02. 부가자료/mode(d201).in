@@ -1,0 +1,8 @@
+t modes init
+a c 'car       ' 1   1   0.00   0.00   0.00   0.00
+a r 'rail      ' 2   3
+a s 'subway    ' 2   3
+a e 'exp_rail  ' 2   3
+a d 'dummy     ' 3   2   0.00   0.00   0.00   0.00          .10
+a p 'pedest    ' 3   1   0.00   0.00   0.00   0.00         4.00
+
