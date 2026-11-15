@@ -1624,6 +1624,44 @@ function describeMovement(mov, cycleSec) {
   return `${label} - ${bearings} - 약 ${mov.remainingSec}초 후 전환`
 }
 
+// "차로를 N칸 늘리면/신호를 N초 더 주면 이 현시 용량이 얼마나 바뀌는지" 국지적
+// 가정계산. 실제 통행량(수요) 데이터가 이 1,463개 교차로에 연결돼 있지 않아서
+// "혼잡도가 몇 % 준다"까지는 계산 못 하고, 용량 자체의 변화만 보여준다.
+function WhatIfPanel({ mov, cycleSec }) {
+  const [laneDelta, setLaneDelta] = useState(0)
+  const [greenDelta, setGreenDelta] = useState(0)
+  if (!mov || !mov.lanes || !cycleSec) return null
+
+  const baseTotal = (phaseCapacityPerHour(mov.lanes, mov.durationSec, cycleSec) || []).reduce((a, b) => a + (b || 0), 0)
+  const newLanes = mov.lanes.map((l) => (l == null ? null : Math.max(0, l + laneDelta)))
+  const newDuration = Math.max(0, Math.min(cycleSec, mov.durationSec + greenDelta))
+  const newTotal = (phaseCapacityPerHour(newLanes, newDuration, cycleSec) || []).reduce((a, b) => a + (b || 0), 0)
+  const pct = baseTotal > 0 ? Math.round(((newTotal - baseTotal) / baseTotal) * 100) : null
+
+  return (
+    <div style={{ margin: '2px 0 6px', padding: '4px 6px', background: '#f1f5f9', borderRadius: 4, fontSize: 12 }}>
+      차로{' '}
+      <input
+        type="number"
+        value={laneDelta}
+        onChange={(e) => setLaneDelta(Number(e.target.value) || 0)}
+        style={{ width: 36 }}
+      />
+      칸 변경, 초록시간{' '}
+      <input
+        type="number"
+        value={greenDelta}
+        onChange={(e) => setGreenDelta(Number(e.target.value) || 0)}
+        style={{ width: 44 }}
+      />
+      초 변경 → 용량 {baseTotal.toLocaleString()}대/시 → <strong>{newTotal.toLocaleString()}대/시</strong>
+      {pct != null && (laneDelta !== 0 || greenDelta !== 0) && (
+        <span style={{ color: pct >= 0 ? '#16a34a' : '#dc2626' }}> ({pct >= 0 ? '+' : ''}{pct}%)</span>
+      )}
+    </div>
+  )
+}
+
 function SignalPhaseLayer({ data, day, clockMin, visible, zoom }) {
   if (!visible || !data || zoom < 14) return null
   return (
@@ -1647,14 +1685,16 @@ function SignalPhaseLayer({ data, day, clockMin, visible, zoom }) {
               주기: {state?.cycleSec ?? '?'}초
               <br />
               A링: {describeMovement(state?.movA, state?.cycleSec)}
-              <br />
+              <WhatIfPanel mov={state?.movA} cycleSec={state?.cycleSec} />
               B링: {describeMovement(state?.movB, state?.cycleSec)}
+              <WhatIfPanel mov={state?.movB} cycleSec={state?.cycleSec} />
               <br />
               <span style={{ color: '#888', fontSize: 11 }}>
                 ※ UTIC 신호 개방 데이터(대전) 교차로 운영계획 원본 그대로(평균 없음) - 현시 방향
                 해석은 공식 문서 없이 데이터 패턴(직진=180도 차이 접근로 쌍)으로 추정한 것. 차로수는
                 표준노드링크(국가교통정보센터) 40m 반경 방향매칭(95.3% 매칭), 용량은 차로당
-                1,800대/시 가정 × 초록시간 비율 - 추정치
+                1,800대/시 가정 × 초록시간 비율 - 추정치. 위 차로/초록시간 변경란은 이 교차로만의
+                용량 변화 계산이고(실제 통행량 데이터가 없어 혼잡도 감소%까지는 계산 안 됨)
               </span>
             </Popup>
           </CircleMarker>
