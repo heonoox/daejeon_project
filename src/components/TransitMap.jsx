@@ -156,9 +156,9 @@ const LAYER_ITEMS = [
   { id: 'welfareCenters', label: '복지시설(공식)', color: '#f472b6', group: '인구·시설' },
   { id: 'parks', label: '도시공원(5개구)', color: '#4ade80', group: '인구·시설' },
   { id: 'tashu', label: '타슈 대여소(공식)', color: '#2dd4bf', group: '인구·시설' },
-  { id: 'schools', label: '학교(OSM 추정)', color: '#818cf8', group: '인구·시설' },
+  { id: 'schools', label: '학교(공식)', color: '#818cf8', group: '인구·시설' },
   { id: 'markets', label: '전통시장(OSM 추정)', color: '#fb923c', group: '인구·시설' },
-  { id: 'governmentOffices', label: '행정기관(OSM 추정)', color: '#94a3b8', group: '인구·시설' },
+  { id: 'governmentOffices', label: '관공서(공식)', color: '#94a3b8', group: '인구·시설' },
   { id: 'buildings', label: '건물(공식)', color: '#aab2bd', group: '인구·시설' },
 
   { id: 'stopCentrality', label: '정류장 중심성(연결)', color: '#a3e635', group: '분석·기타' },
@@ -833,8 +833,11 @@ function createSubwayStationPopupBinder(headway) {
 }
 
 // 건강보험심사평가원 병원정보서비스/약국정보서비스 - 공식 데이터
-// 학교/전통시장/행정기관 - OSM(daejeon_map.geojson)에서 뽑음(공식 출처
-// 아님). 셋 다 이름만 있는 단순 포인트라 마커/팝업 함수를 공용으로 씀.
+// 전통시장 - OSM(daejeon_map.geojson)에서 뽑음(공식 출처 아님).
+// 학교/관공서 - 디지털트윈국토(브이월드) 도시계획시설 현황도(C_UQ155) 공식
+// 데이터(build_official_facilities.py) - 용도지역 폴리곤 중심점이라 개별
+// 시설 이름은 없고 유형(facilityType)만 있음. 셋 다 단순 포인트라
+// 마커/팝업 함수를 공용으로 씀.
 function createFacilityMarker(color) {
   return (feature, latlng) =>
     L.circleMarker(latlng, {
@@ -848,9 +851,10 @@ function createFacilityMarker(color) {
 
 function bindFacilityPopup(feature, layer) {
   const p = feature.properties || {}
-  const extra = p.schoolType || p.operator || ''
+  const extra = p.facilityType || p.operator || ''
   const official = p.stores != null ? `<br/>점포 ${p.stores}개 · 종사자 ${p.workers}명 (${p.year}년 기준, ${p.address})` : ''
-  layer.bindPopup(`<strong>${p.name}</strong>${extra ? ` (${extra})` : ''}${official}`)
+  const area = p.areaM2 ? `<br/>용도지역 면적: ${p.areaM2.toLocaleString()}㎡` : ''
+  layer.bindPopup(`<strong>${p.name}</strong>${extra && extra !== p.name ? ` (${extra})` : ''}${official}${area}`)
 }
 
 const TRANSFER_CENTER_STAGE_COLOR = { 복합환승센터: '#c026d3', 도심환승센터: '#e879f9', 광역환승센터: '#a21caf' }

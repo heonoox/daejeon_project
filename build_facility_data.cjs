@@ -1,6 +1,8 @@
 /**
  * 트램-버스 공간 분석 제안서(3.3 활용 데이터)의 "주요 생활시설" 중
- * 아직 없던 학교/전통시장/행정기관을 OSM(daejeon_map.geojson)에서 뽑는다.
+ * 전통시장을 OSM(daejeon_map.geojson)에서 뽑는다. 학교/행정기관은 전에
+ * 여기서 OSM 추정으로 뽑았었는데, 디지털트윈국토 공식 데이터(C_UQ155)로
+ * 교체함(build_official_facilities.py) - 이 파일에서는 뺌.
  * 병원·약국·복지시설은 이미 별도 공식 출처로 있어서 안 건드림.
  *
  * OSM은 같은 시설을 Point/LineString/MultiPolygon 여러 지오메트리로 중복
@@ -49,18 +51,10 @@ function findOfficialMarket(coords, officialFeatures) {
   return best && bestDist <= MARKET_MATCH_RADIUS_M ? best.properties : null;
 }
 
-function isSchool(p = {}) {
-  return ["school", "university", "college", "kindergarten"].includes(p.amenity);
-}
-
 function isMarket(p = {}) {
   if (p.amenity !== "marketplace") return false;
   const name = p.name || "";
   return !/의원|병원|약국/.test(name); // 다솜의원처럼 잘못 태깅된 것 제외
-}
-
-function isGovOffice(p = {}) {
-  return p.amenity === "townhall" || p.office === "government" || Boolean(p.government);
 }
 
 function centroidOf(geometry) {
@@ -169,34 +163,22 @@ function toGeoJSON(entries, extraProps) {
 }
 
 function main() {
-  console.log("주요 생활시설(학교/전통시장/행정기관) 추출 시작");
+  console.log("주요 생활시설(전통시장) 추출 시작");
 
   const mapData = JSON.parse(fs.readFileSync(MAP_PATH, "utf-8"));
   const oaData = JSON.parse(fs.readFileSync(OA_PATH, "utf-8"));
   const officialMarkets = JSON.parse(fs.readFileSync(OFFICIAL_MARKETS_PATH, "utf-8")).features;
   const isInDaejeon = buildDaejeonContainsCheck(oaData);
 
-  const schools = dedupe(mapData.features.filter((f) => isSchool(f.properties || {})), (p) => p.name)
-    .filter((e) => isInDaejeon(e.coords));
   const markets = dedupe(
     mapData.features.filter((f) => isMarket(f.properties || {})),
     (p) => p.operator || p.name
   ).filter((e) => isInDaejeon(e.coords));
-  const govOffices = dedupe(mapData.features.filter((f) => isGovOffice(f.properties || {})), (p) => p.name)
-    .filter((e) => isInDaejeon(e.coords));
 
-  console.log(`학교: ${schools.length}개, 전통시장/도매시장: ${markets.length}개, 행정기관: ${govOffices.length}개`);
+  console.log(`전통시장/도매시장: ${markets.length}개`);
 
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
-  fs.writeFileSync(
-    path.join(OUTPUT_DIR, "daejeon_schools.geojson"),
-    JSON.stringify(
-      toGeoJSON(schools, (p) => ({
-        schoolType: p.amenity === "kindergarten" ? "유치원" : p.amenity === "school" ? "초중고" : "대학",
-      }))
-    )
-  );
   let officialMatchCount = 0;
   fs.writeFileSync(
     path.join(OUTPUT_DIR, "daejeon_markets.geojson"),
@@ -214,10 +196,6 @@ function main() {
     )
   );
   console.log(`전통시장 중 공식 통계(점포수·종사자수) 매칭된 곳: ${officialMatchCount}/${markets.length}개`);
-  fs.writeFileSync(
-    path.join(OUTPUT_DIR, "daejeon_government_offices.geojson"),
-    JSON.stringify(toGeoJSON(govOffices, () => ({})))
-  );
 
   console.log(`저장: ${OUTPUT_DIR}`);
 }
