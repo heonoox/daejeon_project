@@ -866,6 +866,29 @@ function accessSurveyHtml(label, pctMap, n) {
   return `${label}(표본 ${n}건): ${breakdown}<br/>`
 }
 
+function gtfsIntercityHtml(g) {
+  if (!g) return ''
+  const byType = {}
+  g.routes.forEach((r) => {
+    byType[r.typeLabel] = byType[r.typeLabel] || []
+    byType[r.typeLabel].push(r)
+  })
+  const lines = Object.entries(byType)
+    .map(([type, routes]) => {
+      const names = routes
+        .slice(0, 3)
+        .map((r) => `${r.shortName || r.longName}(${r.dailyTrips}회)`)
+        .join(', ')
+      const more = routes.length > 3 ? ` 외 ${routes.length - 3}개` : ''
+      return `${type} ${routes.length}개: ${names}${more}`
+    })
+    .join('<br/>')
+  return (
+    `<br/><span style="font-size:11px">가장 가까운 시외/철도 정류장 "${g.nearestStop}"(${g.distanceM}m) ` +
+    `기준 ${g.routeCount}개 노선<br/>${lines}<br/>※ KTDB GTFS(2025년 3월 평일 기준)</span>`
+  )
+}
+
 function bindTransferCenterPopup(feature, layer) {
   const p = feature.properties || {}
   const approx = p.approx ? '<br/><em>(정확한 위치 미정 - 근사치)</em>' : ''
@@ -873,7 +896,8 @@ function bindTransferCenterPopup(feature, layer) {
   const surveyHtml = s
     ? `<br/><span style="font-size:11px">${accessSurveyHtml('접근수단(올 때)', s.arrivingAccessModePct, s.arrivingSampleN)}${accessSurveyHtml('이탈수단(갈 때)', s.leavingAccessModePct, s.leavingSampleN)}※ KTDB 2021년 여객교통시설물 이용실태조사 실측(전국조사 중 이 지점 표본만)</span>`
     : ''
-  layer.bindPopup(`<strong>${p.name}</strong> (${p.stage})<br/>${p.note || ''}${approx}${surveyHtml}`)
+  const gtfsHtml = gtfsIntercityHtml(p.gtfsIntercity)
+  layer.bindPopup(`<strong>${p.name}</strong> (${p.stage})<br/>${p.note || ''}${approx}${surveyHtml}${gtfsHtml}`)
 }
 
 function createHospitalMarker(feature, latlng) {
