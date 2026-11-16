@@ -23,6 +23,12 @@ PHARMACIES_RAW = f"{ROOT}/public/data/medical/raw/daejeon_pharmacies_raw.csv"
 HOSPITALS_OUTPUT = f"{ROOT}/public/data/medical/daejeon_hospitals.geojson"
 PHARMACIES_OUTPUT = f"{ROOT}/public/data/medical/daejeon_pharmacies.geojson"
 
+# 사용자가 올려준 큐레이션 파일(핵심/참고(제외 권장) 분류, 전국 3,172개 병의원
+# 중 종별코드명 기준으로 분류 - 개별 기관 단위가 아니라 종별 전체 단위로
+# 핵심/제외가 갈려서 이름으로 하나씩 대조 안 해도 됨)의 "참고(제외 권장)"
+# 종별만 뺀다. raw CSV 자체는 안 건드리고(원본 보존) 여기서만 거름.
+EXCLUDED_TYPES = {"치과의원", "한의원", "한방병원", "치과병원", "정신병원", "요양병원", "조산원"}
+
 
 def to_geojson(df, name):
     features = []
@@ -52,7 +58,11 @@ def main():
     pharmacies = pd.read_csv(PHARMACIES_RAW, dtype=str)
 
     print(f"병원 {len(hospitals)}개, 약국 {len(pharmacies)}개")
-    print("병원 종별:", hospitals["종별코드명"].value_counts().to_dict())
+    print("병원 종별(필터 전):", hospitals["종별코드명"].value_counts().to_dict())
+
+    before = len(hospitals)
+    hospitals = hospitals[~hospitals["종별코드명"].isin(EXCLUDED_TYPES)]
+    print(f"치과·한의원·한방/치과병원·정신병원·요양병원·조산원 제외: {before}개 -> {len(hospitals)}개")
 
     hospitals_geojson = to_geojson(hospitals, "daejeon_hospitals")
     pharmacies_geojson = to_geojson(pharmacies, "daejeon_pharmacies")
