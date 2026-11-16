@@ -5040,7 +5040,7 @@ export default function TransitMap() {
                   key={`selected-route-${selectedRouteId}`}
                   data={getSelectedRouteLine(busRouteLines, selectedRouteId)}
                   style={() => ({
-                    color: '#ffffff',
+                    color: '#ff1493',
                     weight: 5,
                     opacity: 1,
                     lineCap: 'round',
