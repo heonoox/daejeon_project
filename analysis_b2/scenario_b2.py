@@ -113,4 +113,4 @@ def summ(th=1.0):
 res=dict(rule=dict(overlapThreshold=TH,stationRadius=STATION_R,lineRadius=LINE_R,tramHeadwayPeak=TRAM_HW,detour=DETOUR,walk='1.0 m/s, elderly 0.7 m/s'),
     routes=info, summary_1min=summ(1.0), summary_3min=summ(3.0))
 print(json.dumps(res,ensure_ascii=False,indent=1))
-json.dump(res,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),f'scenario_b2_th{int(TH)}.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+json.dump(res,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','public','data','final',f'scenario_b2_th{int(TH)}.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)

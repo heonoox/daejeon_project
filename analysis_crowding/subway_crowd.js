@@ -22,5 +22,5 @@ for(const [dir,seq,label] of [['반석(칠성대)',nos,'판암→반석'],['판�
   const segs=seq.slice(0,-1).map((n,u)=>{const v=perDay.map(r=>r[u]).sort((x,y)=>x-y); const mean=v.reduce((s,x)=>s+x,0)/v.length; const p90=v[Math.floor(v.length*0.9)]; const mx=v.at(-1); return {seg:names[n]+'→'+names[seq[u+1]],mean:Math.round(mean),p90:Math.round(p90),max:Math.round(mx)}});
   out[label+' '+H+'시']={trainsPerHour:k,days:weekdays.length,segs};
  }}
-fs.writeFileSync('subway_crowding_weekday.json',JSON.stringify(out,null,1));
+fs.writeFileSync(require('path').join(__dirname,'..','public','data','final','subway_crowding_weekday.json'),JSON.stringify(out,null,1));
 for(const [k,v] of Object.entries(out)){const top=[...v.segs].sort((a,b)=>b.p90-a.p90)[0]; console.log(k,'열차',v.trainsPerHour,'대/시, 평일',v.days,'일 | 가장 붐비는 구간',top.seg,'평균',top.mean,'붐비는날(상위10%)',top.p90,'최대',top.max)}

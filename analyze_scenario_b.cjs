@@ -24,8 +24,8 @@ const OVERLAP_PATH = path.join(ROOT_DIR, "public/data/analysis/bus_tram_overlap.
 const POPULATION_PATH = path.join(ROOT_DIR, "public/data/population/daejeon_population_oa.geojson");
 const BUS_STOPS_PATH = path.join(ROOT_DIR, "public/data/bus/bus_stops.geojson");
 const TRAM_STATIONS_PATH = path.join(ROOT_DIR, "public/data/tram/daejeon_tram_stations.geojson");
-const SCENARIO_A_PATH = path.join(ROOT_DIR, "public/data/analysis/service_population.json");
-const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/analysis/scenario_b.json");
+const SCENARIO_A_PATH = path.join(ROOT_DIR, "public/data/final/service_population.json");
+const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/final/scenario_b.json");
 
 const OVERLAP_THRESHOLD_PERCENT = 15;
 const TRAM_PROXIMITY_M = 300;

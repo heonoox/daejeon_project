@@ -68,7 +68,7 @@ for key,S in seg.items():
         drop=round((1-vp/vf)*100,1),delayMinPerBus=round(dpk,2),routes=len(S['routes']),busTrips=round(S['trips'],1),pax0709=round(S['pax']),
         paxDelayMin=round(S['pax']*dpk),nearTram=dline(mid)<=60))
 rows.sort(key=lambda r:-r['paxDelayMin'])
-json.dump(rows,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'congestion_segments.json'),'w',encoding='utf-8'),ensure_ascii=False)
+json.dump(rows,open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','public','data','final','congestion_segments.json'),'w',encoding='utf-8'),ensure_ascii=False)
 print(len(rows))
 tot=sum(r['paxDelayMin'] for r in rows); print('total pax delay min',tot)
 for r in rows[:15]: print(r)

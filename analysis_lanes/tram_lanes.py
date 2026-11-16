@@ -32,7 +32,7 @@ def nearest_roads(p, dirv, R=35):
         if cos>0.85: out.append((d[i],SR[i]))
     return out
 PEAK_TRAM=None
-REF=json.load(open(os.path.join(HERE,'..','analysis_congestion','congestion_segments.json'),encoding='utf-8'))
+REF=json.load(open(os.path.join(HERE,'..','public','data','final','congestion_segments.json'),encoding='utf-8'))
 CXY=np.array([xy([r['lng'],r['lat']]) for r in REF])
 EXC={ # (from,to) station name keywords -> note
  ('오정농수산물시장','둔산'):'보완: 녹지 편입으로 2개 차로 확보(4공구)',
@@ -95,5 +95,5 @@ for r in rows:
     if r['lanesNow'] and r['lanesNow']>=8: f.append('OSM 값 과대 의심')
     r['check']=', '.join(f)
 rows=[r for r in rows if not (r['line']=='yeonchuk' and r['frm'].startswith('용전'))]
-json.dump(rows,open(os.path.join(HERE,'tram_lanes.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+json.dump(rows,open(os.path.join(HERE,'..','public','data','final','tram_lanes.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 for r in rows: print(r['line'][:4],r['frm'][:8],'→',r['to'][:8],r['lenM'],r['road'][:18],r['lanesNow'],'→',r['lanesAfter'],f"{r['coverage']}%",r['lossPct'],r['note'][:14],r['busPax0709'],r['busPeakKmh'])

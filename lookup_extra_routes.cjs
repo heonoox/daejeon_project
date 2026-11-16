@@ -7,7 +7,7 @@ const path = require("path");
 // 운행시간/배차간격을 확인한다.
 //
 // - 기존 데이터 파일은 하나도 안 바꾼다. 결과는 새 파일에만 저장:
-//   public/data/bus/extra_routes_lookup.json
+//   public/data/final/extra_routes_lookup.json
 // - .env의 DATA_GO_KR_SERVICE_KEY 사용(화면에 키를 출력하지 않음)
 //
 // 사용법: daejeon_project 폴더에서  node lookup_extra_routes.cjs
@@ -17,7 +17,7 @@ const ROOT = __dirname;
 const BASE_URL = "https://apis.data.go.kr/6300000/busRouteInfo";
 const ROUTE_LIST_PATH = path.join(ROOT, "public", "data", "bus", "bus_route_list.json");
 const ROUTE_STOPS_PATH = path.join(ROOT, "public", "data", "bus", "bus_route_stops.json");
-const OUTPUT_PATH = path.join(ROOT, "public", "data", "bus", "extra_routes_lookup.json");
+const OUTPUT_PATH = path.join(ROOT, "public", "data", "final", "extra_routes_lookup.json");
 const DELAY_MS = 200;
 
 function loadServiceKey() {

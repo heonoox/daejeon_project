@@ -22,7 +22,7 @@ def lanes_at(p,dv,R=40):
     lf=SL[f].max() if f.any() else None; lb=SL[b].max() if b.any() else None
     names=set(SN[ok&(abs(cos)>0.85)])
     return lf,lb,names
-REF=json.load(open(os.environ.get('REF',os.path.join(HERE,'..','analysis_congestion','congestion_segments.json')),encoding='utf-8'))
+REF=json.load(open(os.environ.get('REF',os.path.join(HERE,'..','public','data','final','congestion_segments.json')),encoding='utf-8'))
 CXY=np.array([xy([r['lng'],r['lat']]) for r in REF])
 EXC={('오정농수산물시장','둔산'):'보완: 녹지 편입으로 2개 차로 확보(4공구)',('둔산','샘머리공원'):'보완: 녹지 편입으로 2개 차로 확보(4공구)',
  ('샘머리공원','정부청사'):'보완: 녹지 편입으로 2개 차로 확보(4공구)',('국립중앙과학관','구성'):'보완: 인도 편입으로 차로 확보(6공구)',
@@ -67,5 +67,5 @@ for lname,obj in shape.items():
             lanesNow=cur,lanesAfter=post,lossPct=loss,coverage=cov,note=note,
             busPax0709=max([r['pax0709'] for r in near],default=0),busPeakKmh=min([r['vPeak'] for r in near],default=None),
             check=('편도 1차로-트램 들어가면 차로 0 → 설계 확인 필요' if cur==1 and not note else ('표준노드링크 매칭 부족' if cov<50 else ''))))
-json.dump(rows,open(os.path.join(os.environ.get('OUT',HERE),'tram_lanes_nodelink.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+json.dump(rows,open(os.path.join(os.environ.get('OUT',os.path.join(HERE,'..','public','data','final')),'tram_lanes_nodelink.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 for r in rows: print(r['frm'][:8],'→',r['to'][:8],r['road'][:16],r['lanesNow'],'→',r['lanesAfter'],r['lossPct'],f"cov{r['coverage']}",r['note'][:6],r['check'][:10],r['busPax0709'],r['busPeakKmh'])

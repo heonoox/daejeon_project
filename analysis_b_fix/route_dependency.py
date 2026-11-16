@@ -45,5 +45,5 @@ for o in ov:
         tramReplaceable=round(rep),tramReplaceablePct=round(rep/tot*100,1) if tot else 0,stopsNearTram=nrep,
         soleServiceStops=nsole,soleServiceBoard=round(sole),dependentPop=int(depP),dependentElderly=int(depE)))
 json.dump(dict(rule=dict(overlapThreshold=TH,tramWalkM=R_TRAM,stopWalkM=R_WALK,period='평일 07~09시, 2주 평균'),routes=out),
-  open(os.path.join(os.environ.get('OUT',HERE),'route_dependency.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+  open(os.path.join(os.environ.get('OUT',os.path.join(HERE,'..','public','data','final')),'route_dependency.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 for r in out: print(r)

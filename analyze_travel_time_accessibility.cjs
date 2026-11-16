@@ -32,8 +32,8 @@ const POPULATION_PATH = path.join(ROOT_DIR, "public/data/population/daejeon_popu
 const BUS_STOPS_PATH = path.join(ROOT_DIR, "public/data/bus/bus_stops.geojson");
 const ROUTE_LIST_PATH = path.join(ROOT_DIR, "public/data/bus/bus_route_list.json");
 const TRAM_STATIONS_PATH = path.join(ROOT_DIR, "public/data/tram/daejeon_tram_stations.geojson");
-const SCENARIO_B_PATH = path.join(ROOT_DIR, "public/data/analysis/scenario_b.json");
-const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/analysis/travel_time_accessibility.json");
+const SCENARIO_B_PATH = path.join(ROOT_DIR, "public/data/final/scenario_b.json");
+const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/final/travel_time_accessibility.json");
 
 const K_CANDIDATES = 6; // 집계구당 직선거리로 뽑는 후보 정류장 수
 const DELAY_MS = 150;

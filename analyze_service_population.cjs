@@ -21,7 +21,7 @@ const ROOT_DIR = __dirname;
 const POPULATION_PATH = path.join(ROOT_DIR, "public/data/population/daejeon_population_oa.geojson");
 const BUS_STOPS_PATH = path.join(ROOT_DIR, "public/data/bus/bus_stops.geojson");
 const TRAM_STATIONS_PATH = path.join(ROOT_DIR, "public/data/tram/daejeon_tram_stations.geojson");
-const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/analysis/service_population.json");
+const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/final/service_population.json");
 
 const RADII_M = [300, 500];
 
