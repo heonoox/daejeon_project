@@ -22,6 +22,7 @@
 # 베낀" 것보다는 데이터 기반 1차 스크리닝으로 의미 있음.
 #
 # 최종 출력은 점수 상위 후보를 500m 최소 간격으로 솎아낸(greedy NMS) 것만.
+import argparse
 import json
 import math
 import os
@@ -29,6 +30,20 @@ import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PUB = os.path.join(ROOT, "public/data")
 OUTPUT_PATH = os.path.join(PUB, "analysis/hub_candidates.geojson")
+
+# what-if 분석용: --centrality로 다른 stop_centrality.geojson(노선 제외해서
+# 다시 계산한 것) 쓰고, --add-hub-lng/lat로 "여기에 허브를 추가했다"를
+# 가정(기존 환승센터/지하철역 취급 - 300m 안 후보는 중복 제외됨), --output
+# 으로 기본 산출물(hub_candidates.geojson)을 안 덮어쓰게 함
+parser = argparse.ArgumentParser()
+parser.add_argument("--centrality", default=None)
+parser.add_argument("--output", default=None)
+parser.add_argument("--add-hub", action="append", default=[], metavar="LNG,LAT", help="이 좌표에 허브가 이미 있다고 가정(여러 번 줄 수 있음)")
+ARGS, _ = parser.parse_known_args()
+
+CENTRALITY_PATH = os.path.abspath(ARGS.centrality) if ARGS.centrality else os.path.join(PUB, "bus/stop_centrality.geojson")
+FINAL_OUTPUT_PATH = os.path.abspath(ARGS.output) if ARGS.output else OUTPUT_PATH
+ADDED_HUBS = [tuple(map(float, s.split(","))) for s in ARGS.add_hub]
 
 RADIUS_M = 500
 EXCLUSION_RADIUS_M = 300  # 이미 계획된 허브/지하철역과 이 안이면 제외
@@ -109,7 +124,7 @@ def normalize(values):
 
 def main():
     bus_stops = {f["properties"]["stopId"]: f for f in json.load(open(os.path.join(PUB, "bus/bus_stops.geojson"), encoding="utf-8"))["features"]}
-    centrality = json.load(open(os.path.join(PUB, "bus/stop_centrality.geojson"), encoding="utf-8"))["features"]
+    centrality = json.load(open(CENTRALITY_PATH, encoding="utf-8"))["features"]
 
     population = json.load(open(os.path.join(PUB, "population/daejeon_population_oa.geojson"), encoding="utf-8"))["features"]
     pop_points = []
@@ -158,6 +173,7 @@ def main():
     existing_hub_points = (
         load_points(os.path.join(PUB, "transit/transfer_centers.geojson"))
         + load_points(os.path.join(PUB, "subway/daejeon_subway_stations.geojson"))
+        + [(lng, lat, 1) for lng, lat in ADDED_HUBS]
     )
     existing_hub_grid = SpatialGrid(existing_hub_points)
 
@@ -258,10 +274,10 @@ def main():
         "weights": WEIGHTS,
         "features": features,
     }
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+    os.makedirs(os.path.dirname(FINAL_OUTPUT_PATH), exist_ok=True)
+    with open(FINAL_OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False)
-    print(f"\n저장: {OUTPUT_PATH}")
+    print(f"\n저장: {FINAL_OUTPUT_PATH}")
 
 
 def point_in_ring(x, y, ring):
