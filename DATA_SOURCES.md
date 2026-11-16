@@ -106,6 +106,12 @@ XML well-formed 확인, 모든 링크의 from/to가 실제 존재하는 노드�
 
 수단은 전부 "car" 고정(대중교통 스케줄 미변환), 출발시각은 목적별 상식적 범위의 삼각분포 근사(출근 07:30±, 등교 08:00±, 업무/기타는 범위 내 균등에 가깝게) - 검증된 시간대 분포 아님, 나중에 실제 자료로 교체 가능.
 
+### MATSim 실행 설정(`public/data/matsim/config.xml`)
+
+matsim-example-project의 equil 예제 config(scenarios/equil/config-2026.xml, 공식 깃허브에서 확인)와 같은 모듈 구조로 작성 - `network`/`plans`가 위 network.xml/plans.xml을 가리키고, `scoring` 모듈에 plans.xml이 실제 쓰는 활동유형(home/work/education/other) 전부에 대해 activityParams를 선언함(선언 안 하면 MATSim이 에러를 냄). `qsim` 모듈에 `flowCapacityFactor`/`storageCapacityFactor`를 0.01로 - plans.xml이 1% 샘플이라 도로 용량도 같이 줄여야 실제 교통량 비율처럼 보임.
+
+로컬에서 쓰려면 matsim-example-project의 `scenarios/` 아래에 새 폴더(예: `daejeon/`)를 만들고 network.xml/plans.xml/config.xml 셋을 그 안에 같이 넣은 뒤 `--config scenarios/daejeon/config.xml`로 실행.
+
 ### KTDB 존ID ↔ 행정동 경계 join → `KTDB 교통존 경계(대전세종충청권)` 레이어
 
 KTDB의 OD 파일(접근수단OD 등)은 출발존/도착존이 숫자 ID(1~683)뿐이라 그 자체로는 지도에 못 올림. `03_네트워크.../03. 부가자료/03. 대전세종충청권 존체계(2024).xlsx`가 "존ID ↔ 시도/시군구/행정동 이름" 대응표라서, 이걸 [admdongkor](https://github.com/vuski/admdongkor)(통계청 통계지리정보서비스 행정동 경계 가공물, 공공누리1유형 - 출처표시 조건, GitHub에서 바로 clone 가능·가입 불필요) ver20241001의 행정동 폴리곤과 이름으로 합쳐서 `build_dong_zone_boundaries.py`로 `public/data/zones/daejeon_sejong_chungcheong_zones.geojson`(467개 전부 매칭)을 만듦 → **KTDB 교통존 경계(대전세종충청권)** 레이어.
