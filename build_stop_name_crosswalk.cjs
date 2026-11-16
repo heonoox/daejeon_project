@@ -21,7 +21,7 @@ const { haversineMeters } = require("./lib_geo.cjs");
 
 const ROOT_DIR = __dirname;
 const BUS_STOPS_PATH = path.join(ROOT_DIR, "public/data/bus/bus_stops.geojson");
-const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/bus/stop_name_crosswalk.json");
+const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/final/stop_name_crosswalk.json");
 // xlsx에서 stopId가 "99999"(미해결)로 찍힌 행들의 실제 좌표 - 같은 이름이
 // 여러 stopId에 걸쳐 있는 경우(예: "정부청사광장"이 양방향 정류장 2곳에
 // 다 있음) 이름만으론 역매칭이 모호해서 좌표로 가장 가까운 걸 고른다.

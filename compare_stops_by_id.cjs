@@ -15,7 +15,7 @@ const ROOT_DIR = __dirname;
 const OSM_MAP_PATH = path.join(ROOT_DIR, "public", "data", "daejeon_map.geojson");
 const OFFICIAL_STOPS_PATH = path.join(ROOT_DIR, "public", "data", "bus", "bus_stops.geojson");
 
-const OUT_DIR = path.join(ROOT_DIR, "public", "data", "bus");
+const OUT_DIR = path.join(ROOT_DIR, "public", "data", "final");
 const MISSING_FROM_OSM_CSV = path.join(OUT_DIR, "missing_from_osm_by_id.csv");
 const MISSING_FROM_OFFICIAL_CSV = path.join(OUT_DIR, "missing_from_official_by_id.csv");
 
