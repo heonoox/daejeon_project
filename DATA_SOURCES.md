@@ -96,9 +96,15 @@ Shapefile에 좌표계 정의(.prj)가 없어서, 19개 지점 중 이름이 고
 
 XML well-formed 확인, 모든 링크의 from/to가 실제 존재하는 노드인지(참조 무결성) 확인 완료.
 
-**이것만으로 MATSim을 바로 못 돌림** - 아직 두 가지가 더 필요:
-- **대중교통 스케줄**(버스/트램/지하철을 MATSim이 인식하는 transit schedule) - 이 레포에 이미 있는 상세 버스/트램 데이터나 GTFS를 pt2matsim(matsim-org/pt2matsim, 별도 오픈소스 변환 도구) 등으로 변환해야 함, 아직 안 함.
-- **수요(인구/통행계획, plans.xml)** - KTDB OD는 존(읍면동) 단위 집계치라 "에이전트 한 명 한 명"으로 바꾸는 인구 합성(population synthesis)이 따로 필요, 아직 안 함.
+**대중교통 스케줄**(버스/트램/지하철을 MATSim이 인식하는 transit schedule)은 아직 안 함 - 이 레포에 이미 있는 상세 버스/트램 데이터나 GTFS를 pt2matsim(matsim-org/pt2matsim, 별도 오픈소스 변환 도구) 등으로 변환해야 함. 그래서 지금은 전 통행이 "car"로만 돌아감.
+
+### MATSim 인구 합성(`public/data/matsim/plans.xml`)
+
+`build_matsim_population.py`가 KTDB 목적OD(2024, 683×683 존단위)를 MATSim plans.xml(개별 에이전트)로 합성. 출발/도착 둘 다 내부존(467개, 폴리곤 있는 것)인 통행만 쓰고(외부존 216개는 경계가 없어 좌표를 못 만듦), 목적OD의 출근/등교/업무/기타 4개 칼럼을 각각 "집→활동→집" 왕복으로 변환(귀가 칼럼은 중복이라 뺌). 좌표는 존 폴리곤 안에서 무작위 샘플 후 network.xml과 같은 좌표계로 변환.
+
+전체(약 1,231만 통행/일)를 다 쓰면 노트북에서 못 돌릴 규모라 **SAMPLE_RATE=1%**만 뽑음(기댓값 반올림이라 적은 통행량도 가끔 뽑힘) - 결과 76,842명. **MATSim 돌릴 때 config의 flowCapacityFactor/storageCapacityFactor를 0.01로 맞춰야** 도로가 실제 교통량처럼 보임(안 맞추면 텅 빈 것처럼 나옴).
+
+수단은 전부 "car" 고정(대중교통 스케줄 미변환), 출발시각은 목적별 상식적 범위의 삼각분포 근사(출근 07:30±, 등교 08:00±, 업무/기타는 범위 내 균등에 가깝게) - 검증된 시간대 분포 아님, 나중에 실제 자료로 교체 가능.
 
 ### KTDB 존ID ↔ 행정동 경계 join → `KTDB 교통존 경계(대전세종충청권)` 레이어
 
