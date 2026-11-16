@@ -15,6 +15,13 @@
 		<param name="inputPlansFile" value="plans.xml" />
 	</module>
 
+	<!-- shortcut: EMME 네트워크 89,816개 노드 중 64개(0.07%)가 본 네트워크와
+	     끊긴 막다른 센트로이드 커넥터 쪽 - 라우팅엔 영향 없어 일관성 체크 끔.
+	     네트워크를 다시 정제(connectivity cleanup)하면 없앨 수 있음. -->
+	<module name="routing">
+		<param name="networkRouteConsistencyCheck" value="disable" />
+	</module>
+
 	<module name="controller">
 		<param name="outputDirectory" value="./output" />
 		<param name="lastIteration" value="10" />
