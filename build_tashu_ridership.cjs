@@ -6,8 +6,13 @@
  * 데이터(버스 14일, 지하철 304일)보다 요일당 샘플이 적지만, 이 프로젝트가
  * 이미 쓰는 평일/토/일 3단계 구분을 그대로 따른다.
  *
- * 원본(302MB)은 build_route_stop_ridership.cjs와 같은 이유로 커밋하지
- * 않고, 날짜 축을 평균으로 접은 압축본 두 개만 둔다:
+ * 원본(302MB, 96만행)은 GitHub 파일당 100MB 제한 때문에 `split -l`로
+ * 8조각(각 36~38MB)으로 나눠 raw_tashu_2026/에 보관 - 헤더는 첫 조각에만
+ * 있고 나머지는 데이터만이라, 여러 파일을 그냥 순서대로 이어붙여 읽으면
+ * 원본 한 줄짜리 스트림과 똑같이 파싱됨(CSV_PATH에 폴더를 주면 그 안의
+ * *.csv를 파일명 순으로 이어붙여서 읽음).
+ *
+ * 압축본 두 개만 지도/시뮬레이션에 씀:
  *  - tashu_stations.geojson: 대여소 위치(최초 등장 좌표/이름 기준)
  *  - tashu_station_usage.json: 대여소별 시간대 평균 대여/반납 건수
  */
@@ -15,10 +20,35 @@
 const fs = require("fs");
 const path = require("path");
 const readline = require("readline");
+const { PassThrough } = require("stream");
 
 const ROOT_DIR = __dirname;
-const CSV_PATH = process.argv[2];
-if (!CSV_PATH) throw new Error("사용법: node build_tashu_ridership.cjs <csv경로>");
+const CSV_PATH = process.argv[2] || path.join(ROOT_DIR, "raw_tashu_2026");
+if (!CSV_PATH) throw new Error("사용법: node build_tashu_ridership.cjs <csv경로 또는 조각폴더>");
+
+function openInput(csvPath) {
+  if (!fs.statSync(csvPath).isDirectory()) {
+    return fs.createReadStream(csvPath, { encoding: "utf-8" });
+  }
+  const parts = fs
+    .readdirSync(csvPath)
+    .filter((f) => f.endsWith(".csv"))
+    .sort()
+    .map((f) => path.join(csvPath, f));
+  const combined = new PassThrough();
+  (async () => {
+    for (const p of parts) {
+      await new Promise((resolve, reject) => {
+        const s = fs.createReadStream(p, { encoding: "utf-8" });
+        s.on("error", reject);
+        s.on("end", resolve);
+        s.pipe(combined, { end: false });
+      });
+    }
+    combined.end();
+  })();
+  return combined;
+}
 
 const OUTPUT_STATIONS = path.join(ROOT_DIR, "public/data/tashu/tashu_stations.geojson");
 const OUTPUT_USAGE = path.join(ROOT_DIR, "public/data/tashu/tashu_station_usage.json");
@@ -61,7 +91,7 @@ function parseCsvLine(line) {
 
 async function main() {
   console.log("타슈 대여이력 파싱 시작");
-  if (!fs.existsSync(CSV_PATH)) throw new Error(`입력 CSV가 없습니다: ${CSV_PATH}`);
+  if (!fs.existsSync(CSV_PATH)) throw new Error(`입력 경로가 없습니다: ${CSV_PATH}`);
 
   const stations = {}; // stationId -> {name, lat, lng, gu, dong}
   const usage = {}; // stationId -> byDay -> dayType -> hour -> {rentals, returns}
@@ -75,7 +105,7 @@ async function main() {
   };
 
   const rl = readline.createInterface({
-    input: fs.createReadStream(CSV_PATH, { encoding: "utf-8" }),
+    input: openInput(CSV_PATH),
     crlfDelay: Infinity,
   });
 

@@ -12,7 +12,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT_DIR = __dirname;
-const MD_PATH = "/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/2025_daejeon_traffic_survey.md";
+const MD_PATH = path.join(ROOT_DIR, "raw_daejeon_traffic_survey_2025/2025_daejeon_traffic_survey.md");
 const LOCATIONS_PATH = path.join(ROOT_DIR, "public/data/traffic/intersection_locations.geojson");
 const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/traffic/intersection_traffic_volume.geojson");
 

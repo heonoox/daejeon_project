@@ -5,13 +5,15 @@
  *  2) 상위 통행 흐름(OD쌍, 평일평균 기준 상위 N개) - 데시라인(flow line)용
  * 을 만든다. 평일/주말을 섞어 평균내지 않고 따로 집계(이 프로젝트의 "날짜
  * 평균 내지 말고 구분해서 쓰라"는 원칙을 요일 단위로 적용).
+ *
+ * 원본(17.6MB, 1개 파일)은 raw_od_flows_2026/에 그대로 보관.
  */
 const fs = require("fs");
 const path = require("path");
 const readline = require("readline");
 
 const ROOT_DIR = __dirname;
-const OD_CSV_PATH = "/root/.claude/uploads/754fb04c-8122-53e4-a358-9f54dfd38aa0/cf3be238-daejeon_od_20261010_20261023.csv";
+const OD_CSV_PATH = path.join(ROOT_DIR, "raw_od_flows_2026/daejeon_od_20261010_20261023.csv");
 const CENTROIDS_PATH = path.join(ROOT_DIR, "public/data/population/daejeon_dong_centroids.json");
 const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/population/daejeon_od_flows.json");
 

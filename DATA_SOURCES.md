@@ -33,6 +33,29 @@
 재실행해서 기존 커밋된 평균 결과(`route_stop_ridership.json` 등)와
 바이트 단위로 동일함을 확인(타임스탬프 필드만 차이).
 
+**같은 날 추가로 찾은 3건**:
+- **지하철 역별 연령별(노인) 승하차 비율 26개 xls**: `raw_subway_ridership_by_age/`에
+  보관(개당 수십KB, 전혀 문제없는 크기). `build_subway_ridership_by_age.cjs`
+  기본 경로 수정.
+- **대전시 공영자전거 타슈 대여이력(96만건, 302MB 단일 CSV)**: 이건 진짜로
+  GitHub 파일당 100MB 한도를 넘어서(302MB) 커밋 불가능했던 케이스 -
+  `split -l 121000`으로 8조각(각 36~38MB)으로 나눠 `raw_tashu_2026/`에
+  보관. `build_tashu_ridership.cjs`가 폴더를 받으면 조각들을 파일명 순으로
+  이어붙여 읽도록 수정(`openInput()` 헬퍼 추가) - 쪼개기 전/후 965,221건
+  전부 동일하게 집계됨을 확인.
+- **대전 OD(기종점) 통행량 CSV(17.6MB, 교통빅데이터플랫폼)**: 세션 업로드
+  폴더(`/root/.claude/uploads/...`)에만 있고 레포 어디에도 없었음 -
+  `raw_od_flows_2026/`에 복사, `build_od_flows.cjs` 경로 수정.
+- **2025년 대전광역시 교통현황조사 보고서**(차량속도/간선도로교통량/TG교통량/
+  교차로교통량 4개 스크립트가 공통으로 읽는 원문): PDF 원본(20.8MB)과
+  텍스트 변환본(766KB md) 둘 다 세션 스크래치패드에만 있고 레포엔 전혀
+  없었음 - `raw_daejeon_traffic_survey_2025/`에 둘 다 보관,
+  `build_car_speed.cjs`/`build_intersection_traffic_volume.cjs`/
+  `build_road_segment_volume.cjs`/`build_tg_volume.cjs` 4개 전부 경로 수정.
+
+7건 전부 재실행해서 기존 커밋된 결과와 (타임스탬프 제외) 바이트 단위
+동일함을 Python으로 직접 비교·확인함.
+
 ## 지하철 1호선 / 트램 2호선
 
 → `SUBWAY_TRAM_DATA_SOURCES.md` 참고(KRIC 레일포털, OSM 선형, 위키백과
