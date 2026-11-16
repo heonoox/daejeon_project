@@ -235,13 +235,19 @@ KTDB의 OD 파일(접근수단OD 등)은 출발존/도착존이 숫자 ID(1~683)
 
 **2026-11-16 확인·복구**: 인구(`build_population_data.cjs`)만 원본 CSV가
 세션에 안 남아있었는데, 사용자가 SGIS 원본 zip(성연령별인구/인구총괄
-4종)을 다시 올려줘서 `raw_population_2024/`에 복구함. 다만 입력 중
-"집계구 경계(boundary) geojson"의 원본 shapefile/geojson 자체는 못 찾아서,
-이미 커밋돼 있던 산출물(`daejeon_population_oa.geojson`)의 geometry만
-역추출해 재구성한 `daejeon_oa_boundary_reconstructed.geojson`을 대신 씀 -
-이 경계로 다시 돌려서 기존 산출물과 완전히 동일한 결과(대전 총인구
-1,467,093명, 65세 이상 260,971명)가 나옴을 확인. 스크립트 기본 인자도
-이 3개 파일을 가리키도록 수정해 인자 없이 바로 재현 가능.
+4종)을 다시 올려줘서 `raw_population_2024/`에 복구함.
+
+집계구 경계(boundary) geojson은 처음엔 원본을 못 찾아서 기존 산출물의
+geometry를 역추출해 재구성한 파일로 대신 썼었으나(순환 검증이라 한계가
+있었음), 사용자가 SGIS 집계구(OA) 경계 shapefile 원본
+(`bnd_oa_25_2025_2Q`, 2025년 2분기 기준)을 직접 받아서 올려줘서
+`raw_population_2024/sgis_oa_boundary_shp/`에 보관하고 WGS84로 변환한
+`daejeon_oa_boundary.geojson`으로 교체함(진짜 독립 원본으로 검증 완료).
+집계구 코드(TOT_OA_CD) 3,050개 전부 기존과 일치, 인구 수치도 완전히
+동일(대전 총인구 1,467,093명, 65세 이상 260,971명) - geometry는 정점
+좌표 정밀도만 미세하게 다르고(면적 차이 전부 5% 미만, 지도에서 눈에
+안 보이는 수준) 실질적인 모양은 동일함을 확인. 스크립트 기본 인자도
+이 파일들을 가리키도록 수정해 인자 없이 바로 재현 가능.
 
 ## 건물
 
