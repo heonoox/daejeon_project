@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-09T10:08:10.463Z",
+  "generatedAt": "2026-11-16T17:46:49.164Z",
   "description": "정류장 이름/ID가 소스마다 다르게 보이는 케이스 모음. bus_stops.geojson 원본은 그대로 두고 매칭 정보만 기록함.",
   "sameStopDifferentName": [
     {
