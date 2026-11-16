@@ -2936,11 +2936,20 @@ function computeSubwayLive({ stations, lineShape, timetable, headway, dayType, d
   return [{ name: '1호선 (판암 ↔ 반석)', stations: names, trains, capacity: SUBWAY_CAPACITY }]
 }
 
-function computeTramLive({ lineShape, clockMin }) {
+function computeTramLive({ lineShape, clockMin, subwayRidership, tramRidershipData }) {
   if (!lineShape) return null
   const effectiveClock = clockMin < TRAM_SERVICE_START_MIN ? clockMin + 1440 : clockMin
   const running = effectiveClock <= TRAM_SERVICE_END_MIN
   const headway = isTramMainlinePeak(effectiveClock) ? TRAM_MAINLINE_PEAK_HEADWAY : TRAM_MAINLINE_OFFPEAK_HEADWAY
+  const hourlyFrac = subwayHourlyFrac(subwayRidership)
+  const tramRidershipByName = tramRidershipData
+    ? new Map(
+        tramRidershipData.features.map((f) => [
+          f.properties.name,
+          { dailyTotal: f.properties.realisticEstimate, peakSharePct: f.properties.boardPeakSharePct },
+        ])
+      )
+    : null
   const lines = []
   const defs = [
     ['mainline', '2호선 본선 (순환)', true, headway],
@@ -2966,11 +2975,27 @@ function computeTramLive({ lineShape, clockMin }) {
             down = nextIdx >= 0 && order[info.stationOrderIndex + 1] === info.nextStationName
             seg = down ? info.stationOrderIndex : n - 2 - info.stationOrderIndex
           }
-          trains.push({ key: `${key}-${reverse}-${info.trainId}`, seg, down, label: down ? '순방향' : '역방향', occ: null })
+          // TramTrainSimulation의 occupancyFor와 같은 식(순환/지선 period,
+          // cycleElapsed, 역 순서/오프셋)으로 탑승인원을 추정 - 지도 위
+          // 트램 아이콘 팝업과 이 목록 패널이 같은 숫자를 보여주게 맞춤
+          const period = isLoop ? branch.totalMin : branch.totalMin * 2
+          const cycleElapsed = (((effectiveClock - info.entryTime) % period) + period) % period
+          const { order: legOrder, offsets } = resolveTramLegOrderOffsets(branch, cycleElapsed, isLoop, reverse)
+          const dep = effectiveClock - (offsets[info.stationOrderIndex] ?? 0)
+          const occ = estimateTramOccupancy(
+            tramOrderedStations(legOrder, branch),
+            offsets,
+            info.stationOrderIndex,
+            dep,
+            tramRidershipByName,
+            hw,
+            hourlyFrac
+          )
+          trains.push({ key: `${key}-${reverse}-${info.trainId}`, seg, down, label: down ? '순방향' : '역방향', occ })
         }
       }
     }
-    lines.push({ name: `${name} · 배차 ${Math.round(hw * 10) / 10}분`, stations: order, trains, capacity: null })
+    lines.push({ name: `${name} · 배차 ${Math.round(hw * 10) / 10}분`, stations: order, trains, capacity: TRAM_CAPACITY })
   }
   return lines
 }
@@ -4442,7 +4467,12 @@ export default function TransitMap() {
               clockMin={subwayClockMin}
               onClose={() => setRailPanel(null)}
               note={`개통 전이라 실측 자료 없음 · 첨두(07~09, 18~20시) 8분, 그 외 10.67분 배차로 가정 · 1편성 정원 ${TRAM_CAPACITY}명(최대 ${TRAM_MAX_CAPACITY}명)`}
-              lines={computeTramLive({ lineShape: tramLineShape, clockMin: subwayClockMin })}
+              lines={computeTramLive({
+                lineShape: tramLineShape,
+                clockMin: subwayClockMin,
+                subwayRidership,
+                tramRidershipData,
+              })}
             />
           )}
           <BusRoutePanel
