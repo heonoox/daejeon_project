@@ -304,6 +304,10 @@ function getRoadCategory(p = {}) {
 // 레이어별 필터
 // ==========================================
 
+// roadPane에서 같은 모양(mapData + shouldDisplayRoad + getRoadStyle)을
+// 반복하는 7개 레이어를 돌리는 데 씀 - layers.<type> 체크박스 키와 동일
+const ROAD_LAYER_TYPES = ['motorway', 'majorRoad', 'secondaryRoad', 'localRoad', 'footway', 'cycleway', 'busway']
+
 function shouldDisplayRoad(feature, category) {
   const p = feature.properties || {}
 
@@ -1584,15 +1588,7 @@ function TramTrainSimulation({ lineShape, clockMin, visible, subwayRidership, tr
     ? TRAM_MAINLINE_PEAK_HEADWAY
     : TRAM_MAINLINE_OFFPEAK_HEADWAY
 
-  const hourlyFrac = subwayHourlyFrac(subwayRidership)
-  const tramRidershipByName = tramRidershipData
-    ? new Map(
-        tramRidershipData.features.map((f) => [
-          f.properties.name,
-          { dailyTotal: f.properties.realisticEstimate, peakSharePct: f.properties.boardPeakSharePct },
-        ])
-      )
-    : null
+  const { hourlyFrac, tramRidershipByName } = tramOccupancyContext(subwayRidership, tramRidershipData)
 
   // cycleElapsed를 다시 구해서(positionInCycle이 position 계산할 때 쓴 것과 같은 식)
   // 지금 이 열차가 상행/하행 중 어느 구간에 있는지 판단 - 탑승인원 추정에 역 순서/
@@ -2524,6 +2520,22 @@ function subwayHourlyFrac(subwayRidership) {
   return { boardFrac, alightFrac }
 }
 
+// 트램 탑승인원 추정(estimateTramOccupancy)에 필요한 두 값 - 지도 위
+// 트램 아이콘 팝업(TramTrainSimulation)과 "🚊 트램" 시간표 패널
+// (computeTramLive) 둘 다 똑같이 쓰므로 한 곳에서만 계산
+function tramOccupancyContext(subwayRidership, tramRidershipData) {
+  const hourlyFrac = subwayHourlyFrac(subwayRidership)
+  const tramRidershipByName = tramRidershipData
+    ? new Map(
+        tramRidershipData.features.map((f) => [
+          f.properties.name,
+          { dailyTotal: f.properties.realisticEstimate, peakSharePct: f.properties.boardPeakSharePct },
+        ])
+      )
+    : null
+  return { hourlyFrac, tramRidershipByName }
+}
+
 // 지하철1호선 실측 회귀(승차 많은 역일수록 피크비중이 오히려 낮다, r=-0.527 -
 // build_tram_ridership.cjs 6번 보정)로 역마다 다르게 구한 피크비중
 // (boardPeakSharePct)을 적용 - 시 전체 평균 시간대 모양(hourlyFrac)은
@@ -2941,15 +2953,7 @@ function computeTramLive({ lineShape, clockMin, subwayRidership, tramRidershipDa
   const effectiveClock = clockMin < TRAM_SERVICE_START_MIN ? clockMin + 1440 : clockMin
   const running = effectiveClock <= TRAM_SERVICE_END_MIN
   const headway = isTramMainlinePeak(effectiveClock) ? TRAM_MAINLINE_PEAK_HEADWAY : TRAM_MAINLINE_OFFPEAK_HEADWAY
-  const hourlyFrac = subwayHourlyFrac(subwayRidership)
-  const tramRidershipByName = tramRidershipData
-    ? new Map(
-        tramRidershipData.features.map((f) => [
-          f.properties.name,
-          { dailyTotal: f.properties.realisticEstimate, peakSharePct: f.properties.boardPeakSharePct },
-        ])
-      )
-    : null
+  const { hourlyFrac, tramRidershipByName } = tramOccupancyContext(subwayRidership, tramRidershipData)
   const lines = []
   const defs = [
     ['mainline', '2호선 본선 (순환)', true, headway],
@@ -3377,6 +3381,23 @@ function useOptionalGeoJSON(url, label, setData) {
       cancelled = true
     }
   }, [url, label, setData])
+}
+
+// 레이어 켜짐(visible) + 데이터 로드됨(data) 조건을 한 번에 처리 -
+// 지도 곳곳에서 반복되던 {visible && data && (<GeoJSON .../>)}를 압축
+function GeoJSONLayer({ visible, data, ...props }) {
+  if (!visible || !data) return null
+  return <GeoJSON {...props} />
+}
+
+// Pane + GeoJSONLayer를 한 줄로 - 레이어 1개짜리 Pane 전용(여러 레이어가
+// 같은 Pane에 들어가는 경우는 그대로 <Pane> 안에서 GeoJSONLayer를 씀)
+function SimpleLayerPane({ name, zIndex, layerKey, visible, data, ...props }) {
+  return (
+    <Pane name={name} style={{ zIndex }}>
+      <GeoJSONLayer key={layerKey || name} visible={visible} data={data} {...props} />
+    </Pane>
+  )
 }
 
 // ==========================================
@@ -4538,393 +4559,283 @@ export default function TransitMap() {
             {/* 지도 레이어별 표시 순서 지정 */}
 
             <Pane name="populationPane" style={{ zIndex: 405 }}>
-              {layers.population && populationData && (
-                <GeoJSON
-                  key="population-layer"
-                  data={populationData}
-                  style={getPopulationStyle}
-                  onEachFeature={bindPopulationPopup}
-                />
-              )}
-              {layers.elderlyDong && elderlyArea && (
-                <GeoJSON
-                  key="elderly-dong-layer"
-                  data={elderlyArea.dong}
-                  style={getElderlyAreaStyle}
-                  onEachFeature={makeBindElderlyAreaPopup(elderlyArea.dong, false)}
-                />
-              )}
-              {layers.elderlyGu && elderlyArea && (
-                <GeoJSON
-                  key="elderly-gu-layer"
-                  data={elderlyArea.gu}
-                  style={getElderlyAreaStyle}
-                  onEachFeature={makeBindElderlyAreaPopup(elderlyArea.gu, true)}
-                />
-              )}
-              {layers.elderlyCountOa && populationData && (
-                <GeoJSON
-                  key="elderly-count-oa-layer"
-                  data={populationData}
-                  style={getElderlyCountOaStyle}
-                  onEachFeature={bindPopulationPopup}
-                />
-              )}
-              {layers.elderlyCountDong && elderlyArea && (
-                <GeoJSON
-                  key="elderly-count-dong-layer"
-                  data={elderlyArea.dong}
-                  style={getElderlyCountAreaStyle}
-                  onEachFeature={makeBindElderlyAreaPopup(elderlyArea.dong, false, 'count')}
-                />
-              )}
-              {layers.elderlyCountGu && elderlyArea && (
-                <GeoJSON
-                  key="elderly-count-gu-layer"
-                  data={elderlyArea.gu}
-                  style={getElderlyCountAreaStyle}
-                  onEachFeature={makeBindElderlyAreaPopup(elderlyArea.gu, true, 'count')}
-                />
-              )}
+              <GeoJSONLayer
+                key="population-layer"
+                visible={layers.population}
+                data={populationData}
+                style={getPopulationStyle}
+                onEachFeature={bindPopulationPopup}
+              />
+              <GeoJSONLayer
+                key="elderly-dong-layer"
+                visible={layers.elderlyDong}
+                data={elderlyArea?.dong}
+                style={getElderlyAreaStyle}
+                onEachFeature={makeBindElderlyAreaPopup(elderlyArea?.dong, false)}
+              />
+              <GeoJSONLayer
+                key="elderly-gu-layer"
+                visible={layers.elderlyGu}
+                data={elderlyArea?.gu}
+                style={getElderlyAreaStyle}
+                onEachFeature={makeBindElderlyAreaPopup(elderlyArea?.gu, true)}
+              />
+              <GeoJSONLayer
+                key="elderly-count-oa-layer"
+                visible={layers.elderlyCountOa}
+                data={populationData}
+                style={getElderlyCountOaStyle}
+                onEachFeature={bindPopulationPopup}
+              />
+              <GeoJSONLayer
+                key="elderly-count-dong-layer"
+                visible={layers.elderlyCountDong}
+                data={elderlyArea?.dong}
+                style={getElderlyCountAreaStyle}
+                onEachFeature={makeBindElderlyAreaPopup(elderlyArea?.dong, false, 'count')}
+              />
+              <GeoJSONLayer
+                key="elderly-count-gu-layer"
+                visible={layers.elderlyCountGu}
+                data={elderlyArea?.gu}
+                style={getElderlyCountAreaStyle}
+                onEachFeature={makeBindElderlyAreaPopup(elderlyArea?.gu, true, 'count')}
+              />
             </Pane>
 
-            <Pane name="ktdbZonesPane" style={{ zIndex: 405 }}>
-              {layers.ktdbZones && ktdbZones && (
-                <GeoJSON key="ktdb-zones-layer" data={ktdbZones} style={getZoneStyle} onEachFeature={bindZonePopup} />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="ktdbZonesPane"
+              zIndex={405}
+              visible={layers.ktdbZones}
+              data={ktdbZones}
+              style={getZoneStyle}
+              onEachFeature={bindZonePopup}
+            />
 
-            <Pane name="transitVulnerabilityPane" style={{ zIndex: 406 }}>
-              {layers.transitVulnerability && transitVulnerability && (
-                <GeoJSON
-                  key="transit-vulnerability-layer"
-                  data={transitVulnerability}
-                  style={getTransitVulnerabilityStyle}
-                  onEachFeature={bindTransitVulnerabilityPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="transitVulnerabilityPane"
+              zIndex={406}
+              visible={layers.transitVulnerability}
+              data={transitVulnerability}
+              style={getTransitVulnerabilityStyle}
+              onEachFeature={bindTransitVulnerabilityPopup}
+            />
 
-            <Pane name="commercialDistrictsPane" style={{ zIndex: 407 }}>
-              {layers.commercialDistricts && commercialDistricts && (
-                <GeoJSON
-                  key="commercial-districts-layer"
-                  data={commercialDistricts}
-                  style={getCommercialDistrictStyle}
-                  onEachFeature={bindCommercialDistrictPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="commercialDistrictsPane"
+              zIndex={407}
+              visible={layers.commercialDistricts}
+              data={commercialDistricts}
+              style={getCommercialDistrictStyle}
+              onEachFeature={bindCommercialDistrictPopup}
+            />
 
             <Pane name="roadPane" style={{ zIndex: 410 }}>
-              {layers.motorway && (
-                <GeoJSON
-                  key="motorway-layer"
+              {ROAD_LAYER_TYPES.map((type) => (
+                <GeoJSONLayer
+                  key={`${type}-layer`}
+                  visible={layers[type]}
                   data={mapData}
-                  filter={(feature) =>
-                    shouldDisplayRoad(feature, 'motorway')
-                  }
+                  filter={(feature) => shouldDisplayRoad(feature, type)}
                   style={getRoadStyle}
                 />
-              )}
-
-              {layers.majorRoad && (
-                <GeoJSON
-                  key="major-road-layer"
-                  data={mapData}
-                  filter={(feature) =>
-                    shouldDisplayRoad(feature, 'majorRoad')
-                  }
-                  style={getRoadStyle}
-                />
-              )}
-
-              {layers.secondaryRoad && (
-                <GeoJSON
-                  key="secondary-road-layer"
-                  data={mapData}
-                  filter={(feature) =>
-                    shouldDisplayRoad(feature, 'secondaryRoad')
-                  }
-                  style={getRoadStyle}
-                />
-              )}
-
-              {layers.localRoad && (
-                <GeoJSON
-                  key="local-road-layer"
-                  data={mapData}
-                  filter={(feature) =>
-                    shouldDisplayRoad(feature, 'localRoad')
-                  }
-                  style={getRoadStyle}
-                />
-              )}
-
-              {layers.footway && (
-                <GeoJSON
-                  key="footway-layer"
-                  data={mapData}
-                  filter={(feature) =>
-                    shouldDisplayRoad(feature, 'footway')
-                  }
-                  style={getRoadStyle}
-                />
-              )}
-
-              {layers.cycleway && (
-                <GeoJSON
-                  key="cycleway-layer"
-                  data={mapData}
-                  filter={(feature) =>
-                    shouldDisplayRoad(feature, 'cycleway')
-                  }
-                  style={getRoadStyle}
-                />
-              )}
-
-              {layers.busway && (
-                <GeoJSON
-                  key="busway-layer"
-                  data={mapData}
-                  filter={(feature) =>
-                    shouldDisplayRoad(feature, 'busway')
-                  }
-                  style={getRoadStyle}
-                />
-              )}
+              ))}
             </Pane>
 
-            <Pane name="buswayOfficialPane" style={{ zIndex: 417 }}>
-              {layers.busway && buswayOfficial && (
-                <GeoJSON
-                  key="busway-official-layer"
-                  data={buswayOfficial}
-                  style={getBuswayOfficialStyle}
-                  onEachFeature={bindBuswayOfficialPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="buswayOfficialPane"
+              zIndex={417}
+              visible={layers.busway}
+              data={buswayOfficial}
+              style={getBuswayOfficialStyle}
+              onEachFeature={bindBuswayOfficialPopup}
+            />
 
-            <Pane name="trafficLinkPane" style={{ zIndex: 415 }}>
-              {layers.trafficLinks && trafficLinkData && (
-                <GeoJSON
-                  key="traffic-link-layer"
-                  data={trafficLinkData}
-                  style={getTrafficLinkStyle}
-                  onEachFeature={bindTrafficLinkPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="trafficLinkPane"
+              zIndex={415}
+              visible={layers.trafficLinks}
+              data={trafficLinkData}
+              style={getTrafficLinkStyle}
+              onEachFeature={bindTrafficLinkPopup}
+            />
 
-            <Pane name="busRouteLinePane" style={{ zIndex: 416 }}>
-              {layers.busRouteLines && busRouteLines && (
-                <GeoJSON
-                  key={`bus-route-line-layer-${routeIndexKey}`}
-                  data={busRouteLines}
-                  filter={(f) => routeIndex.ids.has(f.properties?.routeId)}
-                  style={getBusRouteLineStyle}
-                  onEachFeature={makeBindBusRouteLinePopup(routeIndex)}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="busRouteLinePane"
+              zIndex={416}
+              layerKey={`bus-route-line-layer-${routeIndexKey}`}
+              visible={layers.busRouteLines}
+              data={busRouteLines}
+              filter={(f) => routeIndex.ids.has(f.properties?.routeId)}
+              style={getBusRouteLineStyle}
+              onEachFeature={makeBindBusRouteLinePopup(routeIndex)}
+            />
 
-            <Pane name="waterPane" style={{ zIndex: 420 }}>
-              {layers.waterways && (
-                <GeoJSON
-                  key="waterway-layer"
-                  data={mapData}
-                  filter={shouldDisplayWaterway}
-                  style={getWaterwayStyle}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="waterPane"
+              zIndex={420}
+              visible={layers.waterways}
+              data={mapData}
+              filter={shouldDisplayWaterway}
+              style={getWaterwayStyle}
+            />
 
-            <Pane name="railwayPane" style={{ zIndex: 430 }}>
-              {layers.railway && (
-                <GeoJSON
-                  key="railway-layer"
-                  data={mapData}
-                  filter={shouldDisplayRailway}
-                  style={getRailwayStyle}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="railwayPane"
+              zIndex={430}
+              visible={layers.railway}
+              data={mapData}
+              filter={shouldDisplayRailway}
+              style={getRailwayStyle}
+            />
 
-            <Pane name="subwayPane" style={{ zIndex: 440 }}>
-              {layers.subway && (
-                <GeoJSON
-                  key="subway-layer"
-                  data={mapData}
-                  filter={shouldDisplaySubway}
-                  style={getSubwayStyle}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="subwayPane"
+              zIndex={440}
+              visible={layers.subway}
+              data={mapData}
+              filter={shouldDisplaySubway}
+              style={getSubwayStyle}
+            />
 
-            <Pane name="subwayStationsOfficialPane" style={{ zIndex: 442 }}>
-              {layers.subway && subwayStationsOfficial && subwayLineShape && (
-                <GeoJSON
-                  key={`subway-stations-official-layer-${zoom >= 13}`}
-                  data={subwayStationsOfficial}
-                  pointToLayer={createSubwayStationMarker(subwayLineShape, zoom >= 13)}
-                  onEachFeature={createSubwayStationPopupBinder(
-                    subwayRouteOfficial?.features?.[0]?.properties?.headway
-                  )}
-                />
+            <SimpleLayerPane
+              name="subwayStationsOfficialPane"
+              zIndex={442}
+              layerKey={`subway-stations-official-layer-${zoom >= 13}`}
+              visible={layers.subway && !!subwayLineShape}
+              data={subwayStationsOfficial}
+              pointToLayer={createSubwayStationMarker(subwayLineShape, zoom >= 13)}
+              onEachFeature={createSubwayStationPopupBinder(
+                subwayRouteOfficial?.features?.[0]?.properties?.headway
               )}
-            </Pane>
+            />
 
             {/* 트램은 도로보다 위에 표시 */}
 
-            <Pane name="tramGlowPane" style={{ zIndex: 449 }}>
-              {layers.tram && (
-                <GeoJSON
-                  key="tram-glow-layer"
-                  data={mapData}
-                  filter={shouldDisplayTram}
-                  style={() => ({
-                    color: '#075e55',
-                    weight: 11,
-                    opacity: 0.85,
-                    lineCap: 'round',
-                    lineJoin: 'round',
-                  })}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="tramGlowPane"
+              zIndex={449}
+              visible={layers.tram}
+              data={mapData}
+              filter={shouldDisplayTram}
+              style={() => ({
+                color: '#075e55',
+                weight: 11,
+                opacity: 0.85,
+                lineCap: 'round',
+                lineJoin: 'round',
+              })}
+            />
 
-            <Pane name="tramPane" style={{ zIndex: 450 }}>
-              {layers.tram && (
-                <GeoJSON
-                  key="tram-main-layer"
-                  data={mapData}
-                  filter={shouldDisplayTram}
-                  style={getTramStyle}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="tramPane"
+              zIndex={450}
+              visible={layers.tram}
+              data={mapData}
+              filter={shouldDisplayTram}
+              style={getTramStyle}
+            />
 
-            <Pane name="tramStationsOfficialPane" style={{ zIndex: 452 }}>
-              {layers.tram && tramStationsOfficial && tramLineShape && (
-                <GeoJSON
-                  key={`tram-stations-official-layer-${zoom >= 13}`}
-                  data={tramStationsOfficial}
-                  pointToLayer={createTramStationMarker(tramLineShape, zoom >= 13)}
-                  onEachFeature={bindTramStationPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="tramStationsOfficialPane"
+              zIndex={452}
+              layerKey={`tram-stations-official-layer-${zoom >= 13}`}
+              visible={layers.tram && !!tramLineShape}
+              data={tramStationsOfficial}
+              pointToLayer={createTramStationMarker(tramLineShape, zoom >= 13)}
+              onEachFeature={bindTramStationPopup}
+            />
 
-            <Pane name="hospitalsPane" style={{ zIndex: 453 }}>
-              {layers.hospitals && zoom >= POINT_MIN_ZOOM && hospitals && (
-                <GeoJSON
-                  key="hospitals-layer"
-                  data={hospitals}
-                  pointToLayer={createHospitalMarker}
-                  onEachFeature={bindHospitalPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="hospitalsPane"
+              zIndex={453}
+              visible={layers.hospitals && zoom >= POINT_MIN_ZOOM}
+              data={hospitals}
+              pointToLayer={createHospitalMarker}
+              onEachFeature={bindHospitalPopup}
+            />
 
-            <Pane name="pharmaciesPane" style={{ zIndex: 454 }}>
-              {layers.pharmacies && zoom >= POINT_MIN_ZOOM && pharmacies && (
-                <GeoJSON
-                  key="pharmacies-layer"
-                  data={pharmacies}
-                  pointToLayer={createPharmacyMarker}
-                  onEachFeature={bindPharmacyPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="pharmaciesPane"
+              zIndex={454}
+              visible={layers.pharmacies && zoom >= POINT_MIN_ZOOM}
+              data={pharmacies}
+              pointToLayer={createPharmacyMarker}
+              onEachFeature={bindPharmacyPopup}
+            />
 
-            <Pane name="welfareFacilitiesPane" style={{ zIndex: 456 }}>
-              {layers.welfareFacilities && zoom >= POINT_MIN_ZOOM && welfareFacilities && (
-                <GeoJSON
-                  key="welfare-facilities-layer"
-                  data={welfareFacilities}
-                  pointToLayer={createWelfareFacilityMarker}
-                  onEachFeature={bindWelfareFacilityPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="welfareFacilitiesPane"
+              zIndex={456}
+              visible={layers.welfareFacilities && zoom >= POINT_MIN_ZOOM}
+              data={welfareFacilities}
+              pointToLayer={createWelfareFacilityMarker}
+              onEachFeature={bindWelfareFacilityPopup}
+            />
 
-            <Pane name="welfareCentersPane" style={{ zIndex: 457 }}>
-              {layers.welfareCenters && zoom >= POINT_MIN_ZOOM && welfareCenters && (
-                <GeoJSON
-                  key="welfare-centers-layer"
-                  data={welfareCenters}
-                  pointToLayer={createWelfareCenterMarker}
-                  onEachFeature={bindWelfareCenterPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="welfareCentersPane"
+              zIndex={457}
+              visible={layers.welfareCenters && zoom >= POINT_MIN_ZOOM}
+              data={welfareCenters}
+              pointToLayer={createWelfareCenterMarker}
+              onEachFeature={bindWelfareCenterPopup}
+            />
 
-            <Pane name="parksPane" style={{ zIndex: 458 }}>
-              {layers.parks && zoom >= POINT_MIN_ZOOM && parks && (
-                <GeoJSON
-                  key="parks-layer"
-                  data={parks}
-                  pointToLayer={createParkMarker}
-                  onEachFeature={bindParkPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="parksPane"
+              zIndex={458}
+              visible={layers.parks && zoom >= POINT_MIN_ZOOM}
+              data={parks}
+              pointToLayer={createParkMarker}
+              onEachFeature={bindParkPopup}
+            />
 
-            <Pane name="tashuPane" style={{ zIndex: 457 }}>
-              {layers.tashu && zoom >= POINT_MIN_ZOOM && tashuStations && (
-                <GeoJSON
-                  key={`tashu-layer-${tashuUsage ? 'u' : 'n'}`}
-                  data={tashuStations}
-                  pointToLayer={createTashuMarker}
-                  onEachFeature={makeBindTashuPopup(tashuUsage)}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="tashuPane"
+              zIndex={457}
+              layerKey={`tashu-layer-${tashuUsage ? 'u' : 'n'}`}
+              visible={layers.tashu && zoom >= POINT_MIN_ZOOM}
+              data={tashuStations}
+              pointToLayer={createTashuMarker}
+              onEachFeature={makeBindTashuPopup(tashuUsage)}
+            />
 
-            <Pane name="schoolsPane" style={{ zIndex: 458 }}>
-              {layers.schools && zoom >= POINT_MIN_ZOOM && schools && (
-                <GeoJSON
-                  key="schools-layer"
-                  data={schools}
-                  pointToLayer={createFacilityMarker('#818cf8')}
-                  onEachFeature={bindFacilityPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="schoolsPane"
+              zIndex={458}
+              visible={layers.schools && zoom >= POINT_MIN_ZOOM}
+              data={schools}
+              pointToLayer={createFacilityMarker('#818cf8')}
+              onEachFeature={bindFacilityPopup}
+            />
 
-            <Pane name="marketsPane" style={{ zIndex: 459 }}>
-              {layers.markets && zoom >= POINT_MIN_ZOOM && markets && (
-                <GeoJSON
-                  key="markets-layer"
-                  data={markets}
-                  pointToLayer={createFacilityMarker('#fb923c')}
-                  onEachFeature={bindFacilityPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="marketsPane"
+              zIndex={459}
+              visible={layers.markets && zoom >= POINT_MIN_ZOOM}
+              data={markets}
+              pointToLayer={createFacilityMarker('#fb923c')}
+              onEachFeature={bindFacilityPopup}
+            />
 
-            <Pane name="transferCentersPane" style={{ zIndex: 470 }}>
-              {layers.transferCenters && transferCenters && (
-                <GeoJSON
-                  key="transfer-centers-layer"
-                  data={transferCenters}
-                  pointToLayer={createTransferCenterMarker}
-                  onEachFeature={bindTransferCenterPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="transferCentersPane"
+              zIndex={470}
+              visible={layers.transferCenters}
+              data={transferCenters}
+              pointToLayer={createTransferCenterMarker}
+              onEachFeature={bindTransferCenterPopup}
+            />
 
-            <Pane name="hubCandidatesPane" style={{ zIndex: 473 }}>
-              {layers.hubCandidates && hubCandidates && (
-                <GeoJSON
-                  key="hub-candidates-layer"
-                  data={hubCandidates}
-                  pointToLayer={createHubCandidateMarker}
-                  onEachFeature={bindHubCandidatePopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="hubCandidatesPane"
+              zIndex={473}
+              visible={layers.hubCandidates}
+              data={hubCandidates}
+              pointToLayer={createHubCandidateMarker}
+              onEachFeature={bindHubCandidatePopup}
+            />
 
             <Pane name="signalPhasePane" style={{ zIndex: 471 }}>
               <SignalPhaseLayer
@@ -4954,11 +4865,14 @@ export default function TransitMap() {
               <TvosVolumeLayer data={tvosVolume} clockMin={subwayClockMin} visible={layers.tvos2010} zoom={zoom} />
             </Pane>
 
-            <Pane name="businessPane" style={{ zIndex: 406 }}>
-              {layers.business && businessData && (
-                <GeoJSON key="business-layer" data={businessData} style={getBusinessStyle} onEachFeature={bindBusinessPopup} />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="businessPane"
+              zIndex={406}
+              visible={layers.business}
+              data={businessData}
+              style={getBusinessStyle}
+              onEachFeature={bindBusinessPopup}
+            />
 
             <Pane name="odFlowPane" style={{ zIndex: 465 }}>
               <OdFlowLayer data={odFlows} day={subwayDay} visible={layers.odFlows} zoom={zoom} />
@@ -4989,80 +4903,69 @@ export default function TransitMap() {
               <TramRidershipLayer data={tramRidershipData} visible={layers.tramRidership} zoom={zoom} />
             </Pane>
 
-            <Pane name="governmentOfficesPane" style={{ zIndex: 460 }}>
-              {layers.governmentOffices && zoom >= POINT_MIN_ZOOM && governmentOffices && (
-                <GeoJSON
-                  key="government-offices-layer"
-                  data={governmentOffices}
-                  pointToLayer={createFacilityMarker('#94a3b8')}
-                  onEachFeature={bindFacilityPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="governmentOfficesPane"
+              zIndex={460}
+              visible={layers.governmentOffices && zoom >= POINT_MIN_ZOOM}
+              data={governmentOffices}
+              pointToLayer={createFacilityMarker('#94a3b8')}
+              onEachFeature={bindFacilityPopup}
+            />
 
-            <Pane name="postpartumCentersPane" style={{ zIndex: 461 }}>
-              {layers.postpartumCenters && zoom >= POINT_MIN_ZOOM && postpartumCenters && (
-                <GeoJSON
-                  key="postpartum-centers-layer"
-                  data={postpartumCenters}
-                  pointToLayer={createFacilityMarker('#fb7185')}
-                  onEachFeature={bindPostpartumCenterPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="postpartumCentersPane"
+              zIndex={461}
+              visible={layers.postpartumCenters && zoom >= POINT_MIN_ZOOM}
+              data={postpartumCenters}
+              pointToLayer={createFacilityMarker('#fb7185')}
+              onEachFeature={bindPostpartumCenterPopup}
+            />
 
-            <Pane name="largeRetailStoresPane" style={{ zIndex: 462 }}>
-              {layers.largeRetailStores && zoom >= POINT_MIN_ZOOM && largeRetailStores && (
-                <GeoJSON
-                  key="large-retail-stores-layer"
-                  data={largeRetailStores}
-                  pointToLayer={createFacilityMarker('#eab308')}
-                  onEachFeature={bindLargeRetailStorePopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="largeRetailStoresPane"
+              zIndex={462}
+              visible={layers.largeRetailStores && zoom >= POINT_MIN_ZOOM}
+              data={largeRetailStores}
+              pointToLayer={createFacilityMarker('#eab308')}
+              onEachFeature={bindLargeRetailStorePopup}
+            />
 
-            <Pane name="buildingPane" style={{ zIndex: 455 }}>
-              {layers.buildings && zoom >= 15 && buildingsOfficial && (
-                <GeoJSON key="building-layer" data={buildingsOfficial} style={getBuildingStyle} />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="buildingPane"
+              zIndex={455}
+              visible={layers.buildings && zoom >= 15}
+              data={buildingsOfficial}
+              style={getBuildingStyle}
+            />
 
-            <Pane name="officialBusStopPane" style={{ zIndex: 461 }}>
-              {layers.officialBusStops && zoom >= POINT_MIN_ZOOM && officialBusStops && (
-                <GeoJSON
-                  key={`official-bus-stop-layer-${routeIndexKey}`}
-                  data={officialBusStops}
-                  filter={(f) => routeIndex.ids.size === 0 || routesAtStop(routeIndex, f).length > 0}
-                  pointToLayer={createOfficialBusStopMarker}
-                  onEachFeature={makeBindOfficialBusStopPopup(routeIndex)}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="officialBusStopPane"
+              zIndex={461}
+              layerKey={`official-bus-stop-layer-${routeIndexKey}`}
+              visible={layers.officialBusStops && zoom >= POINT_MIN_ZOOM}
+              data={officialBusStops}
+              filter={(f) => routeIndex.ids.size === 0 || routesAtStop(routeIndex, f).length > 0}
+              pointToLayer={createOfficialBusStopMarker}
+              onEachFeature={makeBindOfficialBusStopPopup(routeIndex)}
+            />
 
-            <Pane name="stopCentralityPane" style={{ zIndex: 462 }}>
-              {layers.stopCentrality && zoom >= POINT_MIN_ZOOM && stopCentrality && (
-                <GeoJSON
-                  key="stop-centrality-layer"
-                  data={stopCentrality}
-                  pointToLayer={createStopCentralityMarker}
-                  onEachFeature={bindStopCentralityPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="stopCentralityPane"
+              zIndex={462}
+              visible={layers.stopCentrality && zoom >= POINT_MIN_ZOOM}
+              data={stopCentrality}
+              pointToLayer={createStopCentralityMarker}
+              onEachFeature={bindStopCentralityPopup}
+            />
 
-            <Pane name="stopBetweennessPane" style={{ zIndex: 463 }}>
-              {layers.stopBetweenness && zoom >= POINT_MIN_ZOOM && stopCentrality && (
-                <GeoJSON
-                  key="stop-betweenness-layer"
-                  data={stopCentrality}
-                  pointToLayer={createBetweennessMarkerFactory(
-                    stopCentrality.betweennessPercentiles
-                  )}
-                  onEachFeature={bindStopCentralityPopup}
-                />
-              )}
-            </Pane>
+            <SimpleLayerPane
+              name="stopBetweennessPane"
+              zIndex={463}
+              visible={layers.stopBetweenness && zoom >= POINT_MIN_ZOOM}
+              data={stopCentrality}
+              pointToLayer={createBetweennessMarkerFactory(stopCentrality?.betweennessPercentiles)}
+              onEachFeature={bindStopCentralityPopup}
+            />
 
             <Pane name="selectedRoutePane" style={{ zIndex: 660 }}>
               {getSelectedRouteLine(busRouteLines, selectedRouteId) && (
