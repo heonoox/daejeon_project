@@ -18,9 +18,15 @@ const ROOT_DIR = __dirname;
 
 // 사용법: node build_population_data.cjs <성연령별인구 csv> <집계구경계 geojson> [인구총괄(총인구) csv]
 // 예: node build_population_data.cjs "raw/SGIS_2024/25_2024년_성연령별인구.csv" <경계.geojson> "raw/SGIS_2024/25_2024년_인구총괄(총인구).csv"
-const POPULATION_CSV = process.argv[2];
-const BOUNDARY_GEOJSON = process.argv[3];
-const TOTAL_POP_CSV = process.argv[4];
+//
+// 기본값: raw_population_2024/의 SGIS 원본 2개 + 경계는 "원래 쓴 집계구
+// shapefile/geojson 원본"을 못 찾아서, 이미 커밋돼 있던 산출물
+// (daejeon_population_oa.geojson)의 geometry만 역추출해 재구성한
+// daejeon_oa_boundary_reconstructed.geojson을 씀 - 이 재구성본으로 다시
+// 돌려서 기존 산출물과 완전히 동일한 결과가 나옴을 확인함(2026-11-16).
+const POPULATION_CSV = process.argv[2] || path.join(ROOT_DIR, "raw_population_2024/25_2024년_성연령별인구.csv");
+const BOUNDARY_GEOJSON = process.argv[3] || path.join(ROOT_DIR, "raw_population_2024/daejeon_oa_boundary_reconstructed.geojson");
+const TOTAL_POP_CSV = process.argv[4] || path.join(ROOT_DIR, "raw_population_2024/25_2024년_인구총괄(총인구).csv");
 const NA_FILL = 2.5;
 
 if (!POPULATION_CSV || !BOUNDARY_GEOJSON) {
