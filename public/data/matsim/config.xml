@@ -2,9 +2,11 @@
 <!DOCTYPE config SYSTEM "http://www.matsim.org/files/dtd/config_v2.dtd">
 <config>
 
+	<!-- i7-14700K(20코어) 기준 - 다른 CPU로 옮기면 코어 수에 맞게 조정 -->
 	<module name="global">
 		<param name="randomSeed" value="4711" />
 		<param name="coordinateSystem" value="KTDB-EMME-local" />
+		<param name="numberOfThreads" value="12" />
 	</module>
 
 	<module name="network">
@@ -32,6 +34,7 @@
 	<module name="qsim">
 		<param name="flowCapacityFactor" value="0.01" />
 		<param name="storageCapacityFactor" value="0.01" />
+		<param name="numberOfThreads" value="12" />
 	</module>
 
 	<module name="scoring">
