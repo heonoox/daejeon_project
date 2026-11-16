@@ -3,8 +3,9 @@
  * (노선, 정류장구간, 요일구분, 15분 단위 시간대)별 평균 속도(km/h)로
  * 압축한다.
  *
- * build_route_stop_ridership.cjs와 같은 이유로 원본(날짜별로 풀려서
- * 전체 130MB대)은 커밋하지 않고, 날짜 축을 평균으로 접은 압축본만 둔다.
+ * 원본(날짜별로 풀려서 125개 합쳐 130MB대, 낱개는 2MB 이하)은
+ * raw_busportal_2026/02_버스통행속도_14일/에 그대로 보관. 날짜 축을
+ * 평균으로 접은 압축본만 지도/시뮬레이션에 씀.
  * 14일(평일 10일+토 2일+일 2일)을 그냥 평균내면 평일/주말 속도 차이가
  * 뭉개져서, build_route_stop_ridership.cjs와 같은 평일/토/일 3단계로
  * 나눠서 따로 평균낸다.
@@ -18,7 +19,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT_DIR = __dirname;
-const RAW_DIR = process.argv[2] || path.join(ROOT_DIR, "raw_route_speed");
+const RAW_DIR = process.argv[2] || path.join(ROOT_DIR, "raw_busportal_2026/02_버스통행속도_14일");
 const ROUTE_LIST_PATH = path.join(ROOT_DIR, "public/data/bus/bus_route_list.json");
 const ROUTE_STOPS_PATH = path.join(ROOT_DIR, "public/data/bus/bus_route_stops.json");
 const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/bus/route_segment_speed.json");

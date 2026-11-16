@@ -4,8 +4,9 @@
  * 압축한다.
  *
  * 원본 파일은 파일당 여러 날짜(10/10~10/23, 2주치 14일)를 전부 풀어서
- * 담고 있어 전체 184MB나 돼서 그대로 커밋하기엔 너무 큼 - 날짜 축을
- * 평균으로 접어서 (노선,정류장,시간) 단위로 압축한 것만 커밋한다.
+ * 담고 있음(119개 합쳐 184MB, 낱개는 2~3MB라 커밋 가능 - raw_busportal_2026/
+ * 01_노선별정류장_승하차인원_14일/에 원본 그대로 보관). 날짜 축을 평균으로
+ * 접어서 (노선,정류장,시간) 단위로 압축한 결과만 지도/시뮬레이션에 씀.
  *
  * 14일이 평일 10일 + 토 2일 + 일 2일이 섞여있어서, 그냥 다 평균내면
  * 평일/주말 패턴이 뭉개짐(사용자 지적) - 이 프로젝트가 이미 쓰는
@@ -25,7 +26,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT_DIR = __dirname;
-const RAW_DIR = process.argv[2] || path.join(ROOT_DIR, "raw_route_ridership");
+const RAW_DIR = process.argv[2] || path.join(ROOT_DIR, "raw_busportal_2026/01_노선별정류장_승하차인원_14일");
 const ROUTE_LIST_PATH = path.join(ROOT_DIR, "public/data/bus/bus_route_list.json");
 const ROUTE_STOPS_PATH = path.join(ROOT_DIR, "public/data/bus/bus_route_stops.json");
 const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/bus/route_stop_ridership.json");

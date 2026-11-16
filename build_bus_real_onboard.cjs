@@ -1,6 +1,8 @@
 /**
  * 대전교통포털 "노선별 차내 재차인원"(노선·정류장·시간대별 실측 차내
  * 탑승 인원, 2026-10-10~10-23 14일 × 파일 4분할) CSV를 파싱한다.
+ * 원본 54개 파일(18MB)은 raw_busportal_2026/03_노선별_차내재차인원_14일/에
+ * 그대로 보관.
  *
  * 14일 중 같은 요일이 2번씩 있음(평일 2주치) - 하루만 쓰면 7일치밖에
  * 안 돼서 표본이 너무 적다는 지적에 따라, 같은 요일의 두 날짜 값을
@@ -23,7 +25,7 @@ const path = require("path");
 const { execSync } = require("child_process");
 
 const ROOT_DIR = __dirname;
-const RAW_DIR = process.argv[2] || path.join(ROOT_DIR, "raw_bus_onboard");
+const RAW_DIR = process.argv[2] || path.join(ROOT_DIR, "raw_busportal_2026/03_노선별_차내재차인원_14일");
 const ROUTE_LIST_PATH = path.join(ROOT_DIR, "public/data/bus/bus_route_list.json");
 const ROUTE_STOPS_PATH = path.join(ROOT_DIR, "public/data/bus/bus_route_stops.json");
 const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/bus/route_stop_onboard_real.json");

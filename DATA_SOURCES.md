@@ -21,6 +21,18 @@
 | 노선별 차내 재차인원(실측) | 대전교통포털 "노선별 차내 재차인원"(노선·정류장·시간대별) | `build_bus_real_onboard.cjs` → `route_stop_onboard_real.json` | 버스 운행 시뮬레이션 탑승인원 추정 - 추정 대신 이 실측값이 있으면 우선 사용(`resolveBusOccupancy()`). 10/10~10/23(14일, 평일 2주치)을 요일별로 평균내서 반영(2026-11-14 갱신 - 전엔 요일당 1일만 써서 7일치뿐이었음) |
 | 노선별 통행속도(정류장별, 실측) | 대전교통포털 "버스통행속도(정류장별)" xls(HTML 표) 125개 | `build_route_segment_speed.cjs` | 버스 운행 시뮬레이션 속도 추정 |
 
+**2026-11-16 갱신**: 위 3개(승하차 119개 파일, 차내재차인원 54개 파일, 통행속도
+125개 파일) + 지하철 역별 승하차 304일치 CSV, 전부 **원본을 그대로
+`raw_busportal_2026/`·`raw_subway_ridership_2026/`에 커밋**함 - 예전엔 "합치면
+184MB/130MB라 너무 커서" 평균낸 압축본만 커밋하고 원본은 버렸는데, 낱개
+파일 크기를 재보니 2~3MB대라 GitHub에 커밋하는 데 전혀 문제없었음(합계
+크기와 개별 파일 크기를 착각했던 판단 실수). 각 스크립트의 기본 입력
+경로도 이 새 폴더를 바로 가리키도록 수정(`build_route_stop_ridership.cjs`/
+`build_route_segment_speed.cjs`/`build_bus_real_onboard.cjs`/
+`build_subway_ridership.cjs`) - 인자 없이 다시 돌리면 바로 재현됨.
+재실행해서 기존 커밋된 평균 결과(`route_stop_ridership.json` 등)와
+바이트 단위로 동일함을 확인(타임스탬프 필드만 차이).
+
 ## 지하철 1호선 / 트램 2호선
 
 → `SUBWAY_TRAM_DATA_SOURCES.md` 참고(KRIC 레일포털, OSM 선형, 위키백과

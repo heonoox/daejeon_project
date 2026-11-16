@@ -3,8 +3,8 @@
  * CSV(사용자 업로드, EUC-KR)를 파싱해서 (역, 요일구분, 시간대)별 평균
  * 승하차 인원으로 압축한다.
  *
- * build_route_stop_ridership.cjs와 같은 이유로 304일치 원본을 그대로
- * 커밋하지 않고, 날짜 축을 평일/토/일 3단계 평균으로 접은 압축본만 둔다
+ * 304일치 원본은 raw_subway_ridership_2026/에 그대로 보관(1.5MB라 작음).
+ * 날짜 축을 평일/토/일 3단계 평균으로 접은 압축본만 지도/시뮬레이션에 씀
  * (원본은 요일당 샘플이 충분해서 사실 7일 전부 나눠도 되지만, 이 프로젝트
  * 전체가 이미 평일/토/일 3단계 - bus_route_list.json의 intervalMin/
  * Sat/Sun과 동일 - 로 통일돼 있어서 그 관례를 그대로 따른다).
@@ -20,7 +20,7 @@ const path = require("path");
 const ROOT_DIR = __dirname;
 const CSV_PATH =
   process.argv[2] ||
-  "/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/subway_ridership/converted.csv";
+  path.join(ROOT_DIR, "raw_subway_ridership_2026/daejeon_subway_station_ridership_304days.csv");
 const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/subway/subway_station_ridership.json");
 
 // build_route_stop_ridership.cjs와 동일(평일/토/일 3단계)
