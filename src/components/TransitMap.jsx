@@ -3387,7 +3387,7 @@ function useOptionalGeoJSON(url, label, setData) {
 // 지도 곳곳에서 반복되던 {visible && data && (<GeoJSON .../>)}를 압축
 function GeoJSONLayer({ visible, data, ...props }) {
   if (!visible || !data) return null
-  return <GeoJSON {...props} />
+  return <GeoJSON data={data} {...props} />
 }
 
 // Pane + GeoJSONLayer를 한 줄로 - 레이어 1개짜리 Pane 전용(여러 레이어가
