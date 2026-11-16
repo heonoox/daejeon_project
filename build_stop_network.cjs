@@ -38,6 +38,13 @@ const OUTPUT_PATH = path.join(
   "stop_centrality.geojson"
 );
 
+// what-if 분석용: --exclude-routes=id1,id2로 특정 노선을 그래프에서 빼고,
+// --output=path로 기본 산출물(stop_centrality.geojson)을 안 덮어쓰게 함
+const excludeArg = process.argv.find((a) => a.startsWith("--exclude-routes="));
+const EXCLUDE_ROUTE_IDS = new Set(excludeArg ? excludeArg.slice("--exclude-routes=".length).split(",") : []);
+const outputArg = process.argv.find((a) => a.startsWith("--output="));
+const FINAL_OUTPUT_PATH = outputArg ? path.resolve(outputArg.slice("--output=".length)) : OUTPUT_PATH;
+
 // ========================================
 // 네트워크 구성
 // ========================================
@@ -170,8 +177,15 @@ function printSection(title) {
 function main() {
   console.log("정류장 네트워크 중심성 분석 시작");
 
-  const routeStops = JSON.parse(fs.readFileSync(ROUTE_STOPS_PATH, "utf8"));
+  const routeStopsAll = JSON.parse(fs.readFileSync(ROUTE_STOPS_PATH, "utf8"));
   const stopsGeo = JSON.parse(fs.readFileSync(STOPS_PATH, "utf8"));
+
+  const routeStops = EXCLUDE_ROUTE_IDS.size
+    ? Object.fromEntries(Object.entries(routeStopsAll).filter(([routeId]) => !EXCLUDE_ROUTE_IDS.has(routeId)))
+    : routeStopsAll;
+  if (EXCLUDE_ROUTE_IDS.size) {
+    console.log(`노선 제외: ${[...EXCLUDE_ROUTE_IDS].join(", ")} (전체 ${Object.keys(routeStopsAll).length}개 중 ${Object.keys(routeStops).length}개로 재계산)`);
+  }
 
   const adjacency = buildAdjacency(routeStops);
   const nodes = [...adjacency.keys()];
@@ -245,11 +259,12 @@ function main() {
     sortedBetweenness[Math.floor(sortedBetweenness.length * p)];
 
   fs.writeFileSync(
-    OUTPUT_PATH,
+    FINAL_OUTPUT_PATH,
     JSON.stringify({
       type: "FeatureCollection",
       name: "daejeon_stop_centrality",
       generatedAt: new Date().toISOString(),
+      excludedRouteIds: [...EXCLUDE_ROUTE_IDS],
       betweennessPercentiles: {
         p50: percentile(0.5),
         p75: percentile(0.75),
@@ -263,7 +278,7 @@ function main() {
   );
 
   printSection("저장 완료");
-  console.log(OUTPUT_PATH);
+  console.log(FINAL_OUTPUT_PATH);
 }
 
 main();
