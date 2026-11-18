@@ -3098,6 +3098,8 @@ function BusRoutePanel({
   routeSegmentSpeed,
   routeStopRidership,
   routeStopOnboardReal,
+  compareRouteId,
+  onSelectCompareRoute,
 }) {
   if (!open) return null
 
@@ -3146,6 +3148,24 @@ function BusRoutePanel({
           >
             ← 목록으로
           </button>
+
+          <div className="bus-detail-compare">
+            <label htmlFor="bus-compare-select">비교 노선(지도에 파란색으로 같이 표시)</label>
+            <select
+              id="bus-compare-select"
+              value={compareRouteId || ''}
+              onChange={(e) => onSelectCompareRoute(e.target.value || null)}
+            >
+              <option value="">선택 안 함</option>
+              {routeList
+                .filter((r) => r.routeId !== selectedRouteId)
+                .map((r) => (
+                  <option key={r.routeId} value={r.routeId}>
+                    {panelName(r)}
+                  </option>
+                ))}
+            </select>
+          </div>
 
           <div className="bus-detail-stats">
             <div className="bus-detail-stat">
@@ -3329,7 +3349,7 @@ function getSelectedRouteLine(routeLines, routeId) {
 // 노선을 선택해서 자세히 볼 때(지도 확대 포함) 정류소마다 이름을 보여준다.
 // 왕복 노선이라 같은 정류소를 두 번 지나기도 해서 stopId만으로는 key가
 // 겹치니 배열 위치(index)까지 같이 써서 구분.
-function SelectedRouteStopLabels({ stops, zoom }) {
+function SelectedRouteStopLabels({ stops, zoom, color = '#1e293b', fillColor = '#ffffff' }) {
   if (!stops || zoom < 13) return null
 
   return (
@@ -3339,13 +3359,13 @@ function SelectedRouteStopLabels({ stops, zoom }) {
           key={`${stop.stopId}-${index}`}
           center={[stop.lat, stop.lng]}
           radius={4}
-          color="#1e293b"
+          color={color}
           weight={1}
-          fillColor="#ffffff"
+          fillColor={fillColor}
           fillOpacity={1}
         >
           <Tooltip permanent direction="top" className="subway-station-label">
-            {stop.name}
+            {index + 1}. {stop.name}
           </Tooltip>
         </CircleMarker>
       ))}
@@ -3474,6 +3494,8 @@ export default function TransitMap() {
     }
   }
   const [selectedRouteId, setSelectedRouteId] = useState(null)
+  // 변형 노선(71-1/71-2 등) 비교용 - 노선 선택 바뀌면 같이 초기화
+  const [compareRouteId, setCompareRouteId] = useState(null)
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -3992,6 +4014,28 @@ export default function TransitMap() {
           margin-bottom: 10px;
         }
 
+        .bus-detail-compare {
+          flex-shrink: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          margin-bottom: 12px;
+        }
+
+        .bus-detail-compare label {
+          font-size: 10px;
+          color: var(--text-muted);
+        }
+
+        .bus-detail-compare select {
+          background: rgba(255, 255, 255, 0.06);
+          border: 1px solid var(--panel-border);
+          color: var(--text-primary);
+          border-radius: 6px;
+          padding: 5px 8px;
+          font-size: 12px;
+        }
+
         .bus-detail-stats {
           flex-shrink: 0;
           display: grid;
@@ -4502,7 +4546,7 @@ export default function TransitMap() {
             routeList={busRouteList}
             routeStops={busRouteStops}
             selectedRouteId={selectedRouteId}
-            onSelectRoute={setSelectedRouteId}
+            onSelectRoute={(id) => { setSelectedRouteId(id); setCompareRouteId(null) }}
             routeLine={getSelectedRouteLine(busRouteLines, selectedRouteId)}
             shape={busLineShape?.[selectedRouteId]}
             day={subwayDay}
@@ -4510,6 +4554,8 @@ export default function TransitMap() {
             routeSegmentSpeed={routeSegmentSpeed}
             routeStopRidership={routeStopRidershipMapped}
             routeStopOnboardReal={routeStopOnboardReal}
+            compareRouteId={compareRouteId}
+            onSelectCompareRoute={setCompareRouteId}
           />
           </div>
 
@@ -4552,6 +4598,14 @@ export default function TransitMap() {
                   url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
                   maxZoom={19}
                   maxNativeZoom={16}
+                />
+              </LayersControl.BaseLayer>
+              <LayersControl.BaseLayer name="위성사진(검증용)">
+                <TileLayer
+                  attribution="Tiles &copy; Esri"
+                  url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                  maxZoom={19}
+                  maxNativeZoom={19}
                 />
               </LayersControl.BaseLayer>
             </LayersControl>
@@ -4985,6 +5039,28 @@ export default function TransitMap() {
                 <SelectedRouteStopLabels
                   stops={busRouteStops[selectedRouteId]}
                   zoom={zoom}
+                />
+              )}
+              {getSelectedRouteLine(busRouteLines, compareRouteId) && (
+                <GeoJSON
+                  key={`compare-route-${compareRouteId}`}
+                  data={getSelectedRouteLine(busRouteLines, compareRouteId)}
+                  style={() => ({
+                    color: '#2563eb',
+                    weight: 5,
+                    opacity: 0.85,
+                    dashArray: '6 6',
+                    lineCap: 'round',
+                    lineJoin: 'round',
+                  })}
+                />
+              )}
+              {compareRouteId && (
+                <SelectedRouteStopLabels
+                  stops={busRouteStops[compareRouteId]}
+                  zoom={zoom}
+                  color="#1e3a8a"
+                  fillColor="#93c5fd"
                 />
               )}
             </Pane>
