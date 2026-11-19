@@ -1487,8 +1487,15 @@ const tramTrainIcon = L.divIcon({
 
 const TRAM_SERVICE_START_MIN = 330 // 05:30
 const TRAM_SERVICE_END_MIN = 1470 // 다음날 00:30
+// 대전도시철도 2호선 기본계획(변경, 2024.05) <표 40> 열차편성수 산정 기준.
+// 본선 첨두(8.00분)는 공식값. 지선(연축/진잠) 10.67분도 공식값이지만 이건
+// "지선의 첨두시" 배차이지 "본선의 비첨두" 배차가 아님 - 이전 코드가 이 둘을
+// 혼동해서 본선 비첨두에도 10.67을 그대로 썼었음(버그). 공식자료엔 본선
+// 비첨두 배차가 따로 없어서, shortcut: 대전 지하철 1호선 실측 비첨두 배차
+// (10분, <표 3>)를 같은 도시 궤도교통 유사사례로 대신 씀 - 2호선 공식
+// 비첨두 배차가 나오면 교체할 것.
 const TRAM_MAINLINE_PEAK_HEADWAY = 8
-const TRAM_MAINLINE_OFFPEAK_HEADWAY = 10.67
+const TRAM_MAINLINE_OFFPEAK_HEADWAY = 10
 const TRAM_BRANCH_HEADWAY = 10.67
 // OSM에 "service":"yard"로 잡힌 차량기지가 정부청사역에서 65m 거리(가장
 // 가까운 역) - 본선 순환 열차는 전부 거기서 출고한다고 보고 그 역을
@@ -4531,7 +4538,7 @@ export default function TransitMap() {
               day={subwayDay}
               clockMin={subwayClockMin}
               onClose={() => setRailPanel(null)}
-              note={`개통 전이라 실측 자료 없음 · 첨두(07~09, 18~20시) 8분, 그 외 10.67분 배차로 가정 · 1편성 정원 ${TRAM_CAPACITY}명(최대 ${TRAM_MAX_CAPACITY}명)`}
+              note={`개통 전이라 실측 자료 없음 · 첨두(07~09, 18~20시) 8분(2호선 기본계획 공식값), 그 외 10분(공식값 없어 1호선 비첨두 배차로 추정) · 1편성 정원 ${TRAM_CAPACITY}명(최대 ${TRAM_MAX_CAPACITY}명)`}
               lines={computeTramLive({
                 lineShape: tramLineShape,
                 clockMin: subwayClockMin,

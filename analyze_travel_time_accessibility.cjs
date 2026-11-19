@@ -38,8 +38,11 @@ const OUTPUT_PATH = path.join(ROOT_DIR, "public/data/final/travel_time_accessibi
 const K_CANDIDATES = 6; // 집계구당 직선거리로 뽑는 후보 정류장 수
 const DELAY_MS = 150;
 // src/components/TransitMap.jsx의 트램 시뮬레이션 배차(TRAM_MAINLINE_OFFPEAK_HEADWAY/
-// TRAM_BRANCH_HEADWAY) - 트램이 아직 미개통이라 실제 배차표가 없어서 그 계획값을 그대로 씀.
-const TRAM_MAINLINE_HEADWAY = 10.67;
+// TRAM_BRANCH_HEADWAY)와 맞춤 - 대전도시철도 2호선 기본계획(변경, 2024.05)
+// <표 40>: 본선 첨두 8.00분(비첨두는 공식값 없어 1호선 비첨두 10분으로 대체),
+// 지선(연축/진잠) 첨두 10.67분. 하루 대부분(19시간 중 15시간)이 비첨두라
+// 대표값으로 비첨두 쪽을 쓴다.
+const TRAM_MAINLINE_HEADWAY = 10;
 const TRAM_BRANCH_HEADWAY = 10.67;
 const OSRM_TABLE_BASE = "https://router.project-osrm.org/table/v1/foot";
 
