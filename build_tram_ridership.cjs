@@ -342,26 +342,14 @@ function main() {
     });
   });
 
-  // 대전도시철도 2호선 기본계획(변경, 2024.05) <표 13> EMME4 다수단 로짓배정
-  // 공식 예측(개통연도 2028년 총수송수요 158,074명/일)이 나와서, 우리 raw
-  // 추정(보정 전 155,258명/일, 1.8% 차이)을 그 공식 총량에 맞춰 비례 보정한다.
-  // realisticEstimate는 이 공식 예측과는 별개로 "국내 경전철은 보통 예측보다
-  // 덜 탄다"는 경험적 할인(REALISM_FACTOR)을 그대로 유지 - 공식값이 생겼다고
-  // 지우면 안 되는 레이어.
+  // 사용자 지시로 공식 총량(158,074명/일, 대전도시철도 2호선 기본계획(변경,
+  // 2024.05) EMME4 예측) 비례보정을 뺐음 - 우리 자체 계산(지하철1호선
+  // 원단위+허브보정+버스중첩보정) 결과를 그대로 씀. 참고로 그 결과(45개 역
+  // 합계 155,258명/일)는 공식 예측과 1.8% 차이로 거의 일치했었음(검증 목적
+  // 으로만 비교, 이제 그 숫자로 덮어쓰지는 않음).
   const OFFICIAL_TOTAL_DAILY_2028 = 158074;
-  const officialCalibration = OFFICIAL_TOTAL_DAILY_2028 / totalRaw;
-  totalRaw = 0;
-  totalRealistic = 0;
-  for (const feat of features) {
-    const p = feat.properties;
-    p.rawEstimate = Math.round(p.rawEstimate * officialCalibration);
-    p.realisticEstimate = Math.round(p.rawEstimate * REALISM_FACTOR);
-    p.boardPeakSharePct = Number(predictPeakSharePct(p.realisticEstimate).toFixed(4));
-    totalRaw += p.rawEstimate;
-    totalRealistic += p.realisticEstimate;
-  }
 
-  console.log(`\n45개 역 합계: 낙관적(원단위+허브+버스중첩, 공식 총량 보정) ${totalRaw.toFixed(0)}명/일, 현실화계수(${REALISM_FACTOR}) 적용 ${totalRealistic.toFixed(0)}명/일`);
+  console.log(`\n45개 역 합계: 낙관적(원단위+허브+버스중첩) ${totalRaw.toFixed(0)}명/일, 현실화계수(${REALISM_FACTOR}) 적용 ${totalRealistic.toFixed(0)}명/일 (참고: 공식 예측 ${OFFICIAL_TOTAL_DAILY_2028}명/일)`);
   console.log(
     `대광위 최소기준(${DAE_GWANG_WI_MIN_DAILY.toLocaleString()}명/일) 대비: 낙관적 ${((totalRaw / DAE_GWANG_WI_MIN_DAILY) * 100).toFixed(0)}%, 현실적 ${((totalRealistic / DAE_GWANG_WI_MIN_DAILY) * 100).toFixed(0)}%`
   );
@@ -374,8 +362,8 @@ function main() {
       name: "daejeon_tram_ridership_estimate",
       generatedAt: new Date().toISOString(),
       methodology:
-        "1.지하철1호선 원단위(역세권 인구+종사자수 대비 실측 승차인원 비율, 역세권은 역간거리 900m 기준 도심형500m/외곽형1000m 구분, 집계구는 최근접 역 1곳에만 배정해 중복집계 방지) 2.정류장 허브보정(매개중심성) 3.버스중첩보정(겹침 10%+ 노선의 실측 승차인원, 1·2번과 더하지 않고 max) 4.공식 총량 보정(대전도시철도 2호선 기본계획(변경, 2024.05) EMME4 예측 158,074명/일에 비례 맞춤 - 보정 전 자체추정 155,258명/일과 1.8% 차이였음) 5.현실화계수(국내 경전철 실제/예측 비율 평균) 6.대광위 최소기준(4만명/일) 대비 검증 7.피크시간 집중도 보정(지하철1호선 실측 회귀식 - 많이 타는 역일수록 피크비중이 낮다는 상관관계 r=-0.527을 역별로 적용)",
-      officialTotalDaily2028: OFFICIAL_TOTAL_DAILY_2028,
+        "1.지하철1호선 원단위(역세권 인구+종사자수 대비 실측 승차인원 비율, 역세권은 역간거리 900m 기준 도심형500m/외곽형1000m 구분, 집계구는 최근접 역 1곳에만 배정해 중복집계 방지) 2.정류장 허브보정(매개중심성) 3.버스중첩보정(겹침 10%+ 노선의 실측 승차인원, 1·2번과 더하지 않고 max) 4.현실화계수(국내 경전철 실제/예측 비율 평균, 현재 100%로 설정돼 사실상 미적용) 5.대광위 최소기준(4만명/일) 대비 검증 6.피크시간 집중도 보정(지하철1호선 실측 회귀식 - 많이 타는 역일수록 피크비중이 낮다는 상관관계 r=-0.527을 역별로 적용). 참고용: 대전도시철도 2호선 기본계획(변경, 2024.05) EMME4 공식예측은 158,074명/일로 이 자체추정(45개 역 합계)과 1.8% 차이로 거의 일치하지만, 이 공식값에 맞춰 보정하지는 않음.",
+      officialTotalDaily2028ForReference: OFFICIAL_TOTAL_DAILY_2028,
       urbanRadiusM: URBAN_RADIUS_M,
       suburbanRadiusM: SUBURBAN_RADIUS_M,
       suburbanSpacingThresholdM: SUBURBAN_SPACING_THRESHOLD_M,
