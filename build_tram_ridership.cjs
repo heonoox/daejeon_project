@@ -98,6 +98,10 @@ const DOMESTIC_LIGHT_RAIL_ACTUAL_VS_PREDICTED_PCT = [58, 57.7, 27, 22];
 const SUCCESS_CASE_PCT = [58, 57.7];
 const REALISM_FACTOR = SUCCESS_CASE_PCT.reduce((a, b) => a + b, 0) / SUCCESS_CASE_PCT.length / 100;
 const DAE_GWANG_WI_MIN_DAILY = 40000;
+// 대전도시철도 2호선 기본계획(변경, 2024.05) <표 16> 직승차율(노선별 평균) -
+// 웹엔 안 보여주고(통합된 realisticEstimate만 표시) 수치만 따로 저장해둠.
+// SUMO 등에서 "환승으로 들어온 승객"을 따로 모델링할 때 쓸 것.
+const DIRECT_BOARD_RATIO_BY_LINE = { 본선: 0.79, 연축지선: 0.61, 진잠지선: 0.5 };
 // 우이신설선 개통 후 역 500m 버스승차량 감소율(서울시 자료) - 전환율로
 // 쓰는 게 아니라, 버스중첩보정 비율이 "그럴듯한 범위"에 있는지 참고용
 const BUS_DECLINE_ANCHOR_PCT = 11;
@@ -340,6 +344,15 @@ function main() {
         rawEstimate: Math.round(rawEstimate),
         realisticEstimate: Math.round(realisticEstimate),
         boardPeakSharePct: Number(boardPeakSharePct.toFixed(4)),
+        directBoardRatio: DIRECT_BOARD_RATIO_BY_LINE[f.properties.lineType] ?? null,
+        directBoardEstimate:
+          DIRECT_BOARD_RATIO_BY_LINE[f.properties.lineType] == null
+            ? null
+            : Math.round(realisticEstimate * DIRECT_BOARD_RATIO_BY_LINE[f.properties.lineType]),
+        transferBoardEstimate:
+          DIRECT_BOARD_RATIO_BY_LINE[f.properties.lineType] == null
+            ? null
+            : Math.round(realisticEstimate * (1 - DIRECT_BOARD_RATIO_BY_LINE[f.properties.lineType])),
       },
     });
   });
