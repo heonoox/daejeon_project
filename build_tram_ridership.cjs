@@ -90,8 +90,11 @@ const HUB_BONUS_MAX = 0.3; // 허브 보정 최대 +30%
 // 다르게 나오는 경우가 있어 가장 최근·출처가 명확한 쪽을 택함 - 정확한
 // 단일값이라기보단 "대략 이 범위"라는 참고치.
 const DOMESTIC_LIGHT_RAIL_ACTUAL_VS_PREDICTED_PCT = [58, 57.7, 27, 22];
-const REALISM_FACTOR =
-  DOMESTIC_LIGHT_RAIL_ACTUAL_VS_PREDICTED_PCT.reduce((a, b) => a + b, 0) / DOMESTIC_LIGHT_RAIL_ACTUAL_VS_PREDICTED_PCT.length / 100;
+// 사용자 지시로 100%(할인 없음) 고정 - 위 4개 사례 평균(41.2%)을 무시하는
+// 선택이라는 걸 분명히 해둠. 특히 용인·김해경전철의 22%/27%는 출처 오류가
+// 아니라 유명하고 확실한 저조 실적 사례라, 이 둘을 "고치는" 게 아니라
+// "안 쓰기로" 한 것임.
+const REALISM_FACTOR = 1;
 const DAE_GWANG_WI_MIN_DAILY = 40000;
 // 우이신설선 개통 후 역 500m 버스승차량 감소율(서울시 자료) - 전환율로
 // 쓰는 게 아니라, 버스중첩보정 비율이 "그럴듯한 범위"에 있는지 참고용
