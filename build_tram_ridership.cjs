@@ -98,10 +98,14 @@ const DOMESTIC_LIGHT_RAIL_ACTUAL_VS_PREDICTED_PCT = [58, 57.7, 27, 22];
 const SUCCESS_CASE_PCT = [58, 57.7];
 const REALISM_FACTOR = SUCCESS_CASE_PCT.reduce((a, b) => a + b, 0) / SUCCESS_CASE_PCT.length / 100;
 const DAE_GWANG_WI_MIN_DAILY = 40000;
-// 대전도시철도 2호선 기본계획(변경, 2024.05) <표 16> 직승차율(노선별 평균) -
-// 웹엔 안 보여주고(통합된 realisticEstimate만 표시) 수치만 따로 저장해둠.
-// SUMO 등에서 "환승으로 들어온 승객"을 따로 모델링할 때 쓸 것.
-const DIRECT_BOARD_RATIO_BY_LINE = { 본선: 0.79, 연축지선: 0.61, 진잠지선: 0.5 };
+// [삭제됨] 직승차/환승승차 비율(대전도시철도 2호선 기본계획 <표 16>, 본선79%/
+// 연축61%/진잠50%)을 넣었다가 뺐음 - 그 비율은 노선 종류별로 하나씩이라
+// 역간 차이를 전혀 구분 못 하고(본선 40개 역이 다 79%), 우리 목적(허브
+// 후보지 선정 - 어느 역이 환승 수요가 많은지 구분)엔 도움이 안 됨. 그
+// 역할은 이미 있는 hubMultiplier(매개중심성)·busOverlapSharePct(버스
+// 중첩도)가 역별로 다르게 계산해주고 있음. 게다가 그 79%는 대전시 공식
+// 158,074명 모형에서 나온 거라 우리 자체 155,258명 모형과 섞으면 전제가
+// 안 맞음.
 // 우이신설선 개통 후 역 500m 버스승차량 감소율(서울시 자료) - 전환율로
 // 쓰는 게 아니라, 버스중첩보정 비율이 "그럴듯한 범위"에 있는지 참고용
 const BUS_DECLINE_ANCHOR_PCT = 11;
@@ -344,15 +348,6 @@ function main() {
         rawEstimate: Math.round(rawEstimate),
         realisticEstimate: Math.round(realisticEstimate),
         boardPeakSharePct: Number(boardPeakSharePct.toFixed(4)),
-        directBoardRatio: DIRECT_BOARD_RATIO_BY_LINE[f.properties.lineType] ?? null,
-        directBoardEstimate:
-          DIRECT_BOARD_RATIO_BY_LINE[f.properties.lineType] == null
-            ? null
-            : Math.round(realisticEstimate * DIRECT_BOARD_RATIO_BY_LINE[f.properties.lineType]),
-        transferBoardEstimate:
-          DIRECT_BOARD_RATIO_BY_LINE[f.properties.lineType] == null
-            ? null
-            : Math.round(realisticEstimate * (1 - DIRECT_BOARD_RATIO_BY_LINE[f.properties.lineType])),
       },
     });
   });
