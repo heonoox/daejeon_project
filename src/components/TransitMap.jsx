@@ -2249,7 +2249,9 @@ function TramRidershipLayer({ data, visible, zoom }) {
             <Popup>
               <strong>{p.name}</strong> ({p.lineType})
               <br />
-              예상 승차인원: 약 {p.realisticEstimate.toLocaleString()}명/일
+              예상 승차인원(성공사례 기준): 약 {p.realisticEstimate.toLocaleString()}명/일
+              <br />
+              낙관적 추정(현실화계수 적용 전): 약 {p.rawEstimate.toLocaleString()}명/일
               <br />
               역세권({p.catchmentRadiusM}m, {p.catchmentRadiusM > 500 ? '외곽형' : '도심형'}) 인구+종사자수: {p.catchmentWeight.toLocaleString()}
               <br />
