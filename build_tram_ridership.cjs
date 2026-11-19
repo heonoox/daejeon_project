@@ -82,11 +82,14 @@ const HUB_BONUS_MAX = 0.3; // 허브 보정 최대 +30%
 // 국내 경전철 실제/예측 비율 4건의 평균(언론보도 기준, 개통시점 예측 대비
 // 최근 실제 이용객) - 우이신설선 58%(예측 일평균 13만명 vs 실제 7만5,000명,
 // 2024년 기준, 중앙일보 https://www.joongang.co.kr/article/25300581),
-// 신림선29.6%, 부산김해경전철 약27%(예측17만명/일 vs 실제4만5,821명/일),
-// 용인경전철 약22%(예측16만명/일 vs 실제3만4,700명/일·11년차). 보도마다
-// 예측치가 다르게 나오는 경우가 있어 가장 최근·출처가 명확한 쪽을 택함 -
-// 정확한 단일값이라기보단 "대략 이 범위"라는 참고치.
-const DOMESTIC_LIGHT_RAIL_ACTUAL_VS_PREDICTED_PCT = [58, 29.6, 27, 22];
+// 신림선 57.7%(예측 13만명 vs 누적 1억명 돌파 시점 일평균 7~8만명(중간값
+// 7.5만명), 2026년초 기준, 신림선 공식 https://www.sillimlrt.com/kr/html/
+// sub03/030402.html?mode=V&no=6268c2c8afb0cda894b43820e1716179),
+// 부산김해경전철 약27%(예측17만명/일 vs 실제4만5,821명/일), 용인경전철
+// 약22%(예측16만명/일 vs 실제3만4,700명/일·11년차). 보도마다 예측치가
+// 다르게 나오는 경우가 있어 가장 최근·출처가 명확한 쪽을 택함 - 정확한
+// 단일값이라기보단 "대략 이 범위"라는 참고치.
+const DOMESTIC_LIGHT_RAIL_ACTUAL_VS_PREDICTED_PCT = [58, 57.7, 27, 22];
 const REALISM_FACTOR =
   DOMESTIC_LIGHT_RAIL_ACTUAL_VS_PREDICTED_PCT.reduce((a, b) => a + b, 0) / DOMESTIC_LIGHT_RAIL_ACTUAL_VS_PREDICTED_PCT.length / 100;
 const DAE_GWANG_WI_MIN_DAILY = 40000;
