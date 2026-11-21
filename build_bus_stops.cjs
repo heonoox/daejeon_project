@@ -38,6 +38,14 @@ const ROUTES_OUTPUT = path.join(
   "bus_route_lines.geojson"
 );
 
+// data.go.kr 노선정보(getRouteInfoAll)에 실제로 있는 141개 노선만 공식으로
+// 친다 - getStaionByRouteAll 원본엔 거기 없는 32개 이상노선(폐지/계룡·세종
+// 비공식)이 섞여 들어와서, 정류소·노선선형 둘 다 이 목록으로 걸러낸다.
+const ROUTE_LIST_PATH = path.join(ROOT_DIR, "public", "data", "bus", "bus_route_list.json");
+const officialRouteIds = new Set(
+  JSON.parse(fs.readFileSync(ROUTE_LIST_PATH, "utf8")).routes.map((r) => r.routeId)
+);
+
 const parser = new XMLParser({
   ignoreAttributes: true,
   parseTagValue: true,
@@ -147,19 +155,25 @@ function main() {
   console.log(`stopId 재사용으로 분리한 정류소: ${collisionSplits}개`);
   console.log(`노선 수: ${routeStops.size.toLocaleString()}개`);
 
-  const stopFeatures = [...stopsById.values()].map((stop) => ({
-    type: "Feature",
-    geometry: { type: "Point", coordinates: [stop.lng, stop.lat] },
-    properties: {
-      stopId: stop.stopId,
-      nodeId: stop.nodeId,
-      name: stop.name,
-      nameEng: stop.nameEng,
-      roadName: stop.roadName,
-      routeCount: stop.routeIds.size,
-      routeIds: [...stop.routeIds],
-    },
-  }));
+  const stopFeatures = [...stopsById.values()]
+    .map((stop) => ({
+      ...stop,
+      officialRouteIds: [...stop.routeIds].filter((id) => officialRouteIds.has(id)),
+    }))
+    .filter((stop) => stop.officialRouteIds.length > 0)
+    .map((stop) => ({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [stop.lng, stop.lat] },
+      properties: {
+        stopId: stop.stopId,
+        nodeId: stop.nodeId,
+        name: stop.name,
+        nameEng: stop.nameEng,
+        roadName: stop.roadName,
+        routeCount: stop.officialRouteIds.length,
+        routeIds: stop.officialRouteIds,
+      },
+    }));
 
   fs.mkdirSync(path.dirname(STOPS_OUTPUT), { recursive: true });
 
@@ -188,7 +202,7 @@ function main() {
 
       return { routeId, coordinates };
     })
-    .filter((route) => route.coordinates.length >= 2)
+    .filter((route) => route.coordinates.length >= 2 && officialRouteIds.has(route.routeId))
     .map((route) => ({
       type: "Feature",
       geometry: { type: "LineString", coordinates: route.coordinates },

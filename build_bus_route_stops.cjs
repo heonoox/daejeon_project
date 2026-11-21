@@ -31,6 +31,13 @@ const OUTPUT_PATH = path.join(
   "bus_route_stops.json"
 );
 
+// build_bus_stops.cjs와 동일하게, data.go.kr 노선정보(getRouteInfoAll)에
+// 실제로 있는 141개 노선만 공식으로 쳐서 거른다.
+const ROUTE_LIST_PATH = path.join(ROOT_DIR, "public", "data", "bus", "bus_route_list.json");
+const officialRouteIds = new Set(
+  JSON.parse(fs.readFileSync(ROUTE_LIST_PATH, "utf8")).routes.map((r) => r.routeId)
+);
+
 const parser = new XMLParser({
   ignoreAttributes: true,
   parseTagValue: true,
@@ -81,6 +88,7 @@ function main() {
   const result = {};
 
   for (const [routeId, stops] of routeStops) {
+    if (!officialRouteIds.has(routeId)) continue;
     result[routeId] = stops
       .slice()
       .sort((a, b) => a.seq - b.seq);
