@@ -1,0 +1,197 @@
+{
+ "source": "대전도시철도 2호선 예비타당성조사(요약), KDI 공공투자관리센터, 2012.10 (pub_no=12997), 요약 p.30 <표 40> 대전광역권의 여객통행량의 수단선택 결과",
+ "url": "https://pimac.kdi.re.kr/study/inq_view.jsp?pub_no=12997",
+ "caveat": "당시 사업안은 고가 자기부상열차(지금의 노면트램과 다른 안). 단위: 통행/일. 사업시행전=도시철도 1호선만, 사업시행후=2호선 추가. 대전광역권 전체 여객통행(승용차·버스·택시·도시철도 4개 수단) 기준.",
+ "years": {
+  "2019": {
+   "승용차": {
+    "before": 1651763,
+    "beforeSharePct": 56.14,
+    "after": 1565026,
+    "afterSharePct": 53.19,
+    "diff": -86736,
+    "diffSharePt": -2.95,
+    "relativeChangePct": -5.25
+   },
+   "버스": {
+    "before": 349118,
+    "beforeSharePct": 11.86,
+    "after": 335358,
+    "afterSharePct": 11.4,
+    "diff": -13760,
+    "diffSharePt": -0.47,
+    "relativeChangePct": -3.94
+   },
+   "택시": {
+    "before": 802061,
+    "beforeSharePct": 27.26,
+    "after": 758202,
+    "afterSharePct": 25.77,
+    "diff": -43858,
+    "diffSharePt": -1.49,
+    "relativeChangePct": -5.47
+   },
+   "도시철도": {
+    "before": 139403,
+    "beforeSharePct": 4.74,
+    "after": 283757,
+    "afterSharePct": 9.64,
+    "diff": 144354,
+    "diffSharePt": 4.91,
+    "relativeChangePct": 103.55
+   }
+  },
+  "2021": {
+   "승용차": {
+    "before": 1662423,
+    "beforeSharePct": 56.1,
+    "after": 1573925,
+    "afterSharePct": 53.12,
+    "diff": -88498,
+    "diffSharePt": -2.99,
+    "relativeChangePct": -5.32
+   },
+   "버스": {
+    "before": 351666,
+    "beforeSharePct": 11.87,
+    "after": 337742,
+    "afterSharePct": 11.4,
+    "diff": -13924,
+    "diffSharePt": -0.47,
+    "relativeChangePct": -3.96
+   },
+   "택시": {
+    "before": 808043,
+    "beforeSharePct": 27.27,
+    "after": 763081,
+    "afterSharePct": 25.75,
+    "diff": -44962,
+    "diffSharePt": -1.52,
+    "relativeChangePct": -5.56
+   },
+   "도시철도": {
+    "before": 140992,
+    "beforeSharePct": 4.76,
+    "after": 288377,
+    "afterSharePct": 9.73,
+    "diff": 147384,
+    "diffSharePt": 4.97,
+    "relativeChangePct": 104.53
+   }
+  },
+  "2026": {
+   "승용차": {
+    "before": 1665048,
+    "beforeSharePct": 56.15,
+    "after": 1580948,
+    "afterSharePct": 53.31,
+    "diff": -84100,
+    "diffSharePt": -2.84,
+    "relativeChangePct": -5.05
+   },
+   "버스": {
+    "before": 351338,
+    "beforeSharePct": 11.85,
+    "after": 338050,
+    "afterSharePct": 11.4,
+    "diff": -13288,
+    "diffSharePt": -0.45,
+    "relativeChangePct": -3.78
+   },
+   "택시": {
+    "before": 809944,
+    "beforeSharePct": 27.31,
+    "after": 767486,
+    "afterSharePct": 25.88,
+    "diff": -42458,
+    "diffSharePt": -1.43,
+    "relativeChangePct": -5.24
+   },
+   "도시철도": {
+    "before": 139054,
+    "beforeSharePct": 4.69,
+    "after": 278901,
+    "afterSharePct": 9.41,
+    "diff": 139846,
+    "diffSharePt": 4.72,
+    "relativeChangePct": 100.57
+   }
+  },
+  "2031": {
+   "승용차": {
+    "before": 1650445,
+    "beforeSharePct": 56.11,
+    "after": 1566905,
+    "afterSharePct": 53.27,
+    "diff": -83540,
+    "diffSharePt": -2.84,
+    "relativeChangePct": -5.06
+   },
+   "버스": {
+    "before": 348598,
+    "beforeSharePct": 11.85,
+    "after": 335362,
+    "afterSharePct": 11.4,
+    "diff": -13236,
+    "diffSharePt": -0.45,
+    "relativeChangePct": -3.8
+   },
+   "택시": {
+    "before": 805215,
+    "beforeSharePct": 27.38,
+    "after": 762857,
+    "afterSharePct": 25.94,
+    "diff": -42358,
+    "diffSharePt": -1.44,
+    "relativeChangePct": -5.26
+   },
+   "도시철도": {
+    "before": 137054,
+    "beforeSharePct": 4.66,
+    "after": 276188,
+    "afterSharePct": 9.39,
+    "diff": 139135,
+    "diffSharePt": 4.73,
+    "relativeChangePct": 101.52
+   }
+  },
+  "2036": {
+   "승용차": {
+    "before": 1625379,
+    "beforeSharePct": 56.07,
+    "after": 1543715,
+    "afterSharePct": 53.25,
+    "diff": -81663,
+    "diffSharePt": -2.82,
+    "relativeChangePct": -5.02
+   },
+   "버스": {
+    "before": 344576,
+    "beforeSharePct": 11.89,
+    "after": 331846,
+    "afterSharePct": 11.45,
+    "diff": -12730,
+    "diffSharePt": -0.44,
+    "relativeChangePct": -3.69
+   },
+   "택시": {
+    "before": 793775,
+    "beforeSharePct": 27.38,
+    "after": 752393,
+    "afterSharePct": 25.96,
+    "diff": -41381,
+    "diffSharePt": -1.43,
+    "relativeChangePct": -5.21
+   },
+   "도시철도": {
+    "before": 135048,
+    "beforeSharePct": 4.66,
+    "after": 270822,
+    "afterSharePct": 9.34,
+    "diff": 135775,
+    "diffSharePt": 4.68,
+    "relativeChangePct": 100.54
+   }
+  }
+ }
+}
