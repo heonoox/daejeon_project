@@ -183,6 +183,7 @@ const LAYER_ITEMS = [
   { id: 'tgVolume', label: '고속도로 TG 교통량(실측)', color: '#0ea5e9', group: '분석·기타' },
   { id: 'carSpeed', label: '승용차 통행속도(실측, 8개 도로)', color: '#22c55e', group: '분석·기타' },
   { id: 'tramRidership', label: '트램 역별 예상 승차인원(추정)', color: '#f472b6', group: '분석·기타' },
+  { id: 'busTransferHubs', label: '버스 환승승차 많은 정류장(실측, 평일)', color: '#7c3aed', group: '분석·기타' },
   { id: 'transferCenters', label: '환승센터(계획)', color: '#d946ef', group: '분석·기타' },
   { id: 'hubCandidates', label: '허브 후보지(자체 스코어링, 상위 20)', color: '#16a34a', group: '분석·기타' },
   { id: 'signalPhases', label: '교통신호 현시(실측, 1,463개 교차로)', color: '#16a34a', group: '분석·기타' },
@@ -2214,6 +2215,88 @@ function CarSpeedLayer({ data, day, visible, zoom }) {
               <span style={{ color: '#888', fontSize: 11 }}>※ 실측(2025.10.20~26, DSRC-RSE) - 상행/하행 평균, 8개 도로만 확보(25개 중)</span>
             </Popup>
           </Polyline>
+        )
+      })}
+    </>
+  )
+}
+
+// 버스 환승승차(대전교통포털 '환승승차' 열, 평일 하루 평균)를 정류장별로 노선 합산.
+// 승하차 원본과 BIS 노선 정류소의 정류소ID가 다른 곳은 같은 노선 안 같은 이름으로 위치를 찾음
+// (routeStopRidershipMapped와 같은 기준). 환승 비중이 높을수록 진한 보라.
+const BUS_TRANSFER_MIN_DAILY = 10
+
+function busTransferColor(share) {
+  const ratio = Math.max(0, Math.min(1, share / 0.6))
+  const r = Math.round(237 - (237 - 91) * ratio)
+  const g = Math.round(233 - (233 - 33) * ratio)
+  const b = Math.round(254 - (254 - 182) * ratio)
+  return `rgb(${r},${g},${b})`
+}
+
+function computeBusTransferHubs(ridership, routeStops) {
+  if (!ridership?.routes || !routeStops) return []
+  const norm = (t) => String(t || '').replace(/\s+/g, '')
+  const hubs = new Map()
+  for (const [rid, r] of Object.entries(ridership.routes)) {
+    const seq = routeStops[rid] || []
+    const byId = new Map(seq.map((s) => [s.stopId, s]))
+    const byName = new Map(seq.map((s) => [norm(s.name), s]))
+    for (const [sid, st] of Object.entries(r.stops || {})) {
+      let transfer = 0
+      let board = 0
+      for (const v of Object.values(st.byDay?.['평일'] || {})) {
+        transfer += v.transfer || 0
+        board += v.board || 0
+      }
+      if (board <= 0) continue
+      const loc = byId.get(sid) || byName.get(norm(st.name))
+      if (!loc || loc.lat == null) continue
+      const hub = hubs.get(loc.stopId) || { stopId: loc.stopId, name: loc.name, lat: loc.lat, lng: loc.lng, transfer: 0, board: 0, routes: [] }
+      hub.transfer += transfer
+      hub.board += board
+      if (transfer > 0) hub.routes.push({ routeNo: r.routeNo || rid, transfer })
+      hubs.set(loc.stopId, hub)
+    }
+  }
+  return [...hubs.values()]
+    .filter((h) => h.transfer >= BUS_TRANSFER_MIN_DAILY)
+    .sort((a, b) => a.transfer - b.transfer) // 큰 원이 위에 그려지도록
+}
+
+function BusTransferHubLayer({ ridership, routeStops, visible, zoom }) {
+  const hubs = useMemo(() => computeBusTransferHubs(ridership, routeStops), [ridership, routeStops])
+  if (!visible || zoom < 12) return null
+  return (
+    <>
+      {hubs.map((h) => {
+        const share = h.transfer / h.board
+        const top = [...h.routes].sort((a, b) => b.transfer - a.transfer).slice(0, 5)
+        return (
+          <CircleMarker
+            key={`bus-transfer-${h.stopId}`}
+            center={[h.lat, h.lng]}
+            radius={odNodeRadius(h.transfer)}
+            color="#3b0764"
+            weight={1}
+            fillColor={busTransferColor(share)}
+            fillOpacity={0.85}
+          >
+            <Popup>
+              <strong>{h.name}</strong>
+              <br />
+              환승승차: 약 {Math.round(h.transfer).toLocaleString()}명/일 (평일, 전 노선 합)
+              <br />
+              전체 승차 {Math.round(h.board).toLocaleString()}명 중 {(share * 100).toFixed(1)}%
+              <br />
+              환승승차 많은 노선: {top.map((t) => `${t.routeNo}번 ${Math.round(t.transfer)}명`).join(', ')}
+              <br />
+              <span style={{ color: '#888', fontSize: 11 }}>
+                ※ 대전교통포털 노선별 정류장 승하차(2026.10.10~10.23 평일 평균)의 '환승승차' 열. 어느 노선·수단에서
+                갈아탔는지는 원자료에 없음. 하루 {BUS_TRANSFER_MIN_DAILY}명 이상인 정류장만 표시
+              </span>
+            </Popup>
+          </CircleMarker>
         )
       })}
     </>
@@ -4962,6 +5045,10 @@ export default function TransitMap() {
 
             <Pane name="tramRidershipPane" style={{ zIndex: 470 }}>
               <TramRidershipLayer data={tramRidershipData} visible={layers.tramRidership} zoom={zoom} />
+            </Pane>
+
+            <Pane name="busTransferHubsPane" style={{ zIndex: 471 }}>
+              <BusTransferHubLayer ridership={routeStopRidership} routeStops={busRouteStops} visible={layers.busTransferHubs} zoom={zoom} />
             </Pane>
 
             <SimpleLayerPane
