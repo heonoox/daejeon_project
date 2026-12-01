@@ -1,0 +1,35 @@
+<configuration>
+    <input>
+        <net-file value="/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build/osm_lean_v39.net.xml"/>
+        <route-files value="/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build/sim/schedule_weekday_day.rou.xml,/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build/sim/rr/cars_rr.rou.xml.gz"/>
+        <additional-files value="/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build/bus_stops.add.xml,/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build/rail_vtypes.add.xml,/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build/rail_stops.add.xml,/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build/sim/tls_fix.add.xml,/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build/sim/rr2/edgedata.add.xml"/>
+    </input>
+    <output>
+        <summary-output value="summary.xml"/>
+        <tripinfo-output value="tripinfo.xml"/>
+        <vehroute-output value="vehroute.xml.gz"/>
+        <vehroute-output.route-length value="true"/>
+        <vehroute-output.last-route value="true"/>
+        <vehroute-output.write-unfinished value="true"/>
+    </output>
+    <time><begin value="18000"/><end value="32400"/></time>
+    <processing>
+        <time-to-teleport value="300"/>
+        <ignore-route-errors value="true"/>
+    </processing>
+    <routing>
+        <device.rerouting.probability value="0"/>
+        <device.rerouting.period value="300"/>
+        <device.rerouting.pre-period value="0"/>
+        <device.rerouting.adaptation-interval value="10"/>
+        <device.rerouting.adaptation-steps value="18"/>
+        <device.rerouting.threads value="4"/>
+        <weights.priority-factor value="1"/>
+    </routing>
+    <mesoscopic>
+        <mesosim value="true"/>
+        <meso-tls-penalty value="1"/>
+        <meso-minor-penalty value="10"/>
+    </mesoscopic>
+    <report><no-step-log value="true"/><log value="rr.log"/></report>
+</configuration>
