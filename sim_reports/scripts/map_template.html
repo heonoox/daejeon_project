@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대전 차로 수 확인 지도</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--panel:rgba(255,255,255,.95);--muted:#555}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--fg:#eee;--panel:rgba(30,30,30,.95);--muted:#aaa}}
+:root[data-theme="dark"]{--bg:#111;--fg:#eee;--panel:rgba(30,30,30,.95);--muted:#aaa}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}
+#map{position:absolute;inset:0}
+#panel{position:absolute;top:10px;left:50px;z-index:1000;background:var(--panel);padding:10px 12px;border-radius:8px;max-width:min(360px,calc(100vw - 80px));font-size:13px;line-height:1.5;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#panel h1{font-size:15px;margin:0 0 6px}
+#panel label{display:block}
+.lg span{display:inline-block;width:22px;height:6px;margin-right:4px;vertical-align:middle;border-radius:2px}
+.lbl{background:none;border:none;box-shadow:none;font-weight:700;font-size:11px;color:#000;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.nd{background:none;border:none;box-shadow:none;font-size:11px;color:#c92a2a;font-weight:700;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
+</style></head><body>
+<div id="map"></div>
+<div id="panel"><h1>대전 차로 수 확인 지도</h1>
+<div>선 색 = 시뮬레이션 <b>한 방향</b> 차로 수 (네트워크 v43). 확대하면 도로마다 "시뮬/표준/구간" 숫자가 나옵니다.</div>
+<div class="lg"><span style="background:#adb5bd"></span>1 <span style="background:#4dabf7"></span>2 <span style="background:#40c057"></span>3 <span style="background:#fab005"></span>4 <span style="background:#fd7e14"></span>5 <span style="background:#e03131"></span>6+</div>
+<label><input type="checkbox" id="diff"> 자료와 다른 길만 굵게 (시뮬 ≠ 표준·구간 중 큰 값)</label>
+<label><input type="checkbox" id="chg"> 이번에 자동 수정한 길만 표시</label>
+<div style="color:var(--muted)">빨간 글씨 = 대전시 도로 노드 마스터(2019)의 공식 교차로 이름. 도로를 누르면 자세히 나옵니다.</div></div>
+<script>
+const R=__ROADS__, N=__NODES__;
+const map=L.map('map',{preferCanvas:true}).setView([36.335,127.39],13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+const col=n=>['#adb5bd','#adb5bd','#4dabf7','#40c057','#fab005','#fd7e14'][Math.min(n,5)]||'#e03131';
+const roads=L.layerGroup().addTo(map), labels=L.layerGroup(), nodes=L.layerGroup();
+function draw(){roads.clearLayers();labels.clearLayers();const d=document.getElementById('diff').checked,c=document.getElementById('chg').checked;
+ const z=map.getZoom(),b=map.getBounds().pad(.2);
+ for(const [pts,n,mo,se,nm,ch,ty] of R){ if(c&&!ch)continue; const ref=Math.max(mo,se); const off=ref&&n!==ref;
+  if(z<15 && n<2 && !(d&&off))continue; if(!b.contains(pts[0])&&!b.contains(pts[pts.length-1]))continue;
+  const w=(d? (off?3+n:1): 1+n*.8);
+  L.polyline(pts,{color:d&&!off?'#ced4da':col(n),weight:w,opacity:.85}).bindPopup(`<b>${nm||'이름없음'}</b><br>시뮬레이션(v43): <b>${n}</b>차로<br>국가표준(2025): ${mo||'-'}<br>도로구간 마스터(2019): ${se||'-'}${ch?'<br><i>이번에 자동 수정한 길</i>':''}`).addTo(roads);
+  if(z>=16){const p=pts[Math.floor(pts.length/2)];L.marker(p,{icon:L.divIcon({className:'lbl',html:`${n}${off?'/'+(mo||'-')+'/'+(se||'-'):''}`})}).addTo(labels)}}
+ if(z>=16)labels.addTo(map);else map.removeLayer(labels);
+ nodes.clearLayers(); if(z>=15){for(const [la,lo,nm] of N){if(b.contains([la,lo]))L.marker([la,lo],{icon:L.divIcon({className:'nd',html:'✚ '+nm})}).addTo(nodes)} nodes.addTo(map)} else map.removeLayer(nodes);}
+map.on('moveend zoomend',draw); document.getElementById('diff').onchange=draw; document.getElementById('chg').onchange=draw; draw();
+</script></body></html>
