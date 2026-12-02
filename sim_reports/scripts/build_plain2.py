@@ -24,7 +24,13 @@ LEFT = collections.defaultdict(set)
 for m in re.finditer(r'<connection from="([^"]+)" to="([^"]+)" fromLane="(\d+)" toLane="(\d+)"', con):
     f0, t0, fl0, tl0 = m.groups()
     if f0 in P and int(fl0) == OLD[f0] - 1: LEFT[f0].add(DIR.get((f0, t0, fl0, tl0), 's'))
-ONLYR = {f0 for f0, d in LEFT.items() if d and all(x in 'rR' for x in d)}
+# 차로별로 원하는 방향의 연결이 원래 가장 왼쪽 차로에 없으면, 그 차로는 가진 방향 전부를 대신 받음
+FALLBACK = {}
+for f0, d in LEFT.items():
+    nf0, of0 = NEW[f0], OLD[f0]
+    for k in range(of0, nf0):
+        want = ('lLt' if k == nf0 - 1 else 's') if nf0 >= 3 else 'slLt'
+        if not any(x in want for x in d): FALLBACK.setdefault(f0, {})[k] = ''.join(d)
 def fix_con(m):
     global added, clamped
     line = m.group(0); f, t, fl, tl = m.group(1), m.group(2), int(m.group(3)), int(m.group(4))
@@ -35,9 +41,19 @@ def fix_con(m):
     def mk(a, b): return re.sub(r'fromLane="\d+" toLane="\d+"', f'fromLane="{a}" toLane="{b}"', line, count=1)
     a, b = min(fl, nf - 1), min(tl, nt - 1)
     if (a, b) != (fl, tl): clamped += 1
-    out.append(mk(a, b))
-    if nf > of and fl == of - 1 and (DIR.get((f, t, str(fl), str(tl)), 's') not in 'rR' or f in ONLYR):  # 늘어난 차로(왼쪽)는 원래 가장 왼쪽 차로의 직진·좌회전·U턴만 이어받음(우회전 차가 직진을 가로지르지 않게)
+    d0 = DIR.get((f, t, str(fl), str(tl)), 's')
+    # 3차로 이상으로 넓어지면 좌회전·U턴은 새 가장 왼쪽 차로로 옮김(원래 차로에서 빼야 오른쪽 차로 좌회전이 직진을 가로지르지 않음)
+    moved = nf >= 3 and nf > of and fl == of - 1 and d0 in 'lLt' and (nf - 1) not in FALLBACK.get(f, {}) and any(x not in 'lLt' for x in LEFT[f])  # 원래 차로가 좌회전만 하면 옮기지 않음(갈 곳 없는 차로 방지)
+    if not moved: out.append(mk(a, b))
+    if nf > of and fl == of - 1:
+        # 늘어난 차로(왼쪽)에 원래 가장 왼쪽 차로의 연결을 나눠 줌
+        #  3차로 이상: 새 가장 왼쪽 차로 = 좌회전·U턴 전용, 다른 새 차로 = 직진 전용 (실제 도로처럼, 좌회전 대기가 직진을 막지 않게)
+        #  2차로 이하: 새 차로 = 직진·좌회전·U턴 (우회전 제외). 해당 방향이 없으면 가진 것으로 대신(차로가 어디로도 못 가는 것 방지)
+        d = DIR.get((f, t, str(fl), str(tl)), 's')
         for k in range(of, nf):
+            if nf >= 3: want = ('lLt' if k == nf - 1 else 's')
+            else: want = 'slLt'
+            if d not in want and not (k in FALLBACK.get(f, {}) and d in FALLBACK[f][k]): continue
             bb = min(tl + (k - of + 1), nt - 1) if nt > ot else b  # b = 범위 안으로 맞춘 원래 도착 차로
             out.append(mk(k, bb)); added += 1
     return '\n'.join(out)
