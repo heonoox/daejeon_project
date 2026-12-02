@@ -48,7 +48,8 @@ TS = {f['properties']['stationId']: f for f in J('tram/daejeon_tram_stations.geo
 for k, f in TS.items(): stops[f'T{k}'] = xy(*f['geometry']['coordinates'])
 def tram_line(ids, hw):
     nodes = [('T', f'T{i}') for i in ids]
-    return nodes, [dist(stops[a[1]], stops[b[1]]) * 1.15 / TRAM_V for a, b in zip(nodes, nodes[1:])], hw
+    # 선로 길이: 역간 직선 x 1.053 = 본선 33.8km(시뮬레이션 트램 선로와 같은 길이, 처음엔 x1.15로 36.9km였음)
+    return nodes, [dist(stops[a[1]], stops[b[1]]) * 1.053 / TRAM_V for a, b in zip(nodes, nodes[1:])], hw
 MAIN = list(range(201, 241)) + [201]
 TRAMS = [('tram_main_cw',) + tram_line(MAIN, 8), ('tram_main_ccw',) + tram_line(MAIN[::-1], 8),
          ('tram_yeonchuk_out',) + tram_line([213, 241, 242, 243, 244], 10.67), ('tram_yeonchuk_in',) + tram_line([244, 243, 242, 241, 213], 10.67),
