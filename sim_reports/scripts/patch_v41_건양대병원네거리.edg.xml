@@ -1,0 +1,15 @@
+<!-- 건양대병원네거리(36.3027,127.3406): 팀원 현장 확인(12/2) — 계백로 한 방향 5차로, 관저동로 관저중학교(33600)~건양대병원네거리(33590) 한 방향 4차로, 우회전 연결로 1차로 -->
+<edges>
+    <edge id="1376413519" numLanes="4"/><edge id="-1376413519" numLanes="4"/>
+    <edge id="1376413520#1" numLanes="4"/><edge id="-1376413520#1" numLanes="4"/>
+    <edge id="1376410023" numLanes="4"/><edge id="-1376410023" numLanes="4"/>
+    <edge id="1376410024#1" numLanes="4"/><edge id="-1376410024#1" numLanes="4"/>
+    <edge id="1376410025#0" numLanes="4"/><edge id="-1376410025#0" numLanes="4"/>
+    <edge id="1376410026" numLanes="4"/><edge id="-1376410026" numLanes="4"/>
+    <edge id="972224202#1" numLanes="5"/><edge id="1288018379" numLanes="5"/>
+    <edge id="549796145#1" numLanes="5"/><edge id="972235082#0" numLanes="5"/>
+    <edge id="972224202#0" numLanes="6"/><edge id="1192679479" numLanes="6"/>
+    <edge id="883802468#0-AddedOnRampEdge" numLanes="6"/><edge id="883802468#0" numLanes="5"/>
+    <edge id="620199565#0" numLanes="1"/><edge id="620199564#0" numLanes="1"/><edge id="620199564#1" numLanes="1"/>
+    <edge id="620199566#0" numLanes="1"/><edge id="620199566#1" numLanes="1"/>
+</edges>
