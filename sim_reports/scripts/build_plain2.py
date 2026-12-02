@@ -16,7 +16,15 @@ def fix_edge(m):
     return re.sub(r'\s*<lane index="(\d+)"[^>]*?(?:/>|>.*?</lane>)', lambda l: '' if int(l.group(1)) >= n else l.group(0), body, flags=re.S)
 open(f'{OUT}/p.edg.xml', 'w').write(re.sub(r'<edge id="([^"]+)"[^>]*?(?:/>|>.*?</edge>)', fix_edge, edg, flags=re.S))
 con = open('plain40/p.con.xml').read()
+# 연결 방향(우회전 r/R 등)은 원래 네트워크에서 가져옴: 늘어난 왼쪽 차로에는 우회전을 주지 않기 위해
+DIR = {m.groups()[:4]: m.group(5) for m in re.finditer(r'<connection from="([^":][^"]*)" to="([^"]+)" fromLane="(\d+)" toLane="(\d+)"[^>]*?dir="(\w)"', open('osm_lean_v40.net.xml').read())}
 changed_nodes = set(); added = clamped = 0
+# 가장 왼쪽 차로가 우회전만 하는 도로는 예외로 우회전도 이어받게 함(안 그러면 늘어난 차로가 어디로도 못 감)
+LEFT = collections.defaultdict(set)
+for m in re.finditer(r'<connection from="([^"]+)" to="([^"]+)" fromLane="(\d+)" toLane="(\d+)"', con):
+    f0, t0, fl0, tl0 = m.groups()
+    if f0 in P and int(fl0) == OLD[f0] - 1: LEFT[f0].add(DIR.get((f0, t0, fl0, tl0), 's'))
+ONLYR = {f0 for f0, d in LEFT.items() if d and all(x in 'rR' for x in d)}
 def fix_con(m):
     global added, clamped
     line = m.group(0); f, t, fl, tl = m.group(1), m.group(2), int(m.group(3)), int(m.group(4))
@@ -28,7 +36,7 @@ def fix_con(m):
     a, b = min(fl, nf - 1), min(tl, nt - 1)
     if (a, b) != (fl, tl): clamped += 1
     out.append(mk(a, b))
-    if nf > of and fl == of - 1:  # 늘어난 차로(왼쪽)는 원래 가장 왼쪽 차로의 연결을 이어받음
+    if nf > of and fl == of - 1 and (DIR.get((f, t, str(fl), str(tl)), 's') not in 'rR' or f in ONLYR):  # 늘어난 차로(왼쪽)는 원래 가장 왼쪽 차로의 직진·좌회전·U턴만 이어받음(우회전 차가 직진을 가로지르지 않게)
         for k in range(of, nf):
             bb = min(tl + (k - of + 1), nt - 1) if nt > ot else b  # b = 범위 안으로 맞춘 원래 도착 차로
             out.append(mk(k, bb)); added += 1
