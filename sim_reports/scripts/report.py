@@ -35,6 +35,10 @@ for f in F:
 V = json.load(open(TRAF + 'vds_hourly_volume.geojson'))['features']
 VDS = {h: statistics.mean(f['properties']['weekday'][f'{h:02d}']['spd'] for f in V if f['properties']['weekday'].get(f'{h:02d}', {}).get('spd')) for h in (6, 7, 8)}
 
+VE = json.load(open(os.path.join(D, '..', 'vds_edges.json')))
+CARSH = statistics.mean(f['properties']['amPeak']['car'] / f['properties']['amPeak']['total'] for f in F if (f['properties'].get('amPeak') or {}).get('total'))
+VOL = {f['properties']['sectionId']: {int(h): d['vol'] * CARSH for h, d in f['properties']['weekday'].items() if d.get('vol')} for f in V}
+
 def geh(m, c): return math.sqrt(2 * (m - c) ** 2 / (m + c)) if m + c else 0
 
 def items(files):
@@ -71,7 +75,7 @@ def parse(logf, tp, sumf, dump):
             r = int(el.get('running')); mx = max(mx, (r, float(el.get('time')))); el.clear()
     s['max_running'] = mx
     # 교차로 시간대별 통과대수
-    cnt = collections.Counter()
+    cnt = collections.Counter(); ecnt = collections.Counter()
     E2N = collections.defaultdict(list)
     for n, es in INC.items():
         for e in es: E2N[e].append(n)
@@ -79,7 +83,8 @@ def parse(logf, tp, sumf, dump):
         if el.tag == 'interval':
             h = int(float(el.get('begin')) // 3600)
             for ed in el:
-                for n in E2N.get(ed.get('id'), ()): cnt[(n, h)] += float(ed.get('entered', 0))
+                v = float(ed.get('entered', 0)); ecnt[(ed.get('id'), h)] += v
+                for n in E2N.get(ed.get('id'), ()): cnt[(n, h)] += v
             el.clear()
     hrs = {h for (n, h), v in cnt.items() if v > 0}  # 시뮬이 돈 시간대만 비교
     rows = [(n, h, round(cnt[(n, h)]), round(o)) for (n, h), o in OBS.items() if h in hrs]
@@ -87,6 +92,11 @@ def parse(logf, tp, sumf, dump):
     g = [geh(r[2], r[3]) for r in rows]
     s['geh5'] = round(sum(x < 5 for x in g) / len(g) * 100, 1) if g else None
     s['geh10'] = round(sum(x < 10 for x in g) / len(g) * 100, 1) if g else None
+    s['iratio'] = round(sum(r[2] for r in rows) / sum(r[3] for r in rows), 2) if rows else None
+    vr = [(ecnt[(m['edge'], h)], VOL[sid][h]) for sid, m in VE.items() for h in (6, 7, 8) if h in hrs and (m['edge'], h) in ecnt and VOL[sid].get(h)]
+    if vr:
+        g = [geh(a, b) for a, b in vr]
+        s['vgeh5'] = round(sum(x < 5 for x in g) / len(g) * 100, 1); s['vratio'] = round(sum(a for a, b in vr) / sum(b for a, b in vr), 2)
     return s
 
 # 사용법: report.py [이름 로그 tripinfo summary edgedata 설명]  (인자 없으면 HTML만 다시 만듦)
@@ -102,13 +112,13 @@ steps = sorted(stats, key=lambda k: stats[k].get('order', 0))
 def tr(cells, th=False):
     t = 'th' if th else 'td'
     return '<tr>' + ''.join(f'<{t}>{c}</{t}>' for c in cells) + '</tr>'
-rows = [tr(['실행', '방법', '막혀서 건너뛴 차(teleport)', '도로 위 최대 차량', '06시 속도', '07시 속도', '08시 속도', '교차로 GEH&lt;5', 'GEH&lt;10'], True)]
+rows = [tr(['실행', '방법', '막혀서 건너뛴 차(teleport)', '도로 위 최대 차량', '06시 속도', '07시 속도', '08시 속도', '교차로 GEH&lt;5', '교차로 시뮬/실측', 'VDS GEH&lt;5', 'VDS 시뮬/실측'], True)]
 for k in steps:
     s = stats[k]; sp = {int(h): v for h, v in s['speed'].items()}
     mr = s['max_running']
     rows.append(tr([html.escape(k), html.escape(s.get('note', '')), f"{s['teleports']:,}", f"{mr[0]:,} ({int(mr[1]//3600):02d}:{int(mr[1]%3600//60):02d})",
-                    *(f"{sp.get(h, '-')} km/h" for h in (6, 7, 8)), f"{s['geh5']}%", f"{s['geh10']}%"]))
-rows.append(tr(['실측', 'VDS 평균', '-', '-', *(f"{VDS[h]:.1f} km/h" for h in (6, 7, 8)), '목표 85% 이상', '-']))
+                    *(f"{sp.get(h, '-')} km/h" for h in (6, 7, 8)), f"{s['geh5']}%", s.get('iratio', '-'), f"{s['vgeh5']}%" if s.get('vgeh5') is not None else '-', s.get('vratio', '-')]))
+rows.append(tr(['실측', 'VDS 평균', '-', '-', *(f"{VDS[h]:.1f} km/h" for h in (6, 7, 8)), '목표 85% 이상', '1.0', '목표 85% 이상', '1.0']))
 last = stats[steps[-1]] if steps else None
 irows = []
 if last:
