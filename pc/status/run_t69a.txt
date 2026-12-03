@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:41:48
+﻿updated 2026-12-03T22:43:53
 sumo running: True
-    <step time="26343.00" loaded="70582" inserted="62295" running="14447" waiting="11" ended="47848" arrived="47848" collisions="226" teleports="259" halting="5648" stopped="111" meanWaitingTime="0.80" meanTravelTime="1064.00" meanSpeed="8.11" meanSpeedRelative="0.52" discarded="0" duration="2705"/>
-    <step time="26344.00" loaded="70582" inserted="62310" running="14446" waiting="11" ended="47864" arrived="47864" collisions="227" teleports="259" halting="5664" stopped="109" meanWaitingTime="0.80" meanTravelTime="1063.97" meanSpeed="8.07" meanSpeedRelative="0.52" discarded="0" duration="2577"/>
-    <step time="26345.00" loaded="70582" inserted="62325" running="14453" waiting="10" ended="47872" arrived="47872" collisions="227" teleports="259" halting="5679" stopped="113" meanWaitingTime="0.80" meanTravelTime="1063.94" meanSpeed="8.02" meanSpeedRe
+    <step time="26398.00" loaded="70582" inserted="63131" running="14747" waiting="12" ended="48384" arrived="48384" collisions="228" teleports="279" halting="6425" stopped="82" meanWaitingTime="0.80" meanTravelTime="1061.35" meanSpeed="7.41" meanSpeedRelative="0.48" discarded="0" duration="3051"/>
+    <step time="26399.00" loaded="70582" inserted="63148" running="14755" waiting="13" ended="48393" arrived="48393" collisions="228" teleports="280" halting="6453" stopped="85" meanWaitingTime="0.80" meanTravelTime="1061.33" meanSpeed="7.39" meanSpeedRelative="0.47" discarded="0" duration="2339"/>
+    <step time="26400.00" loaded="70582" inserted="63173" running="14772" waiting="17" ended="48401" arrived="48
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: No connection between edge '66642155#3' and edge '515162121' found.
-Warning: No rou
+Warning: Teleporting vehicle 'h06_10241'; waited too long (wrong lane), lane='550122120#2-AddedOffRampEdge_8', time=26396.00.
+Warning: Vehicle 'h06_102
