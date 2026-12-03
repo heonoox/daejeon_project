@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T21:41:12
+﻿updated 2026-12-03T21:43:19
 sumo running: True
-    <step time="25977.00" loaded="64684" inserted="56943" running="12780" waiting="12" ended="44163" arrived="44163" collisions="184" teleports="0" halting="4955" stopped="92" meanWaitingTime="0.80" meanTravelTime="1082.69" meanSpeed="7.95" meanSpeedRelative="0.52" discarded="0" duration="1682"/>
-    <step time="25978.00" loaded="64684" inserted="56957" running="12782" waiting="12" ended="44175" arrived="44175" collisions="184" teleports="0" halting="4980" stopped="93" meanWaitingTime="0.80" meanTravelTime="1082.59" meanSpeed="7.95" meanSpeedRelative="0.52" discarded="0" duration="1667"/>
-    <step time="
+    <step time="26073.00" loaded="64684" inserted="58287" running="13235" waiting="13" ended="45052" arrived="45052" collisions="195" teleports="0" halting="5663" stopped="97" meanWaitingTime="0.80" meanTravelTime="1076.67" meanSpeed="7.48" meanSpeedRelative="0.49" discarded="0" duration="600"/>
+    <step time="26074.00" loaded="64684" inserted="58299" running="13235" waiting="13" ended="45064" arrived="45064" collisions="195" teleports="0" halting="5710" stopped="97" meanWaitingTime="0.80" meanTravelTime="1076.70" meanSpeed="7.47" meanSpeedRelative="0.49" discarded="0" duration="2077"/>
+    <step time="26075.00" loaded="64684" inserted="58317" running="13247" wai
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: No connection between edge '479419796' and edge '-1253187501#1' found.
-Warning: No route for vehicle
+Warning: No route for vehicle 'h07_2748' found.
+Warning: Vehicle 'h07_1328' performs emergency braking on lane '28889900#0_1' with decel=
