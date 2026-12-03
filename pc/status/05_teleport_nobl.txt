@@ -1,1 +1,9 @@
 ﻿12-03 22:23:03 시작
+12-04 01:03:44 종료코드 0, 걸린 시간 161분
+12-04 01:03:44 SUMO 마지막 출력: Warning: Vehicle 'bus_93000039.4' ends teleporting on edge '774632158#1', time=29976.00. / Warning: Vehicle 'h08_478' performs emergency braking on lane ':318361182_2_0' with decel=9.00, wished=4.50, severity=1 / .00, time=29977.00. / Warning: Vehicle 'h07_18043' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1 / .00, time=29978.00. / Warning: Teleporting vehicle 'bus_30300064.13'; waited too long (yield), lane='1306183424_1', time=29978.00. / Warning: Teleporting vehicle 'h08f_4994_d20314'; waited too long (jam), lane='1416038548_0', time=29980.00. / Warning: Teleporting vehicle 'h07_9286'; waited too long (jam), lane='1472573970#3_3', time=29980.00.
+12-04 01:03:44 옮겨진 차: 
+12-04 01:03:44 결과 복사 stops.xml.gz 1MB
+12-04 01:03:44 결과 복사 tripinfo.xml.gz 12MB
+12-04 01:03:44 결과 복사 edgedata.xml 13MB
+12-04 01:03:44 결과 복사 stats.xml 0MB
+12-04 01:03:44 완료
