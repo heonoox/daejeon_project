@@ -1,7 +1,7 @@
-﻿updated 2026-12-03T19:36:21
+﻿updated 2026-12-03T19:38:26
 sumo running: True
-    <step time="30868.00" loaded="137334" inserted="131237" running="26239" waiting="119" ended="104998" arrived="104998" collisions="37" teleports="0" halting="15032" stopped="87" meanWaitingTime="1.00" meanTravelTime="1063.73" meanSpeed="5.65" meanSpeedRelative="0.36" discarded="0" duration="946"/>
-    <step time="30869.00" loaded="137334" inserted="131251" running="26242" waiting="120" ended="105009" arrived="105009" collisions="37" teleports="0" halting="15069" stopped="85" meanWaitingTime="1.00" meanTravelTime="1063.78" meanSpeed="5.63" meanSpeedRelative="0.36" discarded="0" duration="828"/>
-    <step time="30870.00" loaded="137334" inserted="131262" running="26233" waiting="122" ended="105029" arrived="105029" collisions="37" teleports="0" halting="15009" stopped="84" meanWai
-Warning: Vehicle 'h08_3174_d12298' performs emergency braking on lane '26179257_1' with decel=9.00, wished=4.50, severity=1.00, time=30722.00.
-Warning: Vehicle 'h07_16265
+    <step time="31017.00" loaded="140478" inserted="133579" running="26576" waiting="128" ended="107003" arrived="107003" collisions="53" teleports="0" halting="15292" stopped="101" meanWaitingTime="1.02" meanTravelTime="1065.68" meanSpeed="5.54" meanSpeedRelative="0.36" discarded="0" duration="910"/>
+    <step time="31018.00" loaded="140478" inserted="133591" running="26575" waiting="129" ended="107016" arrived="107016" collisions="53" teleports="0" halting="15344" stopped="96" meanWaitingTime="1.02" meanTravelTime="1065.67" meanSpeed="5.53" meanSpeedRelative="0.36" discarded="0" duration="667"/>
+    <step time="31019.00" loaded="140478" inserted="133600" running="26567" waiting="130" ended="107033" arrived="107033" collisions="53" teleports="0" halting="15355" stopped="97"
+Warning: Vehicle 'h08f_5353'; junction collision with vehicle 'h08f_13143_d9204', lane=':12167636492_1_0', gap=-6.49, time=30873.00, stage=move.
+Warning: Vehicle 'h08_1316' performs emergency brakin
