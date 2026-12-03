@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:44:25
+﻿updated 2026-12-03T23:46:30
 sumo running: True
-    <step time="27923.00" loaded="93637" inserted="85317" running="19158" waiting="25" ended="66159" arrived="66159" collisions="366" teleports="867" halting="8230" stopped="107" meanWaitingTime="0.84" meanTravelTime="1039.19" meanSpeed="7.57" meanSpeedRelative="0.48" discarded="0" duration="2903"/>
-    <step time="27924.00" loaded="93637" inserted="85336" running="19161" waiting="24" ended="66175" arrived="66175" collisions="366" teleports="867" halting="8267" stopped="109" meanWaitingTime="0.84" meanTravelTime="1039.19" meanSpeed="7.58" meanSpeedRelative="0.48" discarded="0" duration="2164"/>
-    <step time="27925.00" loaded="93637" inserted="85354" running="19166" waiting="25" ended="66188" arrived="66188" collisions="366" teleports="867
+    <step time="27977.00" loaded="93637" inserted="86100" running="19266" waiting="25" ended="66834" arrived="66834" collisions="371" teleports="893" halting="8393" stopped="114" meanWaitingTime="0.84" meanTravelTime="1039.90" meanSpeed="7.56" meanSpeedRelative="0.48" discarded="0" duration="2154"/>
+    <step time="27978.00" loaded="93637" inserted="86119" running="19269" waiting="24" ended="66850" arrived="66850" collisions="371" teleports="893" halting="8424" stopped="116" meanWaitingTime="0.84" meanTravelTime="1039.98" meanSpeed="7.54" meanSpeedRelative="0.47" discarded="0" duration="2236"/>
+    <step time="27979.00" loaded="93637" inserted="86132" running="19270" waiting="24" ended="66862" arrived="66862" collisions="371" teleports="893" halting="8464" stopped="115" meanWaitingTime="0.84" meanTravelTime="1040.02" meanSpeed="7.53" meanSpeedRelative="0.47" discarded="0" du
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Teleporting vehicle 'h07f_4603'; waited too long (wrong lane), lane='-725728193_0', time=27927.00.
-Warning: Vehicle 'h07f_4603' ends teleporting 
+Warning: Teleporting vehicle 'h07f_12444_d2562'; waited too long (wrong lane), lane='492721306#2_0', time=27957.00.
+Warnin
