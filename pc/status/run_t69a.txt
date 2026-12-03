@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:33:59
+﻿updated 2026-12-03T23:36:04
 sumo running: True
-    <step time="27651.00" loaded="87857" inserted="81320" running="18479" waiting="25" ended="62841" arrived="62841" collisions="341" teleports="737" halting="8105" stopped="131" meanWaitingTime="0.83" meanTravelTime="1037.74" meanSpeed="7.44" meanSpeedRelative="0.47" discarded="0" duration="1524"/>
-    <step time="27652.00" loaded="87857" inserted="81332" running="18482" waiting="23" ended="62850" arrived="62850" collisions="341" teleports="739" halting="8097" stopped="130" meanWaitingTime="0.83" meanTravelTime="1037.80" meanSpeed="7.44" meanSpeedRelative="0.47" discarded="0" duration="2340"/>
-    <step time="27653.00" loaded="87857" inserted="8
+    <step time="27705.00" loaded="87857" inserted="82108" running="18605" waiting="28" ended="63503" arrived="63503" collisions="349" teleports="758" halting="7819" stopped="121" meanWaitingTime="0.83" meanTravelTime="1037.82" meanSpeed="7.87" meanSpeedRelative="0.49" discarded="0" duration="2547"/>
+    <step time="27706.00" loaded="87857" inserted="82119" running="18608" waiting="28" ended="63511" arrived="63511" collisions="349" teleports="758" halting="7810" stopped="119" meanWaitingTime="0.83" meanTravelTime="1037.74" meanSpeed="7.86" meanSpeedRelative="0.49" discarded="0" duration="2309"/>
+    <step time="27707.00" loaded="87857" inserted="82132" running="18610" waiting="27" ended="63522" arrived="63522" collisions="349" teleports="759" halting="7831" stopped="117" meanWaiting
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07f_12103_d12569' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=27641.00.
-Warning: Teleportin
+Warning: Vehicle 'h07_3251'; junction collision with vehicle 'h07f_8284', lane=':cluster_5313632196_6261202623_19_0', gap=-6.28, time=27690.00, stage=move.
+Warning: Teleport
