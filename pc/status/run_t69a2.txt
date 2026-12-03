@@ -1,10 +1,10 @@
-﻿updated 2026-12-03T22:52:15
+﻿updated 2026-12-03T22:54:20
 sumo running: True
-    <step time="9906.00" loaded="18974" inserted="12326" running="1224" waiting="0" ended="11102" arrived="11102" collisions="48" teleports="18" halting="367" stopped="0" meanWaitingTime="0.60" meanTravelTime="1200.76" meanSpeed="10.58" meanSpeedRelative="0.62" discarded="0" duration="283"/>
-    <step time="9907.00" loaded="18974" inserted="12329" running="1227" waiting="0" ended="11102" arrived="11102" collisions="48" teleports="18" halting="375" stopped="0" meanWaitingTime="0.60" meanTravelTime="1200.76" meanSpeed="10.62" meanSpeedRelative="0.62" discarded="0" duration="276"/>
-    <step time="9908.00" loaded="18974" inserted="12331" running="1229" waiting="0" ended="11102" arrived="11102" collisions="48" teleports="18" halting="378" stopped="0" meanWaitingTime="0.60" meanTravelTime="1200.76" meanSpeed="10.61" meanSp
+    <step time="10633.00" loaded="19496" inserted="12959" running="1244" waiting="0" ended="11715" arrived="11715" collisions="48" teleports="19" halting="456" stopped="0" meanWaitingTime="0.60" meanTravelTime="1213.37" meanSpeed="9.17" meanSpeedRelative="0.55" discarded="0" duration="103"/>
+    <step time="10634.00" loaded="19496" inserted="12959" running="1244" waiting="0" ended="11715" arrived="11715" collisions="48" teleports="19" halting="457" stopped="0" meanWaitingTime="0.60" meanTravelTime="1213.37" meanSpeed="9.22" meanSpeedRelative="0.55" discarded="0" duration="240"/>
+    <step time="10635.00" loaded="19496" inserted="12962" running="1247
 st_0.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Teleporting vehicle 'h01_1276'; waited too long (yield), lane='1382781796#2_1', time=8084.00.
-Warning: Vehicle 'h01_1035' ends telepor
+Warning: Vehicle 'h02f_400' performs emergency braking on lane '94501221#13_1' with decel=9.00, wished=4.50, severity=1.00, time=10335.00.
+Warning: Vehicle 'h02_1093' performs emergency braking on lane '929117971#1_3' with decel=9.00,

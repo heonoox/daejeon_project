@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:52:15
+﻿updated 2026-12-03T22:54:20
 sumo running: True
-    <step time="26616.00" loaded="73455" inserted="66319" running="15671" waiting="12" ended="50648" arrived="50648" collisions="248" teleports="352" halting="6317" stopped="76" meanWaitingTime="0.80" meanTravelTime="1054.11" meanSpeed="7.86" meanSpeedRelative="0.50" discarded="0" duration="2346"/>
-    <step time="26617.00" loaded="73455" inserted="66337" running="15679" waiting="13" ended="50658" arrived="50658" collisions="248" teleports="353" halting="6353" stopped="74" meanWaitingTime="0.80" meanTravelTime="1054.00" meanSpeed="7.85" meanSpeedRelative="0.50" discarded="0" duration="1724"/>
-    <step time="26618.00" loaded="73455" inserted="66351" running="15685" waiting="12" ended="50666" arrived="50666" collisio
+    <step time="26670.00" loaded="73455" inserted="67106" running="15839" waiting="15" ended="51267" arrived="51267" collisions="253" teleports="368" halting="6247" stopped="95" meanWaitingTime="0.80" meanTravelTime="1051.67" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="2717"/>
+    <step time="26671.00" loaded="73455" inserted="67118" running="15839" waiting="14" ended="51279" arrived="51279" collisions="253" teleports="368" halting="6223" stopped="89" meanWaitingTime="0.80" meanTravelTime="1051.64" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="3845"/>
+    <step time="26672.00" loaded="73455" inserted="67132" running="15841" waiting="13" ended="51291" arrived="51291" collisions="254" teleports="368" halting="6220" stopped="93" meanWaitingTime="0.80" meanTravelTime="1051.73" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0"
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07_6265_d17165' ends teleporting on edge '928793620#3', time=26596.00.
-Warning: Teleporting vehicle 'h06_7
+Warning: No route for vehicle 'h07_4916_d13951' found.
+Warning: Vehicle 'h07f_10824'; junction collision with vehicle 'h07_544
