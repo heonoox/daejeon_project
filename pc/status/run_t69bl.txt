@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:04:16
+﻿updated 2026-12-03T22:06:21
 sumo running: True
-    <step time="26910.00" loaded="79204" inserted="70588" running="17196" waiting="28" ended="53392" arrived="53392" collisions="248" teleports="0" halting="7757" stopped="96" meanWaitingTime="0.82" meanTravelTime="1042.99" meanSpeed="7.40" meanSpeedRelative="0.47" discarded="0" duration="1943"/>
-    <step time="26911.00" loaded="79204" inserted="70596" running="17194" waiting="28" ended="53402" arrived="53402" collisions="248" teleports="0" halting="7738" stopped="94" meanWaitingTime="0.82" meanTravelTime="1042.91" meanSpeed="7.39" meanSpeedRelative="0.47" discarded="0" duration="1300"/>
-    <step time="26912.00" loaded="79204" inserted="70609" running="17191" waiting="26" ended="53418" arrived="53418" collisions="248" teleports="0" halting="7746" stopped="99" meanWaitingTime="0.82" meanTravelTime="1042.83" meanSpeed="7.40" meanSpeedRelat
+    <step time="26993.00" loaded="79204" inserted="71785" running="17495" waiting="26" ended="54290" arrived="54290" collisions="251" teleports="0" halting="8041" stopped="96" meanWaitingTime="0.82" meanTravelTime="1040.18" meanSpeed="7.26" meanSpeedRelative="0.46" discarded="0" duration="1160"/>
+    <step time="26994.00" loaded="79204" inserted="71796" running="17499" waiting="26" ended="54297" arrived="54297" collisions="251" teleports="0" halting="8093" stopped="96" meanWaitingTime="0.82" meanTravelTime="1040.12" meanSpeed="7.25" meanSpeedRelative="0.46" discarded="0" duration="1072"/>
+    <step time="26995.00" loaded="79204" inserted="71807" running="17500" waiting="26
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07_2596' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=26871.00.
-Warning: Vehicle 'h07f_1424_d12891'; coll
+Warning: No connection between edge '1533154480#5' and edge '502280683#0' found.
+Warning: No route for vehicle 'h07_2265' f
