@@ -1,0 +1,455 @@
+<additional>
+    <!-- 공식 가로변 버스전용차로(시간제 07~09, 18~20시): buslane_rerouter.py 로 만듦. 도로망은 그대로 -->
+    <rerouter id="bl_-1193887865" edges="-1193887865">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1193887865_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1193887865_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-1411865401" edges="-1411865401">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1411865401_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1411865401_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-1411865402" edges="-1411865402">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1411865402_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1411865402_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-1411865404" edges="-1411865404">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1411865404_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1411865404_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-1411865405" edges="-1411865405">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1411865405_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1411865405_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-1411865407" edges="-1411865407">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1411865407_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1411865407_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-1411865408" edges="-1411865408">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1411865408_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1411865408_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-774598935#5" edges="-774598935#5">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-774598935#5_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-774598935#5_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-774598935#7" edges="-774598935#7">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-774598935#7_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-774598935#7_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1193887835" edges="1193887835">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1193887835_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1193887835_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1193887865" edges="1193887865">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1193887865_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1193887865_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1411865401" edges="1411865401">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1411865401_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1411865401_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1411865402" edges="1411865402">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1411865402_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1411865402_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1411865405" edges="1411865405">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1411865405_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1411865405_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_30158985" edges="30158985">
+        <interval begin="25200" end="32400"><closingLaneReroute id="30158985_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="30158985_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_479419796" edges="479419796">
+        <interval begin="25200" end="32400"><closingLaneReroute id="479419796_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="479419796_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_479419797#0-AddedOnRampEdge" edges="479419797#0-AddedOnRampEdge">
+        <interval begin="25200" end="32400"><closingLaneReroute id="479419797#0-AddedOnRampEdge_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="479419797#0-AddedOnRampEdge_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_66642155#2" edges="66642155#2">
+        <interval begin="25200" end="32400"><closingLaneReroute id="66642155#2_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="66642155#2_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_66642155#3" edges="66642155#3">
+        <interval begin="25200" end="32400"><closingLaneReroute id="66642155#3_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="66642155#3_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_774546680" edges="774546680">
+        <interval begin="25200" end="32400"><closingLaneReroute id="774546680_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="774546680_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_774546692#0" edges="774546692#0">
+        <interval begin="25200" end="32400"><closingLaneReroute id="774546692#0_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="774546692#0_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_774546693#1" edges="774546693#1">
+        <interval begin="25200" end="32400"><closingLaneReroute id="774546693#1_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="774546693#1_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_774546693#2" edges="774546693#2">
+        <interval begin="25200" end="32400"><closingLaneReroute id="774546693#2_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="774546693#2_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_774598935#5" edges="774598935#5">
+        <interval begin="25200" end="32400"><closingLaneReroute id="774598935#5_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="774598935#5_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_774598935#8" edges="774598935#8">
+        <interval begin="25200" end="32400"><closingLaneReroute id="774598935#8_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="774598935#8_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_885921980" edges="885921980">
+        <interval begin="25200" end="32400"><closingLaneReroute id="885921980_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="885921980_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-1193994400" edges="-1193994400">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1193994400_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1193994400_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-1306134404" edges="-1306134404">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1306134404_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1306134404_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-792431454#1" edges="-792431454#1">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-792431454#1_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-792431454#1_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-792431457#1" edges="-792431457#1">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-792431457#1_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-792431457#1_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1300562497#0" edges="1300562497#0">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1300562497#0_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1300562497#0_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1306134404" edges="1306134404">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1306134404_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1306134404_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1379308890" edges="1379308890">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1379308890_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1379308890_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_28161122#3" edges="28161122#3">
+        <interval begin="25200" end="32400"><closingLaneReroute id="28161122#3_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="28161122#3_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_792431454#1" edges="792431454#1">
+        <interval begin="25200" end="32400"><closingLaneReroute id="792431454#1_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="792431454#1_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_928793620#1" edges="928793620#1">
+        <interval begin="25200" end="32400"><closingLaneReroute id="928793620#1_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="928793620#1_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_928793620#3" edges="928793620#3">
+        <interval begin="25200" end="32400"><closingLaneReroute id="928793620#3_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="928793620#3_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_928793620#4" edges="928793620#4">
+        <interval begin="25200" end="32400"><closingLaneReroute id="928793620#4_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="928793620#4_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-1276366596" edges="-1276366596">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1276366596_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1276366596_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-1382795963" edges="-1382795963">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1382795963_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1382795963_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-1411863905" edges="-1411863905">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1411863905_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1411863905_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-1411863906" edges="-1411863906">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1411863906_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1411863906_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-1411863907" edges="-1411863907">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1411863907_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1411863907_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-1427331086" edges="-1427331086">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1427331086_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1427331086_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-1427331087#0" edges="-1427331087#0">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1427331087#0_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1427331087#0_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-1499916050" edges="-1499916050">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-1499916050_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-1499916050_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-28955327#12" edges="-28955327#12">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-28955327#12_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-28955327#12_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-28955327#2" edges="-28955327#2">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-28955327#2_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-28955327#2_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-28955327#4" edges="-28955327#4">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-28955327#4_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-28955327#4_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-28955327#6" edges="-28955327#6">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-28955327#6_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-28955327#6_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-28955327#8" edges="-28955327#8">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-28955327#8_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-28955327#8_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_-28955327#9" edges="-28955327#9">
+        <interval begin="25200" end="32400"><closingLaneReroute id="-28955327#9_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="-28955327#9_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1382795961" edges="1382795961">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1382795961_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1382795961_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1427331086" edges="1427331086">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1427331086_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1427331086_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1499916051#2" edges="1499916051#2">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1499916051#2_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1499916051#2_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_28955327#0" edges="28955327#0">
+        <interval begin="25200" end="32400"><closingLaneReroute id="28955327#0_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="28955327#0_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_28955327#12" edges="28955327#12">
+        <interval begin="25200" end="32400"><closingLaneReroute id="28955327#12_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="28955327#12_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_28955327#15" edges="28955327#15">
+        <interval begin="25200" end="32400"><closingLaneReroute id="28955327#15_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="28955327#15_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_28955327#16" edges="28955327#16">
+        <interval begin="25200" end="32400"><closingLaneReroute id="28955327#16_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="28955327#16_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_28955327#2" edges="28955327#2">
+        <interval begin="25200" end="32400"><closingLaneReroute id="28955327#2_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="28955327#2_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_28955327#6" edges="28955327#6">
+        <interval begin="25200" end="32400"><closingLaneReroute id="28955327#6_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="28955327#6_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_884101018#0" edges="884101018#0">
+        <interval begin="25200" end="32400"><closingLaneReroute id="884101018#0_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="884101018#0_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_979815160" edges="979815160">
+        <interval begin="25200" end="32400"><closingLaneReroute id="979815160_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="979815160_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_979829931" edges="979829931">
+        <interval begin="25200" end="32400"><closingLaneReroute id="979829931_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="979829931_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_979941410" edges="979941410">
+        <interval begin="25200" end="32400"><closingLaneReroute id="979941410_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="979941410_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1239558222#1" edges="1239558222#1">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1239558222#1_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1239558222#1_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1409942265" edges="1409942265">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1409942265_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1409942265_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1533154479#2" edges="1533154479#2">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1533154479#2_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1533154479#2_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1533154480#3" edges="1533154480#3">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1533154480#3_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1533154480#3_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1533154480#4" edges="1533154480#4">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1533154480#4_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1533154480#4_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1533154480#5" edges="1533154480#5">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1533154480#5_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1533154480#5_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_25518849-AddedOnRampEdge" edges="25518849-AddedOnRampEdge">
+        <interval begin="25200" end="32400"><closingLaneReroute id="25518849-AddedOnRampEdge_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="25518849-AddedOnRampEdge_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_330915511" edges="330915511">
+        <interval begin="25200" end="32400"><closingLaneReroute id="330915511_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="330915511_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_479417088#1" edges="479417088#1">
+        <interval begin="25200" end="32400"><closingLaneReroute id="479417088#1_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="479417088#1_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_493050622" edges="493050622">
+        <interval begin="25200" end="32400"><closingLaneReroute id="493050622_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="493050622_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_493050622-AddedOffRampEdge" edges="493050622-AddedOffRampEdge">
+        <interval begin="25200" end="32400"><closingLaneReroute id="493050622-AddedOffRampEdge_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="493050622-AddedOffRampEdge_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_502540413" edges="502540413">
+        <interval begin="25200" end="32400"><closingLaneReroute id="502540413_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="502540413_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_674242771#0" edges="674242771#0">
+        <interval begin="25200" end="32400"><closingLaneReroute id="674242771#0_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="674242771#0_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_674244071#1" edges="674244071#1">
+        <interval begin="25200" end="32400"><closingLaneReroute id="674244071#1_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="674244071#1_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_774877359" edges="774877359">
+        <interval begin="25200" end="32400"><closingLaneReroute id="774877359_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="774877359_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_969447130#0" edges="969447130#0">
+        <interval begin="25200" end="32400"><closingLaneReroute id="969447130#0_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="969447130#0_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_969447130#1" edges="969447130#1">
+        <interval begin="25200" end="32400"><closingLaneReroute id="969447130#1_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="969447130#1_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_969447131" edges="969447131">
+        <interval begin="25200" end="32400"><closingLaneReroute id="969447131_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="969447131_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_969447134" edges="969447134">
+        <interval begin="25200" end="32400"><closingLaneReroute id="969447134_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="969447134_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_969447137" edges="969447137">
+        <interval begin="25200" end="32400"><closingLaneReroute id="969447137_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="969447137_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1298941719#6" edges="1298941719#6">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1298941719#6_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1298941719#6_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_1416038547#1" edges="1416038547#1">
+        <interval begin="25200" end="32400"><closingLaneReroute id="1416038547#1_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="1416038547#1_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_198743089#3" edges="198743089#3">
+        <interval begin="25200" end="32400"><closingLaneReroute id="198743089#3_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="198743089#3_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_25517891#2" edges="25517891#2">
+        <interval begin="25200" end="32400"><closingLaneReroute id="25517891#2_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="25517891#2_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_28161118#1" edges="28161118#1">
+        <interval begin="25200" end="32400"><closingLaneReroute id="28161118#1_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="28161118#1_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_28161118#2" edges="28161118#2">
+        <interval begin="25200" end="32400"><closingLaneReroute id="28161118#2_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="28161118#2_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_28161118#3" edges="28161118#3">
+        <interval begin="25200" end="32400"><closingLaneReroute id="28161118#3_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="28161118#3_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_33812802" edges="33812802">
+        <interval begin="25200" end="32400"><closingLaneReroute id="33812802_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="33812802_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_33812808" edges="33812808">
+        <interval begin="25200" end="32400"><closingLaneReroute id="33812808_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="33812808_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_490630821#1" edges="490630821#1">
+        <interval begin="25200" end="32400"><closingLaneReroute id="490630821#1_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="490630821#1_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_674170376" edges="674170376">
+        <interval begin="25200" end="32400"><closingLaneReroute id="674170376_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="674170376_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_674170378#1" edges="674170378#1">
+        <interval begin="25200" end="32400"><closingLaneReroute id="674170378#1_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="674170378#1_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_674320932#0" edges="674320932#0">
+        <interval begin="25200" end="32400"><closingLaneReroute id="674320932#0_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="674320932#0_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_674320932#5" edges="674320932#5">
+        <interval begin="25200" end="32400"><closingLaneReroute id="674320932#5_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="674320932#5_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_674320932#6" edges="674320932#6">
+        <interval begin="25200" end="32400"><closingLaneReroute id="674320932#6_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="674320932#6_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_674320932#6-AddedOnRampEdge" edges="674320932#6-AddedOnRampEdge">
+        <interval begin="25200" end="32400"><closingLaneReroute id="674320932#6-AddedOnRampEdge_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="674320932#6-AddedOnRampEdge_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_674320938#4" edges="674320938#4">
+        <interval begin="25200" end="32400"><closingLaneReroute id="674320938#4_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="674320938#4_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_774632163#0" edges="774632163#0">
+        <interval begin="25200" end="32400"><closingLaneReroute id="774632163#0_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="774632163#0_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_882794394" edges="882794394">
+        <interval begin="25200" end="32400"><closingLaneReroute id="882794394_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="882794394_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_884022756#0-AddedOnRampEdge" edges="884022756#0-AddedOnRampEdge">
+        <interval begin="25200" end="32400"><closingLaneReroute id="884022756#0-AddedOnRampEdge_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="884022756#0-AddedOnRampEdge_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_929117953#2" edges="929117953#2">
+        <interval begin="25200" end="32400"><closingLaneReroute id="929117953#2_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="929117953#2_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_967160224" edges="967160224">
+        <interval begin="25200" end="32400"><closingLaneReroute id="967160224_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="967160224_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_967160226" edges="967160226">
+        <interval begin="25200" end="32400"><closingLaneReroute id="967160226_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="967160226_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_967160227#1" edges="967160227#1">
+        <interval begin="25200" end="32400"><closingLaneReroute id="967160227#1_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="967160227#1_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_967160228#0" edges="967160228#0">
+        <interval begin="25200" end="32400"><closingLaneReroute id="967160228#0_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="967160228#0_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_967160228#1-AddedOnRampEdge" edges="967160228#1-AddedOnRampEdge">
+        <interval begin="25200" end="32400"><closingLaneReroute id="967160228#1-AddedOnRampEdge_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="967160228#1-AddedOnRampEdge_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_970797354#2" edges="970797354#2">
+        <interval begin="25200" end="32400"><closingLaneReroute id="970797354#2_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="970797354#2_0" allow="bus"/></interval>
+    </rerouter>
+    <rerouter id="bl_972224171#1" edges="972224171#1">
+        <interval begin="25200" end="32400"><closingLaneReroute id="972224171#1_0" allow="bus"/></interval>
+        <interval begin="64800" end="72000"><closingLaneReroute id="972224171#1_0" allow="bus"/></interval>
+    </rerouter>
+</additional>
