@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:33:28
+﻿updated 2026-12-03T22:35:34
 sumo running: True
-    <step time="26125.00" loaded="67594" inserted="59074" running="13353" waiting="10" ended="45721" arrived="45721" collisions="210" teleports="197" halting="5070" stopped="110" meanWaitingTime="0.80" meanTravelTime="1074.02" meanSpeed="8.12" meanSpeedRelative="0.53" discarded="0" duration="2447"/>
-    <step time="26126.00" loaded="67594" inserted="59095" running="13364" waiting="10" ended="45731" arrived="45731" collisions="210" teleports="197" halting="5059" stopped="106" meanWaitingTime="0.80" meanTravelTime="1073.97" meanSpeed="8.12" meanSpeedRelative="0.53" discarded="0" duration="1811"/>
-    <step time="26127.00" loaded="67594" inserted="59116" running="13373" waiting="10" ended="45743" arrived="45743" collisions="210" teleports="197" halting="5085" stopped="105" meanWaitingTime="0.80" meanTravelTime="1073.90" meanSpeed="8.10" m
+    <step time="26180.00" loaded="67594" inserted="59930" running="13636" waiting="11" ended="46294" arrived="46294" collisions="215" teleports="210" halting="5293" stopped="99" meanWaitingTime="0.80" meanTravelTime="1070.89" meanSpeed="7.84" meanSpeedRelative="0.51" discarded="0" duration="1934"/>
+    <step time="26181.00" loaded="67594" inserted="59945" running="13647" waiting="11" ended="46298" arrived="46298" collisions="215" teleports="210" halting="5254" stopped="99" meanWaitingTime="0.80" meanTravelTime="1070.82" meanSpeed="7.85" meanSpeedRelative="0.51" discarded="0" duration="1805"/>
+    <step time="26182.00" loaded="67594" inserted="59958" running="13647" waiting="12" ended="46311" arrive
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07f_2761' ends teleporting on edge '550127057#3', time=26126.00.
-Warning: Teleporting vehicle 'h07_2043'; waited too long (wrong lane), 
+Warning: Vehicle 'h07_1079' performs emergency braking on lane '26179257_1' with decel=9.00, wished=4.50, severity=1.00, time=26166.00.
+Warning: Vehicle 'h07_2397' performs emergency braking on lane '929117971#1_3' with de
