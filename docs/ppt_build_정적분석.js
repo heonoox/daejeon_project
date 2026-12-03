@@ -78,6 +78,28 @@ s.addText("트램 개통에 맞춘 노약자 지선 버스\n실제 시간표·�
 T(s, "스마트시티 문제해결 · 8조 팔팔한도시 · 김지환 도현종 임서윤 정헌욱 · 2026.12.09", { x: 0.8, y: 6.3, w: 11.7, h: 0.4, fontSize: 14, color: C.background1 });
 s.addNotes("링(Ring) = 트램 2호선 순환선, 스포크(Spoke) = 동네와 트램역을 잇는 지선. 주제: 트램과 겹치는 버스(102·605번)를 줄이고, 그 버스로 고령 인구가 많은 동네와 트램역을 잇는 지선을 만드는 개편안과 효과 검증.");
 
+// ---------- 목차 ----------
+s = add("CONTENT", "도입");
+s.addText("목차", { placeholder: "title" });
+const toc = [
+  ["01", "문제 제기", "대중교통은 약자의 기회 · 일자리는 도심, 고령 동은 외곽", "3–4", true],
+  ["02", "개편안", "트램과 겹치는 102·605를 줄여 지선 3개 · 시나리오 ①②③", "5–6", true],
+  ["03", "사용한 데이터", "인구·일자리·시설 · 버스·지하철·트램 시간표와 실측 속도", "7", true],
+  ["04", "정적 분석", "트램 하루 이용객 · 노약자 기회 · 82개 동 형평성", "8–10", true],
+  ["05", "SUMO 시뮬레이션", "정적 분석이 모르는 대기·혼잡·정체를 확인", "추가 예정", false],
+  ["06", "결론", "정적 vs SUMO 비교, 한계와 제언", "추가 예정", false],
+];
+toc.forEach(([n, h, b, pg, on], i) => {
+  const y = 1.45 + i * 0.88;
+  const c = on ? C.accent1 : C.accent6;
+  T(s, n, { x: 0.8, y, w: 1.0, h: 0.7, fontSize: 30, bold: true, color: on ? C.accent2 : C.accent6, valign: "middle" });
+  T(s, h, { x: 1.9, y, w: 3.4, h: 0.7, fontSize: 20, bold: true, color: on ? C.text2 : C.accent6, valign: "middle" });
+  T(s, b, { x: 5.3, y, w: 6.0, h: 0.7, fontSize: 14, color: on ? C.text1 : C.accent6, valign: "middle" });
+  T(s, pg, { x: 11.3, y, w: 1.43, h: 0.7, fontSize: 13, color: c, align: "right", valign: "middle" });
+  if (i < toc.length - 1) s.addShape(pres.ShapeType.line, { x: 0.8, y: y + 0.79, w: 11.93, h: 0, line: { color: "D5DCE2", width: 0.75 } });
+});
+s.addNotes("흐름: 왜 필요한가(01) → 무엇을 바꾸나(02) → 무엇으로 분석했나(03) → 정적 분석으로 가능성 확인(04) → SUMO로 실제 움직임 확인(05) → 결론(06). 05·06은 SUMO 결과가 나오면 추가.");
+
 // ---------- 2. 이론 ----------
 s = add("CONTENT", "도입");
 s.addText("대중교통은 약자에게 기회를 주지만, 모든 길을 갈 수는 없다", { placeholder: "title" });
