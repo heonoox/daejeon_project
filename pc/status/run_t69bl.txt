@@ -1,13 +1,14 @@
-﻿updated 2026-12-03T21:05:46
+﻿updated 2026-12-03T21:07:51
 sumo running: True
-    <step time="20370.00" loaded="29698" inserted="23035" running="1356" waiting="0" ended="21679" arrived="21679" collisions="82" teleports="0" halting="391" stopped="5" meanWaitingTime="0.60" meanTravelTime="1276.14" meanSpeed="10.22" meanSpeedRelative="0.63" discarded="0" duration="90"/>
-    <step time="20371.00" loaded="29698" inserted="23036" running="1356" waiting="0" ended="21680" arrived="21680" collisions="82" teleports="0" halting="394" stopped="4" meanWaitingTime="0.60" meanTravelTime="1276.13" meanSpeed="10.17" meanSpeedRelative="0.63" discarded="0" duration="45"/>
-    <step time="20372.00" loaded="29698" inserted="23036" running="1354" waiting="0" ended="21682" arrived="21682" collisions="82" teleports="0" halting="405" stopped="4" meanWaitingTime="0.60" meanTravelTime="1276.18" m
+    <step time="21602.00" loaded="31480" inserted="24580" running="1473" waiting="6" ended="23107" arrived="23107" collisions="82" teleports="0" halting="399" stopped="27" meanWaitingTime="0.63" meanTravelTime="1271.59" meanSpeed="9.68" meanSpeedRelative="0.60" discarded="0" duration="108"/>
+    <step time="21603.00" loaded="31480" inserted="24583" running="1475" waiting="6" ended="23108" arrived="23108" collisions="82" teleports="0" halting="405" stopped="26" meanWaitingTime="0.63" meanTravelTime="1271.54" meanSpeed="9.81" meanSpeedRelative="0.61" discarded="0" duration="103"/>
+    <step time="21604.00" loaded="31480" inserte
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
 st_18000.00.xml.gz
+st_21600.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h04f_82' performs emergency stop at the end of lane '1239558228#0_0' because of a red traffic light (decel=-16.30, offset=0.59), time=18000.00.
-Warning:
+Warning: Vehicle 'h05_3913' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=21178.00.
+Warning: Vehicle 'h05_1701' performs emergency braking on lane '846852011#3_1' wit
