@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T00:03:14
+﻿updated 2026-12-04T00:05:19
 sumo running: True
-    <step time="26176.00" loaded="67594" inserted="59876" running="13393" waiting="1" ended="46483" arrived="46483" collisions="215" teleports="90" halting="4940" stopped="106" meanWaitingTime="0.80" meanTravelTime="1071.00" meanSpeed="8.30" meanSpeedRelative="0.54" discarded="0" duration="682"/>
-    <step time="26177.00" loaded="67594" inserted="59899" running="13408" waiting="1" ended="46491" arrived="46491" collisions="215" teleports="90" halting="4951" stopped="105" meanWaitingTime="0.80" meanTravelTime="1070.93" meanSpeed="8.27" meanSpeedRelative="0.54" discarded="0" duration="768"/>
-    <step time="26178.00" loaded="67594" inserted="59913" running="13412" waiting="1" ende
+    <step time="26327.00" loaded="70582" inserted="62046" running="14014" waiting="4" ended="48032" arrived="48032" collisions="219" teleports="100" halting="4878" stopped="106" meanWaitingTime="0.80" meanTravelTime="1063.19" meanSpeed="8.50" meanSpeedRelative="0.55" discarded="0" duration="777"/>
+    <step time="26328.00" loaded="70582" inserted="62060" running="14015" waiting="3" ended="48045" arrived="48045" collisions="220" teleports="100" halting="4890" stopped="108" meanWaitingTime="0.80" meanTravelTime="1063.16" meanSpeed="8.49" meanSpeedRelative="0.55" discarded="0" duration="640"/>
+    <step time="26329.00" loaded="70582" inserted="62076" running="14026" waiting="2" ended="48050" arrived="48050" collisions="220" teleports="100" halting="4938
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h06_10818' ends teleporting on edge '79505708#2', time=26010.00.
-Warning: Vehicle '
+Warning: Vehicle 'bus_30300040.3'; junction collision with vehicle 'h06_9910', lane=':3987517276_4_0', gap=-7.81, time=26146.00, stage=move.
+Warning: Vehicle 'h07f_83_d17956'; junction collision with vehicle 'h07f_8818_d13105', lane=':cluster_4213322099_cluster_322725257_4213322096_19_1', gap=-6.49, time=26180.00, stag
