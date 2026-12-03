@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T21:28:42
+﻿updated 2026-12-03T21:30:47
 sumo running: True
-    <step time="25383.00" loaded="56123" inserted="48356" running="8741" waiting="3" ended="39615" arrived="39615" collisions="157" teleports="0" halting="3241" stopped="90" meanWaitingTime="0.80" meanTravelTime="1110.27" meanSpeed="8.25" meanSpeedRelative="0.54" discarded="0" duration="1311"/>
-    <step time="25384.00" loaded="56123" inserted="48375" running="8753" waiting="2" ended="39622" arrived="39622" collisions="157" teleports="0" halting="3275" stopped="91" meanWaitingTime="0.80" meanTravelTime="1110.22" meanSpeed="8.23" meanSpeedRelative="0.54" discarded="0" duration="786"/>
-    <step time="25385.00" loaded="56123" inserted="48386" running="8753" waiting="2" ended="39633" arrived="39633" collisions="157" teleports="0" halting="3283" stopped="93" meanWaitingTime="0.80" meanTravelTime="
+    <step time="25494.00" loaded="56123" inserted="50001" running="9670" waiting="4" ended="40331" arrived="40331" collisions="162" teleports="0" halting="3554" stopped="92" meanWaitingTime="0.80" meanTravelTime="1107.15" meanSpeed="8.31" meanSpeedRelative="0.55" discarded="0" duration="1222"/>
+    <step time="25495.00" loaded="56123" inserted="50014" running="9673" waiting="4" ended="40341" arrived="40341" collisions="162" teleports="0" halting="3540" stopped="91" meanWaitingTime="0.80" meanTravelTime="1107.12" meanSpeed="8.30" meanSpeedRelative="0.55" discarded="0" duration="1013"/>
+    <step time="25496.00" loaded="56123" inserted="50031" running="9684" waiting="4" ended="40347" arrived="40347" collisions="162" teleports="0"
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: No route for vehicle 'h06_2408' found.
-Warning: No connection betwe
+Warning: Vehicle 'h06_11168' performs emergency braking on lane '87137620#1_1' with decel=9.00, wished=4.50, severity=1.00, time=25427.00.
+Warning: Vehicle 'h07f_12257'; collision with vehicle 'h07_232', lane='556767977#0-AddedOn
