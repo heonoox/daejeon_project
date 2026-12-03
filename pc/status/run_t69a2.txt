@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T00:05:19
+﻿updated 2026-12-04T00:07:24
 sumo running: True
-    <step time="26327.00" loaded="70582" inserted="62046" running="14014" waiting="4" ended="48032" arrived="48032" collisions="219" teleports="100" halting="4878" stopped="106" meanWaitingTime="0.80" meanTravelTime="1063.19" meanSpeed="8.50" meanSpeedRelative="0.55" discarded="0" duration="777"/>
-    <step time="26328.00" loaded="70582" inserted="62060" running="14015" waiting="3" ended="48045" arrived="48045" collisions="220" teleports="100" halting="4890" stopped="108" meanWaitingTime="0.80" meanTravelTime="1063.16" meanSpeed="8.49" meanSpeedRelative="0.55" discarded="0" duration="640"/>
-    <step time="26329.00" loaded="70582" inserted="62076" running="14026" waiting="2" ended="48050" arrived="48050" collisions="220" teleports="100" halting="4938
+    <step time="26464.00" loaded="70582" inserted="64142" running="14684" waiting="2" ended="49458" arrived="49458" collisions="227" teleports="110" halting="5540" stopped="122" meanWaitingTime="0.80" meanTravelTime="1056.71" meanSpeed="8.26" meanSpeedRelative="0.53" discarded="0" duration="699"/>
+    <step time="26465.00" loaded="70582" inserted="64154" running="14684" waiting="1" ended="49470" arrived="49470" collisions="227" teleports="110" halting="5541" stopped="112" meanWaitingTime="0.80" meanTravelTime="1056.67" meanSpeed="8.28" meanSpeedRelative="0.53" discarded="0" duration="881"/>
+    <step time="26466.00" loaded="70582" inserted="64171" running="14688" waiting="1" ended="49483" arrived="49483" collisions="227" teleports="110" halting="5550" stopped="110" meanWai
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'bus_30300040.3'; junction collision with vehicle 'h06_9910', lane=':3987517276_4_0', gap=-7.81, time=26146.00, stage=move.
-Warning: Vehicle 'h07f_83_d17956'; junction collision with vehicle 'h07f_8818_d13105', lane=':cluster_4213322099_cluster_322725257_4213322096_19_1', gap=-6.49, time=26180.00, stag
+Warning: Vehicle 'h07_1004_d19338' ends teleporting on edge '25808455#0', time=26469.00.
+Warning: Vehicle 'h07f_5388_d18194'; junction collision with vehicle 'h07_1694', lane=':clus
