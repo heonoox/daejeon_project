@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T00:51:12
+﻿updated 2026-12-04T00:53:17
 sumo running: True
-    <step time="29239.00" loaded="111761" inserted="105161" running="20585" waiting="3" ended="84576" arrived="84576" collisions="451" teleports="610" halting="9294" stopped="132" meanWaitingTime="0.85" meanTravelTime="1051.86" meanSpeed="7.25" meanSpeedRelative="0.46" discarded="0" duration="721"/>
-    <step time="29240.00" loaded="111761" inserted="105177" running="20590" waiting="4" ended="84587" arrived="84587" collisions="451" teleports="610" halting="9251" stopped="128" meanWaitingTime="0.85" meanTravelTime="1051.90" meanSpeed="7.24" meanSpeedRelative="0.46" discarded="0" duration="852"/>
-    <step time="29241.00" loaded="111761" inserted="105188" running="20590" waiting="5" ended="84598" arriv
+    <step time="29361.00" loaded="115014" inserted="107122" running="20869" waiting="4" ended="86253" arrived="86253" collisions="461" teleports="665" halting="8864" stopped="118" meanWaitingTime="0.85" meanTravelTime="1053.77" meanSpeed="7.37" meanSpeedRelative="0.47" discarded="0" duration="791"/>
+    <step time="29362.00" loaded="115014" inserted="107144" running="20877" waiting="4" ended="86267" arrived="86267" collisions="461" teleports="666" halting="8863" stopped="121" meanWaitingTime="0.85" meanTravelTime="1053.77" meanSpeed="7.39" meanSpeedRelative="0.47" discarded="0" duration="991"/>
+    <step time="29363.00" loaded="115014" inserted="107164" running="20888" waiting="6" ended="86276" arrived="86276" collisions="461" teleports="667" halting="8911" stopped="126" mea
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -12,5 +12,5 @@ st_25200.00.xml.gz
 st_28800.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Teleporting vehicle 'h07_7045_d7512'; waited too long (jam), lane=':387271523_0_0', time=29236.00.
-Warning: Teleporting vehicle 'h07_2859_d8080'; waited too long (jam), lane='550122120#1
+Warning: Teleporting vehicle 'h07f_6380'; waited too long (jam), lane='1488524019#1_0', time=29353.00.
+Warning: Teleporting
