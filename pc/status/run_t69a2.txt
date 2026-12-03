@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:59:03
+﻿updated 2026-12-04T00:01:09
 sumo running: True
-    <step time="25845.00" loaded="61846" inserted="55056" running="11779" waiting="0" ended="43277" arrived="43277" collisions="194" teleports="70" halting="4279" stopped="94" meanWaitingTime="0.80" meanTravelTime="1089.58" meanSpeed="8.19" meanSpeedRelative="0.53" discarded="0" duration="653"/>
-    <step time="25846.00" loaded="61846" inserted="55067" running="11784" waiting="0" ended="43283" arrived="43283" collisions="194" teleports="70" halting="4311" stopped="90" meanWaitingTime="0.80" meanTravelTime="1089.51" meanSpeed="8.20" meanSpeedRelative="0.53" discarded="0" duration="730"/>
-    <step time="25847.00" loaded="61846" inserted="55084" running="11793" waiting="0" ended="43291" arrived="43291" collisions="194" teleports="70" halting="4341" stopped="93" meanWaitingTime="0.80" meanTravelTime="1089.46" meanSpeed="8.22" meanSpeedRelative="0.53" discarded="0" duration="6
+    <step time="26024.00" loaded="64684" inserted="57633" running="12649" waiting="0" ended="44984" arrived="44984" collisions="207" teleports="85" halting="4842" stopped="93" meanWaitingTime="0.80" meanTravelTime="1079.88" meanSpeed="8.11" meanSpeedRelative="0.53" discarded="0" duration="528"/>
+    <step time="26025.00" loaded="64684" inserted="57640" running="12641" waiting="0" ended="44999" arrived="44999" collisions="207" teleports="85" halting="4860" stopped="91" meanWaitingTime="0.80" meanTravelTime="1079.70" meanSpeed="8.07" meanSpeedRelative="0.52" discarded="0" duration="729"/>
+    <step time="26026.00" loaded="64684" inserted="57648" running="12636" waiting="1" ended="45012" arrived="45012" collisions="207" teleports="85" halting="4884" stopped="94" meanWaitingTime="0.80" meanTravelTime="1079.66" meanSpeed="8.05" meanSpeedRelative="0.52" discarded="0" duration="799"
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h06f_4047'; junction collision with vehicle 'h07f_11121', lane=':cluster_305671688_9063941328_8_1', gap=-6.22, time=25653.00, stage=move.
-Warn
+Warning: Vehicle 'h06_10818' ends teleporting on edge '79505708#2', time=26010.00.
+Warning: Vehicle '
