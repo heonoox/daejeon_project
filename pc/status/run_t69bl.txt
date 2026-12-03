@@ -1,11 +1,11 @@
-﻿updated 2026-12-03T20:51:11
+﻿updated 2026-12-03T20:53:17
 sumo running: True
-    <step time="12263.00" loaded="20808" inserted="14279" running="1232" waiting="0" ended="13047" arrived="13047" collisions="50" teleports="0" halting="354" stopped="0" meanWaitingTime="0.60" meanTravelTime="1244.70" meanSpeed="10.71" meanSpeedRelative="0.63" discarded="0" duration="61"/>
-    <step time="12264.00" loaded="20973" inserted="14281" running="1233" waiting="0" ended="13048" arrived="13048" collisions="50" teleports="0" halting="351" stopped="0" meanWaitingTime="0.60" meanTravelTime="1244.76" meanSpeed="10.72" meanSpeedRelative="0.63" discarded="0" duration="131"/>
-    <step time="12265.00" loaded="20973" inserted="14282" running="1234" waiting="0" ended="13048" arrived="13048" collisions="50" teleports="0" halting="351" stopped="0" meanWaitingTime="0.60" meanTravelTime="1244.76" meanSpeed="10.69" meanSpeed
+    <step time="13496.00" loaded="21942" inserted="15270" running="1248" waiting="0" ended="14022" arrived="14022" collisions="52" teleports="0" halting="394" stopped="0" meanWaitingTime="0.60" meanTravelTime="1263.01" meanSpeed="10.20" meanSpeedRelative="0.60" discarded="0" duration="244"/>
+    <step time="13497.00" loaded="21942" inserted="15271" running="1249" waiting="0" ended="14022" arrived="14022" collisions="52" teleports="0" halting="395" stopped="0" meanWaitingTime="0.60" meanTravelTime="1263.01" meanSpeed="10.22" meanSpeedRelative="0.60" discarded="0" duration="43"/>
+    <step time="13498.00" loaded="21942" inserted="15273" running="1249" waiting="0" ended="14024" arrived="14024" collisio
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h01_2265'; junction collision with vehicle 'h01_2083', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-4.73, time=8327.00, stage=move.
-Warning: Vehicle 'h01_1276'; junction collision 
+Warning: Vehicle 'h03_42' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=13238.00.
+Warning: Vehicle 'h03_138' performs emergency braking 
