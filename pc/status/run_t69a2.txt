@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:46:31
+﻿updated 2026-12-03T23:48:36
 sumo running: True
-    <step time="24533.00" loaded="48901" inserted="41859" running="6919" waiting="0" ended="34940" arrived="34940" collisions="151" teleports="49" halting="2369" stopped="97" meanWaitingTime="0.81" meanTravelTime="1117.22" meanSpeed="9.13" meanSpeedRelative="0.56" discarded="0" duration="706"/>
-    <step time="24534.00" loaded="48901" inserted="41869" running="6925" waiting="0" ended="34944" arrived="34944" collisions="151" teleports="49" halting="2388" stopped="103" meanWaitingTime="0.81" meanTravelTime="1117.22" meanSpeed="9.15" meanSpeedRelative="0.56" discarded="0" duration="417"/>
-    <step time="24535.00" loaded="48901" inserted="41875" ru
+    <step time="24796.00" loaded="50046" inserted="43401" running="7051" waiting="0" ended="36350" arrived="36350" collisions="155" teleports="58" halting="2193" stopped="91" meanWaitingTime="0.80" meanTravelTime="1112.84" meanSpeed="9.85" meanSpeedRelative="0.61" discarded="0" duration="609"/>
+    <step time="24797.00" loaded="50046" inserted="43406" running="7051" waiting="0" ended="36355" arrived="36355" collisions="155" teleports="58" halting="2234" stopped="92" meanWaitingTime="0.80" meanTravelTime="1112.78" meanSpeed="9.82" meanSpeedRelative="0.60" discarded="0" duration="486"/>
+    <step time="24798.00" loaded="5
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -10,5 +10,5 @@ st_18000.00.xml.gz
 st_21600.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h06f_4037' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=24220.00.
-Warning: Vehicle 'h06_8031'; junction co
+Warning: Vehicle 'h06_8572' ends teleporting on edge '28955338#0', time=24722.00.
+Warning: Teleporting vehicle 'bus_30300077.0'; waited too long (wrong lane), lan

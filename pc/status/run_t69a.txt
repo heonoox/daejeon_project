@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:46:30
+﻿updated 2026-12-03T23:48:35
 sumo running: True
-    <step time="27977.00" loaded="93637" inserted="86100" running="19266" waiting="25" ended="66834" arrived="66834" collisions="371" teleports="893" halting="8393" stopped="114" meanWaitingTime="0.84" meanTravelTime="1039.90" meanSpeed="7.56" meanSpeedRelative="0.48" discarded="0" duration="2154"/>
-    <step time="27978.00" loaded="93637" inserted="86119" running="19269" waiting="24" ended="66850" arrived="66850" collisions="371" teleports="893" halting="8424" stopped="116" meanWaitingTime="0.84" meanTravelTime="1039.98" meanSpeed="7.54" meanSpeedRelative="0.47" discarded="0" duration="2236"/>
-    <step time="27979.00" loaded="93637" inserted="86132" running="19270" waiting="24" ended="66862" arrived="66862" collisions="371" teleports="893" halting="8464" stopped="115" meanWaitingTime="0.84" meanTravelTime="1040.02" meanSpeed="7.53" meanSpeedRelative="0.47" discarded="0" du
+    <step time="28018.00" loaded="93637" inserted="86707" running="19411" waiting="24" ended="67296" arrived="67296" collisions="374" teleports="911" halting="7943" stopped="101" meanWaitingTime="0.84" meanTravelTime="1040.15" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="2853"/>
+    <step time="28019.00" loaded="93637" inserted="86722" running="19408" waiting="25" ended="67314" arrived="67314" collisions="374" teleports="912" halting="7980" stopped="99" meanWaitingTime="0.84" meanTravelTime="1040.19" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="4238"/>
+    <step time="28020.00" loaded="93637" inserted="86739" running="19416" waiting="24" ended="67323" arrived="67323" collisions="375" teleports="912" halting="7970" stopped="108" meanWaitingTime="0.84" meanTravelTime="1040.20" meanSpe
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Teleporting vehicle 'h07f_12444_d2562'; waited too long (wrong lane), lane='492721306#2_0', time=27957.00.
-Warnin
+Warning: Vehicle 'h07_205_d19255' ends teleporting on edge '-25521606#1', time=28014.00.
+Warning: Teleporting vehicle 'h07f_12459'; waited to
