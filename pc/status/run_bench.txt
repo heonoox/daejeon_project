@@ -1,0 +1,7 @@
+﻿updated 2026-12-03T19:34:17
+sumo running: True
+    <step time="30706.00" loaded="134119" inserted="128616" running="25763" waiting="113" ended="102853" arrived="102853" collisions="22" teleports="0" halting="14240" stopped="75" meanWaitingTime="1.00" meanTravelTime="1061.31" meanSpeed="5.72" meanSpeedRelative="0.37" discarded="0" duration="792"/>
+    <step time="30707.00" loaded="134119" inserted="128627" running="25762" waiting="114" ended="102865" arrived="102865" collisions="22" teleports="0" halting="14276" stopped="74" meanWaitingTime="1.00" meanTravelTime="1061.27" meanSpeed="5.71" meanSpeedRelative="0.37" discarded="0" duration="608"/>
+    <
+Warning: Vehicle 'h07f_9498_d9251' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=30607.00.
+Warning: Vehicle 'h08_9284' performs emergency braking on lane ':cluster_895
