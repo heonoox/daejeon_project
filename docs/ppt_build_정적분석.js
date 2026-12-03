@@ -1,0 +1,265 @@
+const pptxgen = require("pptxgenjs");
+const { applyTheme } = require("/root/.claude/skills/synced/e93c29a1-ce0d-4b8c-a47c-a07f8457ffd8_8930bb7a-4f1a-4d3e-9921-e978842a9bf0/pptx/scripts/apply_theme.js");
+
+const OUT = process.argv[2] || "deck.pptx";
+const THEME = {
+  name: "RingSpoke Daejeon",
+  headFontFace: "Malgun Gothic",
+  bodyFontFace: "Malgun Gothic",
+  colors: {
+    dk1: "1B2430", lt1: "FFFFFF", dk2: "12355B", lt2: "EEF3F7",
+    accent1: "1F6F8B", accent2: "F28C28", accent3: "7A8A99",
+    accent4: "C0392B", accent5: "2E8B57", accent6: "9BB7C9",
+    hlink: "1F6F8B", folHlink: "12355B",
+  },
+};
+const H = THEME.colors; // hex, for hex-only options (charts)
+
+const pres = new pptxgen();
+pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5
+pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
+pres.title = "링앤스포크 대전";
+pres.author = "8조 팔팔한도시";
+const C = pres.SchemeColor;
+
+pres.defineSlideMaster({
+  title: "DARK",
+  background: { color: C.text2 },
+  objects: [
+    { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 2.0, w: 11.7, h: 1.4, fontSize: 44, bold: true, color: C.background1, valign: "middle", align: "left" }, text: "" } },
+    { placeholder: { options: { name: "body", type: "body", x: 0.8, y: 3.5, w: 11.7, h: 1.2, fontSize: 20, color: C.accent6, valign: "top", align: "left" }, text: "" } },
+  ],
+});
+pres.defineSlideMaster({
+  title: "CONTENT",
+  background: { color: C.background1 },
+  margin: [0.5, 0.6, 0.6, 0.6],
+  objects: [
+    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.35, w: 10.1, h: 0.9, fontSize: 26, bold: true, color: C.text2, valign: "middle", align: "left" }, text: "" } },
+    { text: { text: "링앤스포크 대전 · 8조 팔팔한도시", options: { x: 0.6, y: 7.05, w: 6, h: 0.3, fontSize: 10, color: C.accent3 } } },
+  ],
+  slideNumber: { x: 12.2, y: 7.05, w: 0.6, h: 0.3, fontSize: 10, color: C.accent3, align: "right" },
+});
+
+const T = (slide, text, o) => slide.addText(text, Object.assign({ isTextBox: true, margin: 0, fontSize: 14, color: C.text1, valign: "top" }, o));
+
+function method(slide, body, source) {
+  slide.addShape(pres.ShapeType.roundRect, { objectName: "method-box", x: 0.6, y: 5.35, w: 12.13, h: 1.55, rectRadius: 0.08, fill: { color: C.background2 }, line: { type: "none" } });
+  T(slide, "어떻게 계산했나", { x: 0.85, y: 5.45, w: 4, h: 0.3, fontSize: 13, bold: true, color: C.accent1 });
+  T(slide, body, { x: 0.85, y: 5.8, w: 11.65, h: 0.8, fontSize: 12, lineSpacingMultiple: 1.1 });
+  if (source) T(slide, "출처: " + source, { x: 0.85, y: 6.6, w: 11.65, h: 0.25, fontSize: 10, color: C.accent3 });
+}
+function stat(slide, x, y, w, big, label, color, size) {
+  T(slide, big, { x, y, w, h: 0.75, fontSize: size || 38, bold: true, color: color || C.accent1, valign: "bottom" });
+  T(slide, label, { x, y: y + 0.8, w, h: 0.6, fontSize: 13, color: C.text1 });
+}
+function card(slide, x, y, w, h, head, body, opts = {}) {
+  slide.addShape(pres.ShapeType.roundRect, { x, y, w, h, rectRadius: 0.08, fill: { color: opts.fill || C.background2 }, line: opts.dashed ? { color: C.accent3, width: 1.25, dashType: "dash" } : { type: "none" } });
+  T(slide, head, { x: x + 0.2, y: y + 0.15, w: w - 0.4, h: 0.4, fontSize: 15, bold: true, color: opts.headColor || C.text2 });
+  T(slide, body, { x: x + 0.2, y: y + 0.6, w: w - 0.4, h: h - 0.7, fontSize: 13, lineSpacingMultiple: 1.1 });
+}
+function circleNum(slide, x, y, n, color) {
+  slide.addText(String(n), { isTextBox: true, x, y, w: 0.5, h: 0.5, shape: pres.ShapeType.ellipse, fill: { color: color || C.accent1 }, color: C.background1, bold: true, fontSize: 14, align: "center", valign: "middle", margin: 0 });
+}
+const chartBase = (title) => ({
+  showTitle: true, title, titleFontSize: 13, titleColor: H.dk2, titleFontFace: "+mn-lt",
+  catAxisLabelColor: H.dk1, valAxisLabelColor: H.accent3, catAxisLabelFontSize: 12, valAxisLabelFontSize: 10,
+  catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt", dataLabelFontFace: "+mn-lt",
+  valGridLine: { color: "DDE3E8", size: 0.5 }, catGridLine: { style: "none" },
+  showValue: true, dataLabelFontSize: 11, dataLabelColor: H.dk1,
+});
+const add = (master, section) => pres.addSlide({ masterName: master, sectionTitle: section });
+
+// ---------- 1. 표지 ----------
+pres.addSection({ title: "도입" });
+let s = add("DARK", "도입");
+s.addText("링앤스포크 대전", { placeholder: "title" });
+s.addText("트램 개통에 맞춘 노약자 지선 버스\n실제 시간표·인구 데이터로 본 효과", { placeholder: "body" });
+T(s, "스마트시티 문제해결 · 8조 팔팔한도시 · 김지환 도현종 임서윤 정헌욱 · 2026.12.09", { x: 0.8, y: 6.3, w: 11.7, h: 0.4, fontSize: 14, color: C.background1 });
+s.addNotes("링(Ring) = 트램 2호선 순환선, 스포크(Spoke) = 동네와 트램역을 잇는 지선. 주제: 트램과 겹치는 버스(102·605번)를 줄이고, 그 버스로 고령 인구가 많은 동네와 트램역을 잇는 지선을 만드는 개편안과 효과 검증.");
+
+// ---------- 2. 이론 ----------
+s = add("CONTENT", "도입");
+s.addText("대중교통은 약자에게 기회를 주지만, 모든 길을 갈 수는 없다", { placeholder: "title" });
+const meanings = [
+  ["사회경제적 약자에게 기회", "차가 없는 사람도 일자리·병원·시장에 닿게 한다"],
+  ["효과의 균등 분배", "교통 개선의 효과를 사회 구성원에게 고르게 나눈다"],
+  ["경제활동 참여 확대", "닿을 수 있는 일자리가 늘면 참여 인원이 늘어난다"],
+  ["도시 토지공간 절약", "승용차 도로·주차 공간을 줄인다"],
+];
+meanings.forEach(([h, b], i) => {
+  const y = 1.55 + i * 0.95;
+  circleNum(s, 0.7, y + 0.05, i + 1);
+  T(s, h, { x: 1.4, y, w: 5.6, h: 0.4, fontSize: 16, bold: true, color: C.text2 });
+  T(s, b, { x: 1.4, y: y + 0.42, w: 5.6, h: 0.4, fontSize: 13 });
+});
+s.addShape(pres.ShapeType.roundRect, { x: 7.4, y: 1.55, w: 5.33, h: 3.75, rectRadius: 0.1, fill: { color: C.text2 }, line: { type: "none" } });
+T(s, "그러나", { x: 7.7, y: 1.75, w: 4.8, h: 0.4, fontSize: 15, bold: true, color: C.accent2 });
+T(s, "모든 이동 경로를 대중교통으로 잇는 것은 비용 때문에 현실적으로 불가능하다", { x: 7.7, y: 2.2, w: 4.8, h: 0.9, fontSize: 15, color: C.background1 });
+T(s, "그래서", { x: 7.7, y: 3.2, w: 4.8, h: 0.4, fontSize: 15, bold: true, color: C.accent2 });
+T(s, "도심집약적·위계적 구조\n간선(트램) + 지선(피더 버스)\n= 링앤스포크", { x: 7.7, y: 3.65, w: 4.8, h: 1.4, fontSize: 18, bold: true, color: C.background1 });
+T(s, "출처: 김지수 강사, 「어떤 도시가 이동이 편리한 도시인가」 강의 내용 정리", { x: 0.6, y: 5.6, w: 12, h: 0.3, fontSize: 11, color: C.accent3 });
+s.addNotes("강사님 요약: 이동이 편리한 도시는 경제적 기회가 다양한 도시. 대중교통은 경제 참여 계층을 확대. 교통망의 공급보다 도시 구조가 더 중요하고, 도심집약적·위계적 도시구조가 필요. 우리 프로젝트는 새 도로·새 버스 없이 기존 버스를 재배치해 위계 구조를 만드는 안이다.");
+
+// ---------- 3. 대전 도시구조 ----------
+s = add("CONTENT", "도입");
+s.addText("일자리는 도심에 모이고, 트램은 시민 절반을 덮지만 외곽 고령 동은 남는다", { placeholder: "title" });
+stat(s, 0.6, 1.4, 5.6, "24.2%", "대전 일자리 중 상위 5개 동(둔산2·온천2·관평·신성·탄방)에 모인 비율. 82개 동 중 6%의 동");
+stat(s, 0.6, 3.05, 5.6, "21% → 50%", "철도역 692 m 안에 사는 인구 (지하철만 → 트램 포함). 노인은 51%", C.accent2);
+s.addChart(pres.ChartType.bar, [{ name: "65세 이상 비율(%)", labels: ["산성동", "내동", "진잠동", "대전 평균"], values: [27.9, 20.5, 18.4, 17.8] }],
+  Object.assign(chartBase("트램에서 먼 고령 동 3곳 — 65세 이상 비율 (%)"), { x: 6.6, y: 1.35, w: 6.1, h: 3.85, barDir: "col", chartColors: [H.accent1], showLegend: false, valAxisMinVal: 0, valAxisMaxVal: 30, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0" }));
+method(s, "SGIS 2024 집계구 인구·종사자(대전 종사자 69만 797명). 일자리 집중 = 동별 종사자 상위 5개 합(16만 7,330명) ÷ 전체. 역세권 = 역 반경 692 m 안 집계구 인구 ÷ 전체 인구. 노인 비율 = 동별 65세 이상 ÷ 총인구. 대상 동 = 트램에서 멀고 노인 비율이 높은 동(2번 파트 선정).", "통계청 SGIS 2024, 정적분석2 2장·5장");
+s.addNotes("트램이 들어오면 철도역 도보권(692 m)이 인구 기준 21.4% → 49.7%로 넓어지고 노인은 51.1%. 즉 트램은 노인에게 불리한 노선이 아니다. 문제는 나머지 절반, 특히 외곽 고령 동.");
+
+// ---------- 4. 개편안 ----------
+pres.addSection({ title: "해법" });
+s = add("CONTENT", "해법");
+s.addText("트램과 겹치는 버스를 줄여, 그 버스로 지선을 만든다", { placeholder: "title" });
+card(s, 0.6, 1.45, 3.4, 1.6, "102번  8분 → 12분", "트램 근처 정류장 59%\n연속 겹침 8.5 km\n남는 버스 약 8대");
+card(s, 0.6, 3.25, 3.4, 1.6, "605번  11분 → 16분", "트램 근처 정류장 61%\n연속 겹침 7.1 km\n남는 버스 약 5대");
+s.addShape(pres.ShapeType.rightArrow, { x: 4.15, y: 2.85, w: 0.7, h: 0.6, fill: { color: C.accent3 }, line: { type: "none" } });
+s.addText([{ text: "13대", options: { fontSize: 34, bold: true, breakLine: true } }, { text: "남는 버스", options: { fontSize: 13 } }],
+  { isTextBox: true, x: 5.0, y: 2.25, w: 1.8, h: 1.8, shape: pres.ShapeType.ellipse, fill: { color: C.accent2 }, color: C.background1, align: "center", valign: "middle", margin: 0 });
+s.addShape(pres.ShapeType.rightArrow, { x: 6.95, y: 2.85, w: 0.7, h: 0.6, fill: { color: C.accent3 }, line: { type: "none" } });
+const hdr = (t) => ({ text: t, options: { bold: true, color: H.lt1, fill: { color: H.dk2 } } });
+s.addTable([
+  [hdr("지선"), hdr("정류장"), hdr("종점(트램)"), hdr("길이"), hdr("배차"), hdr("버스")],
+  ["내동", "6곳", "도마네거리", "5.3 km", "16분", "4대"],
+  ["산성동", "6곳", "버드내네거리", "10.3 km", "24분", "4대"],
+  ["진잠동", "4곳", "관저네거리", "9.4 km", "24분", "4대"],
+  [{ text: "합계", options: { bold: true } }, "", "", "", "", { text: "12대", options: { bold: true } }],
+], { x: 7.8, y: 1.6, w: 4.93, colW: [0.85, 0.75, 1.23, 0.8, 0.65, 0.65], fontSize: 12, fontFace: "Malgun Gothic", color: H.dk1, border: { type: "solid", pt: 0.5, color: "D5DCE2" }, rowH: 0.42, align: "center", valign: "middle" });
+T(s, "새 버스 구입 없음 · 노선은 없애지 않고 배차만 조정", { x: 7.8, y: 3.95, w: 4.93, h: 0.4, fontSize: 14, bold: true, color: C.accent5 });
+method(s, "필요 버스 = 한 바퀴 시간 ÷ 배차. 지선 배차 16·24분은 트램 본선 첨두 배차 8분(2호선 기본계획)의 2·3배라 시간표를 맞추기 쉽다. 트램 근처 = 정류장에서 트램 선형까지 300 m 이내. 102·605 = 140여 개 노선의 트램 겹침을 검증한 뒤 가장 많이 겹치는 두 노선 선정.", "중간 회의록(11/24) 4-1·4-2, 대전 버스노선정보 API, 대전도시철도 2호선 기본계획(변경, 2024.05)");
+s.addNotes("주의: 트램 근처 기준이 회의록(300 m, 102번 59%·605번 61%)과 팀 파일(692 m, 102번 약 52%·605번 45~62%)이 다르다. 발표 전에 하나로 통일할 것.");
+
+// ---------- 5. 진행 방법 ----------
+s = add("CONTENT", "해법");
+s.addText("실제 시간표로 대중교통망을 만들고, 버스 정책만 바꿔 비교했다", { placeholder: "title" });
+const flow = [["데이터 모으기", "인구·일자리·시설\n버스·지하철·트램 시간표"], ["대중교통망 만들기", "정류장·역을 잇고\n배차·실측 속도 입력"], ["시나리오 3개 계산", "같은 출발지·도착지\n버스 정책만 바꿈"], ["효과와 대가 보기", "노약자 기회\n82개 동 형평성"]];
+flow.forEach(([h, b], i) => {
+  const x = 0.6 + i * 3.1;
+  s.addText(h, { isTextBox: true, x, y: 1.5, w: 2.9, h: 0.75, shape: pres.ShapeType.chevron, fill: { color: i === 3 ? C.accent2 : C.accent1 }, color: C.background1, fontSize: 15, bold: true, align: "center", valign: "middle", margin: 0 });
+  T(s, b, { x: x + 0.2, y: 2.35, w: 2.6, h: 0.75, fontSize: 13, align: "center" });
+});
+const scen = [["① 현재", "트램 2호선 개통\n+ 지금 버스 노선·배차"], ["② 지선 + 감차", "102·605 감차\n+ 지선 3개"], ["③ ② + 시간 맞춤", "지선이 트램 출발\n3분 전에 도착"]];
+scen.forEach(([h, b], i) => card(s, 0.6 + i * 4.1, 3.35, 3.85, 1.55, h, b, { headColor: C.accent1 }));
+T(s, "세 시나리오 모두 같은 인구·일자리·시간표·속도를 쓰고 버스 정책만 바꾼다 → 결과 차이 = 버스 정책의 효과", { x: 0.6, y: 5.2, w: 12.1, h: 0.4, fontSize: 13, color: C.accent3 });
+s.addNotes("시나리오 정의는 중간 회의록(11/24)과 같다. 트램은 아직 개통 전이라 ①에도 트램 2호선이 포함된다. 정적 분석 = 시간표와 실측 속도로 '갈 수 있는 시간'을 계산하는 방법. 혼잡·정체·정시성은 반영되지 않는다(13장 한계).");
+
+// ---------- 5-1. 사용한 데이터 ----------
+pres.addSection({ title: "데이터" });
+s = add("CONTENT", "데이터");
+s.addText("사용한 데이터 — 공공·실측 자료, 가정은 따로 표시", { placeholder: "title" });
+s.addTable([
+  [hdr("데이터"), hdr("무엇에 썼나"), hdr("출처"), hdr("기준")],
+  ["집계구 인구·65세 이상", "출발지, 노인 비율, 역세권 인구", "통계청 SGIS 성연령별인구", "2024"],
+  ["집계구 종사자 수", "일자리 밀집지(도착지), 60분 안 일자리", "통계청 SGIS 사업체 현황", "2024"],
+  ["버스 노선·정류장·배차", "대중교통망, 대기시간(배차 ÷ 2)", "공공데이터포털 대전 버스노선정보 API", "2026"],
+  ["버스 정류장 구간 속도", "버스 탑승시간 (125개 노선)", "대전교통포털 버스통행속도(정류장별)", "평일 08·18시"],
+  ["버스 정류장별 승차", "트램 수요의 버스 중첩 승객", "대전교통포털 정류장별 승하차", "2026.10 평일"],
+  ["지하철 역·역간 시간·시각표", "지하철 탑승·대기, 트램 수요 원단위", "KRIC 레일포털, 대전교통공사 역별 승차", "2026"],
+  ["트램 정거장·노선·배차·속도", "트램 45개 역, 8분 배차, 22.06 km/h", "대전시 2호선 기본계획(변경), 트램 발표자료", "2024.05"],
+  ["병원·복지관·전통시장", "생활시설 접근 시간 (58·101·55곳)", "건강보험심사평가원, 대전시 복지시설·전통시장 현황", "2022~2026"],
+  ["국내 경전철 예측·실적", "트램 수요 현실화 계수 0.5785", "언론 보도, 신림선 공식 홈페이지", "2024~2026"],
+  ["102·605 감차, 지선 시간표", "시나리오 ②③ 입력", "팀 1번 파트 (11/24 회의록, 11/29 시간표)", "—"],
+], { x: 0.6, y: 1.4, w: 12.13, colW: [2.75, 3.6, 4.2, 1.58], fontSize: 11, fontFace: "Malgun Gothic", color: H.dk1, border: { type: "solid", pt: 0.5, color: "D5DCE2" }, rowH: 0.37, valign: "middle" });
+T(s, "가정: 걷기 일반 1.2 m/s · 노약자 0.9 m/s, 실제 걷는 거리 = 직선 × 1.3, 정류장까지 최대 1,000 m, 환승 걷기 최대 300 m, 대기 = 배차의 절반", { x: 0.6, y: 5.75, w: 12.1, h: 0.6, fontSize: 13, bold: true, color: C.accent1 });
+T(s, "파일 경로와 API 이름은 부록 2", { x: 0.6, y: 6.45, w: 12.1, h: 0.3, fontSize: 11, color: C.accent3 });
+s.addNotes("모든 결과는 이 데이터와 가정에서 나온다. 실측이 아닌 것은 세 가지: 트램 수요(개통 전이라 추정), 걷기 속도·우회 계수(일반적인 값), 지선 시간표(팀 설계안).");
+
+// ---------- 6. 트램 수요 ----------
+pres.addSection({ title: "정적 분석 결과" });
+s = add("CONTENT", "정적 분석 결과");
+s.addText("트램 하루 약 9만 명 — 국내 경전철 실적만큼 낮춰 잡았다", { placeholder: "title" });
+T(s, "89,813", { x: 0.6, y: 1.5, w: 5, h: 1.0, fontSize: 60, bold: true, color: C.accent2, valign: "bottom" });
+T(s, "명/일 · 트램 2호선 45개 역 합계(현실적 추정)", { x: 0.6, y: 2.55, w: 5, h: 0.4, fontSize: 14 });
+T(s, "낙관적 추정은 공식 예측과 1.8% 차이로 거의 같았다. 그러나 국내 경전철은 실제 이용이 개통 전 예측의 약 58%였기 때문에 그만큼 낮췄다.", { x: 0.6, y: 3.15, w: 5.2, h: 1.6, fontSize: 14, lineSpacingMultiple: 1.15 });
+s.addChart(pres.ChartType.bar, [{ name: "명/일", labels: ["낙관적 추정", "2호선 공식 예측(EMME4)", "현실적 추정 (× 0.5785)"], values: [155258, 158074, 89813] }],
+  Object.assign(chartBase("하루 이용객 (명)"), { x: 6.2, y: 1.35, w: 6.5, h: 3.85, barDir: "bar", chartColors: [H.accent6, H.accent6, H.accent2], showLegend: false, dataLabelPosition: "outEnd", dataLabelFormatCode: "#,##0", valAxisHidden: true, valGridLine: { style: "none" } }));
+method(s, "① 지하철 1호선 22개 역의 '역세권 인구 + 종사자 대비 실측 승차' 비율을 트램 45개 역에 적용  ② 역 300 m 안 버스정류장 매개중심성으로 최대 +30%  ③ 트램과 겹치는 버스가 역 주변에서 태우는 실측 승차 — ①②와 ③ 중 큰 값만 사용(중복 집계 방지)  ④ 국내 경전철 성공 사례 실제/예측 비율 평균 0.5785(우이신설선 58%, 신림선 57.7%)를 곱함.", "build_tram_ridership.cjs, TRAM_RIDERSHIP_METHODOLOGY.md, 대전도시철도 2호선 기본계획(변경, 2024.05)");
+s.addNotes("검증된 수요예측이 아니라 공학적 근사치. 실패 사례(용인 22%, 부산김해 27%)는 데이터가 틀려서가 아니라 '정착에 성공한 트램' 시나리오에 맞지 않아 제외했다. 4건 평균(약 41%)을 쓰면 약 6만 4천 명. 대광위 최소기준(하루 4만 명)은 넘는다.");
+
+// ---------- 7. 노약자 기회 ----------
+s = add("CONTENT", "정적 분석 결과");
+s.addText("노약자는 같은 동에서도 기회가 적고, 지선 + 시간 맞춤이 그 차이를 줄인다", { placeholder: "title" });
+s.addChart(pres.ChartType.bar, [
+  { name: "① 현재", labels: ["산성동", "진잠동", "내동"], values: [75.4, 77.5, 51.5] },
+  { name: "② 지선 + 감차", labels: ["산성동", "진잠동", "내동"], values: [72.3, 74.9, 51.9] },
+  { name: "③ ② + 시간 맞춤", labels: ["산성동", "진잠동", "내동"], values: [72.0, 74.6, 51.9] },
+], Object.assign(chartBase("노약자 출근 시간 (분, 일자리 상위 5개 동 평균)"), { x: 0.6, y: 1.35, w: 6.6, h: 3.9, barDir: "col", barGrouping: "clustered", chartColors: [H.accent6, H.accent1, H.accent2], showLegend: true, legendPos: "b", legendFontSize: 11, legendFontFace: "+mn-lt", valAxisMinVal: 0, valAxisMaxVal: 90, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", dataLabelFontSize: 9 }));
+stat(s, 7.6, 1.35, 5.1, "9~33% 적음", "같은 동 노약자가 60분 안에 닿는 일자리 (일반인 대비)");
+stat(s, 7.6, 2.65, 5.1, "1.3~2.7분 ↓", "산성동·진잠동 노약자, 병원·복지관·시장까지 (③, 5~12%)", C.accent2);
+stat(s, 7.6, 3.95, 5.1, "②만으로는 ≈ 0", "시간 맞춤(③)까지 해야 효과가 플러스", C.accent3);
+method(s, "배차 기반 최단경로(걷기 + 대기 + 탑승 + 환승). 대기 = 배차간격의 절반. 버스 = 교통포털 08시 정류장 구간 실측 속도, 지하철 = 공식 역간 시간, 트램 = 표정속도 22.06 km/h. 노약자 걷기 0.9 m/s(일반 1.2), 실제 거리 = 직선 × 1.3. 출발 = 동 안 800 m 칸을 노인 인구로 가중, 도착 = 종사자 상위 5개 동. 시설 = 병원급 이상 58곳·복지관 101곳·전통시장 55곳.", "정적분석1(출퇴근), 정적분석2 3·4장");
+s.addNotes("출근 ①→③: 산성동 −3.4분, 진잠동 −2.9분, 내동 +0.4분. 퇴근: −3.6 / −3.3 / +0.1분. 내동은 지금도 둔산·탄방 직행 버스가 있어 효과가 없다. 60분 안 일자리는 산성동·진잠동 노약자 +1,400~1,800개(+0.6%)로 작고, 비율로는 생활시설 효과가 더 크다.");
+
+// ---------- 8. 형평성 ----------
+s = add("CONTENT", "정적 분석 결과");
+s.addText("대가는 102·605가 지나는 동이 조금씩 나눠 진다", { placeholder: "title" });
+const dongs = ["갈마1동", "학하동", "홍도동", "삼성동", "성남동", "내동", "진잠동", "산성동"];
+const dv = [-12974, -11551, -5051, -4866, -4687, 88, 1212, 3466];
+s.addChart(pres.ChartType.bar, [
+  { name: "늘어남", labels: dongs, values: dv.map((v) => (v > 0 ? v : 0)) },
+  { name: "줄어듦", labels: dongs, values: dv.map((v) => (v < 0 ? v : 0)) },
+], Object.assign(chartBase("노약자 60분 안 일자리 변화 (① → ③, 개)"), { x: 0.6, y: 1.35, w: 7.2, h: 3.9, barDir: "bar", barGrouping: "stacked", chartColors: [H.accent5, H.accent4], showLegend: false, dataLabelPosition: "inEnd", dataLabelColor: H.lt1, dataLabelFormatCode: "+#,##0;-#,##0;;", dataLabelFontSize: 10, catAxisLabelPos: "low" }));
+stat(s, 8.2, 1.35, 4.5, "−0.29%", "대전 노인 전체 평균 (노인 수 가중)", C.accent4);
+stat(s, 8.2, 2.65, 4.5, "3개 vs 75개", "82개 동 중 늘어난 동 vs 줄어든 동 (줄어든 폭 중앙값 −0.18%)");
+T(s, "개선안: 102번 감차 폭을 8→10분으로 줄이거나 갈마1동·학하동 구간 배차를 유지하면 손실 대부분을 없앨 수 있다", { x: 8.2, y: 4.1, w: 4.5, h: 1.1, fontSize: 13, color: C.accent5, bold: true });
+method(s, "82개 동 전부 같은 경로 계산으로 노약자 60분 안 일자리를 ① → ③으로 구하고, 동별 노인 인구로 가중 평균(대전 노인 전체 41만 7,838 → 41만 6,633개). 가장 많이 줄어든 5개 동은 모두 102·605 노선이 지나는 동이다.", "정적분석2 5장 C");
+s.addNotes("강사님 '효과 균등분배' 관점에서는 약점이므로 숨기지 않는다. 3개 동의 이익을 102·605 노선 동들이 조금씩 나눠 부담하는 구조. 노인 비율 상위 25% 동과 하위 25% 동의 손실은 비슷하다(−1,069 vs −1,510).");
+
+// ---------- 13. 결론 ----------
+pres.addSection({ title: "마무리" });
+s = add("DARK", "마무리");
+T(s, "같은 버스로 구조만 바꿔도, 차 없는 노약자의 기회가 늘어난다", { x: 0.8, y: 0.6, w: 11.7, h: 1.1, fontSize: 32, bold: true, color: C.background1 });
+const cols = [["결과", "· 새 버스 0대로 지선 3개\n· 산성동·진잠동 노약자 출근 −3.4·−2.9분\n· 병원·복지관·시장 1.3~2.7분 단축\n· 대가: 대전 노인 평균 −0.29%"],
+  ["한계", "· 트램 수요는 개통 전 추정치\n· 시간표 기준이라 혼잡·정체·정시성은 반영 안 됨\n· 걷기 속도·우회 계수는 가정"],
+  ["제언", "· 102번 감차 폭 조정으로 손실 완화\n· 지선·트램 시간 연계를 운영 규칙으로\n· 트램역 중심 고밀 개발, 자율주행 지선 셔틀"]];
+cols.forEach(([h, b], i) => {
+  const x = 0.8 + i * 3.95;
+  T(s, h, { x, y: 2.0, w: 3.6, h: 0.45, fontSize: 18, bold: true, color: C.accent2 });
+  T(s, b, { x, y: 2.55, w: 3.6, h: 2.6, fontSize: 14, color: C.background1, lineSpacingMultiple: 1.2 });
+});
+T(s, "목표는 승용차 대체가 아니라, 차 없는 노약자가 닿는 범위를 넓히는 것 — 교통망 공급보다 도시 구조", { x: 0.8, y: 5.6, w: 11.7, h: 0.8, fontSize: 18, bold: true, color: C.accent6 });
+s.addNotes("강사님 요약으로 마무리: 교통망의 공급보다 도시 구조가 중요하고, 도심집약적·위계적 도시구조가 필요하다. 시간 맞춤(③)까지 해야 효과가 나온다는 점을 강조: 지선을 만드는 것만으로는 부족하고 트램과 시간을 맞추는 운영이 핵심.");
+
+// ---------- 부록 ----------
+pres.addSection({ title: "부록" });
+const tbl = (rows, o) => Object.assign({ x: 0.6, y: 1.45, w: 12.13, fontSize: 12, fontFace: "Malgun Gothic", color: H.dk1, border: { type: "solid", pt: 0.5, color: "D5DCE2" }, rowH: 0.42, valign: "middle" }, o);
+
+s = add("CONTENT", "부록");
+s.addText("부록 1. 트램 수요 — 국내 경전철 실제/예측 비율", { placeholder: "title" });
+s.addTable([
+  [hdr("노선"), hdr("개통 전 예측(명/일)"), hdr("실제(명/일)"), hdr("실제/예측"), hdr("사용 여부")],
+  ["우이신설선", "약 13만", "약 7만 5,000 (2024)", "58%", "사용 (성공 사례)"],
+  ["신림선", "약 13만", "약 7~8만 (2026 초)", "57.7%", "사용 (성공 사례)"],
+  ["부산김해경전철", "17만", "4만 5,821", "약 27%", "제외 (시나리오 불일치)"],
+  ["용인경전철", "16만", "3만 4,700 (11년차)", "약 22%", "제외 (시나리오 불일치)"],
+], tbl([], { colW: [2.2, 2.4, 2.9, 1.6, 3.03] }));
+T(s, "현실화 계수 = (58 + 57.7) ÷ 2 = 57.85%   →   낙관적 15만 5,258명 × 0.5785 = 8만 9,817명/일 (역별로 계산 후 합하면 8만 9,813)\n4건 평균(약 41%)을 쓰면 약 6만 4천 명. 대광위 최소기준(하루 4만 명)은 어느 경우든 넘는다.\n공식 예측(EMME4) 15만 8,074명은 참고만 하고 맞춰 보정하지 않았다.", { x: 0.6, y: 3.85, w: 12.1, h: 1.4, fontSize: 14, lineSpacingMultiple: 1.2 });
+T(s, "출처: 중앙일보(우이신설), 신림선 공식 홈페이지, build_tram_ridership.cjs", { x: 0.6, y: 6.6, w: 12, h: 0.3, fontSize: 10, color: C.accent3 });
+
+s = add("CONTENT", "부록");
+s.addText("부록 2. 데이터 출처 상세 — 파일과 원본", { placeholder: "title" });
+s.addTable([
+  [hdr("데이터"), hdr("원본 (기관 · 서비스)"), hdr("저장소 파일")],
+  ["인구·65세 이상", "통계청 SGIS 성연령별인구 (집계구, 2024)", "public/data/population/daejeon_population_oa.geojson"],
+  ["종사자 수", "통계청 SGIS 사업체 현황 (집계구, 2024)", "public/data/population/daejeon_business_oa.geojson"],
+  ["행정동 경계", "행정동 경계 + SGIS 집계", "public/data/population/daejeon_elderly_dong_gu.json"],
+  ["버스 정류장·노선·배차", "공공데이터포털 대전광역시_버스노선정보 API (getStaionByRouteAll, getRouteInfoAll)", "public/data/bus/bus_stops.geojson, bus_route_stops.json, bus_route_list.json"],
+  ["버스 구간 속도", "대전교통포털 버스통행속도(정류장별), 15분 단위", "public/data/bus/route_segment_speed.json"],
+  ["지하철", "KRIC 레일포털 역 정보·열차 시각표", "public/data/subway/daejeon_subway_stations.geojson, subway_timetable_official.json"],
+  ["트램", "정거장 위치 OSM, 배차·속도 대전시 발표, 2호선 기본계획(변경, 2024.05)", "public/data/tram/daejeon_tram_stations.geojson, final/SUBWAY_TRAM_DATA_SOURCES.md"],
+  ["트램 수요 추정", "위 데이터 + 국내 경전철 실적 (계산 스크립트)", "build_tram_ridership.cjs, final/TRAM_RIDERSHIP_METHODOLOGY.md"],
+  ["병원", "건강보험심사평가원 병원정보서비스 (병원급 이상만 사용)", "public/data/medical/daejeon_hospitals.geojson"],
+  ["복지관", "대전시 사회복지시설 목록, 좌표 = 카카오 주소 변환", "public/data/welfare/daejeon_welfare_centers.geojson"],
+  ["전통시장", "공공데이터포털 대전광역시_전통시장 현황 (2022.06)", "public/data/facilities/daejeon_markets.geojson"],
+], tbl([], { rowH: 0.4, fontSize: 10, colW: [2.2, 5.0, 4.93] }));
+T(s, "계산 스크립트: sim_reports/scripts/static_analysis.py · 결과: sim_reports/static_commute.json (claude/optimistic-euler-gia3ob 브랜치)", { x: 0.6, y: 6.55, w: 12.1, h: 0.3, fontSize: 10, color: C.accent3 });
+
+(async () => {
+  await pres.writeFile({ fileName: OUT });
+  await applyTheme(OUT, THEME);
+  console.log("wrote", OUT);
+})();
