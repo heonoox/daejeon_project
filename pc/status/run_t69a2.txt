@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T00:15:45
+﻿updated 2026-12-04T00:17:50
 sumo running: True
-    <step time="27039.00" loaded="79204" inserted="72554" running="16642" waiting="2" ended="55912" arrived="55912" collisions="266" teleports="176" halting="6901" stopped="109" meanWaitingTime="0.81" meanTravelTime="1037.54" meanSpeed="7.86" meanSpeedRelative="0.50" discarded="0" duration="790"/>
-    <step time="27040.00" loaded="79204" inserted="72561" running="16639" waiting="2" ended="55922" arrived="55922" collisions="266" teleports="176" halting="6473" stopped="109" meanWaitingTime="0.81" meanTravelTime="1037.50" meanSpeed="7.91" meanSpeedRelative="0.50" discarded="0" duration="812"/>
-    <step time="27041.00" loaded="79204" inserted="72580" running="16644" waiting="2" ended="55936" arrived="55936" collisions="266" teleports="176" halting="6295" stopped="107" meanWaitingTime="0.81" meanTravelTime="1037.46" meanSpeed="7.96" meanSpeedRelative="0.51" discarded="
+    <step time="27176.00" loaded="82126" inserted="74471" running="16936" waiting="2" ended="57535" arrived="57535" collisions="278" teleports="191" halting="6679" stopped="117" meanWaitingTime="0.81" meanTravelTime="1034.77" meanSpeed="8.00" meanSpeedRelative="0.51" discarded="0" duration="878"/>
+    <step time="27177.00" loaded="82126" inserted="74485" running="16938" waiting="2" ended="57547" arrived="57547" collisions="278" teleports="191" halting="6659" stopped="109" meanWaitingTime="0.81" meanTravelTime="1034.67" meanSpeed="8.00" meanSpeedRelative="0.51" discarded="0" duration="786"/>
+    <step time="27178.00" loaded="82126" inserted="74495" running="16933" waiting="2" ended="57562" arrived="57562" collisions="278" teleports="191" halting="6657" stopped="109" meanWaitingTime="0.81" meanTravelTime="1034.70" meanSpeed="8.00" meanSpeed
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07f_4849_d6436'; junction collision with vehicle 'h07f_6463', lane=':7045321265_1_0', gap=-6.50, time=26980.00, stage=move.
-Warning: Teleporting vehicle 'h07_5105'; waited too long (wrong lane), lane='-1090351510#4_0
+Warning: Vehicle 'h07_16642_d1560' performs emergency braking on lane '774536564_2' with decel=9.00, wished=4.50, severity=1.00, time=27162.00.
+Warning: Vehicle 'h07f_449' performs emergency braking on lane '972224190#1_2' with decel=9.00, wished=4.50, severity=1.
