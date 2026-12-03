@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:36:05
+﻿updated 2026-12-03T23:38:09
 sumo running: True
-    <step time="23218.00" loaded="40794" inserted="34120" running="5746" waiting="3" ended="28374" arrived="28374" collisions="106" teleports="35" halting="1959" stopped="59" meanWaitingTime="0.76" meanTravelTime="1167.76" meanSpeed="9.24" meanSpeedRelative="0.58" discarded="0" duration="267"/>
-    <step time="23219.00" loaded="40794" inserted="34125" running="5748" waiting="3" ended="28377" arrived="28377" collisions="106" teleports="35" halting="1992" stopped="57" meanWaitingTime="0.76" meanTravelTime="1167.68" meanSpeed="9.18" meanSpeedRelative="0.57" discarded="0" duration="594"/>
-    <step time="23220.00" loaded="40794" inserted="34135" running="5751" waiting="3" ended="28384" arrived="28384" collisions="106" teleports="35" halting="1954" stopped="56" meanWaitin
+    <step time="23495.00" loaded="41956" inserted="35753" running="6100" waiting="2" ended="29653" arrived="29653" collisions="114" teleports="37" halting="2251" stopped="63" meanWaitingTime="0.80" meanTravelTime="1151.01" meanSpeed="8.95" meanSpeedRelative="0.55" discarded="0" duration="479"/>
+    <step time="23496.00" loaded="41956" inserted="35761" running="6106" waiting="2" ended="29655" arrived="29655" collisions="114" teleports="37" halting="2268" stopped="60" meanWaitingTime="0.80" meanTravelTime="1150.97" meanSpeed="8.93" meanSpeedRelative="0.55" discarded="0" duration="800"/>
+    <step time="23497.00" loaded="41956" inserted="35764" running="6107" waiting="2" ended="29657" arrived="29657
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -10,5 +10,5 @@ st_18000.00.xml.gz
 st_21600.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h06_3637'; junction collision with vehicle 'h06_2665', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.26, time=22932.00, stage=move.
-Warning: Vehicle 'h06f_4681' performs emergency braking on lane '657
+Warning: Vehicle 'h06f_1046' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=23304.00.
+Warning: Vehicle 'h06_12
