@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T00:17:50
+﻿updated 2026-12-04T00:19:55
 sumo running: True
-    <step time="27176.00" loaded="82126" inserted="74471" running="16936" waiting="2" ended="57535" arrived="57535" collisions="278" teleports="191" halting="6679" stopped="117" meanWaitingTime="0.81" meanTravelTime="1034.77" meanSpeed="8.00" meanSpeedRelative="0.51" discarded="0" duration="878"/>
-    <step time="27177.00" loaded="82126" inserted="74485" running="16938" waiting="2" ended="57547" arrived="57547" collisions="278" teleports="191" halting="6659" stopped="109" meanWaitingTime="0.81" meanTravelTime="1034.67" meanSpeed="8.00" meanSpeedRelative="0.51" discarded="0" duration="786"/>
-    <step time="27178.00" loaded="82126" inserted="74495" running="16933" waiting="2" ended="57562" arrived="57562" collisions="278" teleports="191" halting="6657" stopped="109" meanWaitingTime="0.81" meanTravelTime="1034.70" meanSpeed="8.00" meanSpeed
+    <step time="27313.00" loaded="84967" inserted="76476" running="17234" waiting="2" ended="59242" arrived="59242" collisions="287" teleports="203" halting="6528" stopped="133" meanWaitingTime="0.81" meanTravelTime="1032.37" meanSpeed="8.19" meanSpeedRelative="0.52" discarded="0" duration="774"/>
+    <step time="27314.00" loaded="84967" inserted="76498" running="17248" waiting="2" ended="59250" arrived="59250" collisions="287" teleports="203" halting="6547" stopped="133" meanWaitingTime="0.81" meanTravelTime="1032.36" meanSpeed="8.19" meanSpeedRelative="0.52" discarded="0" duration="1013"/>
+    <step time="27315.00" loaded="84967" inserted="76506" running="17241" waiting="2" ended="59265" arrived="59265" collisions="287" teleports="203" halting="6554" stopped="132" meanWaitingTime="0.81" me
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07_16642_d1560' performs emergency braking on lane '774536564_2' with decel=9.00, wished=4.50, severity=1.00, time=27162.00.
-Warning: Vehicle 'h07f_449' performs emergency braking on lane '972224190#1_2' with decel=9.00, wished=4.50, severity=1.
+Warning: Vehicle 'h07f_4897' ends teleporting on edge '774889140#2', time=27257.00.
+Warning: Vehicle 'h07_9475' performs emergency braking on lane ':cluster_324878643_66313160
