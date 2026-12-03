@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:20:56
+﻿updated 2026-12-03T22:23:03
 sumo running: True
-    <step time="25715.00" loaded="61846" inserted="53193" running="11121" waiting="5" ended="42072" arrived="42072" collisions="181" teleports="109" halting="4427" stopped="88" meanWaitingTime="0.80" meanTravelTime="1096.34" meanSpeed="7.76" meanSpeedRelative="0.52" discarded="0" duration="731"/>
-    <step time="25716.00" loaded="61846" inserted="53208" running="11129" waiting="5" ended="42079" arrived="42079" collisions="181" teleports="110" halting="4424" stopped="86" meanWaitingTime="0.80" meanTravelTime="1096.35" meanSpeed="7.75" meanSpeedRelative="0.52" discarded="0" duration="1139"/>
-    <step time="25717.00" loaded="61846" inserted="53227" running="11140" waiting="5" ended="42087" arrived="42087" collisions="181" teleports="110" halting="4436" stopped="82" meanWaitingTime="0.80" 
+    <step time="25811.00" loaded="61846" inserted="54556" running="11714" waiting="9" ended="42842" arrived="42842" collisions="186" teleports="121" halting="4250" stopped="106" meanWaitingTime="0.80" meanTravelTime="1091.50" meanSpeed="8.41" meanSpeedRelative="0.55" discarded="0" duration="1522"/>
+    <step time="25812.00" loaded="61846" inserted="54571" running="11721" waiting="9" ended="42850" arrived="42850" collisions="186" teleports="121" halting="4276" stopped="110" meanWaitingTime="0.80" meanTravelTime="1091.37" meanSpeed="8.41" meanSpeedRelative="0.55" discarded="0" duration="1226"/>
+    <step time="25813.00" loaded="61846" inserted="54588" running="11727" waiting="8" ended="42861" arrived="42861" collisions="186" teleports="121" halting="
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: No route for vehicle 'h07_2466' found.
-Warning: Vehicle 'h07_18456_d19
+Warning: Teleporting vehicle 'h07_18853_d2280'; waited too long (wrong lane), lane='1427332894_0', time=25783.00.
+Warning: Vehicle 'h07_18853_d2280' ends teleport
