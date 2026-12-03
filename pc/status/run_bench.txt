@@ -1,7 +1,7 @@
-﻿updated 2026-12-03T19:46:45
-sumo running: True
-    <step time="31654.00" loaded="149901" inserted="143528" running="28063" waiting="173" ended="115465" arrived="115465" collisions="106" teleports="0" halting="17233" stopped="75" meanWaitingTime="1.10" meanTravelTime="1076.22" meanSpeed="5.11" meanSpeedRelative="0.33" discarded="0" duration="778"/>
-    <step time="31655.00" loaded="149901" inserted="143544" running="28066" waiting="174" ended="115478" arrived="115478" collisions="106" teleports="0" halting="17211" stopped="76" meanWaitingTime="1.10" meanTravelTime="1076.20" meanSpeed="5.11" meanSpeedRelative="0.33" discarded="0" duration="806"/>
-    <step time="31656.00" loaded="149901" inserted="143566" running="28077" waiting="173" end
-Warning: Vehicle 'h08f_10139_d13017' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=31639.00.
-Warning: Vehicle 'h08_7525' performs eme
+﻿updated 2026-12-03T19:48:50
+sumo running: False
+    <step time="31798.00" loaded="153173" inserted="145941" running="28656" waiting="189" ended="117285" arrived="117285" collisions="115" teleports="0" halting="17517" stopped="67" meanWaitingTime="1.11" meanTravelTime="1078.44" meanSpeed="5.09" meanSpeedRelative="0.33" discarded="0" duration="935"/>
+    <step time="31799.00" loaded="153173" inserted="145963" running="28664" waiting="190" ended="117299" arrived="117299" collisions="115" teleports="0" halting="17545" stopped="68" meanWaitingTime="1.11" meanTravelTime="1078.39" meanSpeed="5.08" meanSpeedRelative="0.33" discarded="0" duration="555"/>
+</summary>
+DijkstraRouter answered 14768 queries and explored 26302.83 edges on average.
+DijkstraRouter spent 399.96s answering queries (27.08ms on average).

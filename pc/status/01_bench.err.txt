@@ -1,0 +1,7 @@
+Get-Content : Cannot find drive. A drive with the name 'Warning' does not exist.
+At C:\tram\pcrun\pc\jobs\01_bench.ps1:14 char:21
++ Log "summary 마지막: $(Get-Content "$O\summary.xml" -Tail 2)"
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Warning:String) [Get-Content], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 

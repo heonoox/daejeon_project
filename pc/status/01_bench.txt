@@ -1,1 +1,10 @@
 ﻿19:32:12 시작
+19:48:41 종료코드 0, 걸린 시간 988 초 (도로망 읽기 포함) Warning: Vehicle 'h08_14366'; junction collision with vehicle 'h07f_3223_d5941', lane=':11341314557_0_0', gap=-6.30, ti
+me=31787.00, stage=move.
+Warning: Vehicle 'h08_12624_d9900' performs emergency braking on lane ':cluster_12599742068_12599742072_cluster_1195228
+6235_8947572959_1_3' with decel=9.00, wished=4.50, severity=1.00, time=31793.00.
+Warning: Vehicle 'h08f_10755' performs emergency braking on lane '888665448#0_2' with decel=9.00, wished=4.50, severity
+=1.00, time=31797.00.
+
+19:48:41 summary 마지막: 
+19:48:41 완료
