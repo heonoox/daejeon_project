@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T21:49:34
+﻿updated 2026-12-03T21:51:40
 sumo running: True
-    <step time="26320.00" loaded="70582" inserted="61930" running="14511" waiting="13" ended="47419" arrived="47419" collisions="202" teleports="0" halting="5778" stopped="98" meanWaitingTime="0.80" meanTravelTime="1063.87" meanSpeed="7.83" meanSpeedRelative="0.51" discarded="0" duration="1784"/>
-    <step time="26321.00" loaded="70582" inserted="61947" running="14516" waiting="13" ended="47431" arrived="47431" collisions="202" teleports="0" halting="5722" stopped="96" meanWaitingTime="0.80" meanTravelTime="1063.82" meanSpeed="7.85" meanSpeedRelative="0.51" discarded="0" duration="1769"/>
-    <step time="26322.00" loaded="70582" inserted="61963" running="14524" waiting="13" ended="47439" arrived="474
+    <step time="26402.00" loaded="70582" inserted="63197" running="14998" waiting="18" ended="48199" arrived="48199" collisions="205" teleports="0" halting="5919" stopped="85" meanWaitingTime="0.80" meanTravelTime="1059.68" meanSpeed="7.53" meanSpeedRelative="0.48" discarded="0" duration="1347"/>
+    <step time="26403.00" loaded="70582" inserted="63211" running="15002" waiting="17" ended="48209" arrived="48209" collisions="205" teleports="0" halting="5840" stopped="86" meanWaitingTime="0.80" meanTravelTime="1059.60" meanSpeed="7.65" meanSpeedRelative="0.49" discarded="0" duration="1812"/>
+    <step time="26404.00" loaded="70582" inserted="63221" running="15003" waiting="17" ended="48218" arrived="48218" collisions="205" teleports="0" halting="5810" stopped="83" meanWaitingTime="0.80" meanTravelTime="1059.69" meanSpeed="7
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
