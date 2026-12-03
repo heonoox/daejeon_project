@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:38:09
+﻿updated 2026-12-03T23:40:15
 sumo running: True
-    <step time="27760.00" loaded="90773" inserted="82897" running="18758" waiting="24" ended="64139" arrived="64139" collisions="356" teleports="781" halting="7902" stopped="113" meanWaitingTime="0.84" meanTravelTime="1037.48" meanSpeed="7.71" meanSpeedRelative="0.49" discarded="0" duration="3061"/>
-    <step time="27761.00" loaded="90773" inserted="82914" running="18767" waiting="23" ended="64147" arrived="64147" collisions="356" teleports="781" halting="7804" stopped="108" meanWaitingTime="0.84" meanTravelTime="1037.48" meanSpeed="7.73" meanSpeedRelative="0.49" discarded="0" duration="2823"/>
-    <step time="27762.00" l
+    <step time="27828.00" loaded="90773" inserted="83906" running="18918" waiting="23" ended="64988" arrived="64988" collisions="359" teleports="810" halting="8281" stopped="84" meanWaitingTime="0.84" meanTravelTime="1038.47" meanSpeed="7.43" meanSpeedRelative="0.47" discarded="0" duration="2887"/>
+    <step time="27829.00" loaded="90773" inserted="83918" running="18918" waiting="23" ended="65000" arrived="65000" collisions="359" teleports="810" halting="8323" stopped="88" meanWaitingTime="0.84" meanTravelTime="1038.47" meanSpeed="7.42" meanSpeedRelative="0.46" discarded="0" duration="1873"/>
+    <step time="27830.00" loaded="90773" inserted="83934" runnin
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07_13132_d15317' ends teleporting on edge '979829931', time=27755.00.
-Warning: No connection between edge '77454
+Warning: Vehicle 'h07_8386' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=27812.00.
+Warning: Vehicle 'bus_30300056.3' ends telepor
