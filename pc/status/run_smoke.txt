@@ -1,0 +1,7 @@
+﻿updated 2026-12-03T19:30:08
+sumo running: False
+    <step time="898.00" loaded="8154" inserted="1436" running="1067" waiting="0" ended="369" arrived="369" collisions="0" teleports="0" halting="380" stopped="0" meanWaitingTime="0.59" meanTravelTime="298.24" meanSpeed="9.09" meanSpeedRelative="0.57" discarded="0" duration="90"/>
+    <step time="899.00" loaded="8154" inserted="1438" running="1068" waiting="0" ended="370" arrived="370" collisions="0" teleports="0" halting="388" stopped="0" meanWaitingTime="0.59" meanTravelTime="297.95" meanSpeed="9.04" meanSpeedRelative="0.57" discarded="0" duration="39"/>
+</summary>
+DijkstraRouter answered 16 queries and explored 48821.69 edges on average.
+DijkstraRouter spent 0.81s answering queries (50.88ms on average).

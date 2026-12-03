@@ -1,0 +1,15 @@
+﻿19:28:03 시작 CPU=Intel(R) Core(TM) i7-14700K RAM=32GB
+19:28:04 python C:\Users\hunwo\AppData\Local\Programs\Python\Python313\python.exe Python 3.13.15
+19:28:19 [notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+19:28:20 sumo: C:\Users\hunwo\AppData\Local\Programs\Python\Python313\Lib\site-packages\sumo\bin\sumo.exe / Eclipse SUMO sumo 1.28.0
+19:28:20 승용차 파일 127944773 bytes (맞으면 127944773)
+19:29:51 시험 실행(0~15분) 종료코드 0, 91초 Warning: busStop 'stop_8002854' on lane '-620507243#4_0' is too short for vehicle 'bus_30300063.0'.
+Warning: busStop 'stop_8005043' on lane '-155381150#4_0' is too short for vehicle 'bus_93000039.0'.
+Warning: busStop 'stop_8005098' on lane '779120172#18_0' is too short for vehicle 'bus_93000210.0'.
+Warning: Duplicate schedule for 'bus_30300074' at time=20400.00.
+Warning: Vehicle 'h00_456' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.
+00, time=702.00.
+
+19:29:51 완료
