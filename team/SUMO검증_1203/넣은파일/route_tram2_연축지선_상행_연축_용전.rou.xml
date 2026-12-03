@@ -1,0 +1,12 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="tram2_연축지선_상행_연축_용전" type="tram" depart="1800" departPos="stop">
+        <route edges="tr_244_243 tr_243_242 tr_242_241 tr_241_213 tr_213_212">
+            <stop trainStop="ts_tr_244_243_start" duration="30"/>
+            <stop trainStop="ts_tr_244_243" duration="30"/>
+            <stop trainStop="ts_tr_243_242" duration="30"/>
+            <stop trainStop="ts_tr_242_241" duration="30"/>
+            <stop trainStop="ts_tr_241_213" duration="30"/>
+            <stop trainStop="ts_tr_213_212" duration="30"/>
+        </route>
+    </vehicle>
+</routes>

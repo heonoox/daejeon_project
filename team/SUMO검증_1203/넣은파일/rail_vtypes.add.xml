@@ -1,0 +1,4 @@
+<additional>
+    <vType id="subway" vClass="subway" length="70.00" maxSpeed="22.22"/>
+    <vType id="tram" vClass="tram" length="35.00" maxSpeed="8.1"/>
+</additional>

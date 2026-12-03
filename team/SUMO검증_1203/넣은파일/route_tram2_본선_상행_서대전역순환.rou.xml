@@ -1,0 +1,47 @@
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vehicle id="tram2_본선_상행_서대전역순환" type="tram" depart="1800" departPos="stop">
+        <route edges="tr_202_201 tr_201_240 tr_240_239 tr_239_238 tr_238_237 tr_237_236 tr_236_235 tr_235_234 tr_234_233 tr_233_232 tr_232_231 tr_231_230 tr_230_229 tr_229_228 tr_228_227 tr_227_226 tr_226_225 tr_225_224 tr_224_223 tr_223_222 tr_222_221 tr_221_220 tr_220_219 tr_219_218 tr_218_217 tr_217_216 tr_216_215 tr_215_214 tr_214_213 tr_213_212 tr_212_211 tr_211_210 tr_210_209 tr_209_208 tr_208_207 tr_207_206 tr_206_205 tr_205_204 tr_204_203 tr_203_202 tr_202_201">
+            <stop trainStop="ts_tr_202_201" duration="30"/>
+            <stop trainStop="ts_tr_201_240" duration="30"/>
+            <stop trainStop="ts_tr_240_239" duration="30"/>
+            <stop trainStop="ts_tr_239_238" duration="30"/>
+            <stop trainStop="ts_tr_238_237" duration="30"/>
+            <stop trainStop="ts_tr_237_236" duration="30"/>
+            <stop trainStop="ts_tr_236_235" duration="30"/>
+            <stop trainStop="ts_tr_235_234" duration="30"/>
+            <stop trainStop="ts_tr_234_233" duration="30"/>
+            <stop trainStop="ts_tr_233_232" duration="30"/>
+            <stop trainStop="ts_tr_232_231" duration="30"/>
+            <stop trainStop="ts_tr_231_230" duration="30"/>
+            <stop trainStop="ts_tr_230_229" duration="30"/>
+            <stop trainStop="ts_tr_229_228" duration="30"/>
+            <stop trainStop="ts_tr_228_227" duration="30"/>
+            <stop trainStop="ts_tr_227_226" duration="30"/>
+            <stop trainStop="ts_tr_226_225" duration="30"/>
+            <stop trainStop="ts_tr_225_224" duration="30"/>
+            <stop trainStop="ts_tr_224_223" duration="30"/>
+            <stop trainStop="ts_tr_223_222" duration="30"/>
+            <stop trainStop="ts_tr_222_221" duration="30"/>
+            <stop trainStop="ts_tr_221_220" duration="30"/>
+            <stop trainStop="ts_tr_220_219" duration="30"/>
+            <stop trainStop="ts_tr_219_218" duration="30"/>
+            <stop trainStop="ts_tr_218_217" duration="30"/>
+            <stop trainStop="ts_tr_217_216" duration="30"/>
+            <stop trainStop="ts_tr_216_215" duration="30"/>
+            <stop trainStop="ts_tr_215_214" duration="30"/>
+            <stop trainStop="ts_tr_214_213" duration="30"/>
+            <stop trainStop="ts_tr_213_212" duration="30"/>
+            <stop trainStop="ts_tr_212_211" duration="30"/>
+            <stop trainStop="ts_tr_211_210" duration="30"/>
+            <stop trainStop="ts_tr_210_209" duration="30"/>
+            <stop trainStop="ts_tr_209_208" duration="30"/>
+            <stop trainStop="ts_tr_208_207" duration="30"/>
+            <stop trainStop="ts_tr_207_206" duration="30"/>
+            <stop trainStop="ts_tr_206_205" duration="30"/>
+            <stop trainStop="ts_tr_205_204" duration="30"/>
+            <stop trainStop="ts_tr_204_203" duration="30"/>
+            <stop trainStop="ts_tr_203_202" duration="30"/>
+            <stop trainStop="ts_tr_202_201" duration="30"/>
+        </route>
+    </vehicle>
+</routes>
