@@ -1,0 +1,2 @@
+Inserted: 198398 (Loaded: 204404)
+Teleports: 7866 (Collisions: 957, Jam: 4433, Yield: 2429, Wrong Lane: 1004)
