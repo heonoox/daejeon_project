@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T21:22:26
+﻿updated 2026-12-03T21:24:31
 sumo running: True
-    <step time="24717.00" loaded="50046" inserted="42956" running="7061" waiting="0" ended="35895" arrived="35895" collisions="143" teleports="0" halting="2433" stopped="73" meanWaitingTime="0.81" meanTravelTime="1116.01" meanSpeed="9.17" meanSpeedRelative="0.57" discarded="0" duration="343"/>
-    <step time="24718.00" loaded="50046" inserted="42962" running="7059" waiting="1" ended="35903" arrived="35903" collisions="143" teleports="0" halting="2464" stopped="73" meanWaitingTime="0.81" meanTravelTime="1115.99" meanSpeed="9.16" meanSpeedRelative="0.57" discarded="0" duration="326"/>
-    <step time="24719.00" loaded="50046" inserted="42969" running="7059" waiting="1" ended="35910" arrived="35910" collisions="143" teleports="0" halting="2493" stopped="78" meanWaitingTime="0.81" meanTravelTime=
+    <step time="25092.00" loaded="51164" inserted="45112" running="7116" waiting="0" ended="37996" arrived="37996" collisions="150" teleports="0" halting="2528" stopped="106" meanWaitingTime="0.81" meanTravelTime="1111.64" meanSpeed="9.14" meanSpeedRelative="0.56" discarded="0" duration="260"/>
+    <step time="25093.00" loaded="51164" inserted="45115" running="7115" waiting="0" ended="38000" arrived="38000" collisions="150" teleports="0" halting="2531" stopped="103" meanWaitingTime="0.81" meanTravelTime="1111.63" meanSpeed="9.14" meanSpeedRelative="0.56" discarded="0" duration="200"/>
+    <step time="25094.00" loaded="51164" inserted="45122" running="7119" waiting="0" ended="38003" arrived="38003" collisions="150" teleports="0" halting="2530" sto
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -10,5 +10,5 @@ st_18000.00.xml.gz
 st_21600.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h06f_3070'; junction collision with vehicle 'h06_4153', lane=':13646959066_0_3', gap=-6.48, time=24457.00, stage=move.
-Warning: Vehicle 'h06_7023' performs emergency brak
+Warning: Vehicle 'h06f_4986' performs emergency braking on lane '-1276366597#0_1' with decel=9.00, wished=4.50, severity=1.00, time=25087.00.
+Warning: Vehicle 'h0
