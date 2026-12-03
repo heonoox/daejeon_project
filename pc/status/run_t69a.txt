@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:31:54
+﻿updated 2026-12-03T23:33:59
 sumo running: True
-    <step time="27596.00" loaded="87857" inserted="80516" running="18429" waiting="23" ended="62087" arrived="62087" collisions="337" teleports="707" halting="7951" stopped="106" meanWaitingTime="0.83" meanTravelTime="1037.41" meanSpeed="7.58" meanSpeedRelative="0.48" discarded="0" duration="2554"/>
-    <step time="27597.00" loaded="87857" inserted="80535" running="18432" waiting="23" ended="62103" arrived="62103" collisions="337" teleports="707" halting="8002" stopped="104" meanWaitingTime="0.83" meanTravelTime="1037.40" meanSpeed="7.57" meanSpeedRelative="0.48" discarded="0" duration="2173"/>
-    <step time="27598.00" loaded="87857" inserted="80555" running="18442" waiting="22" ended="62113" arrived="62113" collisions="337" teleports="707" halting="8043" stopped="100" meanWaitingTime="0.83" meanTravelTime="1037
+    <step time="27651.00" loaded="87857" inserted="81320" running="18479" waiting="25" ended="62841" arrived="62841" collisions="341" teleports="737" halting="8105" stopped="131" meanWaitingTime="0.83" meanTravelTime="1037.74" meanSpeed="7.44" meanSpeedRelative="0.47" discarded="0" duration="1524"/>
+    <step time="27652.00" loaded="87857" inserted="81332" running="18482" waiting="23" ended="62850" arrived="62850" collisions="341" teleports="739" halting="8097" stopped="130" meanWaitingTime="0.83" meanTravelTime="1037.80" meanSpeed="7.44" meanSpeedRelative="0.47" discarded="0" duration="2340"/>
+    <step time="27653.00" loaded="87857" inserted="8
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: No route for vehicle 'h07f_4378_d15996' found.
-Warning: Teleporting vehicle 'h07f_11544'; waited too long (yield), lane='7767
+Warning: Vehicle 'h07f_12103_d12569' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=27641.00.
+Warning: Teleportin
