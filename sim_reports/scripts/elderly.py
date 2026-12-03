@@ -1,7 +1,10 @@
 # 승객 파일에 노약자(65세 이상) 표시 + 노약자 걷는 속도 + 대상 3개 동(내동·산성동·진잠동) 노약자는 집에서 첫 정류장까지 걷기
-#  노약자 확률: 지하철 첫 승차 = 역·시간대별 실제 노인 승차 비율, 버스·트램 = 첫 정류장이 있는 동의 노인 인구 비율(지하철 평일 17.2% ≈ 대전 인구 17.8%라 대리값으로 씀)
+#  노약자 확률: 지하철 첫 승차 = 역·시간대별 실제 노인 승차 비율, 버스·트램 = 첫 정류장이 있는 동의 노인 인구 비율 x 시간대 계수
+#   시간대 계수 = (대전 지하철 그 시간 노인 승차 비율 ÷ 하루 노인 승차 비율 17.2%), 버스·트램 노약자 총수가 동 비율만 쓸 때와 같도록 맞춤(12/4 v4)
+#   (v3까지는 버스·트램에 시간대 구분이 없어 노인이 출퇴근 시간에 너무 많고 낮에 적었음)
+# 사용: python3 elderly.py <입력 승객.rou.xml(.gz), 노약자 표시 전> <출력 승객.rou.xml>
 #  집 위치: 그 동 집계구(OA)를 노인 인구로 가중해 뽑고, 그 안의 무작위 점에서 가장 가까운(첫 정류장과 걸어서 이어진) 보행 도로
-import re, json, math, random, collections, sys
+import re, json, math, random, collections, sys, gzip
 from shapely.geometry import shape, Point
 from shapely.strtree import STRtree
 from pyproj import Transformer
@@ -19,7 +22,7 @@ for f in (SB + '/bus_stops.add.xml', SB + '/rail_stops.add.xml'):
     t = open(f, encoding='utf-8').read()
     for m in re.finditer(r'<(?:busStop|trainStop) id="([^"]+)"[^>]*lane="([^"]+)" startPos="([^"]+)" endPos="([^"]+)"', t):
         stops[m.group(1)] = (m.group(2), (float(m.group(3)) + float(m.group(4))) / 2)
-net = open(SB + '/osm_lean_v40.net.xml').read()
+net = open(SB + '/osm_lean_v45.net.xml').read()
 need = {l for l, _ in stops.values()}
 LS = {m.group(1): [tuple(map(float, q.split(','))) for q in m.group(2).split()] for m in re.finditer(r'<lane id="([^"]+)"[^>]*shape="([^"]+)"', net) if m.group(1) in need}
 def at(P, d):
@@ -41,6 +44,11 @@ CITY = sum(f['properties']['e'] for f in DF) / sum(f['properties']['t'] for f in
 SD = {s: dong_of(*xy) for s, xy in XY.items()}
 # 지하철 역·시간대별 노인 승차 비율
 SA = json.load(open(D + '/subway/subway_station_ridership_by_age.json'))['stations']
+CE, CT = collections.Counter(), collections.Counter()
+for st in SA.values():
+    for hh, v in st.get('byDay', {}).get('평일', {}).items(): CE[int(hh[:2])] += v['board']['elderly']; CT[int(hh[:2])] += v['board']['total']
+DAY = sum(CE.values()) / sum(CT.values())
+TF = {h: (CE[h] / CT[h] / DAY if CT[h] else 1.0) for h in range(30)}   # 시간대 계수(지하철 실측)
 def sub_share(stop, h):
     st = stop.split('_')[2]; b = SA.get(st, {}).get('byDay', {}).get('평일', {}).get(f'{h:02d}:00', {}).get('board', {})
     return b['elderly'] / b['total'] if b.get('total') else 0.172
@@ -103,13 +111,22 @@ def pick_home(dong, sx, sy):
         if g.contains(p): return fw.transform(p.x, p.y)
     c = g.representative_point(); return fw.transform(c.x, c.y)
 # 승객 파일 고치기
-src = open(SB + '/sim/persons_weekday_day.rou.xml', encoding='utf-8').read()
+IN, OUTF = sys.argv[1:3]
+src = (gzip.open if IN.endswith('.gz') else open)(IN, 'rt', encoding='utf-8').read()
+assert 'type="elderly"' not in src, '노약자 표시 전 파일을 넣어야 함'
+# 버스·트램 노약자 총수 유지용 보정: 동 비율만 쓴 기대 인원 / 동 비율 x 시간대 계수 기대 인원
+_a = _b = 0
+for m in re.finditer(r'<person [^>]*depart="([\d.]+)"[^>]*>.*?<stop busStop="([^"]+)" duration="0"/>.*?lines="([^"]+)"', src, re.S):
+    if m.group(3).startswith('rail_subway'): continue
+    dg = SD.get(m.group(2)); q = dg['e'] / dg['t'] if dg else CITY; _a += q; _b += q * TF[int(float(m.group(1)) // 3600)]
+K = _a / _b
+print('시간대 계수', {h: round(TF[h] * K, 2) for h in range(5, 24)}, '| 보정 K', round(K, 3))
 stat = collections.Counter()
 def fix(m):
     body = m.group(0).strip(); dep = float(re.search(r'depart="([\d.]+)"', body).group(1))
     s0 = re.search(r'<stop busStop="([^"]+)" duration="0"/>', body).group(1); line = re.search(r'lines="([^"]+)"', body).group(1)
     h = int(dep // 3600); dg = SD.get(s0)
-    p = sub_share(s0, h) if line.startswith('rail_subway') else (dg['e'] / dg['t'] if dg else CITY)
+    p = sub_share(s0, h) if line.startswith('rail_subway') else min(0.9, (dg['e'] / dg['t'] if dg else CITY) * TF[h] * K)
     stat['사람'] += 1
     if rng.random() >= p: return body
     stat['노약자'] += 1
@@ -127,6 +144,6 @@ P = [fix(m) for m in re.finditer(r'<person [^>]*>.*?</person>', src, flags=re.S)
 P.sort(key=lambda b: float(re.search(r'depart="([\d.]+)"', b).group(1)))  # 집에서 걷는 만큼 출발이 당겨져 다시 정렬
 out = '<routes>\n    ' + '\n    '.join(P) + '\n</routes>\n'
 out = out.replace('<routes>', f'<routes>\n    <vType id="elderly" vClass="pedestrian" maxSpeed="{WALK}" desiredMaxSpeed="{WALK}"/>', 1)
-open(SB + '/sim/persons_weekday_day.rou.xml', 'w', encoding='utf-8').write(out)
+open(OUTF, 'w', encoding='utf-8').write(out)
 print(dict(stat), '| 노약자 비율 %.1f%%' % (stat['노약자'] / stat['사람'] * 100))
 assert 0.10 < stat['노약자'] / stat['사람'] < 0.30
