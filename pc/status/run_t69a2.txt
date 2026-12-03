@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:25:08
+﻿updated 2026-12-03T22:27:13
 sumo running: True
-    <step time="1173.00" loaded="8514" inserted="1939" running="1327" waiting="0" ended="612" arrived="612" collisions="0" teleports="0" halting="446" stopped="0" meanWaitingTime="0.60" meanTravelTime="360.38" meanSpeed="9.27" meanSpeedRelative="0.58" discarded="0" duration="38"/>
-    <step time="1174.00" loaded="8514" inserted="1939" running="1326" waiting="0" ended="613" arrived="613" collisions="0" teleports="0" halting="448" stopped="0" meanWaitingTime="0.60" meanTravelTime="361.08" meanSpeed="9.41" meanSpeedRelative="0.58" discarded="0" duration="208"/>
-    <step time="1175.00" loaded="8514" inserted="1941" running="1326" waiting="0" ended="615" arrived="615" collisions="0" teleports="0" halting="446" stopped="
+    <step time="1981.00" loaded="9829" inserted="3259" running="1758" waiting="0" ended="1501" arrived="1501" collisions="2" teleports="4" halting="542" stopped="0" meanWaitingTime="0.60" meanTravelTime="530.06" meanSpeed="9.74" meanSpeedRelative="0.59" discarded="0" duration="216"/>
+    <step time="1982.00" loaded="9829" inserted="3259" running="1758" waiting="0" ended="1501" arrived="1501" collisions="2" teleports="4" halting="545" stopped="0" meanWaitingTime="0.60" meanTravelTime="530.06" meanSpeed="9.78" meanSpeedRelative="0.59" discarded="0" duration="126"/>
+    <step time="1983.00" loaded="9829" inserted="3262" running="1761" 
 st_0.00.xml.gz
-Warning: At actuated tlLogic 'cluster_cluster_11230559494_11230559531_cluster_11230559496_11230559498_11230559499_11230559500_#6more', linkIndex 21,23,43,44,47,48 has no controlling detector.
-Warning: At actuated tlLogi
+Warning: Vehicle 'h00_581' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=1562.00.
+Warning: Vehicle 'h00_1504' performs emergency braking on lane '929117
