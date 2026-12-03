@@ -1,7 +1,7 @@
-﻿updated 2026-12-03T19:40:31
+﻿updated 2026-12-03T19:42:35
 sumo running: True
-    <step time="31193.00" loaded="143645" inserted="136372" running="27017" waiting="151" ended="109355" arrived="109355" collisions="68" teleports="0" halting="15816" stopped="78" meanWaitingTime="1.03" meanTravelTime="1068.70" meanSpeed="5.35" meanSpeedRelative="0.34" discarded="0" duration="810"/>
-    <step time="31194.00" loaded="143645" inserted="136391" running="27022" waiting="150" ended="109369" arrived="109369" collisions="68" teleports="0" halting="15874" stopped="78" meanWaitingTime="1.03" meanTravelTime="1068.79" meanSpeed="5.35" meanSpeedRelative="0.34" discarded="0" duration="620"/>
-    <step time="31195.00" loaded="143645" inserted="136407" running="27025" waiting="149" ended="109382" arrived="109382" collisions="68" teleports="0" halting="15903" stopped="81" meanWaitingTime="1.04" meanTravelTime="1068.82" meanSpeed="5.35" meanSpee
-Warning: Vehicle 'h08f_4689' performs emergency braking on lane ':cluster_10745374413_10745374428_382904862_cluster_10745392850_382904844_1_1' with decel=9.00, wished=4.50, severity=1.00, time=31054.00.
-Warning: Vehicle 'h08f_524' performs emergency brak
+    <step time="31342.00" loaded="146721" inserted="138716" running="27360" waiting="151" ended="111356" arrived="111356" collisions="80" teleports="0" halting="16156" stopped="87" meanWaitingTime="1.06" meanTravelTime="1071.56" meanSpeed="5.33" meanSpeedRelative="0.34" discarded="0" duration="1031"/>
+    <step time="31343.00" loaded="146721" inserted="138738" running="27369" waiting="151" ended="111369" arrived="111369" collisions="80" teleports="0" halting="16175" stopped="83" meanWaitingTime="1.06" meanTravelTime="1071.61" meanSpeed="5.33" meanSpeedRelative="0.34" discarded="0" duration="796"/>
+    <step time="31344.00" loaded="146721" inserted="138755" running="27368" waiting="151" ended="111387" arrived="111387" collisions="80" teleports="0" halting="16230" stopped="84" meanWaitingTime="1.06" meanTravelTime="1071.71" meanSpeed="5.32" meanSpee
+Warning: Vehicle 'bus_30300100.22' performs emergency braking on lane ':cluster_12255475975_13614746020_13614746021_8946186901_#1more_27_0' with decel=7.00, wished=4.00, severity=1.00, time=31245.00.
+Warning: Vehicle 'h08_432'; collision with vehicle 'h07_5568', lane='1293834698#11_2', gap=-6.23, time=31251.00, st
