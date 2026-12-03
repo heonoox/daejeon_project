@@ -1,7 +1,7 @@
-﻿updated 2026-12-03T19:38:26
+﻿updated 2026-12-03T19:40:31
 sumo running: True
-    <step time="31017.00" loaded="140478" inserted="133579" running="26576" waiting="128" ended="107003" arrived="107003" collisions="53" teleports="0" halting="15292" stopped="101" meanWaitingTime="1.02" meanTravelTime="1065.68" meanSpeed="5.54" meanSpeedRelative="0.36" discarded="0" duration="910"/>
-    <step time="31018.00" loaded="140478" inserted="133591" running="26575" waiting="129" ended="107016" arrived="107016" collisions="53" teleports="0" halting="15344" stopped="96" meanWaitingTime="1.02" meanTravelTime="1065.67" meanSpeed="5.53" meanSpeedRelative="0.36" discarded="0" duration="667"/>
-    <step time="31019.00" loaded="140478" inserted="133600" running="26567" waiting="130" ended="107033" arrived="107033" collisions="53" teleports="0" halting="15355" stopped="97"
-Warning: Vehicle 'h08f_5353'; junction collision with vehicle 'h08f_13143_d9204', lane=':12167636492_1_0', gap=-6.49, time=30873.00, stage=move.
-Warning: Vehicle 'h08_1316' performs emergency brakin
+    <step time="31193.00" loaded="143645" inserted="136372" running="27017" waiting="151" ended="109355" arrived="109355" collisions="68" teleports="0" halting="15816" stopped="78" meanWaitingTime="1.03" meanTravelTime="1068.70" meanSpeed="5.35" meanSpeedRelative="0.34" discarded="0" duration="810"/>
+    <step time="31194.00" loaded="143645" inserted="136391" running="27022" waiting="150" ended="109369" arrived="109369" collisions="68" teleports="0" halting="15874" stopped="78" meanWaitingTime="1.03" meanTravelTime="1068.79" meanSpeed="5.35" meanSpeedRelative="0.34" discarded="0" duration="620"/>
+    <step time="31195.00" loaded="143645" inserted="136407" running="27025" waiting="149" ended="109382" arrived="109382" collisions="68" teleports="0" halting="15903" stopped="81" meanWaitingTime="1.04" meanTravelTime="1068.82" meanSpeed="5.35" meanSpee
+Warning: Vehicle 'h08f_4689' performs emergency braking on lane ':cluster_10745374413_10745374428_382904862_cluster_10745392850_382904844_1_1' with decel=9.00, wished=4.50, severity=1.00, time=31054.00.
+Warning: Vehicle 'h08f_524' performs emergency brak
