@@ -1,12 +1,13 @@
-﻿updated 2026-12-03T21:53:44
+﻿updated 2026-12-03T21:55:49
 sumo running: True
-    <step time="21505.00" loaded="31480" inserted="24436" running="1436" waiting="1" ended="23000" arrived="23000" collisions="84" teleports="28" halting="476" stopped="29" meanWaitingTime="0.63" meanTravelTime="1270.01" meanSpeed="9.55" meanSpeedRelative="0.59" discarded="0" duration="98"/>
-    <step time="21506.00" loaded="31480" inserted="24436" running="1436" waiting="1" ended="23000" arrived="23000" collisions="84" teleports="28" halting="489" stopped="31" meanWaitingTime="0.63" meanTravelTime="1270.01" meanSpeed="9.56" meanSpeedRelative="0.59" discarded="0" duration="122"/>
-    <step time="21507.00" loaded="31480" inserted="24439" running="1437" waiting="1" ended="23002" arrived="23002" collisions="84" teleports="28" halting="489" stopped="32" meanWaitingTime="0.63" meanTravelTime="1270.03" meanSpeed="9.54" meanSpeedRelative="0.59" discarded="0" duration="
+    <step time="22188.00" loaded="34950" inserted="28004" running="3733" waiting="1" ended="24271" arrived="24271" collisions="90" teleports="28" halting="1330" stopped="39" meanWaitingTime="0.69" meanTravelTime="1245.44" meanSpeed="8.59" meanSpeedRelative="0.56" discarded="0" duration="263"/>
+    <step time="22189.00" loaded="34950" inserted="28011" running="3735" waiting="2" ended="24276" arrived="24276" collisions="90" teleports="28" halting="1341" stopped="40" meanWaitingTime="0.69" meanTravelTime="1245.40" meanSpeed="8.57" meanSpeedRelative="0.56" discarded="0" duration="179"/>
+    <step time="22190.00" loaded="34950" inserted="28017" running="3737
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
 st_18000.00.xml.gz
+st_21600.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
 Warning: Vehicle 'h05_955' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=20936.00.

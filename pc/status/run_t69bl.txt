@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T21:53:44
+﻿updated 2026-12-03T21:55:49
 sumo running: True
-    <step time="26485.00" loaded="70582" inserted="64419" running="15402" waiting="15" ended="49017" arrived="49017" collisions="209" teleports="0" halting="6513" stopped="96" meanWaitingTime="0.81" meanTravelTime="1056.70" meanSpeed="7.71" meanSpeedRelative="0.49" discarded="0" duration="1765"/>
-    <step time="26486.00" loaded="70582" inserted="64429" running="15403" waiting="16" ended="49026" arrived="49026" collisions="209" teleports="0" halting="6522" stopped="90" meanWaitingTime="0.81" meanTravelTime="1056.69" meanSpeed="7.71" meanSpeedRelative="0.49" discarded="0" duration="1361"/>
-    <step time="26487.00" loaded="70582" inserted="644
+    <step time="26567.00" loaded="73455" inserted="65598" running="15765" waiting="18" ended="49833" arrived="49833" collisions="218" teleports="0" halting="6566" stopped="88" meanWaitingTime="0.81" meanTravelTime="1054.30" meanSpeed="7.76" meanSpeedRelative="0.49" discarded="0" duration="1892"/>
+    <step time="26568.00" loaded="73455" inserted="65612" running="15767" waiting="19" ended="49845" arrived="49845" collisions="218" teleports="0" halting="6568" stopped="84" meanWaitingTime="0.81" meanTravelTime="1054.32" meanSpeed="7.78" meanSpeedRelative="0.50" discarded="0" duration="1727"/>
+    <step time="26569.00" loaded="73455" inserted="65628" running="15769" waiting="17" ended="49859" arrived="49859" collisions="218" teleports="0" halting="6599" stopped="84" mea
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: No route for vehicle 'h07_3415' found.
-Warning: No connection between edge '25518850#1' and edge '-50
+Warning: Vehicle 'h07_10821_d13627' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=26550.00.
+Warning: Vehicle 'h07_16701_d12232'; junct
