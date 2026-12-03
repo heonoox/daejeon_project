@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T00:40:47
+﻿updated 2026-12-04T00:42:51
 sumo running: True
-    <step time="28626.00" loaded="102290" inserted="95469" running="19335" waiting="1" ended="76134" arrived="76134" collisions="387" teleports="413" halting="8320" stopped="122" meanWaitingTime="0.84" meanTravelTime="1040.16" meanSpeed="7.62" meanSpeedRelative="0.48" discarded="0" duration="767"/>
-    <step time="28627.00" loaded="102290" inserted="95478" running="19331" waiting="3" ended="76147" arrived="76147" collisions="387" teleports="413" halting="8330" stopped="119" meanWaitingTime="0.84" meanTravelTime="1040.13" meanSpeed="7.61" meanSpeedRelative="0.48" discarded="0" duration="905"/>
-    <step time="28628.00" loaded="102290" inserted="95497" running="19338" waiting="1" ended="76159" arrived="76159" collisions="387" teleports="414" halting="8360" stopped="122" meanWaitingTime="0.84" meanTravelTime="1040.16" meanSpeed="7.59" meanSpeedRelative="0.48" discarded
+    <step time="28749.00" loaded="105283" inserted="97327" running="19549" waiting="1" ended="77778" arrived="77778" collisions="397" teleports="469" halting="8231" stopped="112" meanWaitingTime="0.84" meanTravelTime="1043.24" meanSpeed="7.59" meanSpeedRelative="0.48" discarded="0" duration="879"/>
+    <step time="28750.00" loaded="105283" inserted="97341" running="19547" waiting="1" ended="77794" arrived="77794" collisions="397" teleports="469" halting="8233" stopped="116" meanWaitingTime="0.84" meanTravelTime="1043.36" meanSpeed="7.57" meanSpeedRelative="0.48" discarded="0" duration="887"/>
+    <step time="28751.00" loaded="105283" inserted="97352" running="19547" waiting="1" ended="77805" arrived="77805" collisions="397" teleports="470" halting="8224" stopped="124" meanWaiti
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07f_1036_d18951' ends teleporting on edge '487342106#3', time=28614.00.
-Warning: Vehicle 'h07f_5636_d16765' ends teleporting on edge
+Warning: Vehicle 'h07f_3685' ends teleporting on edge '490630821#1', time=28707.00.
+Warning: Teleporting vehicle 'bus_30300131.4'; waited too long (jam), lane=':387271523_0_0', time=28719.
