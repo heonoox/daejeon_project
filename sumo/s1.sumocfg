@@ -2,7 +2,7 @@
     <!-- 시나리오 ① 24시간 (PC용, 상대경로): 승용차 69만, 실제 신호(UTIC), 순간이동 끔, 노약자 경로선택 모델 승객 -->
     <input>
         <net-file value="net.xml.gz"/>
-        <route-files value="schedule_weekday_day_norr.rou.xml,cars_69low_24h.rou.xml.gz,persons_s1_eldmodel.rou.xml.gz"/>
+        <route-files value="schedule_weekday_day_norr.rou.xml,cars_69low_24h.rou.xml.gz,persons_s1_eldmodel_v4.rou.xml.gz"/>
         <additional-files value="bus_stops_v5.add.xml,rail_vtypes_s1.add.xml,rail_stops.add.xml,tls_inc.add.xml,tls_fix.add.xml,tls_joined.add.xml,tls_back.add.xml,tls_opp.add.xml,tls_real.add.xml,edgedata.add.xml"/>
     </input>
     <output>
