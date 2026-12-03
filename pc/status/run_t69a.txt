@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:16:46
+﻿updated 2026-12-03T22:18:51
 sumo running: True
-    <step time="25481.00" loaded="56123" inserted="49797" running="9460" waiting="3" ended="40337" arrived="40337" collisions="167" teleports="84" halting="3260" stopped="101" meanWaitingTime="0.80" meanTravelTime="1107.16" meanSpeed="8.56" meanSpeedRelative="0.56" discarded="0" duration="964"/>
-    <step time="25482.00" loaded="56123" inserted="49811" running="9466" waiting="3" ended="40345" arrived="40345" collisions="167" teleports="84" halting="3233" stopped="100" meanWaitingTime="0.80" meanTravelTime="1107.09" meanSpeed="8.56" meanSpeedRelative="0.56" discarded="0" duration="1261"/>
-    <step time="25483.00" loaded="56123" inserted="49831" running="9478" waiting="3" ended="40353" arrived="40353" collisions="167" teleports="84" halting="3235" stopped="98" meanWaitingTime="0.80" meanTravelTime="1107.00" meanSpeed="8.57" meanSpeedRelative="0.56" discarded="0" duration="110
+    <step time="25592.00" loaded="59000" inserted="51454" running="10310" waiting="5" ended="41144" arrived="41144" collisions="174" teleports="94" halting="3971" stopped="101" meanWaitingTime="0.80" meanTravelTime="1102.25" meanSpeed="7.88" meanSpeedRelative="0.52" discarded="0" duration="1077"/>
+    <step time="25593.00" loaded="59000" inserted="51466" running="10311" waiting="5" ended="41155" arrived="41155" collisions="174" teleports="95" halting="3989" stopped="96" meanWaitingTime="0.80" meanTravelTime="1102.25" meanSpeed="7.87" meanSpeedRelative="0.52" discarded="0" duration="1202"/>
+    <step time="25594.00" loaded="59000" inserted="51476" running="10315" waiting="
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: No route for vehicle 'h06_10979_d81' found.
-Warning: Vehicle 'h07f_10701'; junction collision with vehicle 'h06_10340', lane=':cluster_139
+Warning: Vehicle 'h06_7406' ends teleporting on edge '967160225', time=25593.00.
+Warnin

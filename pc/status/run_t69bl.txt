@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:16:47
+﻿updated 2026-12-03T22:18:51
 sumo running: True
-    <step time="27418.00" loaded="84967" inserted="77893" running="18933" waiting="34" ended="58960" arrived="58960" collisions="279" teleports="0" halting="8961" stopped="81" meanWaitingTime="0.85" meanTravelTime="1033.28" meanSpeed="7.03" meanSpeedRelative="0.45" discarded="0" duration="1186"/>
-    <step time="27419.00" loaded="84967" inserted="77910" running="18942" waiting="34" ended="58968" arrived="58968" collisions="279" teleports="0" halting="8996" stopped="86" meanWaitingTime="0.85" meanTravelTime="1033.29" meanSpeed="7.04" meanSpeedRelative="0.45" discarded="0" duration="1470"/>
-    <step time="27420.00" loaded="84967" inserted="77923" running="18943" waiting="36" ended="58980" arrived="58980" collisions="279" teleports="0" halting="8990" stopped="84" meanWaitingTime="0.85" meanTravelTime="1033.23" meanSpeed="7.04" meanSpeedRelative="0.45" discarded="0" duration="13
+    <step time="27501.00" loaded="84967" inserted="79131" running="19229" waiting="38" ended="59902" arrived="59902" collisions="285" teleports="0" halting="9416" stopped="82" meanWaitingTime="0.84" meanTravelTime="1033.03" meanSpeed="6.70" meanSpeedRelative="0.43" discarded="0" duration="1428"/>
+    <step time="27502.00" loaded="84967" inserted="79143" running="19231" waiting="37" ended="59912" arrived="59912" collisions="285" teleports="0" halting="9469" stopped="82" meanWaitingTime="0.84" meanTravelTime="1033.07" meanSpeed="6.70" meanSpeedRelative="0.43" discarded="0" duration="1502"/>
+    <step time="27503.00" loaded="84967" inserted="79151" running="19226" waiting="37" ended="59925" arrived="59925" collisions="285" te
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07_8807_d18927'; junction collision with vehicle 'h07f_1214', lane=':320868229_7_0', gap=-6.36, time=27360.00, stage=move.
-Warning: Vehicle 'h07_5946'; junction collision with vehicle 'h07_4772', lane=':cluster_13854764091
+Warning: No route for vehicle 'h07_2528' found.
+Warning: Vehicle 'h07_11250_d13549'; junction collision with vehicle 'h07_2599', lane
