@@ -1,7 +1,7 @@
-﻿updated 2026-12-03T19:44:40
+﻿updated 2026-12-03T19:46:45
 sumo running: True
-    <step time="31505.00" loaded="146721" inserted="141244" running="27727" waiting="169" ended="113517" arrived="113517" collisions="93" teleports="0" halting="16778" stopped="100" meanWaitingTime="1.07" meanTravelTime="1074.01" meanSpeed="5.20" meanSpeedRelative="0.33" discarded="0" duration="973"/>
-    <step time="31506.00" loaded="146721" inserted="141259" running="27732" waiting="168" ended="113527" arrived="113527" collisions="93" teleports="0" halting="16790" stopped="96" meanWaitingTime="1.07" meanTravelTime="1073.99" meanSpeed="5.22" meanSpeedRelative="0.33" discarded="0" duration="765"/>
-    <step time="31507.00" loaded="146721" inserted="141269" running="27727" waiting="167" ended="113542" arrived="113542" collisions="93" teleports="0"
-Warning: Vehicle 'h08_9661' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=31447.00.
-Warning: Vehicle 'h08f_277_d19114'; junction col
+    <step time="31654.00" loaded="149901" inserted="143528" running="28063" waiting="173" ended="115465" arrived="115465" collisions="106" teleports="0" halting="17233" stopped="75" meanWaitingTime="1.10" meanTravelTime="1076.22" meanSpeed="5.11" meanSpeedRelative="0.33" discarded="0" duration="778"/>
+    <step time="31655.00" loaded="149901" inserted="143544" running="28066" waiting="174" ended="115478" arrived="115478" collisions="106" teleports="0" halting="17211" stopped="76" meanWaitingTime="1.10" meanTravelTime="1076.20" meanSpeed="5.11" meanSpeedRelative="0.33" discarded="0" duration="806"/>
+    <step time="31656.00" loaded="149901" inserted="143566" running="28077" waiting="173" end
+Warning: Vehicle 'h08f_10139_d13017' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=31639.00.
+Warning: Vehicle 'h08_7525' performs eme
