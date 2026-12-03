@@ -1,0 +1,8 @@
+﻿updated 2026-12-03T22:25:08
+sumo running: True
+    <step time="1173.00" loaded="8514" inserted="1939" running="1327" waiting="0" ended="612" arrived="612" collisions="0" teleports="0" halting="446" stopped="0" meanWaitingTime="0.60" meanTravelTime="360.38" meanSpeed="9.27" meanSpeedRelative="0.58" discarded="0" duration="38"/>
+    <step time="1174.00" loaded="8514" inserted="1939" running="1326" waiting="0" ended="613" arrived="613" collisions="0" teleports="0" halting="448" stopped="0" meanWaitingTime="0.60" meanTravelTime="361.08" meanSpeed="9.41" meanSpeedRelative="0.58" discarded="0" duration="208"/>
+    <step time="1175.00" loaded="8514" inserted="1941" running="1326" waiting="0" ended="615" arrived="615" collisions="0" teleports="0" halting="446" stopped="
+st_0.00.xml.gz
+Warning: At actuated tlLogic 'cluster_cluster_11230559494_11230559531_cluster_11230559496_11230559498_11230559499_11230559500_#6more', linkIndex 21,23,43,44,47,48 has no controlling detector.
+Warning: At actuated tlLogi
