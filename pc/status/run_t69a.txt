@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:31:23
+﻿updated 2026-12-03T22:33:28
 sumo running: True
-    <step time="26071.00" loaded="64684" inserted="58262" running="13031" waiting="10" ended="45231" arrived="45231" collisions="207" teleports="184" halting="5352" stopped="96" meanWaitingTime="0.80" meanTravelTime="1077.43" meanSpeed="7.67" meanSpeedRelative="0.50" discarded="0" duration="2568"/>
-    <step time="26072.00" loaded="64684" inserted="58276" running="13036" waiting="9" ended="45240" arrived="45240" collisions="208" teleports="184" halting="5379" stopped="96" meanWaitingTime="0.80" meanTravelTime="1077.40" meanSpeed="7.67" meanSpeedRelative="0.50" discarded="0" duration="2218"/>
-    <step time="26073.00" loaded="64684" inserted="58291" running="13049" w
+    <step time="26125.00" loaded="67594" inserted="59074" running="13353" waiting="10" ended="45721" arrived="45721" collisions="210" teleports="197" halting="5070" stopped="110" meanWaitingTime="0.80" meanTravelTime="1074.02" meanSpeed="8.12" meanSpeedRelative="0.53" discarded="0" duration="2447"/>
+    <step time="26126.00" loaded="67594" inserted="59095" running="13364" waiting="10" ended="45731" arrived="45731" collisions="210" teleports="197" halting="5059" stopped="106" meanWaitingTime="0.80" meanTravelTime="1073.97" meanSpeed="8.12" meanSpeedRelative="0.53" discarded="0" duration="1811"/>
+    <step time="26127.00" loaded="67594" inserted="59116" running="13373" waiting="10" ended="45743" arrived="45743" collisions="210" teleports="197" halting="5085" stopped="105" meanWaitingTime="0.80" meanTravelTime="1073.90" meanSpeed="8.10" m
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07_1277_d16350'; junction collision with vehicle 'h06_9204', lane=':cluster_290926984_8616874067_8_1', gap=-6.47, time=26075.00, stage=move.
-Warning: Teleporting vehicle 'h07f_4716'; waited too long (
+Warning: Vehicle 'h07f_2761' ends teleporting on edge '550127057#3', time=26126.00.
+Warning: Teleporting vehicle 'h07_2043'; waited too long (wrong lane), 

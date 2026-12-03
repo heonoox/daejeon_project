@@ -1,8 +1,9 @@
-﻿updated 2026-12-03T22:31:23
+﻿updated 2026-12-03T22:33:28
 sumo running: True
-    <step time="3109.00" loaded="11896" inserted="5199" running="2077" waiting="0" ended="3122" arrived="3122" collisions="15" teleports="4" halting="712" stopped="0" meanWaitingTime="0.60" meanTravelTime="751.21" meanSpeed="9.77" meanSpeedRelative="0.58" discarded="0" duration="71"/>
-    <step time="3110.00" loaded="11896" inserted="5202" running="2077" waiting="0" ended="3125" arrived="3125" collisions="15" teleports="4" halting="713" stopped="0" meanWaitingTime="0.60" meanTravelTime="751.42" meanSpeed="9.76" meanSpeedRelative="0.58" discarded="0" duration="301"/>
-    <step time="3111.00" loaded="11896" inserted="5204" run
+    <step time="3664.00" loaded="12809" inserted="6121" running="2100" waiting="0" ended="4021" arrived="4021" collisions="18" teleports="5" halting="649" stopped="0" meanWaitingTime="0.60" meanTravelTime="843.07" meanSpeed="10.16" meanSpeedRelative="0.60" discarded="0" duration="199"/>
+    <step time="3665.00" loaded="12809" inserted="6122" running="2100" waiting="0" ended="4022" arrived="4022" collisions="18" teleports="5" halting="648" stopped="0" meanWaitingTime="0.60" meanTravelTime="842.89" meanSpeed="10.17" meanSpeedRelative="0.60" discarded="0" duration="200"/>
+    <step time="3666.00" loaded="12809" inserted="6122" running="2099" waiting="0" ended="4023" arrived="4023" collisions="18" teleports="5" halting="644" stopped="0" meanWaitingTime="0.60" meanTravelTime="842.89" meanSpeed="10.22" meanSpeedRelative="0.60" discarded="0" dura
 st_0.00.xml.gz
-Warning: Vehicle 'h00_581' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=1562.00.
-Warning: Vehicle 'h00_1504' performs emergency braking on lane '929117
+st_3600.00.xml.gz
+Warning: Vehicle 'h00_649'; junction collision with vehicle 'h00_2563', lane=':5648718756_0_1', gap=-6.10, time=3035.00, stage=move.
+Warning: Vehicle 'h00_2154'; junction collision with vehicle 'h00f_115', lane=':5648718756_0_1', gap=-6.32, time=3335.00, stage=m
