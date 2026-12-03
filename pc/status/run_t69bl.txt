@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T21:16:12
+﻿updated 2026-12-03T21:18:17
 sumo running: True
-    <step time="23593.00" loaded="43093" inserted="36327" running="6222" waiting="2" ended="30105" arrived="30105" collisions="120" teleports="0" halting="2108" stopped="61" meanWaitingTime="0.82" meanTravelTime="1148.44" meanSpeed="9.37" meanSpeedRelative="0.57" discarded="0" duration="261"/>
-    <step time="23594.00" loaded="43093" inserted="36330" running="6220" waiting="2" ended="30110" arrived="30110" collisions="120" teleports="0" halting="2109" stopped="63" meanWaitingTime="0.82" meanTravelTime="1148.39" meanSpeed="9.40" meanSpeedRelative="0.57" discarded="0" duration="289"/>
-    <step time="23
+    <step time="23967.00" loaded="45463" inserted="38541" running="6618" waiting="1" ended="31923" arrived="31923" collisions="130" teleports="0" halting="2378" stopped="71" meanWaitingTime="0.82" meanTravelTime="1133.07" meanSpeed="9.12" meanSpeedRelative="0.57" discarded="0" duration="474"/>
+    <step time="23968.00" loaded="45463" inserted="38551" running="6627" waiting="1" ended="31924" arrived="31924" collisions="130" teleports="0" halting="2397" stopped="66" meanWaitingTime="0.82" meanTravelTime="1133.10" meanSpeed="9.06" meanSpeedRelative="0.56" discarded="0" duration="215"/>
+    <step time="23969.00" loaded="45463" inserted="38555" running="6623" waiting="1" ended="31932" arrived="31932" collisions="130" teleports="0" halting="2424" stopped="68" meanWaitingTime="0.82" meanTravelTime="1133.05" meanSpeed="9.03" meanSpeedRelative="0.56" discarded="0" du
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -10,5 +10,5 @@ st_18000.00.xml.gz
 st_21600.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h06_2388' performs emergency braking on lane '674344965#2_0' with decel=9.00, wished=4.50, severity=1.00, time=23400.00.
-Warning: Vehicle
+Warning: Vehicle 'h06f_3327' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=23846.00.
+Warning: Vehicle 'h06_6470'; junction collision with vehicle 'h06f_583', lane=
