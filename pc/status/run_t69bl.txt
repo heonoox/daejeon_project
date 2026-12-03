@@ -1,14 +1,15 @@
-﻿updated 2026-12-03T21:24:31
+﻿updated 2026-12-03T21:26:38
 sumo running: True
-    <step time="25092.00" loaded="51164" inserted="45112" running="7116" waiting="0" ended="37996" arrived="37996" collisions="150" teleports="0" halting="2528" stopped="106" meanWaitingTime="0.81" meanTravelTime="1111.64" meanSpeed="9.14" meanSpeedRelative="0.56" discarded="0" duration="260"/>
-    <step time="25093.00" loaded="51164" inserted="45115" running="7115" waiting="0" ended="38000" arrived="38000" collisions="150" teleports="0" halting="2531" stopped="103" meanWaitingTime="0.81" meanTravelTime="1111.63" meanSpeed="9.14" meanSpeedRelative="0.56" discarded="0" duration="200"/>
-    <step time="25094.00" loaded="51164" inserted="45122" running="7119" waiting="0" ended="38003" arrived="38003" collisions="150" teleports="0" halting="2530" sto
+    <step time="25258.00" loaded="53246" inserted="46595" running="7719" waiting="1" ended="38876" arrived="38876" collisions="155" teleports="0" halting="3181" stopped="86" meanWaitingTime="0.80" meanTravelTime="1111.13" meanSpeed="8.14" meanSpeedRelative="0.52" discarded="0" duration="1019"/>
+    <step time="25259.00" loaded="53246" inserted="46618" running="7739" waiting="2" ended="38879" arrived="38879" collisions="155" teleports="0" halting="3180" stopped="83" meanWaitingTime="0.80" meanTravelTime="1111.14" meanSpeed="8.12" meanSpeedRelative="0.52" discarded="0" duration="1333"/>
+    <step time="25260.00" loaded="53246" inserted="46636" running="7749" waiting="2" ended="38887" arrived="38887" collisions="155" teleports="0" halting="3190" stopped="87" meanWaitingTime="0.80" meanTravelTime="1111.14" meanSpeed="8.10" meanSpeedRelative="0.52" dis
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
 st_18000.00.xml.gz
 st_21600.00.xml.gz
+st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h06f_4986' performs emergency braking on lane '-1276366597#0_1' with decel=9.00, wished=4.50, severity=1.00, time=25087.00.
-Warning: Vehicle 'h0
+Warning: No route for vehicle 'h06_2408' found.
+Warning: No connection betwe
