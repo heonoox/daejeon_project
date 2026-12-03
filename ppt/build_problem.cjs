@@ -76,49 +76,30 @@ const bullet = (s, items, o) => T(s, items.map(([h, b], i) => [
   { text: h, options: { bold: true, color: C.accent1, breakLine: true } },
   { text: b, options: { breakLine: i < items.length - 1, paraSpaceAfter: 10 } },
 ]).flat(), Object.assign({ fontSize: 15, lineSpacingMultiple: 1.15 }, o));
-const house = (s, x, y, c) => s.addShape(pres.ShapeType.pentagon, { x, y, w: 0.32, h: 0.3, rotate: 270, fill: { color: c }, line: { type: "none" } });
 let s;
 
-// ---------- 문제 제기 1: 같은 길 ----------
+// ---------- 문제 제기 (1장) ----------
+// 숫자: ppt/station_walk.py -> ppt/station_walk_result.json (대전 전체)
+const R = require("./station_walk_result.json")["대전"];
 s = add("CONTENT", "문제 제기");
-s.addText("트램이 들어와도 버스가 그대로라면, 같은 길을 두 번 달린다", { placeholder: "title" });
-// 그림: 트램선과 나란히 달리는 버스선
-s.addShape(pres.ShapeType.roundRect, { x: 0.6, y: 1.4, w: 5.9, h: 4.3, rectRadius: 0.1, fill: { color: C.background2 }, line: { type: "none" } });
-s.addShape(pres.ShapeType.line, { x: 1.0, y: 2.9, w: 5.1, h: 0, line: { color: C.text2, width: 9 } });
-[1.3, 2.5, 3.7, 4.9].forEach((x) => s.addShape(pres.ShapeType.ellipse, { x, y: 2.72, w: 0.36, h: 0.36, fill: { color: C.background1 }, line: { color: C.text2, width: 3 } }));
-T(s, "트램 2호선", { x: 1.0, y: 2.2, w: 3, h: 0.4, fontSize: 15, bold: true, color: C.text2 });
-s.addShape(pres.ShapeType.line, { x: 1.0, y: 3.55, w: 5.1, h: 0, line: { color: C.accent1, width: 3, dashType: "dash" } });
-T(s, "기존 버스 노선", { x: 1.0, y: 3.7, w: 3, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
-T(s, "같은 길, 같은 승객을 버스와 트램이 나눠 태운다", { x: 1.0, y: 4.5, w: 5.1, h: 0.8, fontSize: 14, color: C.text1, align: "center" });
+s.addText("트램이 생겨도 노인 4명 중 3명은 정거장이 멀다", { placeholder: "title" });
+s.addChart(pres.charts.BAR, [
+  { name: "1호선만", labels: ["전체 시민 (15분 = 900 m)", "65세 이상 (15분 = 630 m)"], values: [R["전체_1호선"], R["노인_1호선"]] },
+  { name: "1호선 + 트램", labels: ["전체 시민 (15분 = 900 m)", "65세 이상 (15분 = 630 m)"], values: [R["전체_트램포함"], R["노인_트램포함"]] },
+], Object.assign(chartBase("정거장까지 걸어서 15분 안에 사는 비율 (%)"), {
+  x: 0.6, y: 1.35, w: 6.0, h: 4.35, barDir: "col", barGapWidthPct: 60,
+  chartColors: [H.accent6, H.accent1], valAxisMaxVal: 60, valAxisMinVal: 0, valAxisMajorUnit: 20,
+  dataLabelFormatCode: "0.0", showLegend: true, legendPos: "b", legendFontSize: 12, legendFontFace: "+mn-lt",
+}));
 bullet(s, [
-  ["바뀌는 상황", "트램 2호선 개통 예정. 본선 33.9 km 순환, 정거장 45곳. 대전 대중교통에 간선이 생긴다."],
-  ["문제", "지금 버스 노선은 트램이 없을 때 짜였다. 트램이 생겨도 그대로 두면, 트램과 같은 길을 달리는 버스가 생긴다."],
-  ["그래서", "한정된 버스가 이미 트램이 다니는 곳에 쓰이고, 버스가 더 필요한 곳에는 돌아가지 못한다."],
-], { x: 6.9, y: 1.4, w: 5.83, h: 4.3 });
-T(s, "출처: 대전시 트램 사업개요(daejeon.go.kr/djTram), 대전도시철도 2호선 기본계획(변경, 2024.05)", { x: 0.6, y: 6.55, w: 12.1, h: 0.3, fontSize: 10, color: C.accent3 });
-s.addNotes("트램 2호선이 개통하면 대전 대중교통에 굵은 간선이 생깁니다. 그런데 지금 버스 노선은 트램이 없을 때 짜인 것이라, 그대로 두면 트램과 같은 길을 달리는 버스가 생깁니다. 버스는 한정돼 있는데, 그 버스가 이미 트램이 다니는 곳에 쓰이는 겁니다.");
-
-// ---------- 문제 제기 2: 역에서 먼 노인 ----------
-s = add("CONTENT", "문제 제기");
-s.addText("트램은 역 근처만 태운다 — 역에서 먼 노인은 남는다", { placeholder: "title" });
-s.addShape(pres.ShapeType.roundRect, { x: 0.6, y: 1.4, w: 5.9, h: 4.3, rectRadius: 0.1, fill: { color: C.background2 }, line: { type: "none" } });
-s.addShape(pres.ShapeType.ellipse, { x: 0.95, y: 2.0, w: 2.6, h: 2.6, fill: { color: C.accent6, transparency: 55 }, line: { color: C.accent1, width: 1.5, dashType: "dash" } });
-s.addShape(pres.ShapeType.ellipse, { x: 2.07, y: 3.12, w: 0.36, h: 0.36, fill: { color: C.background1 }, line: { color: C.text2, width: 3 } });
-T(s, "트램역", { x: 1.75, y: 3.5, w: 1.0, h: 0.3, fontSize: 12, bold: true, color: C.text2, align: "center" });
-T(s, "걸어서 갈 수 있는 거리", { x: 0.95, y: 4.65, w: 2.6, h: 0.3, fontSize: 11, color: C.accent1, align: "center" });
-[[1.5, 2.45], [2.7, 2.35], [1.35, 3.75], [2.85, 3.85]].forEach(([x, y]) => house(s, x, y, C.accent3));
-[[4.6, 2.2], [5.1, 2.6], [4.4, 2.95], [5.0, 3.3], [4.7, 3.75], [5.3, 3.95]].forEach(([x, y]) => house(s, x, y, C.accent2));
-T(s, "역에서 먼 동네\n(노인)", { x: 4.2, y: 4.35, w: 1.9, h: 0.6, fontSize: 12, bold: true, color: C.accent2, align: "center" });
-s.addShape(pres.ShapeType.line, { x: 3.6, y: 3.3, w: 0.7, h: 0, line: { color: C.accent4, width: 2, dashType: "dash", endArrowType: "triangle" } });
-T(s, "?", { x: 3.75, y: 2.75, w: 0.4, h: 0.45, fontSize: 22, bold: true, color: C.accent4, align: "center" });
-bullet(s, [
-  ["트램은 간선", "역까지 걸어올 수 있는 사람만 태운다. 역까지 데려다줄 지선이 있어야 제 역할을 한다(간선 + 지선의 위계, 김지수 강사)."],
-  ["노인에게 더 큰 벽", "대전 65세 이상 17.8%(2024). 노인은 걸음이 느리고 운전이 어려워, 역까지 거리가 더 큰 벽이 된다."],
-  ["그래서 문제", "트램이라는 큰 개선의 효과가 가장 필요한 사람에게 가장 적게 간다. 그런데 버스를 새로 사기는 어렵다."],
-], { x: 6.9, y: 1.4, w: 5.83, h: 4.3 });
-s.addShape(pres.ShapeType.roundRect, { x: 0.6, y: 5.95, w: 12.13, h: 0.8, rectRadius: 0.08, fill: { color: C.text2 }, line: { type: "none" } });
-T(s, "질문: 트램과 겹치는 버스를 줄여, 그 버스로 노인 동네와 트램역을 이으면 — 새 버스 없이 노인의 이동이 나아질까?", { x: 0.9, y: 5.95, w: 11.6, h: 0.8, fontSize: 16, bold: true, color: C.background1, valign: "middle" });
-s.addNotes("트램은 간선이라 역 근처 사람만 태웁니다. 역에서 먼 사람은 역까지 데려다줄 지선이 있어야 합니다. 이 거리는 걸음이 느리고 운전이 어려운 노인에게 더 큰 벽입니다. 결국 트램이라는 큰 개선이 가장 필요한 사람에게 가장 적게 가는 것, 이것이 문제입니다. 버스를 새로 살 수는 없으니, 겹치는 버스를 노인 동네로 돌리면 어떨까 — 이것이 저희 질문입니다.");
+  ["트램이 생기면", `역까지 걸어서 15분 안에 사는 시민이 ${R["전체_1호선"]}% → ${R["전체_트램포함"]}%로 늘어난다. 그래도 10명 중 6명은 걸어서 못 간다.`],
+  ["노인은 더 어렵다", `같은 15분에 630 m밖에 못 걸어 ${R["노인_트램포함"]}%에 그친다. 노인도 900 m를 걷는다면 ${R["노인900_트램포함"]}% — 사는 곳이 아니라 느린 걸음 때문이다.`],
+  ["그런데 버스는", "트램 이전에 짜인 그대로다. 일부는 트램과 같은 길을 달리고, 버스를 새로 사기는 어렵다."],
+], { x: 6.95, y: 1.35, w: 5.78, h: 4.35 });
+T(s, "계산: SGIS 2024 집계구(3,050개) 인구, 1호선 22개·트램 45개 정거장에서 OSM 도로를 따라 걷는 거리. 걷는 속도 시민 1.0 m/s, 65세 이상 0.7 m/s.", { x: 0.6, y: 5.75, w: 12.13, h: 0.3, fontSize: 10, color: C.accent3 });
+s.addShape(pres.ShapeType.roundRect, { x: 0.6, y: 6.1, w: 12.13, h: 0.75, rectRadius: 0.08, fill: { color: C.text2 }, line: { type: "none" } });
+T(s, "질문: 트램과 겹치는 버스를 줄여, 그 버스로 노인 동네와 트램역을 이으면 — 새 버스 없이 노인의 이동이 나아질까?", { x: 0.9, y: 6.1, w: 11.6, h: 0.75, fontSize: 16, bold: true, color: C.background1, valign: "middle" });
+s.addNotes(`트램 2호선이 생기면 정거장까지 걸어서 15분 안에 사는 시민은 ${R["전체_1호선"]}%에서 ${R["전체_트램포함"]}%로 늘어납니다. 그래도 10명 중 6명은 걸어서 갈 수 없습니다. 노인은 더 어렵습니다. 같은 15분에 630미터밖에 못 걸어서, 트램이 생겨도 ${R["노인_트램포함"]}%, 4명 중 1명뿐입니다. 노인이 역에서 먼 곳에 사는 게 아니라, 걸음이 느려서입니다. 그런데 버스 노선은 트램 이전 그대로라 일부는 트램과 같은 길을 달립니다. 버스를 새로 살 수는 없으니, 겹치는 버스를 노인 동네와 트램역을 잇는 데 쓰면 어떨까 — 이것이 저희 질문입니다.`);
 
 (async () => {
   await pres.writeFile({ fileName: OUT });

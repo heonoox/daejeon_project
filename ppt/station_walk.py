@@ -2,6 +2,7 @@
   전체 시민 1.0 m/s x 15분 = 900 m, 65세 이상 0.7 m/s x 15분 = 630 m
   도로망: OSM 보행 가능 도로(public/data/daejeon_map.geojson, 고속도로·공사중 제외)
   거리 = 집계구 중심 -> 가까운 도로 지점(직선) + 도로망 최단거리 -> 정거장 (가까운 도로 지점 기준)
+  점검용으로 직선거리 x 1.3 결과, 노인도 900 m로 본 결과를 같이 낸다
 실행: python3 ppt/station_walk.py   (저장소 루트에서)
 """
 import heapq, json, math, os
@@ -75,29 +76,46 @@ def centroid(g):
 
 sub = [f["geometry"]["coordinates"] for f in J("public/data/subway/daejeon_subway_stations.geojson")["features"]]
 tram = [f["geometry"]["coordinates"] for f in J("public/data/tram/daejeon_tram_stations.geojson")["features"]]
+assert len(sub) == 22 and len(tram) == 45, (len(sub), len(tram))
+st_snap = [snap(xy(p))[1] for p in sub + tram]
 d_sub, d_all = dijkstra(sub), dijkstra(sub + tram)
 
-acc = defaultdict(lambda: [0] * 6)  # 총인구, 1호선 900, +트램 900, 노인, 1호선 630, +트램 630
+
+def line(p, pts):  # 직선거리 (m)
+    return min(math.dist(xy(p), xy(q)) for q in pts)
+
+
+# 지표: (이름, 인구 종류, 역, 거리 방식, 기준 m)
+M = [("전체_1호선", "t", "sub", "net", 900), ("전체_트램포함", "t", "all", "net", 900),
+     ("노인_1호선", "e", "sub", "net", 630), ("노인_트램포함", "e", "all", "net", 630),
+     ("노인900_트램포함", "e", "all", "net", 900),  # 걸음 속도 효과만 떼어 보기: 노인도 900 m라면
+     ("직선_전체_1호선", "t", "sub", "line", 900 / 1.3), ("직선_전체_트램포함", "t", "all", "line", 900 / 1.3),
+     ("직선_노인_트램포함", "e", "all", "line", 630 / 1.3)]
+acc = defaultdict(lambda: defaultdict(float))
+oa_snap = []
 for f in J("public/data/population/daejeon_population_oa.geojson")["features"]:
     p = f["properties"]
-    n, off = snap(xy(centroid(f["geometry"])))
-    ds = off + d_sub.get(n, math.inf) if n else math.inf
-    da = off + d_all.get(n, math.inf) if n else math.inf
-    t, e = p["totalPop"] or 0, p["elderlyPop"] or 0
+    c = centroid(f["geometry"])
+    n, off = snap(xy(c))
+    oa_snap.append(off)
+    d = {("sub", "net"): off + d_sub.get(n, math.inf) if n else math.inf,
+         ("all", "net"): off + d_all.get(n, math.inf) if n else math.inf,
+         ("sub", "line"): line(c, sub), ("all", "line"): line(c, sub + tram)}
+    pop = {"t": p["totalPop"] or 0, "e": p["elderlyPop"] or 0}
     for k in (GU[p["oaCode"][:5]], "대전"):
         a = acc[k]
-        a[0] += t; a[1] += t * (ds <= 900); a[2] += t * (da <= 900)
-        a[3] += e; a[4] += e * (ds <= 630); a[5] += e * (da <= 630)
+        a["t"] += pop["t"]; a["e"] += pop["e"]
+        for name, who, st, how, lim in M:
+            a[name] += pop[who] * (d[(st, how)] <= lim)
 
-pc = lambda x, y: round(100 * x / y, 1)
-rows = []
-for k in ["중구", "서구", "동구", "유성구", "대덕구", "대전"]:
-    a = acc[k]
-    rows.append((k, pc(a[1], a[0]), pc(a[2], a[0]), pc(a[4], a[3]), pc(a[5], a[3])))
-assert all(r[1] <= r[2] and r[3] <= r[4] for r in rows)  # 트램이 더해지면 줄 수 없음
-assert acc["대덕구"][1] == 0  # 대덕구에는 1호선 역이 없음
-print("구 | 전체 900m: 1호선, +트램 | 노인 630m: 1호선, +트램")
-for r in rows:
-    print(*r, sep=" | ")
-json.dump({r[0]: dict(zip(["전체_1호선", "전체_트램포함", "노인_1호선", "노인_트램포함"], r[1:])) for r in rows},
-          open(os.path.join(ROOT, "ppt/station_walk_result.json"), "w"), ensure_ascii=False, indent=1)
+res = {k: {name: round(100 * acc[k][name] / acc[k][who], 1) for name, who, *_ in M} for k in ["중구", "서구", "동구", "유성구", "대덕구", "대전"]}
+for k, r in res.items():
+    r["총인구"], r["노인"] = int(acc[k]["t"]), int(acc[k]["e"])
+assert all(r["전체_1호선"] <= r["전체_트램포함"] and r["노인_1호선"] <= r["노인_트램포함"] <= r["노인900_트램포함"] for r in res.values())
+assert res["대덕구"]["전체_1호선"] == 0  # 대덕구에는 1호선 역이 없음
+oa_snap.sort()
+res["_점검"] = {"역→도로 최대 m": round(max(st_snap)), "집계구중심→도로 중앙값 m": round(oa_snap[len(oa_snap) // 2]),
+              "집계구중심→도로 95% m": round(oa_snap[int(len(oa_snap) * .95)])}
+for k, r in res.items():
+    print(k, r)
+json.dump(res, open(os.path.join(ROOT, "ppt/station_walk_result.json"), "w"), ensure_ascii=False, indent=1)
