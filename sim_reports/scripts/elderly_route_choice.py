@@ -2,14 +2,14 @@
 #  SUMO 시간표(정류장별 도착 시각을 계산) 위에서 노약자마다 가장 빨리 도착하는 경로를 골라 승객 파일의 노약자 계획을 바꿈.
 #  - 버스 정류장 간 시간: SUMO 노선의 실제 도로 길이 / 교통포털 평일 15분 단위 구간 속도(없으면 18 km/h), 정차 20초
 #  - 지하철: 판암~반석 40분(정차 포함)에 맞춘 속도, 트램: 표정속도 22.06 km/h(정차 포함)
-#  - 걷기 0.9 m/s, 직선 x1.3. 갈아탈 때 걷기 최대 300 m, 갈아타기 최소 2분. 집에서 걷는 노약자는 집 1,000 m 안 정류장 중 선택
+#  - 걷기 0.9 m/s, 직선 x1.3. 갈아탈 때 걷기 최대 300 m, 갈아타기 최소 2분, 환승 1회당 10분 벌점(도착+벌점이 가장 작은 경로). 집에서 걷는 노약자는 집 1,000 m 안 정류장 중 선택
 # 사용: python3 elderly_route_choice.py <시간표.rou.xml> <승객.rou.xml> <출력 승객.rou.xml> <작업폴더>
 import sys, re, json, math, os, subprocess, collections
 SCH, PERS, OUT, WD = sys.argv[1:5]
 SB = '/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build'
 NET = SB + '/osm_lean_v45.net.xml'; CSA = '/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/csa'
 D = '/home/user/daejeon_project/public/data/'
-WV, DET, XFER, ACCESS, CHG = 0.9, 1.3, 300, 1000, 120
+WV, DET, XFER, ACCESS, CHG, PEN = 0.9, 1.3, 300, 1000, 120, 600   # PEN: 환승 1회 벌점 10분(노약자는 갈아타기를 꺼림)
 TRAM_V = 22.06 / 3.6; SUB_TOTAL = 40 * 60
 os.makedirs(WD, exist_ok=True)
 
@@ -124,16 +124,16 @@ with open(WD + '/queries.txt', 'w') as f:
         q[i] = (origin, dest)
         f.write(f"{i} {dep:.0f} {len(src)} " + ' '.join(f'{SIDX[s]} {t:.0f}' for s, t in src)
                 + f" {len(dst)} " + ' '.join(f'{SIDX[s]} {t:.0f}' for s, t in dst) + '\n')
-subprocess.run([CSA, str(CHG)], cwd=WD, check=True)
+subprocess.run([CSA, str(CHG), str(PEN)], cwd=WD, check=True)
 
 # ---------- 답 → 승객 계획 ----------
 STOPS = sorted(SXY)
 new, same, changed, kept = {}, 0, 0, 0
 for line in open(WD + '/answers.txt'):
     parts = line.split(); i = int(parts[0])
-    if parts[1] == '-1' or len(parts) < 3: kept += 1; continue
+    if parts[1] == '-1' or len(parts) < 4: kept += 1; continue
     legs = []   # 뒤에서부터 복원된 것을 앞으로
-    for tok in reversed(parts[2:]):
+    for tok in reversed(parts[3:]):
         k, *v = tok.split(':')
         if k == 'R': ti, e, x = map(int, v); legs.append(('R', trip_line[ti], STOPS[conns[e][2]], STOPS[conns[x][3]]))
         elif k == 'W': legs.append(('W', STOPS[int(v[0])], STOPS[int(v[1])]))
