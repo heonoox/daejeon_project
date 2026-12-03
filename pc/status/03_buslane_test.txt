@@ -1,1 +1,8 @@
 ﻿12-03 20:28:20 시작
+12-03 22:20:02 종료코드 -1073741819, 걸린 시간 112분
+12-03 22:20:02 SUMO 마지막 출력: Warning: Vehicle 'h07_11801'; junction collision with vehicle 'h07_10765', lane=':4679515128_3_1', gap=-6.45, time=2754 / 0.00, stage=move. / Warning: Vehicle 'h07f_12116'; junction collision with vehicle 'h07_4967', lane=':3987517276_4_1', gap=-6.37, time=2754 / 6.00, stage=move. / Warning: Vehicle 'h06_6285'; junction collision with vehicle 'h07f_5829', lane=':8971251518_0_2', gap=-6.38, time=27550 / .00, stage=move. / Warning: Vehicle 'h07f_7538_d16554'; junction collision with vehicle 'h07f_3755', lane=':cluster_12599742068_1259974207 / 2_cluster_11952286235_8947572959_28_0', gap=-6.38, time=27552.00, stage=move.
+12-03 22:20:02 결과 복사 stops.xml.gz 0MB
+12-03 22:20:02 결과 복사 tripinfo.xml.gz 9MB
+12-03 22:20:02 결과 복사 edgedata.xml 12MB
+12-03 22:20:02 결과 복사 stats.xml 0MB
+12-03 22:20:02 완료
