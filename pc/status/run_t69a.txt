@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:06:52
+﻿updated 2026-12-03T23:08:58
 sumo running: True
-    <step time="26984.00" loaded="79204" inserted="71658" running="16859" waiting="17" ended="54799" arrived="54799" collisions="281" teleports="471" halting="6872" stopped="108" meanWaitingTime="0.81" meanTravelTime="1043.15" meanSpeed="7.91" meanSpeedRelative="0.50" discarded="0" duration="1912"/>
-    <step time="26985.00" loaded="79204" inserted="71670" running="16864" waiting="18" ended="54806" arrived="54806" collisions="281" teleports="471" halting="6879" stopped="105" meanWaitingTime="0.81" meanTravelTime="1043.16" meanSpeed="7.91" meanSpeedRelative="0.50" discarded="0" duration="2338"/>
-    <step time="26986.00" loaded="79204" inserted="71691" run
+    <step time="27025.00" loaded="79204" inserted="72313" running="17049" waiting="18" ended="55264" arrived="55264" collisions="286" teleports="493" halting="7163" stopped="112" meanWaitingTime="0.82" meanTravelTime="1042.57" meanSpeed="7.68" meanSpeedRelative="0.49" discarded="0" duration="2149"/>
+    <step time="27026.00" loaded="79204" inserted="72327" running="17053" waiting="16" ended="55274" arrived="55274" collisions="286" teleports="493" halting="7186" stopped="113" meanWaitingTime="0.82" meanTravelTime="1042.62" meanSpeed="7.66" meanSpeedRelative="0.49" discarded="0" duration="2776"/>
+    <step
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07_440' ends teleporting on edge '38098600#0', time=26963.00.
-Warning: No connec
+Warning: Teleporting vehicle 'h06_10812'; waited too long (wrong lane), lane='-25521606#1_0', time=26995.00.
+Warning: Teleporting vehicle 'h07_4865'; waited too long (yield
