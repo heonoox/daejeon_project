@@ -1,0 +1,1673 @@
+[
+  {
+    "stopId": "10170",
+    "name": "효동네거리",
+    "ok": true,
+    "oldLat": 36.316166,
+    "oldLng": 127.43991,
+    "newLat": 36.3161453959698,
+    "newLng": 127.439996188685,
+    "movedM": 8,
+    "oldRoadDistM": 63
+  },
+  {
+    "stopId": "10330",
+    "name": "가오주공아파트",
+    "ok": true,
+    "oldLat": 36.30534,
+    "oldLng": 127.45268,
+    "newLat": 36.3051745411527,
+    "newLng": 127.452714811338,
+    "movedM": 19,
+    "oldRoadDistM": 56
+  },
+  {
+    "stopId": "10350",
+    "name": "남대전변전소",
+    "ok": true,
+    "oldLat": 36.303745,
+    "oldLng": 127.454315,
+    "newLat": 36.3038006382681,
+    "newLng": 127.45406005955,
+    "movedM": 24,
+    "oldRoadDistM": 54
+  },
+  {
+    "stopId": "10420",
+    "name": "은어송마을6단지",
+    "ok": true,
+    "oldLat": 36.310215,
+    "oldLng": 127.45664,
+    "newLat": 36.3110753818442,
+    "newLng": 127.457823018767,
+    "movedM": 143,
+    "oldRoadDistM": 53
+  },
+  {
+    "stopId": "10460",
+    "name": "은어송마을2단지",
+    "ok": true,
+    "oldLat": 36.30254,
+    "oldLng": 127.45944,
+    "newLat": 36.3031635358688,
+    "newLng": 127.459007813179,
+    "movedM": 79,
+    "oldRoadDistM": 65
+  },
+  {
+    "stopId": "10490",
+    "name": "은어송마을5단지",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "10500",
+    "name": "은어송마을5단지",
+    "ok": true,
+    "oldLat": 36.308628,
+    "oldLng": 127.45936,
+    "newLat": 36.3082846034638,
+    "newLng": 127.459750980024,
+    "movedM": 52,
+    "oldRoadDistM": 113
+  },
+  {
+    "stopId": "10510",
+    "name": "은어송마을3단지",
+    "ok": true,
+    "oldLat": 36.310368,
+    "oldLng": 127.46144,
+    "newLat": 36.3110924341075,
+    "newLng": 127.460282000469,
+    "movedM": 131,
+    "oldRoadDistM": 64
+  },
+  {
+    "stopId": "10520",
+    "name": "은어송마을4단지",
+    "ok": true,
+    "oldLat": 36.310074,
+    "oldLng": 127.46134,
+    "newLat": 36.3098697528759,
+    "newLng": 127.461837882424,
+    "movedM": 50,
+    "oldRoadDistM": 70
+  },
+  {
+    "stopId": "10950",
+    "name": "용운마젤란아파트",
+    "ok": true,
+    "oldLat": 36.337708,
+    "oldLng": 127.45729,
+    "newLat": 36.3380887854256,
+    "newLng": 127.457747928952,
+    "movedM": 59,
+    "oldRoadDistM": 62
+  },
+  {
+    "stopId": "10980",
+    "name": "용운마젤란아파트",
+    "ok": true,
+    "oldLat": 36.338184,
+    "oldLng": 127.457634,
+    "newLat": 36.3382699968505,
+    "newLng": 127.457328061745,
+    "movedM": 29,
+    "oldRoadDistM": 57
+  },
+  {
+    "stopId": "11010",
+    "name": "대전대학교입구",
+    "ok": true,
+    "oldLat": 36.598,
+    "oldLng": 127.29075,
+    "newLat": 36.3279333806839,
+    "newLng": 127.459596532896,
+    "movedM": 33612,
+    "oldRoadDistM": null
+  },
+  {
+    "stopId": "11080",
+    "name": "모리아파트",
+    "ok": true,
+    "oldLat": 36.323086,
+    "oldLng": 127.46233,
+    "newLat": 36.3229514525371,
+    "newLng": 127.462249595241,
+    "movedM": 17,
+    "oldRoadDistM": 51
+  },
+  {
+    "stopId": "11090",
+    "name": "에코포레아파트",
+    "ok": true,
+    "oldLat": 36.59714,
+    "oldLng": 127.29893,
+    "newLat": 36.3303858426906,
+    "newLng": 127.463051190334,
+    "movedM": 33094,
+    "oldRoadDistM": null
+  },
+  {
+    "stopId": "11100",
+    "name": "대전대학교",
+    "ok": true,
+    "oldLat": 36.59545,
+    "oldLng": 127.29376,
+    "newLat": 36.3325567158487,
+    "newLng": 127.463461210395,
+    "movedM": 32937,
+    "oldRoadDistM": null
+  },
+  {
+    "stopId": "11220",
+    "name": "펜타뷰아파트",
+    "ok": true,
+    "oldLat": 36.328777,
+    "oldLng": 127.44422,
+    "newLat": 36.328768396532,
+    "newLng": 127.444226691429,
+    "movedM": 1,
+    "oldRoadDistM": 53
+  },
+  {
+    "stopId": "11300",
+    "name": "우송대삼거리",
+    "ok": true,
+    "oldLat": 36.336014,
+    "oldLng": 127.44718,
+    "newLat": 36.3359678403685,
+    "newLng": 127.447211524105,
+    "movedM": 6,
+    "oldRoadDistM": 50
+  },
+  {
+    "stopId": "11380",
+    "name": "이스트시티아파트",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "11480",
+    "name": "아침마을아파트",
+    "ok": true,
+    "oldLat": 36.34226,
+    "oldLng": 127.43931,
+    "newLat": 36.3426091458019,
+    "newLng": 127.439900281523,
+    "movedM": 66,
+    "oldRoadDistM": 52
+  },
+  {
+    "stopId": "11540",
+    "name": "가양네거리",
+    "ok": true,
+    "oldLat": 36.346535,
+    "oldLng": 127.444756,
+    "newLat": 36.3465248617235,
+    "newLng": 127.444593104099,
+    "movedM": 15,
+    "oldRoadDistM": 52
+  },
+  {
+    "stopId": "11700",
+    "name": "우암사적공원",
+    "ok": true,
+    "oldLat": 36.346542,
+    "oldLng": 127.45544,
+    "newLat": 36.3456619675921,
+    "newLng": 127.454160502212,
+    "movedM": 151,
+    "oldRoadDistM": 59
+  },
+  {
+    "stopId": "12570",
+    "name": "동명초등학교",
+    "ok": true,
+    "oldLat": 36.37255,
+    "oldLng": 127.47566,
+    "newLat": 36.3728416628205,
+    "newLng": 127.47544310314,
+    "movedM": 38,
+    "oldRoadDistM": 56
+  },
+  {
+    "stopId": "14830",
+    "name": "대성여자중고등학교",
+    "ok": true,
+    "oldLat": 36.336617,
+    "oldLng": 127.44302,
+    "newLat": 36.3366663919138,
+    "newLng": 127.442914545703,
+    "movedM": 11,
+    "oldRoadDistM": 51
+  },
+  {
+    "stopId": "20880",
+    "name": "동명중학교",
+    "ok": true,
+    "oldLat": 36.310787,
+    "oldLng": 127.43918,
+    "newLat": 36.3107473318809,
+    "newLng": 127.439041565592,
+    "movedM": 13,
+    "oldRoadDistM": 53
+  },
+  {
+    "stopId": "21060",
+    "name": "남대전고등학교",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "21100",
+    "name": "한밭종합운동장",
+    "ok": true,
+    "oldLat": 36.317005,
+    "oldLng": 127.432846,
+    "newLat": 36.3176559178302,
+    "newLng": 127.433468595447,
+    "movedM": 91,
+    "oldRoadDistM": 58
+  },
+  {
+    "stopId": "21600",
+    "name": "유등마을아파트",
+    "ok": true,
+    "oldLat": 36.33077,
+    "oldLng": 127.397995,
+    "newLat": 36.3299976930759,
+    "newLng": 127.397655692569,
+    "movedM": 91,
+    "oldRoadDistM": 74
+  },
+  {
+    "stopId": "21610",
+    "name": "유등마을아파트",
+    "ok": true,
+    "oldLat": 36.330563,
+    "oldLng": 127.39835,
+    "newLat": 36.3308579568514,
+    "newLng": 127.398332327787,
+    "movedM": 33,
+    "oldRoadDistM": 113
+  },
+  {
+    "stopId": "21700",
+    "name": "서부종합시장",
+    "ok": true,
+    "oldLat": 36.315086,
+    "oldLng": 127.39017,
+    "newLat": 36.3150873665952,
+    "newLng": 127.39051057878,
+    "movedM": 31,
+    "oldRoadDistM": 61
+  },
+  {
+    "stopId": "21750",
+    "name": "유천동서대전농협",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "21760",
+    "name": "유천네거리",
+    "ok": true,
+    "oldLat": 36.32074,
+    "oldLng": 127.396484,
+    "newLat": 36.3206249695045,
+    "newLng": 127.396332098784,
+    "movedM": 19,
+    "oldRoadDistM": 61
+  },
+  {
+    "stopId": "21770",
+    "name": "유천시장",
+    "ok": true,
+    "oldLat": 36.31803,
+    "oldLng": 127.396645,
+    "newLat": 36.3179388815421,
+    "newLng": 127.396749675385,
+    "movedM": 14,
+    "oldRoadDistM": 51
+  },
+  {
+    "stopId": "21780",
+    "name": "유천네거리",
+    "ok": true,
+    "oldLat": 36.32079,
+    "oldLng": 127.39676,
+    "newLat": 36.3210883345666,
+    "newLng": 127.396773098861,
+    "movedM": 33,
+    "oldRoadDistM": 60
+  },
+  {
+    "stopId": "21830",
+    "name": "문화초등학교",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "22260",
+    "name": "한밭가든아파트",
+    "ok": true,
+    "oldLat": 36.30437,
+    "oldLng": 127.3835,
+    "newLat": 36.3041233023346,
+    "newLng": 127.383475703977,
+    "movedM": 28,
+    "oldRoadDistM": 74
+  },
+  {
+    "stopId": "22400",
+    "name": "산성동새마을회관",
+    "ok": true,
+    "oldLat": 36.306236,
+    "oldLng": 127.39183,
+    "newLat": 36.3062231276734,
+    "newLng": 127.391956671443,
+    "movedM": 11,
+    "oldRoadDistM": 67
+  },
+  {
+    "stopId": "30120",
+    "name": "초록마을3단지",
+    "ok": true,
+    "oldLat": 36.300117,
+    "oldLng": 127.37878,
+    "newLat": 36.3000204426123,
+    "newLng": 127.378940109614,
+    "movedM": 18,
+    "oldRoadDistM": 54
+  },
+  {
+    "stopId": "30250",
+    "name": "향우네거리",
+    "ok": true,
+    "oldLat": 36.32283,
+    "oldLng": 127.377975,
+    "newLat": 36.3231843005085,
+    "newLng": 127.377945255317,
+    "movedM": 39,
+    "oldRoadDistM": 54
+  },
+  {
+    "stopId": "30300",
+    "name": "내동초등학교",
+    "ok": true,
+    "oldLat": 36.32969,
+    "oldLng": 127.379906,
+    "newLat": 36.3297362280926,
+    "newLng": 127.380077190669,
+    "movedM": 16,
+    "oldRoadDistM": 64
+  },
+  {
+    "stopId": "30320",
+    "name": "변동오거리",
+    "ok": true,
+    "oldLat": 36.32819,
+    "oldLng": 127.380714,
+    "newLat": 36.3282702142912,
+    "newLng": 127.380692974417,
+    "movedM": 9,
+    "oldRoadDistM": 58
+  },
+  {
+    "stopId": "30340",
+    "name": "변동초등학교",
+    "ok": true,
+    "oldLat": 36.32385,
+    "oldLng": 127.38377,
+    "newLat": 36.3238227974228,
+    "newLng": 127.383739912935,
+    "movedM": 4,
+    "oldRoadDistM": 60
+  },
+  {
+    "stopId": "30350",
+    "name": "변동초등학교",
+    "ok": true,
+    "oldLat": 36.32404,
+    "oldLng": 127.38392,
+    "newLat": 36.3241912046317,
+    "newLng": 127.38387858826,
+    "movedM": 17,
+    "oldRoadDistM": 65
+  },
+  {
+    "stopId": "30400",
+    "name": "경남아파트",
+    "ok": true,
+    "oldLat": 36.32261,
+    "oldLng": 127.369026,
+    "newLat": 36.3225110679149,
+    "newLng": 127.369924584416,
+    "movedM": 81,
+    "oldRoadDistM": 93
+  },
+  {
+    "stopId": "30550",
+    "name": "도마중학교",
+    "ok": true,
+    "oldLat": 36.31978,
+    "oldLng": 127.37371,
+    "newLat": 36.3198426363629,
+    "newLng": 127.373761024641,
+    "movedM": 8,
+    "oldRoadDistM": 56
+  },
+  {
+    "stopId": "31040",
+    "name": "둔산초등학교",
+    "ok": true,
+    "oldLat": 36.34839,
+    "oldLng": 127.383026,
+    "newLat": 36.3488778111517,
+    "newLng": 127.383530628256,
+    "movedM": 71,
+    "oldRoadDistM": 53
+  },
+  {
+    "stopId": "31150",
+    "name": "한우리아파트",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "31350",
+    "name": "KT인재개발원",
+    "ok": true,
+    "oldLat": 36.33853,
+    "oldLng": 127.376175,
+    "newLat": 36.3385914338054,
+    "newLng": 127.376185806712,
+    "movedM": 7,
+    "oldRoadDistM": 56
+  },
+  {
+    "stopId": "31510",
+    "name": "래미안아파트1단지",
+    "ok": true,
+    "oldLat": 36.332397,
+    "oldLng": 127.38538,
+    "newLat": 36.332100276522,
+    "newLng": 127.385930200466,
+    "movedM": 59,
+    "oldRoadDistM": 67
+  },
+  {
+    "stopId": "31520",
+    "name": "래미안아파트2단지",
+    "ok": true,
+    "oldLat": 36.33346,
+    "oldLng": 127.38732,
+    "newLat": 36.333552087793,
+    "newLng": 127.387568849005,
+    "movedM": 25,
+    "oldRoadDistM": 63
+  },
+  {
+    "stopId": "31960",
+    "name": "큰마을아파트",
+    "ok": true,
+    "oldLat": 36.347305,
+    "oldLng": 127.37599,
+    "newLat": 36.3475884745091,
+    "newLng": 127.375508326247,
+    "movedM": 53,
+    "oldRoadDistM": 59
+  },
+  {
+    "stopId": "32000",
+    "name": "향촌아파트",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "32010",
+    "name": "향촌아파트",
+    "ok": true,
+    "oldLat": 36.55796,
+    "oldLng": 127.325165,
+    "newLat": 36.3558562070313,
+    "newLng": 127.37622664053,
+    "movedM": 22932,
+    "oldRoadDistM": 2054
+  },
+  {
+    "stopId": "32020",
+    "name": "파랑새아파트",
+    "ok": true,
+    "oldLat": 36.53579,
+    "oldLng": 127.34803,
+    "newLat": 36.3558562070313,
+    "newLng": 127.37622664053,
+    "movedM": 20166,
+    "oldRoadDistM": 151
+  },
+  {
+    "stopId": "32040",
+    "name": "갤러리아타임월드",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "32110",
+    "name": "이마트",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "32130",
+    "name": "이마트",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "32200",
+    "name": "정부대전청사남문",
+    "ok": true,
+    "oldLat": 36.359634,
+    "oldLng": 127.38034,
+    "newLat": 36.3594248962929,
+    "newLng": 127.379944735808,
+    "movedM": 42,
+    "oldRoadDistM": 55
+  },
+  {
+    "stopId": "32280",
+    "name": "둔산초등학교",
+    "ok": true,
+    "oldLat": 36.34841,
+    "oldLng": 127.38273,
+    "newLat": 36.3486113672235,
+    "newLng": 127.382592438982,
+    "movedM": 26,
+    "oldRoadDistM": 54
+  },
+  {
+    "stopId": "32380",
+    "name": "대전예술의전당",
+    "ok": true,
+    "oldLat": 36.36446,
+    "oldLng": 127.38667,
+    "newLat": 36.3645280175791,
+    "newLng": 127.38639289619,
+    "movedM": 26,
+    "oldRoadDistM": 70
+  },
+  {
+    "stopId": "32430",
+    "name": "둥지네거리",
+    "ok": true,
+    "oldLat": 36.3595,
+    "oldLng": 127.38932,
+    "newLat": 36.3594321992769,
+    "newLng": 127.389100527334,
+    "movedM": 21,
+    "oldRoadDistM": 70
+  },
+  {
+    "stopId": "32460",
+    "name": "정부대전청사동문",
+    "ok": true,
+    "oldLat": 36.361454,
+    "oldLng": 127.38999,
+    "newLat": 36.3612922911655,
+    "newLng": 127.390322248935,
+    "movedM": 35,
+    "oldRoadDistM": 59
+  },
+  {
+    "stopId": "32480",
+    "name": "법원.검찰청",
+    "ok": true,
+    "oldLat": 36.354385,
+    "oldLng": 127.390335,
+    "newLat": 36.3546873873445,
+    "newLng": 127.388476525172,
+    "movedM": 170,
+    "oldRoadDistM": 50
+  },
+  {
+    "stopId": "32620",
+    "name": "한밭초등학교",
+    "ok": true,
+    "oldLat": 36.35467,
+    "oldLng": 127.39488,
+    "newLat": 36.355166159292,
+    "newLng": 127.394452279664,
+    "movedM": 67,
+    "oldRoadDistM": 69
+  },
+  {
+    "stopId": "32760",
+    "name": "대전일보사",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "32840",
+    "name": "황실타운아파트",
+    "ok": true,
+    "oldLat": 36.35995,
+    "oldLng": 127.370865,
+    "newLat": 36.3615818750737,
+    "newLng": 127.371368117976,
+    "movedM": 187,
+    "oldRoadDistM": 50
+  },
+  {
+    "stopId": "32870",
+    "name": "갈마역",
+    "ok": true,
+    "oldLat": 36.357872,
+    "oldLng": 127.372314,
+    "newLat": 36.3588724484768,
+    "newLng": 127.371354465788,
+    "movedM": 141,
+    "oldRoadDistM": 52
+  },
+  {
+    "stopId": "33250",
+    "name": "목원대네거리",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "33260",
+    "name": "옥녀봉체육공원",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "33430",
+    "name": "봉우중학교",
+    "ok": true,
+    "oldLat": 36.299046,
+    "oldLng": 127.33205,
+    "newLat": 36.2997293260664,
+    "newLng": 127.332096950556,
+    "movedM": 76,
+    "oldRoadDistM": 62
+  },
+  {
+    "stopId": "33450",
+    "name": "신선마을아파트",
+    "ok": true,
+    "oldLat": 36.30006,
+    "oldLng": 127.33472,
+    "newLat": 36.2999270662191,
+    "newLng": 127.334610772861,
+    "movedM": 18,
+    "oldRoadDistM": 52
+  },
+  {
+    "stopId": "33490",
+    "name": "대자연아파트",
+    "ok": true,
+    "oldLat": 36.30701,
+    "oldLng": 127.3369,
+    "newLat": 36.3070925619924,
+    "newLng": 127.336822798525,
+    "movedM": 11,
+    "oldRoadDistM": 57
+  },
+  {
+    "stopId": "33510",
+    "name": "원앙4단지",
+    "ok": true,
+    "oldLat": 36.304546,
+    "oldLng": 127.33836,
+    "newLat": 36.3044261326029,
+    "newLng": 127.338867082197,
+    "movedM": 47,
+    "oldRoadDistM": 65
+  },
+  {
+    "stopId": "33520",
+    "name": "대자연아파트",
+    "ok": true,
+    "oldLat": 36.304714,
+    "oldLng": 127.33845,
+    "newLat": 36.3048367665381,
+    "newLng": 127.338847704369,
+    "movedM": 38,
+    "oldRoadDistM": 53
+  },
+  {
+    "stopId": "33530",
+    "name": "대자연아파트후문",
+    "ok": true,
+    "oldLat": 36.307808,
+    "oldLng": 127.339066,
+    "newLat": 36.3075791825637,
+    "newLng": 127.338870146856,
+    "movedM": 31,
+    "oldRoadDistM": 58
+  },
+  {
+    "stopId": "33570",
+    "name": "느리울13단지",
+    "ok": true,
+    "oldLat": 36.2969,
+    "oldLng": 127.33983,
+    "newLat": 36.2967233763941,
+    "newLng": 127.338923159678,
+    "movedM": 84,
+    "oldRoadDistM": 60
+  },
+  {
+    "stopId": "33630",
+    "name": "건양대병원네거리",
+    "ok": true,
+    "oldLat": 36.30292,
+    "oldLng": 127.34336,
+    "newLat": 36.3028588123034,
+    "newLng": 127.343220667081,
+    "movedM": 14,
+    "oldRoadDistM": 54
+  },
+  {
+    "stopId": "33720",
+    "name": "흑석네거리",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "33970",
+    "name": "사기점골",
+    "ok": true,
+    "oldLat": 36.240124,
+    "oldLng": 127.32164,
+    "newLat": 36.2404926789191,
+    "newLng": 127.321606085029,
+    "movedM": 41,
+    "oldRoadDistM": 60
+  },
+  {
+    "stopId": "34250",
+    "name": "오동",
+    "ok": true,
+    "oldLat": 36.230793,
+    "oldLng": 127.30842,
+    "newLat": 36.2306971262677,
+    "newLng": 127.308577091722,
+    "movedM": 18,
+    "oldRoadDistM": 54
+  },
+  {
+    "stopId": "34730",
+    "name": "대전예술의전당",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "35310",
+    "name": "구봉고등학교",
+    "ok": true,
+    "oldLat": 36.294853,
+    "oldLng": 127.33025,
+    "newLat": 36.2947048342158,
+    "newLng": 127.330219985361,
+    "movedM": 17,
+    "oldRoadDistM": 59
+  },
+  {
+    "stopId": "35360",
+    "name": "옥녀봉네거리",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "35780",
+    "name": "관저체육공원",
+    "ok": true,
+    "oldLat": 36.29393,
+    "oldLng": 127.33467,
+    "newLat": 36.294219359125,
+    "newLng": 127.33482396202,
+    "movedM": 35,
+    "oldRoadDistM": 112
+  },
+  {
+    "stopId": "35790",
+    "name": "관저체육공원",
+    "ok": true,
+    "oldLat": 36.294247,
+    "oldLng": 127.33493,
+    "newLat": 36.2945015428667,
+    "newLng": 127.335041025462,
+    "movedM": 30,
+    "oldRoadDistM": 76
+  },
+  {
+    "stopId": "35880",
+    "name": "도솔대교",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "40090",
+    "name": "제이파크아파트",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "40140",
+    "name": "제이파크아파트",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "40300",
+    "name": "교촌3통",
+    "ok": true,
+    "oldLat": 36.31188,
+    "oldLng": 127.31859,
+    "newLat": 36.3114054258443,
+    "newLng": 127.318514762166,
+    "movedM": 53,
+    "oldRoadDistM": 51
+  },
+  {
+    "stopId": "40310",
+    "name": "교촌3통",
+    "ok": true,
+    "oldLat": 36.312122,
+    "oldLng": 127.31857,
+    "newLat": 36.3126131279797,
+    "newLng": 127.318977657238,
+    "movedM": 66,
+    "oldRoadDistM": 59
+  },
+  {
+    "stopId": "40320",
+    "name": "화물터미널",
+    "ok": true,
+    "oldLat": 36.31635,
+    "oldLng": 127.31892,
+    "newLat": 36.3172204192549,
+    "newLng": 127.318403788177,
+    "movedM": 107,
+    "oldRoadDistM": 68
+  },
+  {
+    "stopId": "41070",
+    "name": "엉고개",
+    "ok": true,
+    "oldLat": 36.2761,
+    "oldLng": 127.2935,
+    "newLat": 36.276178835978,
+    "newLng": 127.293426764034,
+    "movedM": 11,
+    "oldRoadDistM": 79
+  },
+  {
+    "stopId": "41200",
+    "name": "유성자이아파트",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "41340",
+    "name": "한진오피스텔",
+    "ok": true,
+    "oldLat": 36.356686,
+    "oldLng": 127.342186,
+    "newLat": 36.3566073859742,
+    "newLng": 127.341902395187,
+    "movedM": 27,
+    "oldRoadDistM": 56
+  },
+  {
+    "stopId": "41370",
+    "name": "만년교",
+    "ok": true,
+    "oldLat": 36.351994,
+    "oldLng": 127.34679,
+    "newLat": 36.351253102475,
+    "newLng": 127.340495777995,
+    "movedM": 570,
+    "oldRoadDistM": 65
+  },
+  {
+    "stopId": "41820",
+    "name": "목원대네거리",
+    "ok": true,
+    "oldLat": 36.332363,
+    "oldLng": 127.339554,
+    "newLat": 36.3322983092491,
+    "newLng": 127.340072905059,
+    "movedM": 47,
+    "oldRoadDistM": 77
+  },
+  {
+    "stopId": "42150",
+    "name": "장대중학교",
+    "ok": true,
+    "oldLat": 36.360867,
+    "oldLng": 127.33898,
+    "newLat": 36.3604130423802,
+    "newLng": 127.338676665836,
+    "movedM": 57,
+    "oldRoadDistM": 63
+  },
+  {
+    "stopId": "42240",
+    "name": "노은농수산시장",
+    "ok": true,
+    "oldLat": 36.364563,
+    "oldLng": 127.317955,
+    "newLat": 36.366544105244,
+    "newLng": 127.3206093112,
+    "movedM": 324,
+    "oldRoadDistM": 72
+  },
+  {
+    "stopId": "42260",
+    "name": "노은농수산물시장",
+    "ok": true,
+    "oldLat": 36.367016,
+    "oldLng": 127.321205,
+    "newLat": 36.3671748270534,
+    "newLng": 127.321216951179,
+    "movedM": 18,
+    "oldRoadDistM": 71
+  },
+  {
+    "stopId": "42270",
+    "name": "노은농수산물시장",
+    "ok": true,
+    "oldLat": 36.366756,
+    "oldLng": 127.32178,
+    "newLat": 36.3669430288771,
+    "newLng": 127.32112239941,
+    "movedM": 62,
+    "oldRoadDistM": 60
+  },
+  {
+    "stopId": "42290",
+    "name": "노은동화훼단지",
+    "ok": true,
+    "oldLat": 36.369205,
+    "oldLng": 127.327194,
+    "newLat": 36.3699659967296,
+    "newLng": 127.327569554906,
+    "movedM": 91,
+    "oldRoadDistM": 71
+  },
+  {
+    "stopId": "42360",
+    "name": "노은역",
+    "ok": true,
+    "oldLat": 36.374744,
+    "oldLng": 127.318085,
+    "newLat": 36.3750325252689,
+    "newLng": 127.318184129099,
+    "movedM": 33,
+    "oldRoadDistM": 61
+  },
+  {
+    "stopId": "43110",
+    "name": "대덕중학교",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "43320",
+    "name": "MBC/TJB방송국",
+    "ok": true,
+    "oldLat": 36.374596,
+    "oldLng": 127.394844,
+    "newLat": 36.3745562223893,
+    "newLng": 127.394264653189,
+    "movedM": 52,
+    "oldRoadDistM": 92
+  },
+  {
+    "stopId": "43330",
+    "name": "MBC/TJB방송국",
+    "ok": true,
+    "oldLat": 36.374832,
+    "oldLng": 127.395134,
+    "newLat": 36.3753749084418,
+    "newLng": 127.395608728775,
+    "movedM": 74,
+    "oldRoadDistM": 119
+  },
+  {
+    "stopId": "44010",
+    "name": "국립문화재연구원",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "44050",
+    "name": "문지네거리",
+    "ok": true,
+    "oldLat": 36.38891,
+    "oldLng": 127.40483,
+    "newLat": 36.3889533629833,
+    "newLng": 127.402570438918,
+    "movedM": 202,
+    "oldRoadDistM": 53
+  },
+  {
+    "stopId": "44560",
+    "name": "관평중학교",
+    "ok": true,
+    "oldLat": 36.42417,
+    "oldLng": 127.38874,
+    "newLat": 36.4238164143041,
+    "newLng": 127.388780017579,
+    "movedM": 39,
+    "oldRoadDistM": 55
+  },
+  {
+    "stopId": "44590",
+    "name": "롯데마트대덕점",
+    "ok": true,
+    "oldLat": 36.426838,
+    "oldLng": 127.389755,
+    "newLat": 36.4267011977536,
+    "newLng": 127.389698654789,
+    "movedM": 16,
+    "oldRoadDistM": 59
+  },
+  {
+    "stopId": "44600",
+    "name": "롯데마트대덕점",
+    "ok": true,
+    "oldLat": 36.427063,
+    "oldLng": 127.389915,
+    "newLat": 36.427248755118,
+    "newLng": 127.38983342301,
+    "movedM": 22,
+    "oldRoadDistM": 55
+  },
+  {
+    "stopId": "44620",
+    "name": "웅진에너지",
+    "ok": true,
+    "oldLat": 36.433357,
+    "oldLng": 127.390854,
+    "newLat": 36.4335193845189,
+    "newLng": 127.390832009984,
+    "movedM": 18,
+    "oldRoadDistM": 50
+  },
+  {
+    "stopId": "44630",
+    "name": "한신에스메카",
+    "ok": true,
+    "oldLat": 36.428604,
+    "oldLng": 127.39147,
+    "newLat": 36.4292759634894,
+    "newLng": 127.390757767792,
+    "movedM": 98,
+    "oldRoadDistM": 65
+  },
+  {
+    "stopId": "44690",
+    "name": "바이오니아",
+    "ok": true,
+    "oldLat": 36.430355,
+    "oldLng": 127.39554,
+    "newLat": 36.4303354423149,
+    "newLng": 127.39522590193,
+    "movedM": 28,
+    "oldRoadDistM": 70
+  },
+  {
+    "stopId": "44740",
+    "name": "한마을아파트",
+    "ok": true,
+    "oldLat": 36.428967,
+    "oldLng": 127.38423,
+    "newLat": 36.42885510473,
+    "newLng": 127.384489377518,
+    "movedM": 26,
+    "oldRoadDistM": 61
+  },
+  {
+    "stopId": "45140",
+    "name": "둔곡3교",
+    "ok": true,
+    "oldLat": 36.4559,
+    "oldLng": 127.35976,
+    "newLat": 36.4552746093448,
+    "newLng": 127.359540864581,
+    "movedM": 72,
+    "oldRoadDistM": 59
+  },
+  {
+    "stopId": "45160",
+    "name": "둔곡동",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "45430",
+    "name": "대청ENG",
+    "ok": true,
+    "oldLat": 36.41205,
+    "oldLng": 127.40983,
+    "newLat": 36.4125946147232,
+    "newLng": 127.410236181767,
+    "movedM": 71,
+    "oldRoadDistM": 145
+  },
+  {
+    "stopId": "45730",
+    "name": "봉명초등학교",
+    "ok": true,
+    "oldLat": 36.348774,
+    "oldLng": 127.342316,
+    "newLat": 36.3485092825836,
+    "newLng": 127.344492039038,
+    "movedM": 197,
+    "oldRoadDistM": 57
+  },
+  {
+    "stopId": "45740",
+    "name": "도안센트럴시티",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "45910",
+    "name": "대한항공기술연구원",
+    "ok": true,
+    "oldLat": 36.40287,
+    "oldLng": 127.38908,
+    "newLat": 36.4028290904073,
+    "newLng": 127.389083452896,
+    "movedM": 5,
+    "oldRoadDistM": 70
+  },
+  {
+    "stopId": "45950",
+    "name": "별밭공원",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "45960",
+    "name": "별밭공원",
+    "ok": true,
+    "oldLat": 36.33947,
+    "oldLng": 127.30446,
+    "newLat": 36.3394664200927,
+    "newLng": 127.305839606067,
+    "movedM": 124,
+    "oldRoadDistM": 63
+  },
+  {
+    "stopId": "46070",
+    "name": "수정초등학교",
+    "ok": true,
+    "oldLat": 36.36711,
+    "oldLng": 127.31431,
+    "newLat": 36.3671998113642,
+    "newLng": 127.314330708357,
+    "movedM": 10,
+    "oldRoadDistM": 63
+  },
+  {
+    "stopId": "46080",
+    "name": "수정초등학교",
+    "ok": true,
+    "oldLat": 36.36665,
+    "oldLng": 127.313965,
+    "newLat": 36.3665554689969,
+    "newLng": 127.314160419267,
+    "movedM": 20,
+    "oldRoadDistM": 57
+  },
+  {
+    "stopId": "46130",
+    "name": "법원등기국",
+    "ok": true,
+    "oldLat": 36.332092,
+    "oldLng": 127.33451,
+    "newLat": 36.3320911405637,
+    "newLng": 127.334866101869,
+    "movedM": 32,
+    "oldRoadDistM": 57
+  },
+  {
+    "stopId": "46230",
+    "name": "새미래중학교",
+    "ok": true,
+    "oldLat": 36.37908,
+    "oldLng": 127.30605,
+    "newLat": 36.3835707439862,
+    "newLng": 127.306511863807,
+    "movedM": 501,
+    "oldRoadDistM": 52
+  },
+  {
+    "stopId": "46250",
+    "name": "화인테크",
+    "ok": true,
+    "oldLat": 36.42005,
+    "oldLng": 127.41027,
+    "newLat": 36.4202664122588,
+    "newLng": 127.411177141504,
+    "movedM": 85,
+    "oldRoadDistM": 51
+  },
+  {
+    "stopId": "46480",
+    "name": "월드컵경기장역",
+    "ok": true,
+    "oldLat": 36.366688,
+    "oldLng": 127.31621,
+    "newLat": 36.3663765684189,
+    "newLng": 127.316420879471,
+    "movedM": 39,
+    "oldRoadDistM": 54
+  },
+  {
+    "stopId": "46490",
+    "name": "월드컵경기장역",
+    "ok": true,
+    "oldLat": 36.36713,
+    "oldLng": 127.31611,
+    "newLat": 36.3671970493022,
+    "newLng": 127.316741436388,
+    "movedM": 57,
+    "oldRoadDistM": 57
+  },
+  {
+    "stopId": "46870",
+    "name": "우미린아파트",
+    "ok": true,
+    "oldLat": 36.45538,
+    "oldLng": 127.36413,
+    "newLat": 36.4555069198356,
+    "newLng": 127.364092215557,
+    "movedM": 15,
+    "oldRoadDistM": 55
+  },
+  {
+    "stopId": "46890",
+    "name": "천동천3교",
+    "ok": true,
+    "oldLat": 36.44883,
+    "oldLng": 127.35722,
+    "newLat": 36.4486476123235,
+    "newLng": 127.357214371533,
+    "movedM": 20,
+    "oldRoadDistM": 56
+  },
+  {
+    "stopId": "46950",
+    "name": "바이오오케스트라",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "47020",
+    "name": "서한이다음1단지",
+    "ok": true,
+    "oldLat": 36.4554,
+    "oldLng": 127.36401,
+    "newLat": 36.4555069198356,
+    "newLng": 127.364092215557,
+    "movedM": 14,
+    "oldRoadDistM": 55
+  },
+  {
+    "stopId": "47200",
+    "name": "호반써밋그랜드파크2단지",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "47210",
+    "name": "도안2-5지구",
+    "ok": true,
+    "oldLat": 36.326054,
+    "oldLng": 127.33306,
+    "newLat": 36.3261040476969,
+    "newLng": 127.333033518983,
+    "movedM": 6,
+    "oldRoadDistM": 61
+  },
+  {
+    "stopId": "47320",
+    "name": "갑천근린공원",
+    "ok": true,
+    "oldLat": 36.355595,
+    "oldLng": 127.35141,
+    "newLat": 36.3540828550914,
+    "newLng": 127.350049497633,
+    "movedM": 208,
+    "oldRoadDistM": 64
+  },
+  {
+    "stopId": "47520",
+    "name": "포레나유성아파트",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "47530",
+    "name": "포레나유성아파트",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "50390",
+    "name": "동아연필",
+    "ok": true,
+    "oldLat": 36.368904,
+    "oldLng": 127.40291,
+    "newLat": 36.3686833016764,
+    "newLng": 127.401941487605,
+    "movedM": 90,
+    "oldRoadDistM": 74
+  },
+  {
+    "stopId": "50420",
+    "name": "제일사료",
+    "ok": true,
+    "oldLat": 36.36971,
+    "oldLng": 127.40622,
+    "newLat": 36.3701391794954,
+    "newLng": 127.405371709958,
+    "movedM": 90,
+    "oldRoadDistM": 57
+  },
+  {
+    "stopId": "50460",
+    "name": "디엔에프",
+    "ok": true,
+    "oldLat": 36.370876,
+    "oldLng": 127.410255,
+    "newLat": 36.3717197325408,
+    "newLng": 127.409602250119,
+    "movedM": 111,
+    "oldRoadDistM": 200
+  },
+  {
+    "stopId": "50470",
+    "name": "롯데택배",
+    "ok": true,
+    "oldLat": 36.37079,
+    "oldLng": 127.41027,
+    "newLat": 36.371056826981,
+    "newLng": 127.410837017303,
+    "movedM": 59,
+    "oldRoadDistM": 202
+  },
+  {
+    "stopId": "50480",
+    "name": "대화동행정복지센터",
+    "ok": true,
+    "oldLat": 36.367245,
+    "oldLng": 127.4111,
+    "newLat": 36.3672059162559,
+    "newLng": 127.411289891704,
+    "movedM": 18,
+    "oldRoadDistM": 52
+  },
+  {
+    "stopId": "50500",
+    "name": "동아교재",
+    "ok": true,
+    "oldLat": 36.37418,
+    "oldLng": 127.413864,
+    "newLat": 36.3741449761817,
+    "newLng": 127.413860502885,
+    "movedM": 4,
+    "oldRoadDistM": 58
+  },
+  {
+    "stopId": "50510",
+    "name": "동아교재",
+    "ok": true,
+    "oldLat": 36.374016,
+    "oldLng": 127.41393,
+    "newLat": 36.3741449761817,
+    "newLng": 127.413860502885,
+    "movedM": 16,
+    "oldRoadDistM": 58
+  },
+  {
+    "stopId": "50520",
+    "name": "세원화성",
+    "ok": true,
+    "oldLat": 36.372078,
+    "oldLng": 127.41219,
+    "newLat": 36.3722892725533,
+    "newLng": 127.412039414388,
+    "movedM": 27,
+    "oldRoadDistM": 65
+  },
+  {
+    "stopId": "50560",
+    "name": "체육재활원",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "50590",
+    "name": "대전산업단지삼거리",
+    "ok": true,
+    "oldLat": 36.368446,
+    "oldLng": 127.42002,
+    "newLat": 36.3686942667909,
+    "newLng": 127.419769487558,
+    "movedM": 36,
+    "oldRoadDistM": 52
+  },
+  {
+    "stopId": "50600",
+    "name": "대전산업단지삼거리",
+    "ok": true,
+    "oldLat": 36.368153,
+    "oldLng": 127.42021,
+    "newLat": 36.3680955530927,
+    "newLng": 127.420172763015,
+    "movedM": 7,
+    "oldRoadDistM": 67
+  },
+  {
+    "stopId": "50690",
+    "name": "대한통운",
+    "ok": false,
+    "err": "no_result"
+  },
+  {
+    "stopId": "51070",
+    "name": "중리시장",
+    "ok": true,
+    "oldLat": 36.366634,
+    "oldLng": 127.425865,
+    "newLat": 36.3669152067306,
+    "newLng": 127.427612743995,
+    "movedM": 160,
+    "oldRoadDistM": 60
+  },
+  {
+    "stopId": "51080",
+    "name": "삼정하이츠타운",
+    "ok": true,
+    "oldLat": 36.50893,
+    "oldLng": 127.24059,
+    "newLat": 36.3669152067306,
+    "newLng": 127.427612743995,
+    "movedM": 23006,
+    "oldRoadDistM": 62
+  },
+  {
+    "stopId": "51090",
+    "name": "법동주공3단지",
+    "ok": true,
+    "oldLat": 36.50877,
+    "oldLng": 127.24071,
+    "newLat": 36.3721793651332,
+    "newLng": 127.426486423586,
+    "movedM": 22513,
+    "oldRoadDistM": 60
+  },
+  {
+    "stopId": "51210",
+    "name": "소월아파트",
+    "ok": true,
+    "oldLat": 36.36864,
+    "oldLng": 127.43348,
+    "newLat": 36.3677417959142,
+    "newLng": 127.432410234648,
+    "movedM": 138,
+    "oldRoadDistM": 77
+  },
+  {
+    "stopId": "51220",
+    "name": "소월아파트",
+    "ok": true,
+    "oldLat": 36.36885,
+    "oldLng": 127.43368,
+    "newLat": 36.3677417959142,
+    "newLng": 127.432410234648,
+    "movedM": 168,
+    "oldRoadDistM": 96
+  },
+  {
+    "stopId": "51230",
+    "name": "그린아파트",
+    "ok": true,
+    "oldLat": 36.365803,
+    "oldLng": 127.43426,
+    "newLat": 36.3677417959142,
+    "newLng": 127.432410234648,
+    "movedM": 272,
+    "oldRoadDistM": 66
+  },
+  {
+    "stopId": "51250",
+    "name": "그린아파트",
+    "ok": true,
+    "oldLat": 36.365803,
+    "oldLng": 127.43454,
+    "newLat": 36.3677417959142,
+    "newLng": 127.432410234648,
+    "movedM": 288,
+    "oldRoadDistM": 59
+  },
+  {
+    "stopId": "51450",
+    "name": "중리동",
+    "ok": true,
+    "oldLat": 36.363384,
+    "oldLng": 127.43128,
+    "newLat": 36.363389161077,
+    "newLng": 127.431457227889,
+    "movedM": 16,
+    "oldRoadDistM": 67
+  },
+  {
+    "stopId": "51570",
+    "name": "비래동",
+    "ok": true,
+    "oldLat": 36.35983,
+    "oldLng": 127.44932,
+    "newLat": 36.3601259317808,
+    "newLng": 127.449760321311,
+    "movedM": 51,
+    "oldRoadDistM": 52
+  },
+  {
+    "stopId": "51580",
+    "name": "비래동",
+    "ok": true,
+    "oldLat": 36.35965,
+    "oldLng": 127.44942,
+    "newLat": 36.3598025937325,
+    "newLng": 127.450405680322,
+    "movedM": 90,
+    "oldRoadDistM": 60
+  },
+  {
+    "stopId": "51890",
+    "name": "신일네거리",
+    "ok": true,
+    "oldLat": 36.436485,
+    "oldLng": 127.40651,
+    "newLat": 36.436814530503,
+    "newLng": 127.406735089298,
+    "movedM": 42,
+    "oldRoadDistM": 61
+  },
+  {
+    "stopId": "51950",
+    "name": "을미기네거리",
+    "ok": true,
+    "oldLat": 36.440918,
+    "oldLng": 127.40926,
+    "newLat": 36.4410322419563,
+    "newLng": 127.409763022616,
+    "movedM": 47,
+    "oldRoadDistM": 72
+  },
+  {
+    "stopId": "51990",
+    "name": "시알들삼거리",
+    "ok": true,
+    "oldLat": 36.434303,
+    "oldLng": 127.41125,
+    "newLat": 36.4375972441585,
+    "newLng": 127.412888267425,
+    "movedM": 395,
+    "oldRoadDistM": 88
+  },
+  {
+    "stopId": "52030",
+    "name": "벤처타운장영실관",
+    "ok": true,
+    "oldLat": 36.501766,
+    "oldLng": 127.25996,
+    "newLat": 36.4375972441585,
+    "newLng": 127.412888267425,
+    "movedM": 15424,
+    "oldRoadDistM": 53
+  },
+  {
+    "stopId": "52620",
+    "name": "갈전동.아래갈밭",
+    "ok": true,
+    "oldLat": 36.43113,
+    "oldLng": 127.46784,
+    "newLat": 36.4308801985438,
+    "newLng": 127.467438403572,
+    "movedM": 45,
+    "oldRoadDistM": 55
+  },
+  {
+    "stopId": "53260",
+    "name": "들말",
+    "ok": true,
+    "oldLat": 36.41106,
+    "oldLng": 127.42406,
+    "newLat": 36.4101811011958,
+    "newLng": 127.422185785494,
+    "movedM": 194,
+    "oldRoadDistM": 78
+  },
+  {
+    "stopId": "53270",
+    "name": "들말",
+    "ok": true,
+    "oldLat": 36.41117,
+    "oldLng": 127.4241,
+    "newLat": 36.4115684701399,
+    "newLng": 127.423603426968,
+    "movedM": 63,
+    "oldRoadDistM": 74
+  }
+]

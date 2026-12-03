@@ -1,0 +1,626 @@
+{
+ "report": {
+  "total_scripts_scanned": 80,
+  "scripts_with_io": 54,
+  "total_files_on_disk": 245,
+  "total_write_targets": 49,
+  "src_referenced_count": 51
+ },
+ "unaccounted_on_disk_not_written_not_src": [
+  "public/data/buildings/raw/AL_D010_30_20261009.zip",
+  "public/data/bus/missing_from_official_by_id.csv",
+  "public/data/bus/missing_from_osm_by_id.csv",
+  "public/data/bus/raw/route_info_all/page_001.xml",
+  "public/data/bus/raw/route_info_all/page_002.xml",
+  "public/data/bus/raw/station_by_route_all/page_001.xml",
+  "public/data/bus/raw/station_by_route_all/page_002.xml",
+  "public/data/bus/raw/station_by_route_all/page_003.xml",
+  "public/data/bus/raw/station_by_route_all/page_004.xml",
+  "public/data/bus/raw/station_by_route_all/page_005.xml",
+  "public/data/bus/raw/station_by_route_all/page_006.xml",
+  "public/data/bus/raw/station_by_route_all/page_007.xml",
+  "public/data/bus/raw/station_by_route_all/page_008.xml",
+  "public/data/bus/raw/station_by_route_all/page_009.xml",
+  "public/data/bus/raw/station_by_route_all/page_010.xml",
+  "public/data/bus/raw/station_by_route_all/page_011.xml",
+  "public/data/bus/raw/station_by_route_all/page_012.xml",
+  "public/data/bus/raw/station_by_route_all/page_013.xml",
+  "public/data/bus/raw/station_by_route_all/page_014.xml",
+  "public/data/bus/raw/station_by_route_all/page_015.xml",
+  "public/data/bus/raw/station_by_route_all/page_016.xml",
+  "public/data/bus/raw/station_by_route_all/page_017.xml",
+  "public/data/bus/raw/station_by_route_all/page_018.xml",
+  "public/data/bus/raw/station_by_route_all/page_019.xml",
+  "public/data/bus/raw/station_by_route_all/page_020.xml",
+  "public/data/bus/raw/station_by_route_all/page_021.xml",
+  "public/data/bus/raw/station_by_route_all/page_022.xml",
+  "public/data/bus/raw/station_by_route_all/page_023.xml",
+  "public/data/bus/raw/station_by_route_all/page_024.xml",
+  "public/data/bus/raw/station_by_route_all/page_025.xml",
+  "public/data/bus/raw/station_by_route_all/page_026.xml",
+  "public/data/bus/raw/station_by_route_all/page_027.xml",
+  "public/data/bus/raw/station_by_route_all/page_028.xml",
+  "public/data/bus/raw/station_by_route_all/page_029.xml",
+  "public/data/bus/raw/station_by_route_all/page_030.xml",
+  "public/data/bus/raw/station_by_route_all/page_031.xml",
+  "public/data/bus/raw/station_by_route_all/page_032.xml",
+  "public/data/bus/raw/station_by_route_all/page_033.xml",
+  "public/data/bus/raw/station_by_route_all/page_034.xml",
+  "public/data/bus/raw/station_by_route_all/page_035.xml",
+  "public/data/bus/raw/station_by_route_all/page_036.xml",
+  "public/data/bus/raw/station_by_route_all/page_037.xml",
+  "public/data/bus/raw/station_by_route_all/page_038.xml",
+  "public/data/bus/raw/station_by_route_all/page_039.xml",
+  "public/data/bus/raw/station_by_route_all/page_040.xml",
+  "public/data/bus/raw/station_by_route_all/page_041.xml",
+  "public/data/bus/raw/station_by_route_all/page_042.xml",
+  "public/data/bus/raw/station_by_route_all/page_043.xml",
+  "public/data/bus/raw/station_by_route_all/page_044.xml",
+  "public/data/bus/raw/station_by_route_all/page_045.xml",
+  "public/data/bus/raw/station_by_route_all/page_046.xml",
+  "public/data/bus/raw/station_by_route_all/page_047.xml",
+  "public/data/bus/raw/station_by_route_all/page_048.xml",
+  "public/data/bus/raw/station_by_route_all/page_049.xml",
+  "public/data/bus/raw/station_by_route_all/page_050.xml",
+  "public/data/bus/raw/station_by_route_all/page_051.xml",
+  "public/data/bus/raw/station_by_route_all/page_052.xml",
+  "public/data/bus/raw/station_by_route_all/page_053.xml",
+  "public/data/bus/raw/station_by_route_all/page_054.xml",
+  "public/data/bus/raw/station_by_route_all/page_055.xml",
+  "public/data/bus/raw/station_by_route_all/page_056.xml",
+  "public/data/bus/raw/station_by_route_all/page_057.xml",
+  "public/data/bus/raw/station_by_route_all/page_058.xml",
+  "public/data/bus/raw/station_by_route_all/page_059.xml",
+  "public/data/bus/raw/station_by_route_all/page_060.xml",
+  "public/data/bus/raw/station_by_route_all/page_061.xml",
+  "public/data/bus/raw/station_by_route_all/page_062.xml",
+  "public/data/bus/raw/station_by_route_all/page_063.xml",
+  "public/data/bus/raw/station_by_route_all/page_064.xml",
+  "public/data/bus/raw/station_by_route_all/page_065.xml",
+  "public/data/bus/raw/station_by_route_all/page_066.xml",
+  "public/data/bus/raw/station_by_route_all/page_067.xml",
+  "public/data/bus/raw/station_by_route_all/page_068.xml",
+  "public/data/bus/raw/station_by_route_all/page_069.xml",
+  "public/data/bus/raw/station_by_route_all/page_070.xml",
+  "public/data/bus/raw/station_by_route_all/page_071.xml",
+  "public/data/bus/raw/station_by_route_all/page_072.xml",
+  "public/data/bus/raw/station_by_route_all/page_073.xml",
+  "public/data/bus/raw/station_by_route_all/page_074.xml",
+  "public/data/bus/raw/station_by_route_all/page_075.xml",
+  "public/data/bus/raw/station_by_route_all/page_076.xml",
+  "public/data/bus/raw/station_by_route_all/page_077.xml",
+  "public/data/bus/raw/station_by_route_all/page_078.xml",
+  "public/data/bus/raw/station_by_route_all/page_079.xml",
+  "public/data/bus/raw/station_by_route_all/page_080.xml",
+  "public/data/bus/raw/station_by_route_all/page_081.xml",
+  "public/data/bus/raw/station_by_route_all/page_082.xml",
+  "public/data/bus/raw/station_by_route_all/page_083.xml",
+  "public/data/bus/raw/station_by_route_all/page_084.xml",
+  "public/data/bus/raw/station_by_route_all/page_085.xml",
+  "public/data/bus/raw/station_by_route_all/page_086.xml",
+  "public/data/bus/raw/station_by_route_all/page_087.xml",
+  "public/data/bus/raw/station_by_route_all/page_088.xml",
+  "public/data/bus/raw/station_by_route_all/page_089.xml",
+  "public/data/bus/raw/station_by_route_all/page_090.xml",
+  "public/data/bus/raw/station_by_route_all/page_091.xml",
+  "public/data/bus/raw/station_by_route_all/page_092.xml",
+  "public/data/bus/raw/station_by_route_all/page_093.xml",
+  "public/data/bus/raw/station_by_route_all/page_094.xml",
+  "public/data/bus/raw/station_by_route_all/page_095.xml",
+  "public/data/bus/raw/station_by_route_all/page_096.xml",
+  "public/data/bus/raw/station_by_route_all/page_097.xml",
+  "public/data/bus/raw/station_by_route_all/page_098.xml",
+  "public/data/bus/raw/station_by_route_all/page_099.xml",
+  "public/data/bus/raw/station_by_route_all/page_100.xml",
+  "public/data/bus/raw/station_by_route_all/page_101.xml",
+  "public/data/bus/raw/station_by_route_all/page_102.xml",
+  "public/data/bus/raw/station_by_route_all/page_103.xml",
+  "public/data/bus/raw/station_by_route_all/page_104.xml",
+  "public/data/bus/raw/station_by_route_all/page_105.xml",
+  "public/data/bus/raw/station_by_route_all/page_106.xml",
+  "public/data/bus/raw/station_by_route_all/page_107.xml",
+  "public/data/bus/raw/station_by_route_all/page_108.xml",
+  "public/data/bus/raw/station_by_route_all/page_109.xml",
+  "public/data/bus/raw/station_by_route_all/page_110.xml",
+  "public/data/bus/raw/station_by_route_all/page_111.xml",
+  "public/data/bus/raw/station_by_route_all/page_112.xml",
+  "public/data/bus/raw/station_by_route_all/page_113.xml",
+  "public/data/bus/raw/station_by_route_all/page_114.xml",
+  "public/data/bus/raw/station_by_route_all/page_115.xml",
+  "public/data/bus/raw/station_by_route_all/page_116.xml",
+  "public/data/bus/raw/station_by_route_all/page_117.xml",
+  "public/data/bus/raw/station_by_route_all/page_118.xml",
+  "public/data/bus/raw/station_by_route_all/page_119.xml",
+  "public/data/bus/raw/station_by_route_all/page_120.xml",
+  "public/data/bus/raw/station_by_route_all/page_121.xml",
+  "public/data/bus/raw/station_by_route_all/page_122.xml",
+  "public/data/bus/raw/station_by_route_all/page_123.xml",
+  "public/data/bus/raw/station_by_route_all/page_124.xml",
+  "public/data/bus/raw/station_by_route_all/page_125.xml",
+  "public/data/bus/raw/station_by_route_all/page_126.xml",
+  "public/data/bus/raw/station_by_route_all/page_127.xml",
+  "public/data/facilities/raw/daejeon_markets_official.geojson",
+  "public/data/final/DATA_SOURCES.md",
+  "public/data/final/SUBWAY_TRAM_DATA_SOURCES.md",
+  "public/data/final/TRAM_RIDERSHIP_METHODOLOGY.md",
+  "public/data/final/congestion_map.png",
+  "public/data/final/congestion_segments.json",
+  "public/data/final/extra_routes_lookup.json",
+  "public/data/final/route_dependency.json",
+  "public/data/final/scenario_b2_th10.json",
+  "public/data/final/scenario_b2_th15.json",
+  "public/data/final/subway_crowding_weekday.json",
+  "public/data/final/tram_lanes.json",
+  "public/data/final/tram_lanes_nodelink.json",
+  "public/data/gtfs/route_summary.json",
+  "public/data/gtfs/routes.csv",
+  "public/data/gtfs/stop_times.csv",
+  "public/data/gtfs/stops.csv",
+  "public/data/gtfs/transfers.csv",
+  "public/data/gtfs/trips.csv",
+  "public/data/matsim/config.xml",
+  "public/data/medical/raw/daejeon_hospitals_raw.csv",
+  "public/data/medical/raw/daejeon_pharmacies_raw.csv",
+  "public/data/nodelink/daejeon_link.geojson",
+  "public/data/subway/raw/daejeon_subway_stations_raw.xlsx",
+  "public/data/subway/raw/daejeon_subway_timetable_raw.xlsx",
+  "public/data/subway/raw/대전교통공사_열차시각표_20250831/대전도시철도 열차시각표(평일 상선).csv",
+  "public/data/subway/raw/대전교통공사_열차시각표_20250831/대전도시철도 열차시각표(평일 하선).csv",
+  "public/data/subway/raw/대전교통공사_열차시각표_20250831/대전도시철도 열차시각표(휴일 상선).csv",
+  "public/data/subway/raw/대전교통공사_열차시각표_20250831/대전도시철도 열차시각표(휴일 하선).csv",
+  "public/data/traffic/bus_registration.json",
+  "public/data/traffic/raw/facility_survey_2021/21년 여객교통시설물 이용실태조사.xlsx",
+  "public/data/traffic/raw/signal/L30_crossDetailInfo.xlsx",
+  "public/data/traffic/raw/signal/L30_crossInfo.xlsx",
+  "public/data/traffic/raw/signal/L30_holiday_plan.csv",
+  "public/data/traffic/raw/signal/L30_operation_plan.csv",
+  "public/data/traffic/raw/signal/L30_reservation_plan.csv",
+  "public/data/traffic/raw/signal/L30_signal_map.csv",
+  "public/data/traffic/raw/signal/L30_weekday_plan.csv",
+  "public/data/traffic/raw/tvos_2010/교통량 조사자료(대전).xlsx",
+  "public/data/traffic/raw/tvos_2010/대전.dbf",
+  "public/data/traffic/raw/tvos_2010/대전.sbn",
+  "public/data/traffic/raw/tvos_2010/대전.sbx",
+  "public/data/traffic/raw/tvos_2010/대전.shp",
+  "public/data/traffic/raw/tvos_2010/대전.shx",
+  "public/data/traffic/road_traffic.json",
+  "public/data/traffic/road_traffic_report.json",
+  "public/data/tram/raw/daejeon_tram.gpkg",
+  "public/data/tram/raw/daejeon_tram.gpkg-shm",
+  "public/data/tram/raw/daejeon_tram.gpkg-wal"
+ ],
+ "written_but_reference_only_not_src_not_read_elsewhere": [
+  "public/data/bus/stop_name_crosswalk.json",
+  "public/data/final/travel_time_accessibility.json",
+  "public/data/matsim/network.xml",
+  "public/data/matsim/plans.xml"
+ ],
+ "dangling_src_refs_missing_file": [],
+ "graph": {
+  "analysis_crowding/subway_crowd.js": {
+   "write": [],
+   "read": [
+    "public/data/subway/subway_timetable_official.json"
+   ]
+  },
+  "analyze_route_overlap.cjs": {
+   "write": [
+    "public/data/analysis/bus_tram_overlap.json"
+   ],
+   "read": [
+    "public/data/bus/bus_route_lines.geojson",
+    "public/data/bus/bus_route_list.json",
+    "public/data/tram/daejeon_tram_line_shape.json"
+   ]
+  },
+  "analyze_scenario_b.cjs": {
+   "write": [
+    "public/data/final/scenario_b.json"
+   ],
+   "read": [
+    "public/data/analysis/bus_tram_overlap.json",
+    "public/data/bus/bus_stops.geojson",
+    "public/data/final/service_population.json",
+    "public/data/population/daejeon_population_oa.geojson",
+    "public/data/tram/daejeon_tram_stations.geojson"
+   ]
+  },
+  "analyze_service_population.cjs": {
+   "write": [
+    "public/data/final/service_population.json"
+   ],
+   "read": [
+    "public/data/bus/bus_stops.geojson",
+    "public/data/population/daejeon_population_oa.geojson",
+    "public/data/tram/daejeon_tram_stations.geojson"
+   ]
+  },
+  "analyze_travel_time_accessibility.cjs": {
+   "write": [
+    "public/data/final/travel_time_accessibility.json"
+   ],
+   "read": [
+    "public/data/bus/bus_route_list.json",
+    "public/data/bus/bus_stops.geojson",
+    "public/data/final/scenario_b.json",
+    "public/data/population/daejeon_population_oa.geojson",
+    "public/data/tram/daejeon_tram_stations.geojson"
+   ]
+  },
+  "build_bus_line_shape.cjs": {
+   "write": [
+    "public/data/bus/bus_route_line_shape.json"
+   ],
+   "read": [
+    "public/data/bus/bus_route_lines.geojson",
+    "public/data/bus/bus_route_list.json",
+    "public/data/bus/bus_route_stops.json"
+   ]
+  },
+  "build_bus_real_onboard.cjs": {
+   "write": [
+    "public/data/bus/route_stop_onboard_real.json"
+   ],
+   "read": [
+    "public/data/bus/bus_route_list.json",
+    "public/data/bus/bus_route_stops.json"
+   ]
+  },
+  "build_business_data.cjs": {
+   "write": [
+    "public/data/population/daejeon_business_oa.geojson"
+   ],
+   "read": [
+    "public/data/population/daejeon_population_oa.geojson"
+   ]
+  },
+  "build_busway_official.cjs": {
+   "write": [
+    "public/data/bus/busway_official.geojson"
+   ],
+   "read": [
+    "public/data/daejeon_map.geojson"
+   ]
+  },
+  "build_car_speed.cjs": {
+   "write": [
+    "public/data/traffic/car_speed_survey.geojson"
+   ],
+   "read": [
+    "public/data/traffic/traffic_links.geojson"
+   ]
+  },
+  "build_commercial_districts.py": {
+   "write": [
+    "public/data/commerce/daejeon_commercial_districts.geojson"
+   ],
+   "read": []
+  },
+  "build_dong_zone_boundaries.py": {
+   "write": [
+    "public/data/zones/daejeon_sejong_chungcheong_zones.geojson"
+   ],
+   "read": []
+  },
+  "build_elderly_dong_gu.py": {
+   "write": [
+    "public/data/population/daejeon_elderly_dong_gu.json"
+   ],
+   "read": [
+    "public/data/population/daejeon_population_oa.geojson"
+   ]
+  },
+  "build_emme_capacity_lookup.py": {
+   "write": [
+    "public/data/traffic/emme_capacity_lookup.json"
+   ],
+   "read": []
+  },
+  "build_facility_data.cjs": {
+   "write": [],
+   "read": [
+    "public/data/daejeon_map.geojson",
+    "public/data/facilities/raw/daejeon_markets_official.geojson",
+    "public/data/population/daejeon_population_oa.geojson"
+   ]
+  },
+  "build_gtfs_daejeon.py": {
+   "write": [
+    "public/data/transit/transfer_centers.geojson"
+   ],
+   "read": [
+    "public/data/zones/daejeon_sejong_chungcheong_zones.geojson"
+   ]
+  },
+  "build_intersection_traffic_volume.cjs": {
+   "write": [
+    "public/data/traffic/intersection_traffic_volume.geojson"
+   ],
+   "read": [
+    "public/data/traffic/intersection_locations.geojson"
+   ]
+  },
+  "build_ktdb_od_zones.py": {
+   "write": [],
+   "read": [
+    "public/data/zones/daejeon_sejong_chungcheong_zones.geojson"
+   ]
+  },
+  "build_large_retail_stores.py": {
+   "write": [
+    "public/data/facilities/daejeon_large_retail_stores.geojson"
+   ],
+   "read": [
+    "public/data/facilities/daejeon_markets.geojson"
+   ]
+  },
+  "build_matsim_population.py": {
+   "write": [
+    "public/data/matsim/plans.xml"
+   ],
+   "read": [
+    "public/data/zones/daejeon_sejong_chungcheong_zones.geojson"
+   ]
+  },
+  "build_medical_facility_data.py": {
+   "write": [
+    "public/data/medical/daejeon_hospitals.geojson",
+    "public/data/medical/daejeon_pharmacies.geojson"
+   ],
+   "read": [
+    "public/data/medical/raw/daejeon_hospitals_raw.csv",
+    "public/data/medical/raw/daejeon_pharmacies_raw.csv"
+   ]
+  },
+  "build_od_flows.cjs": {
+   "write": [
+    "public/data/population/daejeon_od_flows.json"
+   ],
+   "read": [
+    "public/data/population/daejeon_dong_centroids.json"
+   ]
+  },
+  "build_park_data.py": {
+   "write": [
+    "public/data/park/daejeon_parks.geojson"
+   ],
+   "read": []
+  },
+  "build_postpartum_centers.py": {
+   "write": [
+    "public/data/facilities/daejeon_postpartum_centers.geojson"
+   ],
+   "read": []
+  },
+  "build_road_lanes.py": {
+   "write": [
+    "public/data/nodelink/road_lanes.json"
+   ],
+   "read": [
+    "public/data/nodelink/daejeon_link.geojson"
+   ]
+  },
+  "build_road_segment_volume.cjs": {
+   "write": [
+    "public/data/traffic/road_segment_volume.geojson"
+   ],
+   "read": [
+    "public/data/traffic/intersection_locations.geojson"
+   ]
+  },
+  "build_route_segment_speed.cjs": {
+   "write": [
+    "public/data/bus/route_segment_speed.json"
+   ],
+   "read": [
+    "public/data/bus/bus_route_list.json",
+    "public/data/bus/bus_route_stops.json"
+   ]
+  },
+  "build_route_stop_ridership.cjs": {
+   "write": [
+    "public/data/bus/route_stop_ridership.json"
+   ],
+   "read": [
+    "public/data/bus/bus_route_list.json",
+    "public/data/bus/bus_route_stops.json"
+   ]
+  },
+  "build_sidewalk_data.py": {
+   "write": [
+    "public/data/pedestrian/daejeon_sidewalks.geojson"
+   ],
+   "read": [
+    "public/data/zones/daejeon_sejong_chungcheong_zones.geojson"
+   ]
+  },
+  "build_signal_phase_timing.py": {
+   "write": [
+    "public/data/traffic/signal_phase_timing.json"
+   ],
+   "read": [
+    "public/data/nodelink/daejeon_link.geojson",
+    "public/data/traffic/emme_capacity_lookup.json"
+   ]
+  },
+  "build_stop_name_crosswalk.cjs": {
+   "write": [
+    "public/data/bus/stop_name_crosswalk.json"
+   ],
+   "read": [
+    "public/data/bus/bus_stops.geojson"
+   ]
+  },
+  "build_subway_data.py": {
+   "write": [
+    "public/data/subway/daejeon_subway_route.geojson",
+    "public/data/subway/daejeon_subway_stations.geojson"
+   ],
+   "read": []
+  },
+  "build_subway_line_shape.cjs": {
+   "write": [
+    "public/data/subway/daejeon_subway_line_shape.json"
+   ],
+   "read": [
+    "public/data/daejeon_map.geojson",
+    "public/data/subway/daejeon_subway_stations.geojson"
+   ]
+  },
+  "build_subway_ridership.cjs": {
+   "write": [
+    "public/data/subway/subway_station_ridership.json"
+   ],
+   "read": []
+  },
+  "build_subway_ridership_by_age.cjs": {
+   "write": [
+    "public/data/subway/subway_station_ridership_by_age.json"
+   ],
+   "read": []
+  },
+  "build_subway_timetable.py": {
+   "write": [
+    "public/data/subway/daejeon_subway_route.geojson"
+   ],
+   "read": []
+  },
+  "build_subway_timing.cjs": {
+   "write": [
+    "public/data/subway/daejeon_subway_stations.geojson"
+   ],
+   "read": []
+  },
+  "build_tashu_ridership.cjs": {
+   "write": [
+    "public/data/tashu/tashu_station_usage.json",
+    "public/data/tashu/tashu_stations.geojson"
+   ],
+   "read": []
+  },
+  "build_terminal_access_survey.py": {
+   "write": [
+    "public/data/transit/terminal_access_survey.json"
+   ],
+   "read": []
+  },
+  "build_tg_volume.cjs": {
+   "write": [
+    "public/data/traffic/tg_volume.geojson"
+   ],
+   "read": []
+  },
+  "build_tram_line_shape.cjs": {
+   "write": [
+    "public/data/tram/daejeon_tram_line_shape.json"
+   ],
+   "read": [
+    "public/data/daejeon_map.geojson",
+    "public/data/tram/daejeon_tram_stations.geojson"
+   ]
+  },
+  "build_tram_ridership.cjs": {
+   "write": [
+    "public/data/tram/tram_ridership_estimate.geojson"
+   ],
+   "read": [
+    "public/data/analysis/bus_tram_overlap.json",
+    "public/data/bus/bus_stops.geojson",
+    "public/data/bus/route_stop_ridership.json",
+    "public/data/bus/stop_centrality.geojson",
+    "public/data/population/daejeon_business_oa.geojson",
+    "public/data/population/daejeon_population_oa.geojson",
+    "public/data/subway/daejeon_subway_stations.geojson",
+    "public/data/subway/subway_station_ridership.json",
+    "public/data/tram/daejeon_tram_line_shape.json",
+    "public/data/tram/daejeon_tram_stations.geojson"
+   ]
+  },
+  "build_transfer_centers.cjs": {
+   "write": [
+    "public/data/transit/transfer_centers.geojson"
+   ],
+   "read": [
+    "public/data/subway/daejeon_subway_stations.geojson",
+    "public/data/tram/daejeon_tram_stations.geojson",
+    "public/data/transit/terminal_access_survey.json"
+   ]
+  },
+  "build_tvos_2010.py": {
+   "write": [
+    "public/data/traffic/tvos_2010_volume.geojson"
+   ],
+   "read": []
+  },
+  "build_walking_network.py": {
+   "write": [
+    "public/data/analysis/transit_vulnerability.geojson"
+   ],
+   "read": [
+    "public/data/bus/bus_stops.geojson",
+    "public/data/nodelink/daejeon_link.geojson",
+    "public/data/population/daejeon_population_oa.geojson",
+    "public/data/subway/daejeon_subway_stations.geojson",
+    "public/data/tram/daejeon_tram_stations.geojson"
+   ]
+  },
+  "clean_matsim_network.py": {
+   "write": [
+    "public/data/matsim/network.xml"
+   ],
+   "read": []
+  },
+  "download_welfare_centers.py": {
+   "write": [
+    "public/data/welfare/raw/daejeon_welfare_centers_raw.json"
+   ],
+   "read": []
+  },
+  "download_welfare_facilities.py": {
+   "write": [
+    "public/data/welfare/raw/daejeon_welfare_facilities_raw.json"
+   ],
+   "read": []
+  },
+  "geocode_dongs_kakao.cjs": {
+   "write": [
+    "public/data/population/daejeon_dong_centroids.json"
+   ],
+   "read": []
+  },
+  "geocode_intersections_kakao.cjs": {
+   "write": [
+    "public/data/traffic/intersection_locations.geojson"
+   ],
+   "read": []
+  },
+  "geocode_markets_kakao.py": {
+   "write": [],
+   "read": [
+    "public/data/facilities/raw/daejeon_markets_official.geojson"
+   ]
+  },
+  "geocode_welfare_centers.py": {
+   "write": [
+    "public/data/welfare/daejeon_welfare_centers.geojson"
+   ],
+   "read": [
+    "public/data/welfare/raw/daejeon_welfare_centers_raw.json"
+   ]
+  },
+  "geocode_welfare_facilities.py": {
+   "write": [
+    "public/data/welfare/daejeon_welfare_facilities.geojson"
+   ],
+   "read": [
+    "public/data/welfare/raw/daejeon_welfare_facilities_raw.json"
+   ]
+  },
+  "lookup_extra_routes.cjs": {
+   "write": [],
+   "read": [
+    "public/data/final/extra_routes_lookup.json"
+   ]
+  }
+ }
+}

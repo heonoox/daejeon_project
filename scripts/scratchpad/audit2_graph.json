@@ -1,0 +1,499 @@
+{
+ "analysis_b_fix/route_dependency.py": {
+  "write": [
+   "public/data/final"
+  ],
+  "read": [
+   "public/data"
+  ]
+ },
+ "analysis_lanes/tram_lanes.py": {
+  "write": [
+   "public/data/final/tram_lanes.json"
+  ],
+  "read": [
+   "public/data",
+   "public/data/final/congestion_segments.json"
+  ]
+ },
+ "analysis_lanes/tram_lanes_nodelink.py": {
+  "write": [
+   "public/data/final"
+  ],
+  "read": [
+   "public/data",
+   "public/data/final/congestion_segments.json"
+  ]
+ },
+ "analyze_route_overlap.cjs": {
+  "write": [],
+  "read": [
+   "public/data/analysis/bus_tram_overlap.json",
+   "public/data/bus/bus_route_lines.geojson",
+   "public/data/bus/bus_route_list.json",
+   "public/data/tram/daejeon_tram_line_shape.json"
+  ]
+ },
+ "analyze_scenario_b.cjs": {
+  "write": [],
+  "read": [
+   "public/data/analysis/bus_tram_overlap.json",
+   "public/data/bus/bus_stops.geojson",
+   "public/data/final/scenario_b.json",
+   "public/data/final/service_population.json",
+   "public/data/population/daejeon_population_oa.geojson",
+   "public/data/tram/daejeon_tram_stations.geojson"
+  ]
+ },
+ "analyze_service_population.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus/bus_stops.geojson",
+   "public/data/final/service_population.json",
+   "public/data/population/daejeon_population_oa.geojson",
+   "public/data/tram/daejeon_tram_stations.geojson"
+  ]
+ },
+ "analyze_travel_time_accessibility.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus/bus_route_list.json",
+   "public/data/bus/bus_stops.geojson",
+   "public/data/final/scenario_b.json",
+   "public/data/final/travel_time_accessibility.json",
+   "public/data/population/daejeon_population_oa.geojson",
+   "public/data/tram/daejeon_tram_stations.geojson"
+  ]
+ },
+ "build_building_data.cjs": {
+  "write": [],
+  "read": [
+   "public/data/buildings/daejeon_buildings_official.geojson",
+   "public/data/buildings/raw/AL_D010_30_20261009.shp"
+  ]
+ },
+ "build_bus_line_shape.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus/bus_route_line_shape.json",
+   "public/data/bus/bus_route_lines.geojson",
+   "public/data/bus/bus_route_list.json",
+   "public/data/bus/bus_route_stops.json"
+  ]
+ },
+ "build_bus_real_onboard.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus/bus_route_list.json",
+   "public/data/bus/bus_route_stops.json",
+   "public/data/bus/route_stop_onboard_real.json"
+  ]
+ },
+ "build_bus_route_list.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus/bus_route_list.json",
+   "public/data/bus/raw/route_info_all"
+  ]
+ },
+ "build_bus_route_shapes.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus/bus_route_lines.geojson"
+  ]
+ },
+ "build_bus_route_stops.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus/bus_route_stops.json",
+   "public/data/bus/raw/station_by_route_all"
+  ]
+ },
+ "build_bus_stops.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus/bus_route_lines.geojson",
+   "public/data/bus/bus_stops.geojson",
+   "public/data/bus/raw/station_by_route_all"
+  ]
+ },
+ "build_business_data.cjs": {
+  "write": [],
+  "read": [
+   "public/data/population/daejeon_business_oa.geojson",
+   "public/data/population/daejeon_population_oa.geojson"
+  ]
+ },
+ "build_busway_official.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus/busway_official.geojson",
+   "public/data/daejeon_map.geojson"
+  ]
+ },
+ "build_car_speed.cjs": {
+  "write": [],
+  "read": [
+   "public/data/traffic/car_speed_survey.geojson",
+   "public/data/traffic/traffic_links.geojson"
+  ]
+ },
+ "build_commercial_districts.py": {
+  "write": [],
+  "read": [
+   "public/data/commerce/daejeon_commercial_districts.geojson"
+  ]
+ },
+ "build_dong_zone_boundaries.py": {
+  "write": [],
+  "read": [
+   "public/data/zones/daejeon_sejong_chungcheong_zones.geojson"
+  ]
+ },
+ "build_emme_capacity_lookup.py": {
+  "write": [],
+  "read": [
+   "public/data/traffic/emme_capacity_lookup.json"
+  ]
+ },
+ "build_facility_data.cjs": {
+  "write": [],
+  "read": [
+   "public/data/daejeon_map.geojson",
+   "public/data/facilities",
+   "public/data/facilities/raw/daejeon_markets_official.geojson",
+   "public/data/population/daejeon_population_oa.geojson"
+  ]
+ },
+ "build_gtfs_daejeon.py": {
+  "write": [],
+  "read": [
+   "public/data/gtfs",
+   "public/data/transit/transfer_centers.geojson",
+   "public/data/zones/daejeon_sejong_chungcheong_zones.geojson"
+  ]
+ },
+ "build_hub_candidates.py": {
+  "write": [],
+  "read": [
+   "public/data"
+  ]
+ },
+ "build_intersection_traffic_volume.cjs": {
+  "write": [],
+  "read": [
+   "public/data/traffic/intersection_locations.geojson",
+   "public/data/traffic/intersection_traffic_volume.geojson"
+  ]
+ },
+ "build_ktdb_od_zones.py": {
+  "write": [],
+  "read": [
+   "public/data/zones/daejeon_sejong_chungcheong_zones.geojson"
+  ]
+ },
+ "build_large_retail_stores.py": {
+  "write": [],
+  "read": [
+   "public/data/facilities/daejeon_large_retail_stores.geojson",
+   "public/data/facilities/daejeon_markets.geojson"
+  ]
+ },
+ "build_matsim_network.py": {
+  "write": [],
+  "read": [
+   "public/data/matsim"
+  ]
+ },
+ "build_matsim_population.py": {
+  "write": [],
+  "read": [
+   "public/data/matsim/plans.xml",
+   "public/data/zones/daejeon_sejong_chungcheong_zones.geojson"
+  ]
+ },
+ "build_od_flows.cjs": {
+  "write": [],
+  "read": [
+   "public/data/population/daejeon_dong_centroids.json",
+   "public/data/population/daejeon_od_flows.json"
+  ]
+ },
+ "build_official_facilities.py": {
+  "write": [],
+  "read": [
+   "public/data/facilities"
+  ]
+ },
+ "build_park_data.py": {
+  "write": [],
+  "read": [
+   "public/data/park/daejeon_parks.geojson"
+  ]
+ },
+ "build_population_data.cjs": {
+  "write": [],
+  "read": [
+   "public/data/population/daejeon_population_oa.geojson"
+  ]
+ },
+ "build_postpartum_centers.py": {
+  "write": [],
+  "read": [
+   "public/data/facilities/daejeon_postpartum_centers.geojson"
+  ]
+ },
+ "build_road_lanes.py": {
+  "write": [],
+  "read": [
+   "public/data/nodelink/daejeon_link.geojson",
+   "public/data/nodelink/road_lanes.json"
+  ]
+ },
+ "build_road_segment_volume.cjs": {
+  "write": [],
+  "read": [
+   "public/data/traffic/intersection_locations.geojson",
+   "public/data/traffic/road_segment_volume.geojson"
+  ]
+ },
+ "build_route_segment_speed.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus/bus_route_list.json",
+   "public/data/bus/bus_route_stops.json",
+   "public/data/bus/route_segment_speed.json"
+  ]
+ },
+ "build_route_stop_ridership.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus/bus_route_list.json",
+   "public/data/bus/bus_route_stops.json",
+   "public/data/bus/route_stop_ridership.json"
+  ]
+ },
+ "build_sidewalk_data.py": {
+  "write": [],
+  "read": [
+   "public/data/pedestrian/daejeon_sidewalks.geojson",
+   "public/data/zones/daejeon_sejong_chungcheong_zones.geojson"
+  ]
+ },
+ "build_signal_phase_timing.py": {
+  "write": [],
+  "read": [
+   "public/data/nodelink/daejeon_link.geojson",
+   "public/data/traffic/emme_capacity_lookup.json",
+   "public/data/traffic/raw/signal",
+   "public/data/traffic/signal_phase_timing.json"
+  ]
+ },
+ "build_stop_name_crosswalk.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus/bus_stops.geojson",
+   "public/data/final/stop_name_crosswalk.json"
+  ]
+ },
+ "build_stop_network.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus/bus_route_stops.json",
+   "public/data/bus/bus_stops.geojson",
+   "public/data/bus/stop_centrality.geojson"
+  ]
+ },
+ "build_subway_line_shape.cjs": {
+  "write": [],
+  "read": [
+   "public/data/daejeon_map.geojson",
+   "public/data/subway/daejeon_subway_line_shape.json",
+   "public/data/subway/daejeon_subway_stations.geojson"
+  ]
+ },
+ "build_subway_ridership.cjs": {
+  "write": [],
+  "read": [
+   "public/data/subway/subway_station_ridership.json"
+  ]
+ },
+ "build_subway_ridership_by_age.cjs": {
+  "write": [],
+  "read": [
+   "public/data/subway/subway_station_ridership_by_age.json"
+  ]
+ },
+ "build_subway_timetable_official.py": {
+  "write": [],
+  "read": [
+   "public/data/subway/daejeon_subway_stations.geojson",
+   "public/data/subway/raw/대전교통공사_열차시각표_20250831",
+   "public/data/subway/subway_timetable_official.json"
+  ]
+ },
+ "build_subway_timing.cjs": {
+  "write": [],
+  "read": [
+   "public/data/subway/daejeon_subway_stations.geojson"
+  ]
+ },
+ "build_tashu_ridership.cjs": {
+  "write": [],
+  "read": [
+   "public/data/tashu/tashu_station_usage.json",
+   "public/data/tashu/tashu_stations.geojson"
+  ]
+ },
+ "build_terminal_access_survey.py": {
+  "write": [],
+  "read": [
+   "public/data/traffic/raw/facility_survey_2021/21년 여객교통시설물 이용실태조사.xlsx",
+   "public/data/transit/terminal_access_survey.json"
+  ]
+ },
+ "build_tg_volume.cjs": {
+  "write": [],
+  "read": [
+   "public/data/traffic/tg_volume.geojson"
+  ]
+ },
+ "build_traffic_links.cjs": {
+  "write": [],
+  "read": [
+   "public/data/nodelink/daejeon_link.geojson",
+   "public/data/traffic/road_traffic.json",
+   "public/data/traffic/traffic_links.geojson"
+  ]
+ },
+ "build_tram_data.cjs": {
+  "write": [],
+  "read": [
+   "public/data/tram/daejeon_tram_stations.geojson",
+   "public/data/tram/raw/daejeon_tram.gpkg"
+  ]
+ },
+ "build_tram_line_shape.cjs": {
+  "write": [],
+  "read": [
+   "public/data/daejeon_map.geojson",
+   "public/data/tram/daejeon_tram_line_shape.json",
+   "public/data/tram/daejeon_tram_stations.geojson"
+  ]
+ },
+ "build_tram_ridership.cjs": {
+  "write": [],
+  "read": [
+   "public/data/analysis/bus_tram_overlap.json",
+   "public/data/bus/bus_stops.geojson",
+   "public/data/bus/route_stop_ridership.json",
+   "public/data/bus/stop_centrality.geojson",
+   "public/data/population/daejeon_business_oa.geojson",
+   "public/data/population/daejeon_population_oa.geojson",
+   "public/data/subway/daejeon_subway_stations.geojson",
+   "public/data/subway/subway_station_ridership.json",
+   "public/data/tram/daejeon_tram_line_shape.json",
+   "public/data/tram/daejeon_tram_stations.geojson",
+   "public/data/tram/tram_ridership_estimate.geojson"
+  ]
+ },
+ "build_transfer_centers.cjs": {
+  "write": [],
+  "read": [
+   "public/data/subway/daejeon_subway_stations.geojson",
+   "public/data/tram/daejeon_tram_stations.geojson",
+   "public/data/transit/terminal_access_survey.json",
+   "public/data/transit/transfer_centers.geojson"
+  ]
+ },
+ "build_tvos_2010.py": {
+  "write": [],
+  "read": [
+   "public/data/traffic/raw/tvos_2010",
+   "public/data/traffic/tvos_2010_volume.geojson"
+  ]
+ },
+ "build_walking_network.py": {
+  "write": [],
+  "read": [
+   "public/data/analysis/transit_vulnerability.geojson",
+   "public/data/bus/bus_stops.geojson",
+   "public/data/nodelink/daejeon_link.geojson",
+   "public/data/population/daejeon_population_oa.geojson",
+   "public/data/subway/daejeon_subway_stations.geojson",
+   "public/data/tram/daejeon_tram_stations.geojson"
+  ]
+ },
+ "clean_matsim_network.py": {
+  "write": [],
+  "read": [
+   "public/data/matsim/network.xml"
+  ]
+ },
+ "compare_stops_by_id.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus/bus_stops.geojson",
+   "public/data/daejeon_map.geojson",
+   "public/data/final"
+  ]
+ },
+ "download_bus_registrations.cjs": {
+  "write": [],
+  "read": [
+   "public/data/traffic"
+  ]
+ },
+ "download_bus_routes.cjs": {
+  "write": [],
+  "read": [
+   "public/data"
+  ]
+ },
+ "download_traffic.cjs": {
+  "write": [],
+  "read": [
+   "public/data/traffic"
+  ]
+ },
+ "fetch_bus_arrival.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus"
+  ]
+ },
+ "geocode_dongs_kakao.cjs": {
+  "write": [],
+  "read": [
+   "public/data/population/daejeon_dong_centroids.json"
+  ]
+ },
+ "geocode_markets_kakao.py": {
+  "write": [],
+  "read": [
+   "public/data/facilities/raw/daejeon_markets_official.geojson"
+  ]
+ },
+ "inspect_traffic.cjs": {
+  "write": [],
+  "read": [
+   "public/data/daejeon_map.geojson",
+   "public/data/traffic",
+   "public/data/traffic/road_traffic.json"
+  ]
+ },
+ "lookup_extra_routes.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus/bus_route_list.json",
+   "public/data/bus/bus_route_stops.json",
+   "public/data/final/extra_routes_lookup.json"
+  ]
+ },
+ "validate_bus_data.cjs": {
+  "write": [],
+  "read": [
+   "public/data/bus"
+  ]
+ }
+}

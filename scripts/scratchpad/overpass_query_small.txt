@@ -1,0 +1,6 @@
+[out:xml][timeout:60];
+(
+  way["highway"~"motorway|trunk|primary|secondary|tertiary"](36.1,127.1,36.6,127.7);
+);
+(._;>;);
+out body;
