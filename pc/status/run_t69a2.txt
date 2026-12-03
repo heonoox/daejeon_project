@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T00:32:27
+﻿updated 2026-12-04T00:34:32
 sumo running: True
-    <step time="28107.00" loaded="93637" inserted="87991" running="18739" waiting="4" ended="69252" arrived="69252" collisions="346" teleports="332" halting="7327" stopped="121" meanWaitingTime="0.83" meanTravelTime="1033.09" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" duration="1038"/>
-    <step time="28108.00" loaded="93637" inserted="88002" running="18735" waiting="4" ended="69267" arrived="69267" collisions="347" teleports="332" halting="7358" stopped="122" meanWaitingTime="0.83" meanTravelTime="1033.06" meanSpeed="8.06" meanSpeedRelative="0.51" discarded="0" duration="893"/>
-    <step time="28109.00" loaded="93637" inserted="88014" running="18741" waiting="4" ended="69273" arrived="6927
+    <step time="28230.00" loaded="96555" inserted="89816" running="18970" waiting="5" ended="70846" arrived="70846" collisions="352" teleports="341" halting="7487" stopped="124" meanWaitingTime="0.83" meanTravelTime="1033.82" meanSpeed="8.09" meanSpeedRelative="0.51" discarded="0" duration="960"/>
+    <step time="28231.00" loaded="96555" inserted="89828" running="18974" waiting="6" ended="70854" arrived="70854" collisions="352" teleports="341" halting="7505" stopped="129" meanWaitingTime="0.83" meanTravelTime="1033.84" meanSpeed="8.09" meanSpeedRelative="0.51" discarded="0" duration="782"/>
+    <step time="28232.00" loaded="96555" inserted="89843" running="18974" waiting="4" ended="70869" arrived="70869" collisions="352" teleports="341" halting="
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Teleporting vehicle 'h07_1179'; waited too long (yield), lane='776768207#4_1', time=28061.00.
-Warning: Vehicle 'h07_1179' ends teleporting on edge '776768207#5'
+Warning: Vehicle 'h07f_4199_d5855' performs emergency braking on lane '774632163#2_3' with decel=9.00, wished=4.50, severity=1.00, time=28179.00.
+Warning: Teleporting vehicle 'h07_11665'; waited
