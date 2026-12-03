@@ -1,1 +1,9 @@
 ﻿12-03 21:09:57 시작
+12-03 23:56:59 종료코드 0, 걸린 시간 167분
+12-03 23:56:59 SUMO 마지막 출력: Warning: Teleporting vehicle 'h07f_11299'; waited too long (jam), lane='774889140#0_0', time=28215.00. / Warning: Vehicle 'h07_18319_d10143' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, /  wished=4.50, severity=1.00, time=28216.00. / Warning: Teleporting vehicle 'h07_13093'; waited too long (jam), lane='-1000980392#5_1', time=28216.00. / Warning: Teleporting vehicle 'h07_12938'; waited too long (jam), lane='979815146#1_1', time=28216.00. / Warning: Teleporting vehicle 'h07f_6030'; waited too long (wrong lane), lane='28161126#2_0', time=28216.00. / Warning: Vehicle 'h07f_6030' ends teleporting on edge '28161124#2', time=28216.00.
+12-03 23:56:59 옮겨진 차: 
+12-03 23:56:59 결과 복사 stops.xml.gz 1MB
+12-03 23:56:59 결과 복사 tripinfo.xml.gz 10MB
+12-03 23:56:59 결과 복사 edgedata.xml 12MB
+12-03 23:56:59 결과 복사 stats.xml 0MB
+12-03 23:56:59 완료
