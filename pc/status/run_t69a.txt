@@ -1,10 +1,10 @@
-﻿updated 2026-12-03T21:26:37
+﻿updated 2026-12-03T21:28:42
 sumo running: True
-    <step time="7717.00" loaded="17077" inserted="10460" running="1339" waiting="0" ended="9121" arrived="9121" collisions="38" teleports="10" halting="404" stopped="0" meanWaitingTime="0.60" meanTravelTime="1153.28" meanSpeed="10.29" meanSpeedRelative="0.62" discarded="0" duration="37"/>
-    <step time="7718.00" loaded="17077" inserted="10460" running="1339" waiting="0" ended="9121" arrived="9121" collisions="38" teleports="10" halting="402" stopped="0" meanWaitingTime="0.60" meanTravelTime="1153.28" meanSpeed="10.30" meanSpeedRelative="0.62" discarded="0" duration="34"/>
-    <step time="7719.00" loaded="17077" inserted="10460" running="1339" waiting="0" ended="9121" arrived="9121" collisions="38" teleports="10
+    <step time="8845.00" loaded="17953" inserted="11424" running="1258" waiting="0" ended="10166" arrived="10166" collisions="44" teleports="15" halting="358" stopped="0" meanWaitingTime="0.60" meanTravelTime="1179.76" meanSpeed="10.58" meanSpeedRelative="0.63" discarded="0" duration="37"/>
+    <step time="8846.00" loaded="18124" inserted="11425" running="1258" waiting="0" ended="10167" arrived="10167" collisions="44" teleports="15" halting="360" stopped="0" meanWaitingTime="0.60" meanTravelTime="1179.70" meanSpeed="10.65" meanSpeedRelative="0.64" discarded="0" duration="229"/>
+    <step time="8847.00" loaded="18124" inserted="11426" running="1256" waiting="0" ended="10170" arrived="10170" collisions="44
 st_0.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h01_140'; junction collision with vehicle 'h01_350', lane=':5648718756_0_1', gap=-6.36, time=5435.00, stage=move.
-Warning: Vehicle 'h01_595' performs emer
+Warning: Teleporting vehicle 'h01_1035'; waited too long (yield), lane='1382781796#2_0', time=8083.00.
+Warning: Teleporting vehicle 'h01_1276'; waited too long (yield), lane='1
