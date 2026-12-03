@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:52:45
+﻿updated 2026-12-03T23:54:51
 sumo running: True
-    <step time="25294.00" loaded="53246" inserted="47131" running="7953" waiting="0" ended="39178" arrived="39178" collisions="175" teleports="63" halting="2772" stopped="85" meanWaitingTime="0.80" meanTravelTime="1110.41" meanSpeed="8.88" meanSpeedRelative="0.57" discarded="0" duration="458"/>
-    <step time="25295.00" loaded="53246" inserted="47147" running="7963" waiting="0" ended="39184" arrived="39184" collisions="175" teleports="63" halting="2784" stopped="90" meanWaitingTime="0.80" meanTravelTime="1110.38" meanSpeed="8.86" meanSpeedRelative="0.57" discarded="0" duration="489"/>
-    <step time="25296.00" loaded="53246" inse
+    <step time="25501.00" loaded="56123" inserted="50115" running="9592" waiting="1" ended="40523" arrived="40523" collisions="179" teleports="63" halting="3330" stopped="83" meanWaitingTime="0.80" meanTravelTime="1105.99" meanSpeed="8.46" meanSpeedRelative="0.56" discarded="0" duration="808"/>
+    <step time="25502.00" loaded="56123" inserted="50135" running="9605" waiting="1" ended="40530" arrived="40530" collisions="179" teleports="63" halting="3351" stopped="79" meanWaitingTime="0.80" meanTravelTime="1106.01" meanSpeed="8.44" meanSpeedRelative="0.56" discarded="0" duration="630"/>
+    <step time="25503.00" loaded="56123" inserted="50148" running="9609" waiting="1" ended="40539" arrived="40539" collisions="179" teleports="63" halting="3379" st
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h06_6711'; junction collision with vehicle 'h06_8034', lane=':13646959066_0_3', gap=-6.01, time=24973.00, stage=move.
-Warning: Vehicle 'h06_10249'; junction collision with vehicle 'h06_7755', lane=':5648718756_0_3', gap=-6.14, time=25028.00,
+Warning: Vehicle 'h06_4125' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=25312.00.
+Warning: Vehicle 'h06_8649' performs emergency braking on lane '65
