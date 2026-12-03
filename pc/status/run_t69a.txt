@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:35:34
+﻿updated 2026-12-03T22:37:38
 sumo running: True
-    <step time="26180.00" loaded="67594" inserted="59930" running="13636" waiting="11" ended="46294" arrived="46294" collisions="215" teleports="210" halting="5293" stopped="99" meanWaitingTime="0.80" meanTravelTime="1070.89" meanSpeed="7.84" meanSpeedRelative="0.51" discarded="0" duration="1934"/>
-    <step time="26181.00" loaded="67594" inserted="59945" running="13647" waiting="11" ended="46298" arrived="46298" collisions="215" teleports="210" halting="5254" stopped="99" meanWaitingTime="0.80" meanTravelTime="1070.82" meanSpeed="7.85" meanSpeedRelative="0.51" discarded="0" duration="1805"/>
-    <step time="26182.00" loaded="67594" inserted="59958" running="13647" waiting="12" ended="46311" arrive
+    <step time="26234.00" loaded="67594" inserted="60718" running="13924" waiting="11" ended="46794" arrived="46794" collisions="217" teleports="225" halting="5800" stopped="98" meanWaitingTime="0.80" meanTravelTime="1068.55" meanSpeed="7.61" meanSpeedRelative="0.49" discarded="0" duration="1609"/>
+    <step time="26235.00" loaded="67594" inserted="60731" running="13928" waiting="11" ended="46803" arrived="46803" collisions="217" teleports="225" halting="5720" stopped="98" meanWaitingTime="0.80" meanTravelTime="1068.51" meanSpeed="7.61" meanSpeedRelative="0.49" discarded="0" duration="2029"/>
+    <step time="26236.00" loaded="67594" inserted="60744" running="13931" waiting="11" ended="46813" arrived="46813" collisions="217" teleports="225" halting="5709" stopped="106" meanWaitingTime="0.80" meanTravelTime="1068.43" meanSpeed="7.60" meanSpeedRelative=
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07_1079' performs emergency braking on lane '26179257_1' with decel=9.00, wished=4.50, severity=1.00, time=26166.00.
-Warning: Vehicle 'h07_2397' performs emergency braking on lane '929117971#1_3' with de
+Warning: No route for vehicle 'h07f_4378' found.
+Warning: No connection between edge '1298941719#7' and ed
