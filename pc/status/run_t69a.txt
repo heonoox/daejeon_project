@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:37:38
+﻿updated 2026-12-03T22:39:43
 sumo running: True
-    <step time="26234.00" loaded="67594" inserted="60718" running="13924" waiting="11" ended="46794" arrived="46794" collisions="217" teleports="225" halting="5800" stopped="98" meanWaitingTime="0.80" meanTravelTime="1068.55" meanSpeed="7.61" meanSpeedRelative="0.49" discarded="0" duration="1609"/>
-    <step time="26235.00" loaded="67594" inserted="60731" running="13928" waiting="11" ended="46803" arrived="46803" collisions="217" teleports="225" halting="5720" stopped="98" meanWaitingTime="0.80" meanTravelTime="1068.51" meanSpeed="7.61" meanSpeedRelative="0.49" discarded="0" duration="2029"/>
-    <step time="26236.00" loaded="67594" inserted="60744" running="13931" waiting="11" ended="46813" arrived="46813" collisions="217" teleports="225" halting="5709" stopped="106" meanWaitingTime="0.80" meanTravelTime="1068.43" meanSpeed="7.60" meanSpeedRelative=
+    <step time="26289.00" loaded="67594" inserted="61505" running="14181" waiting="10" ended="47324" arrived="47324" collisions="222" teleports="238" halting="5604" stopped="89" meanWaitingTime="0.80" meanTravelTime="1066.25" meanSpeed="8.00" meanSpeedRelative="0.52" discarded="0" duration="3060"/>
+    <step time="26290.00" loaded="67594" inserted="61516" running="14184" waiting="10" ended="47332" arrived="47332" collisions="224" teleports="239" halting="5499" stopped="92" meanWaitingTime="0.80" meanTravelTime="1066.29" meanSpeed="8.01" meanSpeedRelative="0.52" discarded="0" duration="2421"/>
+    <step time="26291.00" loaded="67594" inserted="61532" running="14182" waiting="10" ended="47350" ar
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -12,4 +12,4 @@ st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
 Warning: No route for vehicle 'h07f_4378' found.
-Warning: No connection between edge '1298941719#7' and ed
+Warning: No connection between edge

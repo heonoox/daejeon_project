@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:37:39
+﻿updated 2026-12-03T22:39:44
 sumo running: True
-    <step time="4904.00" loaded="14158" inserted="7510" running="1684" waiting="0" ended="5826" arrived="5826" collisions="28" teleports="5" halting="534" stopped="0" meanWaitingTime="0.60" meanTravelTime="986.72" meanSpeed="9.92" meanSpeedRelative="0.59" discarded="0" duration="179"/>
-    <step time="4905.00" loaded="14158" inserted="7511" running="1681" waiting="0" ended="5830" arrived="5830" collisions="28" teleports="5" halting="520" stopped="0" meanWaitingTime="0.60" meanTravelTime="987.40" meanSpeed="10.01" meanSpeedRelative="0.59" discarded="0" duration="227"/>
-    <step time="4906.00" loaded="14158" inserted="7512" running="1680" waiting="0" en
+    <step time="5572.00" loaded="14851" inserted="8273" running="1577" waiting="0" ended="6696" arrived="6696" collisions="31" teleports="5" halting="538" stopped="0" meanWaitingTime="0.60" meanTravelTime="1053.24" meanSpeed="9.76" meanSpeedRelative="0.58" discarded="0" duration="192"/>
+    <step time="5573.00" loaded="14851" inserted="8274" running="1577" waiting="0" ended="6697" arrived="6697" collisions="31" teleports="5" halting="535" stopped="0" meanWaitingTime="0.60" meanTravelTime="1053.11" meanSpeed="9.78" meanSpeedRelative="0.58" discarded="0" duration="185"/>
+    <step time="5574.00" loaded="14851" inserted="8274" running="1576" waiting="0"
 st_0.00.xml.gz
 st_3600.00.xml.gz
 Warning: Vehicle 'h00_649'; junction collision with vehicle 'h00_2563', lane=':5648718756_0_1', gap=-6.10, time=3035.00, stage=move.
