@@ -79,27 +79,28 @@ const bullet = (s, items, o) => T(s, items.map(([h, b], i) => [
 let s;
 
 // ---------- 문제 제기 (1장) ----------
-// 숫자: ppt/station_walk.py -> ppt/station_walk_result.json (대전 전체)
-const R = require("./station_walk_result.json")["대전"];
+// 숫자: ppt/rail_reach.py -> ppt/rail_reach_result.json (대전 전체, 1호선 + 트램, 15분)
+const R = require("./rail_reach_result.json")["1호선+트램_15분"];
+const gap = (R["시민_걷기버스"] - R["노인_걷기버스"]).toFixed(1);
 s = add("CONTENT", "문제 제기");
-s.addText("트램이 생겨도 노인 4명 중 3명은 정거장이 멀다", { placeholder: "title" });
+s.addText("트램이 생겨도, 노인 절반은 철도역까지 15분 안에 못 간다", { placeholder: "title" });
 s.addChart(pres.charts.BAR, [
-  { name: "1호선만", labels: ["전체 시민 (15분 = 900 m)", "65세 이상 (15분 = 630 m)"], values: [R["전체_1호선"], R["노인_1호선"]] },
-  { name: "1호선 + 트램", labels: ["전체 시민 (15분 = 900 m)", "65세 이상 (15분 = 630 m)"], values: [R["전체_트램포함"], R["노인_트램포함"]] },
-], Object.assign(chartBase("정거장까지 걸어서 15분 안에 사는 비율 (%)"), {
+  { name: "걷기만", labels: ["시민", "65세 이상"], values: [R["시민_걷기"], R["노인_걷기"]] },
+  { name: "걷기 + 버스 한 번", labels: ["시민", "65세 이상"], values: [R["시민_걷기버스"], R["노인_걷기버스"]] },
+], Object.assign(chartBase("1호선·트램역까지 15분 안에 닿는 비율 (%)"), {
   x: 0.6, y: 1.35, w: 6.0, h: 4.35, barDir: "col", barGapWidthPct: 60,
-  chartColors: [H.accent6, H.accent1], valAxisMaxVal: 60, valAxisMinVal: 0, valAxisMajorUnit: 20,
+  chartColors: [H.accent6, H.accent1], valAxisMaxVal: 80, valAxisMinVal: 0, valAxisMajorUnit: 20,
   dataLabelFormatCode: "0.0", showLegend: true, legendPos: "b", legendFontSize: 12, legendFontFace: "+mn-lt",
 }));
 bullet(s, [
-  ["트램이 생기면", `역까지 걸어서 15분 안에 사는 시민이 ${R["전체_1호선"]}% → ${R["전체_트램포함"]}%로 늘어난다. 그래도 10명 중 6명은 걸어서 못 간다.`],
-  ["노인은 더 어렵다", `같은 15분에 630 m밖에 못 걸어 ${R["노인_트램포함"]}%에 그친다. 노인도 900 m를 걷는다면 ${R["노인900_트램포함"]}% — 사는 곳이 아니라 느린 걸음 때문이다.`],
+  ["트램이 생기면", "대전에 순환 간선이 생기고 철도역이 가까워진다."],
+  ["그래도 노인은", `걷거나 버스를 한 번 타서 15분 안에 철도역에 닿는 노인은 ${R["노인_걷기버스"]}%. 시민(${R["시민_걷기버스"]}%)보다 ${gap}%p 낮다. 걸음이 느려 같은 시간에 덜 간다.`],
   ["그런데 버스는", "트램 이전에 짜인 그대로다. 일부는 트램과 같은 길을 달리고, 버스를 새로 사기는 어렵다."],
 ], { x: 6.95, y: 1.35, w: 5.78, h: 4.35 });
-T(s, "계산: SGIS 2024 집계구(3,050개) 인구, 1호선 22개·트램 45개 정거장에서 OSM 도로를 따라 걷는 거리. 걷는 속도 시민 1.0 m/s, 65세 이상 0.7 m/s.", { x: 0.6, y: 5.75, w: 12.13, h: 0.3, fontSize: 10, color: C.accent3 });
+T(s, "계산: SGIS 2024 집계구(3,050개) 인구. 1호선 22·트램 45개 역. 걷기 = 직선 × 1.3 ÷ 속도(시민 1.0, 65세 이상 0.7 m/s). 버스 = 배차 ÷ 2 대기 + 14.4 km/h 탑승, 갈아타지 않음.", { x: 0.6, y: 5.75, w: 12.13, h: 0.3, fontSize: 10, color: C.accent3 });
 s.addShape(pres.ShapeType.roundRect, { x: 0.6, y: 6.1, w: 12.13, h: 0.75, rectRadius: 0.08, fill: { color: C.text2 }, line: { type: "none" } });
 T(s, "질문: 트램과 겹치는 버스를 줄여, 그 버스로 노인 동네와 트램역을 이으면 — 새 버스 없이 노인의 이동이 나아질까?", { x: 0.9, y: 6.1, w: 11.6, h: 0.75, fontSize: 16, bold: true, color: C.background1, valign: "middle" });
-s.addNotes(`트램 2호선이 생기면 정거장까지 걸어서 15분 안에 사는 시민은 ${R["전체_1호선"]}%에서 ${R["전체_트램포함"]}%로 늘어납니다. 그래도 10명 중 6명은 걸어서 갈 수 없습니다. 노인은 더 어렵습니다. 같은 15분에 630미터밖에 못 걸어서, 트램이 생겨도 ${R["노인_트램포함"]}%, 4명 중 1명뿐입니다. 노인이 역에서 먼 곳에 사는 게 아니라, 걸음이 느려서입니다. 그런데 버스 노선은 트램 이전 그대로라 일부는 트램과 같은 길을 달립니다. 버스를 새로 살 수는 없으니, 겹치는 버스를 노인 동네와 트램역을 잇는 데 쓰면 어떨까 — 이것이 저희 질문입니다.`);
+s.addNotes(`트램 2호선이 생기면 대전에 순환 간선이 생기고 철도역이 가까워집니다. 그런데 1호선과 트램을 합쳐도, 걷거나 버스를 한 번 타서 15분 안에 철도역에 닿는 노인은 ${R["노인_걷기버스"]}%, 절반뿐입니다. 시민보다 ${gap}%p 낮습니다. 걸음이 느려 같은 시간에 덜 가기 때문입니다. 한편 버스 노선은 트램 이전 그대로라 일부는 트램과 같은 길을 달리고, 버스를 새로 사기는 어렵습니다. 그래서 겹치는 버스를 노인 동네와 트램역을 잇는 데 쓰면 어떨까, 이것이 저희 질문입니다.`);
 
 (async () => {
   await pres.writeFile({ fileName: OUT });
