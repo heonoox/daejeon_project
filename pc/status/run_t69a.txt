@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:25:39
+﻿updated 2026-12-03T23:27:44
 sumo running: True
-    <step time="27433.00" loaded="84967" inserted="78128" running="18028" waiting="19" ended="60100" arrived="60100" collisions="322" teleports="650" halting="7336" stopped="98" meanWaitingTime="0.83" meanTravelTime="1036.71" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="1967"/>
-    <step time="27434.00" loaded="84967" inserted="78140" running="18027" waiting="21" ended="60113" arrived="60113" collisions="322" teleports="651" halting="7358" stopped="102" meanWaitingTime="0.83" meanTravelTime="1036.62" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="1995"/>
-    <step time="27435.00" loaded="84967" inserted="78154" running="18026" waiting="21" ended="60128" arrive
+    <step time="27487.00" loaded="84967" inserted="78924" running="18139" waiting="25" ended="60785" arrived="60785" collisions="327" teleports="667" halting="7762" stopped="121" meanWaitingTime="0.83" meanTravelTime="1037.13" meanSpeed="7.57" meanSpeedRelative="0.48" discarded="0" duration="2367"/>
+    <step time="27488.00" loaded="84967" inserted="78937" running="18141" waiting="24" ended="60796" arrived="60796" collisions="327" teleports="667" halting="7806" stopped="122" meanWaitingTime="0.83" meanTravelTime="1037.20" meanSpeed="7.56" meanSpeedRelative="0.48" discarded="0" duration="2747"/>
+    <step time="27489.00" loaded="84967" inserted="78952" running="18140" waiting="24" ended="60812" arrived="60812" collisions="327" teleports="667" halting="7821" stopped="123" meanWaitingTime="0.83" meanTravelTime="1037.20" meanSpeed=
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07f_5856' ends teleporting on edge '-1379308890', time=27428.00.
-Warning: Teleporting vehicle 'h0
+Warning: Vehicle 'h07_414' performs emergency braking on lane '774898352#1_3' with decel=9.00, wished=4.50, severity=1.00, time=27465.00.
+Warning: Vehicle 'h07_13579_d888' per
