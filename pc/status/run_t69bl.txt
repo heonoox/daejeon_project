@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T21:47:29
+﻿updated 2026-12-03T21:49:34
 sumo running: True
-    <step time="26238.00" loaded="67594" inserted="60768" running="14136" waiting="15" ended="46632" arrived="46632" collisions="200" teleports="0" halting="6197" stopped="93" meanWaitingTime="0.80" meanTravelTime="1068.00" meanSpeed="7.36" meanSpeedRelative="0.48" discarded="0" duration="1409"/>
-    <step time="26239.00" loaded="67594" inserted="60782" running="14141" waiting="14" ended="46641" arrived="46641" collisions="200" teleports="0" halting="6256" stopped="94" meanWaitingTime="0.80" meanTravelTime="1067.96" meanSpeed="7.35" meanSpeedRelative="0.48" discarded="0" duration="1127"/>
-    
+    <step time="26320.00" loaded="70582" inserted="61930" running="14511" waiting="13" ended="47419" arrived="47419" collisions="202" teleports="0" halting="5778" stopped="98" meanWaitingTime="0.80" meanTravelTime="1063.87" meanSpeed="7.83" meanSpeedRelative="0.51" discarded="0" duration="1784"/>
+    <step time="26321.00" loaded="70582" inserted="61947" running="14516" waiting="13" ended="47431" arrived="47431" collisions="202" teleports="0" halting="5722" stopped="96" meanWaitingTime="0.80" meanTravelTime="1063.82" meanSpeed="7.85" meanSpeedRelative="0.51" discarded="0" duration="1769"/>
+    <step time="26322.00" loaded="70582" inserted="61963" running="14524" waiting="13" ended="47439" arrived="474
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07_912_d12135'; junction collision with vehicle 'h07_2281', lane=':cluster_1563588625_312218938_4_1', gap=-6.32, time=26160.00, stage=move.
-Warning: No connection between edge '774598935#1' and edge 
+Warning: No route for vehicle 'h07_3415' found.
+Warning: No connection between edge '25518850#1' and edge '-50
