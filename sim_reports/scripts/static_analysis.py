@@ -212,7 +212,7 @@ for rid, no in (('bus_30300037', '102'), ('bus_30300072', '605')):
 tram = {}
 for rid in RS:
     if not rid.startswith('rail_tram2'): continue
-    n = buses(SB + '/sim/schedule_weekday_day.rou.xml', rid); cap = n * 250
+    n = buses(SB + '/sim/schedule_weekday_day.rou.xml', rid); cap = n * 225   # 대전트램 공식 승차정원 225인(최대 305인)
     mb = max((v for (r, k), v in base.items() if r == rid), default=0); m2 = max((v for (r, k), v in s2.items() if r == rid), default=0)
     tram[rid] = dict(trams=n, cap=cap, peak_before=mb, peak_after=m2)
 FEEDCAP = {'내동': 60 / 16 * 70, '산성동': 60 / 24 * 70, '진잠동': 60 / 24 * 70}
