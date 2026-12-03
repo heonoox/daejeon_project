@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:29:18
+﻿updated 2026-12-03T22:31:23
 sumo running: True
-    <step time="26016.00" loaded="64684" inserted="57515" running="12806" waiting="9" ended="44709" arrived="44709" collisions="203" teleports="173" halting="4895" stopped="83" meanWaitingTime="0.80" meanTravelTime="1080.34" meanSpeed="8.09" meanSpeedRelative="0.53" discarded="0" duration="2852"/>
-    <step time="26017.00" loaded="64684" inserted="57528" running="12811" waiting="9" ended="44717" arrived="44717" collisions="203" teleports="173" halting="4920" stopped="83" meanWaitingTime="0.80" meanTravelTime="1080.22" meanSpeed="8.09" meanSpeedRelative="0.53" discarded="0" duration="3095"/>
-    <step time="26018.00" loaded="64684" inserted="57544" running="12813" waiting="9" ended="44731" arrived="44731" collisions="203" teleports="173" halting="4944" stopped="90" meanWaitingTime="0.80" m
+    <step time="26071.00" loaded="64684" inserted="58262" running="13031" waiting="10" ended="45231" arrived="45231" collisions="207" teleports="184" halting="5352" stopped="96" meanWaitingTime="0.80" meanTravelTime="1077.43" meanSpeed="7.67" meanSpeedRelative="0.50" discarded="0" duration="2568"/>
+    <step time="26072.00" loaded="64684" inserted="58276" running="13036" waiting="9" ended="45240" arrived="45240" collisions="208" teleports="184" halting="5379" stopped="96" meanWaitingTime="0.80" meanTravelTime="1077.40" meanSpeed="7.67" meanSpeedRelative="0.50" discarded="0" duration="2218"/>
+    <step time="26073.00" loaded="64684" inserted="58291" running="13049" w
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Teleporting vehicle 'h07_2495'; waited too long (wrong lane), lane='62110523#5_0', time=26019.00.
-Warning: 
+Warning: Vehicle 'h07_1277_d16350'; junction collision with vehicle 'h06_9204', lane=':cluster_290926984_8616874067_8_1', gap=-6.47, time=26075.00, stage=move.
+Warning: Teleporting vehicle 'h07f_4716'; waited too long (
