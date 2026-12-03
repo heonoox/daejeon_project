@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:23:34
+﻿updated 2026-12-03T23:25:39
 sumo running: True
-    <step time="27378.00" loaded="84967" inserted="77332" running="17901" waiting="17" ended="59431" arrived="59431" collisions="319" teleports="624" halting="7112" stopped="116" meanWaitingTime="0.83" meanTravelTime="1037.19" meanSpeed="8.04" meanSpeedRelative="0.51" discarded="0" duration="3373"/>
-    <step time="27379.00" loaded="84967" inserted="77344" running="17899" waiting="17" ended="59445" arrived="59445" collisions="319" teleports="624" halting="7097" stopped="116" meanWaitingTime="0.83" meanTravelTime="1037.15" meanSpeed="8.02" meanSpeedRelative="0.51" discarded="0" duration="2776"/>
-    <step time="27380.00" loaded="84967" inserted="77362" running="17906" waiting="17" ended="59456" arrived="59456" collisions="319" teleports="625" halting="7080" stopped="116" meanWaitingTime="0.83" meanTravelTime="1037.08" meanSpeed="8.01" meanSpeedRelative="0.51" discarde
+    <step time="27433.00" loaded="84967" inserted="78128" running="18028" waiting="19" ended="60100" arrived="60100" collisions="322" teleports="650" halting="7336" stopped="98" meanWaitingTime="0.83" meanTravelTime="1036.71" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="1967"/>
+    <step time="27434.00" loaded="84967" inserted="78140" running="18027" waiting="21" ended="60113" arrived="60113" collisions="322" teleports="651" halting="7358" stopped="102" meanWaitingTime="0.83" meanTravelTime="1036.62" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="1995"/>
+    <step time="27435.00" loaded="84967" inserted="78154" running="18026" waiting="21" ended="60128" arrive
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07_6152' ends teleporting on edge '-924052996', time=27365.00.
-Warning: Vehicle 'h07_9440' ends tel
+Warning: Vehicle 'h07f_5856' ends teleporting on edge '-1379308890', time=27428.00.
+Warning: Teleporting vehicle 'h0
