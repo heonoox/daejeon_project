@@ -1,12 +1,13 @@
-﻿updated 2026-12-03T23:15:13
+﻿updated 2026-12-03T23:17:18
 sumo running: True
-    <step time="17770.00" loaded="26630" inserted="19981" running="1522" waiting="0" ended="18459" arrived="18459" collisions="73" teleports="25" halting="517" stopped="0" meanWaitingTime="0.60" meanTravelTime="1278.09" meanSpeed="9.75" meanSpeedRelative="0.59" discarded="0" duration="66"/>
-    <step time="17771.00" loaded="26630" inserted="19981" running="1522" waiting="0" ended="18459" arrived="18459" collisions="73" teleports="25" halting="516" stopped="0" meanWaitingTime="0.60" meanTravelTime="1278.09" meanSpeed="9.75" meanSpeedRelative="0.59" discarded="0" duration="192"/>
-    <step time="17772.00" loaded="26630" inserted="19982" running="1522" waiting="0" ended="18460" arrived="18460" collisions="73" teleports="25" halting="508" stopped="
+    <step time="18441.00" loaded="27376" inserted="20801" running="1543" waiting="0" ended="19258" arrived="19258" collisions="76" teleports="25" halting="502" stopped="0" meanWaitingTime="0.60" meanTravelTime="1280.71" meanSpeed="9.71" meanSpeedRelative="0.59" discarded="0" duration="273"/>
+    <step time="18442.00" loaded="27376" inserted="20803" running="1544" waiting="0" ended="19259" arrived="19259" collisions="76" teleports="25" halting="515" stopped="0" meanWaitingTime="0.60" meanTravelTime="1280.69" meanSpeed="9.64" meanSpeedRelative="0.59" discarded="0" duration="256"/>
+    <step time="18443.00" loaded="27376" inserted="20804" running
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
+st_18000.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h04_639'; junction collision with vehicle 'h04_241', lane=':5648718756_0_1', gap=-6.33, time=16085.00, stage=move.
-Warning: Vehicle 'h04_166'; junction collision with vehicle 'h04_243', lane=':cluster_13854764091_13854764092
+Warning: Vehicle 'h04_1522'; junction collision with vehicle 'h04_1730', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.28, time=18007.00, stage=move.
+Warning: Vehicle 'h04_1303' performs emergency braking on lane '774536564_2' with decel=9.00, wished=4.50, severity=1
