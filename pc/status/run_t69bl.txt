@@ -1,10 +1,10 @@
-﻿updated 2026-12-03T20:42:52
+﻿updated 2026-12-03T20:44:57
 sumo running: True
-    <step time="7465.00" loaded="16910" inserted="10222" running="1355" waiting="0" ended="8867" arrived="8867" collisions="38" teleports="0" halting="409" stopped="0" meanWaitingTime="0.60" meanTravelTime="1146.31" meanSpeed="10.35" meanSpeedRelative="0.61" discarded="0" duration="108"/>
-    <step time="7466.00" loaded="16910" inserted="10223" running="1355" waiting="0" ended="8868" arrived="8868" collisions="38" teleports="0" halting="420" stopped="0" meanWaitingTime="0.60" meanTravelTime="1146.60" meanSpeed="10.30" meanSpeedRelative="0.61" discarded="0" duration="71"/>
-    <step time="7467.00" loaded="16910" inserted="10223" running="1355" waiting="0" ended="8868" arrived="8868" collisions="38" teleports="0" halting="414" stopped="0" meanWaitingTime="0.60" meanTravelTime="1146.60" meanSpeed="10.29" meanSpeedRelative="0.61" discarded="0" duration="3
+    <step time="8683.00" loaded="17953" inserted="11263" running="1211" waiting="0" ended="10052" arrived="10052" collisions="42" teleports="0" halting="465" stopped="0" meanWaitingTime="0.60" meanTravelTime="1177.10" meanSpeed="9.55" meanSpeedRelative="0.56" discarded="0" duration="115"/>
+    <step time="8684.00" loaded="17953" inserted="11263" running="1211" waiting="0" ended="10052" arrived="10052" collisions="42" teleports="0" halting="455" stopped="0" meanWaitingTime="0.60" meanTravelTime="1177.10" meanSpeed="9.56" meanSpeedRelative="0.56" discarded="0" duration="106"/>
+    <step time="8685.00" loaded="17953" inserted="11265" running="1212" waiting="0" ended="10053" arrived="10053" collisions="42" teleports="0" halting="452" stopped="0" meanWaitingTime="0.60" meanTravelTime="1177.24" meanSpeed="9.57" meanSpeedRelative="0.56" 
 st_0.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h00_2501' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=5332.00.
-Warning: Vehicle 'h00_3032' performs emergency br
+Warning: Vehicle 'h01_2265'; junction collision with vehicle 'h01_2083', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-4.73, time=8327.00, stage=move.
+Warning: Vehicle 'h01_1276'; junction collision 
