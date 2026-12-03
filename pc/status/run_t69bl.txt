@@ -1,12 +1,13 @@
-﻿updated 2026-12-03T20:59:32
+﻿updated 2026-12-03T21:01:36
 sumo running: True
-    <step time="16934.00" loaded="25703" inserted="18989" running="1502" waiting="0" ended="17487" arrived="17487" collisions="68" teleports="0" halting="519" stopped="0" meanWaitingTime="0.60" meanTravelTime="1277.49" meanSpeed="9.90" meanSpeedRelative="0.59" discarded="0" duration="95"/>
-    <step time="16935.00" loaded="25703" inserted="18989" running="1502" waiting="0" ended="17487" arrived="17487" collisions="68" teleports="0" halting="511" stopped="0" meanWaitingTime="0.60" meanTravelTime="1277.49" meanSpeed="9.90" meanSpeedRelative="0.59" discarded="0" duration="48"/>
-    <step time="16936.00" loaded="25703" inserted="18992" running="1503" waiting="0" ended="17489" arrived="17489" collisions="68" teleports="0" halting="510" stopped="0" meanWaitingTime="0.60
+    <step time="18029.00" loaded="26857" inserted="20268" running="1495" waiting="0" ended="18773" arrived="18773" collisions="74" teleports="0" halting="507" stopped="0" meanWaitingTime="0.60" meanTravelTime="1282.60" meanSpeed="9.43" meanSpeedRelative="0.57" discarded="0" duration="199"/>
+    <step time="18030.00" loaded="26857" inserted="20270" running="1496" waiting="0" ended="18774" arrived="18774" collisions="74" teleports="0" halting="505" stopped="0" meanWaitingTime="0.60" meanTravelTime="1282.58" meanSpeed="9.45" meanSpeedRelative="0.57" discarded="0" duration="86"/>
+    <step time="18031.00" loaded="26857" inserted="20271" running="1495" waiting="0" ended="18776" arrived="18776" collisi
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
+st_18000.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h04_768' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=15836.00.
-Warning: Vehicle 'h03_1358'; junction collision with vehicle
+Warning: Vehicle 'h04f_82' performs emergency stop at the end of lane '1239558228#0_0' because of a red traffic light (decel=-16.30, offset=0.59), time=18000.00.
+Warning:
