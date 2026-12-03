@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T00:13:40
+﻿updated 2026-12-04T00:15:45
 sumo running: True
-    <step time="26903.00" loaded="76355" inserted="70501" running="16097" waiting="2" ended="54404" arrived="54404" collisions="260" teleports="159" halting="5934" stopped="118" meanWaitingTime="0.80" meanTravelTime="1041.51" meanSpeed="8.42" meanSpeedRelative="0.53" discarded="0" duration="794"/>
-    <step time="26904.00" loaded="76355" inserted="70518" running="16105" waiting="2" ended="54413" arrived="54413" collisions="260" teleports="159" halting="5996" stopped="117" meanWaitingTime="0.80" meanTravelTime="1041.49" meanSpeed="8.40" meanSpeedRelative="0.53" discarded="0" duration="1069"/>
-    <st
+    <step time="27039.00" loaded="79204" inserted="72554" running="16642" waiting="2" ended="55912" arrived="55912" collisions="266" teleports="176" halting="6901" stopped="109" meanWaitingTime="0.81" meanTravelTime="1037.54" meanSpeed="7.86" meanSpeedRelative="0.50" discarded="0" duration="790"/>
+    <step time="27040.00" loaded="79204" inserted="72561" running="16639" waiting="2" ended="55922" arrived="55922" collisions="266" teleports="176" halting="6473" stopped="109" meanWaitingTime="0.81" meanTravelTime="1037.50" meanSpeed="7.91" meanSpeedRelative="0.50" discarded="0" duration="812"/>
+    <step time="27041.00" loaded="79204" inserted="72580" running="16644" waiting="2" ended="55936" arrived="55936" collisions="266" teleports="176" halting="6295" stopped="107" meanWaitingTime="0.81" meanTravelTime="1037.46" meanSpeed="7.96" meanSpeedRelative="0.51" discarded="
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07f_6320' ends teleporting on edge '37867587#0', time=26872.00.
-Warning: Vehicle 'h07_2596
+Warning: Vehicle 'h07f_4849_d6436'; junction collision with vehicle 'h07f_6463', lane=':7045321265_1_0', gap=-6.50, time=26980.00, stage=move.
+Warning: Teleporting vehicle 'h07_5105'; waited too long (wrong lane), lane='-1090351510#4_0
