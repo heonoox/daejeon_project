@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:12:35
+﻿updated 2026-12-03T22:14:40
 sumo running: True
-    <step time="25233.00" loaded="53246" inserted="46237" running="7395" waiting="0" ended="38842" arrived="38842" collisions="161" teleports="74" halting="2842" stopped="86" meanWaitingTime="0.80" meanTravelTime="1110.96" meanSpeed="8.57" meanSpeedRelative="0.54" discarded="0" duration="952"/>
-    <step time="25234.00" loaded="53246" inserted="46246" running="7399" waiting="0" ended="38847" arrived="38847" collisions="161" teleports="74" halting="2849" stopped="87" meanWaitingTime="0.80" meanTravelTime="1111.00" meanSpeed="8.54" meanSpeedRelative="0.54" discarded="0" duration="1115"/>
-    <step time="25235.00" loaded="53246" inserted="46258" running="7405" waiting="0" ended="38853" arrived="38853" collisions="161" tel
+    <step time="25357.00" loaded="56123" inserted="47992" running="8444" waiting="1" ended="39548" arrived="39548" collisions="163" teleports="77" halting="2989" stopped="90" meanWaitingTime="0.80" meanTravelTime="1110.27" meanSpeed="8.44" meanSpeedRelative="0.56" discarded="0" duration="644"/>
+    <step time="25358.00" loaded="56123" inserted="48004" running="8450" waiting="1" ended="39554" arrived="39554" collisions="163" teleports="77" halting="3017" stopped="92" meanWaitingTime="0.80" meanTravelTime="1110.19" meanSpeed="8.44" meanSpeedRelative="0.55" discarded="0" duration="871"/>
+    <step time="25359.00" loaded="56123" inserted="48019" running="8457" waiting="1" ended="39562" arrived="39562" collisions="163" teleports="77" halting="3034" stopped="90" meanWaitingTime="0.80" meanTravelTime="1110.08"
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: No route for vehicle 'h06_2997' found.
-Warning: No connection between edge '28161118#
+Warning: Vehicle 'h06_3588'; junction collision with vehicle 'h06f_2438', lane=':cluster_5313632196_6261202623_19_0', gap=-6.48, time=25350.00, stage=move.
+Warning
