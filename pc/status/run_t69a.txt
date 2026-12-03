@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T21:12:02
+﻿updated 2026-12-03T21:14:07
 sumo running: True
-    <step time="1144.00" loaded="8514" inserted="1880" running="1295" waiting="0" ended="585" arrived="585" collisions="0" teleports="0" halting="464" stopped="0" meanWaitingTime="0.60" meanTravelTime="358.55" meanSpeed="9.26" meanSpeedRelative="0.57" discarded="0" duration="112"/>
-    <step time="1145.00" loaded="8514" inserted="1883" running="1298" waiting="0" ended="585" arrived="585" collisions="0" teleports="0" halting="458" stopped="0" meanWaitingTime="0.60" meanTravelTime="358.55" meanSpeed="9.27" meanSpeedRelative="0.58" discarded="0" duration="159"/>
-    <step time="1146.00" loaded="8514" inserted="1888" running="1300" waiting="0" ended="588" arrived="588" collisions="0" teleports="0" halting="464" stopped
+    <step time="2096.00" loaded="10159" inserted="3451" running="1800" waiting="0" ended="1651" arrived="1651" collisions="3" teleports="4" halting="590" stopped="0" meanWaitingTime="0.60" meanTravelTime="563.92" meanSpeed="9.70" meanSpeedRelative="0.58" discarded="0" duration="238"/>
+    <step time="2097.00" loaded="10159" inserted="3454" running="1802" waiting="0" ended="1652" arrived="1652" collisions="4" teleports="4" halting="584" stopped="0" meanWaitingTime="0.60" meanTravelTime="563.82" meanSpeed="9.76" meanSpeedRelative="0.59" discarded="0" duration="154"/>
+    <step time="2098.00" loaded="10159"
 st_0.00.xml.gz
-Warning: At actuated tlLogic 'cluster_cluster_11230559462_13630137242_13630137243_13630137265_#10more_cluster_11230559537_13645241523', linkIndex 12,13,14,15,16,19,20,21,22,24,31,57,60,61,62,94,95,99,102,132,133,135,137,138,139,140,142,144 has no controlling detector.
-Warning: At actuated tlLogic 'cluster_cluster_11230559494_11230559531_cluster_11230559496_11230559498_11230559499_11230559500_#6more', linkIndex 21,2
+Warning: Vehicle 'h00_423'; junction collision with vehicle 'h00_389', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_17_0', gap=-6.43, time=1551.00, stage=move.
+Warning: Vehicle 'h00_581' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=1562.00.
