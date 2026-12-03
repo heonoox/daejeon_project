@@ -1,12 +1,12 @@
 # VDS 링크 전체 속도 비교: 링크 묶음(도로들 + 교차로 안 구간)을 지나는 데 걸린 시간 합으로 SUMO 링크 속도 = 묶음 길이 / 시간 합
-# 사용: python3 vds_link_speed.py <vds_link_chain.json> <edgedata_vdslink.xml> [시작시 끝시]
+# 사용: python3 vds_link_speed.py <vds_link_chain.json> <edgedata_vdslink.xml[,이어 돌린 파일...]> [시작시 끝시]
 import re, sys, json, statistics, collections
 C = json.load(open(sys.argv[1])); ed = sys.argv[2]
 h0, h1 = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, 24)
 V = {f['properties']['sectionId']: f['properties'] for f in json.load(open('/home/user/daejeon_project/public/data/traffic/vds_hourly_volume.geojson'))['features']}
 ok = {s: c for s, c in C.items() if 0.6 <= c['chain_len'] / max(c['section_len'], 1) <= 1.6}   # 길이가 VDS 링크와 비슷한 묶음만
 TT = collections.defaultdict(dict); LEN = {}; cur = None
-for line in open(ed):
+for line in (l for f in ed.split(',') for l in open(f)):
     m = re.search(r'<interval begin="([\d.]+)"', line)
     if m: cur = int(float(m.group(1))); continue
     m = re.search(r'<edge id="([^"]+)"[^>]*?traveltime="([\d.]+)"', line)
