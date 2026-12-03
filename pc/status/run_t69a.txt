@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:58:30
+﻿updated 2026-12-03T23:00:35
 sumo running: True
-    <step time="26766.00" loaded="76355" inserted="68546" running="16266" waiting="18" ended="52280" arrived="52280" collisions="262" teleports="391" halting="6715" stopped="95" meanWaitingTime="0.80" meanTravelTime="1049.16" meanSpeed="7.74" meanSpeedRelative="0.50" discarded="0" duration="2391"/>
-    <step time="26767.00" loaded="76355" inserted="68559" running="16272" waiting="18" ended="52287" arrived="52287" collisions="262" teleports="391" halting="6737" stopped="103" meanWaitingTime="0.80" meanTravelTime="1049.15" meanSpeed="7.75" meanSpeedRelative="0.50" discarded="0" duration="2124"/>
-    <step time="26768.00" loaded="76355" inserted="68576" running="16277" waiting="19" end
+    <step time="26820.00" loaded="76355" inserted="69345" running="16448" waiting="17" ended="52897" arrived="52897" collisions="268" teleports="408" halting="6709" stopped="109" meanWaitingTime="0.80" meanTravelTime="1048.10" meanSpeed="7.80" meanSpeedRelative="0.50" discarded="0" duration="3174"/>
+    <step time="26821.00" loaded="76355" inserted="69361" running="16452" waiting="17" ended="52909" arrived="52909" collisions="268" teleports="408" halting="6699" stopped="104" meanWaitingTime="0.80" meanTravelTime="1048.06" meanSpeed="7.80" meanSpeedRelative="0.50" discarded="0" duration="2164"/>
+    <step time="26822.00" loaded="76355" inserted="69378" running="16457" waiting="17" ended="52921" arrived="52921" collisions="268" teleports="410" halting="6737" stopped="104" meanWaitingTime="0.80" meanTravelTime="1048.04" mea
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07_2971_d6545'; junction collision with vehicle 'h07f_10820_d18101', lane=':cluster_305671688_9063941328_10_0', gap=-6.08, time=26744.00, stage=move.
-Warning: Teleporting vehi
+Warning: Vehicle 'h07f_1330_d1826' ends teleporting on edge '-1411865405', time=26822.00.
+Warning: Vehicle 'bus_30300037
