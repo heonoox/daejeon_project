@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T00:24:05
+﻿updated 2026-12-04T00:26:11
 sumo running: True
-    <step time="27573.00" loaded="87857" inserted="80206" running="17722" waiting="1" ended="62484" arrived="62484" collisions="311" teleports="232" halting="7067" stopped="107" meanWaitingTime="0.83" meanTravelTime="1030.81" meanSpeed="8.18" meanSpeedRelative="0.51" discarded="0" duration="1124"/>
-    <step time="27574.00" loaded="87857" inserted="80220" running="17722" waiting="3" ended="62498" arrived="62498" collisions="311" teleports="232" halting="7085" stopped="104" meanWaitingTime="0.83" meanTravelTime="1030.84" meanSpeed="8.17" meanSpeedRelative="0.51" discarded="0" duration="1005"/>
-    <step time="27575.00" loaded="87857" inserted="80233" running="17722" waiting="2" ended="62511" arrived="62511" collisions="311" teleports="232" halting="7037" stopped="112" meanWaitingTime
+    <step time="27710.00" loaded="90773" inserted="82199" running="17946" waiting="3" ended="64253" arrived="64253" collisions="321" teleports="258" halting="7046" stopped="132" meanWaitingTime="0.83" meanTravelTime="1030.35" meanSpeed="8.27" meanSpeedRelative="0.52" discarded="0" duration="1189"/>
+    <step time="27711.00" loaded="90773" inserted="82211" running="17947" waiting="5" ended="64264" arrived="64264" collisions="321" teleports="258" halting="7039" stopped="129" meanWaitingTime="0.83" meanTravelTime="1030.35" meanSpeed="8.26" meanSpeedRelative="0.52" discarded="0" duration="859"/>
+    <step time="27712.00" loaded="90773" inserted="82219" running="17945" waiting="5" ended="64274" arrived="64274" collisions="321" teleports="258" halt
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07f_12116'; junction collision with vehicle 'h07_2558', lane=':3987517276_4_1', gap=-6.39, time=27546.00, stage=move.
-Warning: Vehicle 'h07f_170'; collision with vehicle 'h07_10852', lane='1193887865_1', gap=-5.24, time
+Warning: Teleporting vehicle 'h06_11094'; waited too long (yield), lane='-674344968#0_1', time=27704.00.
+Warning: Vehicle 'h06_11094
