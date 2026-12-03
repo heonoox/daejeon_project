@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T00:57:26
+﻿updated 2026-12-04T00:59:31
 sumo running: True
-    <step time="29605.00" loaded="118137" inserted="111040" running="21220" waiting="18" ended="89820" arrived="89820" collisions="476" teleports="762" halting="9021" stopped="111" meanWaitingTime="0.85" meanTravelTime="1057.45" meanSpeed="7.38" meanSpeedRelative="0.47" discarded="0" duration="1057"/>
-    <step time="29606.00" loaded="118137" inserted="111062" running="21226" waiting="18" ended="89836" arrived="89836" collisions="476" teleports="762" halting="9006" stopped="111" meanWaitingTime="0.85" meanTravelTime="1057.42" meanSpeed="7.43" meanSpeedRelative="0.48" discarded="0" duration="1109"/>
-    <step time="29607.00" loaded="118137" inserted="111085" running="21234" waiting="18" ended="89851" arrived="89851" collisions="476" teleports="762" halting="9020" stopped="112" meanWaitingTime="
+    <step time="29727.00" loaded="121416" inserted="112959" running="21322" waiting="17" ended="91637" arrived="91637" collisions="483" teleports="823" halting="9627" stopped="125" meanWaitingTime="0.86" meanTravelTime="1059.20" meanSpeed="7.15" meanSpeedRelative="0.46" discarded="0" duration="1115"/>
+    <step time="29728.00" loaded="121416" inserted="112984" running="21334" waiting="18" ended="91650" arrived="91650" collisions="484" teleports="824" halting="9671" stopped="131" meanWaitingTime="0.86" meanTravelTime="1059.19" meanSpeed="7.14" meanSpeedRelative="0.46" discarded="0" duration="1097"/>
+    <step time="29729.00" loaded="121416" inserted="113001" running="21341" waiting="16" ended="91660" arrived="91660" collisions="484" teleports="824" halting="9707" st
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -12,5 +12,5 @@ st_25200.00.xml.gz
 st_28800.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07f_7540' ends teleporting on edge '550122120#2', time=29589.00.
-Warning: Vehicle 'h07f_8949_d103
+Warning: Vehicle 'h07_13920' ends teleporting on edge '-27841443#1', time=29731.00.
+Warning: Vehicle 'bus_303
