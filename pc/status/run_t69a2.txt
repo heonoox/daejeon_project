@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T00:07:24
+﻿updated 2026-12-04T00:09:29
 sumo running: True
-    <step time="26464.00" loaded="70582" inserted="64142" running="14684" waiting="2" ended="49458" arrived="49458" collisions="227" teleports="110" halting="5540" stopped="122" meanWaitingTime="0.80" meanTravelTime="1056.71" meanSpeed="8.26" meanSpeedRelative="0.53" discarded="0" duration="699"/>
-    <step time="26465.00" loaded="70582" inserted="64154" running="14684" waiting="1" ended="49470" arrived="49470" collisions="227" teleports="110" halting="5541" stopped="112" meanWaitingTime="0.80" meanTravelTime="1056.67" meanSpeed="8.28" meanSpeedRelative="0.53" discarded="0" duration="881"/>
-    <step time="26466.00" loaded="70582" inserted="64171" running="14688" waiting="1" ended="49483" arrived="49483" collisions="227" teleports="110" halting="5550" stopped="110" meanWai
+    <step time="26615.00" loaded="73455" inserted="66311" running="15237" waiting="3" ended="51074" arrived="51074" collisions="239" teleports="126" halting="5940" stopped="93" meanWaitingTime="0.80" meanTravelTime="1051.14" meanSpeed="8.11" meanSpeedRelative="0.52" discarded="0" duration="870"/>
+    <step time="26616.00" loaded="73455" inserted="66328" running="15243" waiting="3" ended="51085" arrived="51085" collisions="239" teleports="126" halting="5950" stopped="90" meanWaitingTime="0.80" meanTravelTime="1051.15" meanSpeed="8.11" meanSpeedRelative="0.52" discarded="0" duration="862"/>
+    <step time="26617.00" loaded="73455" inserted="66347" running="15250" waiting="3" ended="51097" arrived="51097" col
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07_1004_d19338' ends teleporting on edge '25808455#0', time=26469.00.
-Warning: Vehicle 'h07f_5388_d18194'; junction collision with vehicle 'h07_1694', lane=':clus
+Warning: Teleporting vehicle 'h06f_3226'; waited too long (jam), lane='972224212_1', time=26600.00.
+Warning: Vehicle 'h06_9791'; junction col
