@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:14:40
+﻿updated 2026-12-03T22:16:47
 sumo running: True
-    <step time="27322.00" loaded="84967" inserted="76552" running="18631" waiting="34" ended="57921" arrived="57921" collisions="271" teleports="0" halting="8933" stopped="85" meanWaitingTime="0.83" meanTravelTime="1033.97" meanSpeed="6.99" meanSpeedRelative="0.44" discarded="0" duration="1182"/>
-    <step time="27323.00" loaded="84967" inserted="76568" running="18636" waiting="35" ended="57932" arrived="57932" collisions="271" teleports="0" halting="8958" stopped="85" meanWaitingTime="0.83" meanTravelTime="1033.98" meanSpeed="6.98" meanSpeedRelative="0.44" discarded="0" duration="1521"/>
-    <step time="27324.00" loaded="84967" inserted="76586" running="18646" waiting="34" ended="57940" arrived="57940" collisions="271" teleports="0" halting="8988" stopped="89" meanWaitingTime="0.83" meanTravelTime="1033.97" meanSpeed="6.9
+    <step time="27418.00" loaded="84967" inserted="77893" running="18933" waiting="34" ended="58960" arrived="58960" collisions="279" teleports="0" halting="8961" stopped="81" meanWaitingTime="0.85" meanTravelTime="1033.28" meanSpeed="7.03" meanSpeedRelative="0.45" discarded="0" duration="1186"/>
+    <step time="27419.00" loaded="84967" inserted="77910" running="18942" waiting="34" ended="58968" arrived="58968" collisions="279" teleports="0" halting="8996" stopped="86" meanWaitingTime="0.85" meanTravelTime="1033.29" meanSpeed="7.04" meanSpeedRelative="0.45" discarded="0" duration="1470"/>
+    <step time="27420.00" loaded="84967" inserted="77923" running="18943" waiting="36" ended="58980" arrived="58980" collisions="279" teleports="0" halting="8990" stopped="84" meanWaitingTime="0.85" meanTravelTime="1033.23" meanSpeed="7.04" meanSpeedRelative="0.45" discarded="0" duration="13
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: No connection between edge '674321386' and edge '502280683#0' found.
-Warning: No route for vehicle 'h07_8677' foun
+Warning: Vehicle 'h07_8807_d18927'; junction collision with vehicle 'h07f_1214', lane=':320868229_7_0', gap=-6.36, time=27360.00, stage=move.
+Warning: Vehicle 'h07_5946'; junction collision with vehicle 'h07_4772', lane=':cluster_13854764091

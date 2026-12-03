@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:14:40
+﻿updated 2026-12-03T22:16:46
 sumo running: True
-    <step time="25357.00" loaded="56123" inserted="47992" running="8444" waiting="1" ended="39548" arrived="39548" collisions="163" teleports="77" halting="2989" stopped="90" meanWaitingTime="0.80" meanTravelTime="1110.27" meanSpeed="8.44" meanSpeedRelative="0.56" discarded="0" duration="644"/>
-    <step time="25358.00" loaded="56123" inserted="48004" running="8450" waiting="1" ended="39554" arrived="39554" collisions="163" teleports="77" halting="3017" stopped="92" meanWaitingTime="0.80" meanTravelTime="1110.19" meanSpeed="8.44" meanSpeedRelative="0.55" discarded="0" duration="871"/>
-    <step time="25359.00" loaded="56123" inserted="48019" running="8457" waiting="1" ended="39562" arrived="39562" collisions="163" teleports="77" halting="3034" stopped="90" meanWaitingTime="0.80" meanTravelTime="1110.08"
+    <step time="25481.00" loaded="56123" inserted="49797" running="9460" waiting="3" ended="40337" arrived="40337" collisions="167" teleports="84" halting="3260" stopped="101" meanWaitingTime="0.80" meanTravelTime="1107.16" meanSpeed="8.56" meanSpeedRelative="0.56" discarded="0" duration="964"/>
+    <step time="25482.00" loaded="56123" inserted="49811" running="9466" waiting="3" ended="40345" arrived="40345" collisions="167" teleports="84" halting="3233" stopped="100" meanWaitingTime="0.80" meanTravelTime="1107.09" meanSpeed="8.56" meanSpeedRelative="0.56" discarded="0" duration="1261"/>
+    <step time="25483.00" loaded="56123" inserted="49831" running="9478" waiting="3" ended="40353" arrived="40353" collisions="167" teleports="84" halting="3235" stopped="98" meanWaitingTime="0.80" meanTravelTime="1107.00" meanSpeed="8.57" meanSpeedRelative="0.56" discarded="0" duration="110
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h06_3588'; junction collision with vehicle 'h06f_2438', lane=':cluster_5313632196_6261202623_19_0', gap=-6.48, time=25350.00, stage=move.
-Warning
+Warning: No route for vehicle 'h06_10979_d81' found.
+Warning: Vehicle 'h07f_10701'; junction collision with vehicle 'h06_10340', lane=':cluster_139
