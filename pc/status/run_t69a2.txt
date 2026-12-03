@@ -1,10 +1,10 @@
-﻿updated 2026-12-03T22:45:59
+﻿updated 2026-12-03T22:48:04
 sumo running: True
-    <step time="7686.00" loaded="17077" inserted="10430" running="1351" waiting="0" ended="9079" arrived="9079" collisions="38" teleports="10" halting="447" stopped="0" meanWaitingTime="0.60" meanTravelTime="1150.86" meanSpeed="10.09" meanSpeedRelative="0.61" discarded="0" duration="201"/>
-    <step time="7687.00" loaded="17077" inserted="10431" running="1350" waiting="0" ended="9081" arrived="9081" collisions="38" teleports="10" halting="445" stopped="0" meanWaitingTime="0.60" meanTravelTime="1151.01" meanSpeed="10.05" meanSpeedRelative="0.61" discarded="0" duration="281"/>
-    <step time="7688.00" loaded="17077" inserted="10432" running="
+    <step time="8434.00" loaded="17633" inserted="11095" running="1277" waiting="0" ended="9818" arrived="9818" collisions="42" teleports="13" halting="456" stopped="0" meanWaitingTime="0.60" meanTravelTime="1171.55" meanSpeed="9.30" meanSpeedRelative="0.57" discarded="0" duration="306"/>
+    <step time="8435.00" loaded="17633" inserted="11097" running="1278" waiting="0" ended="9819" arrived="9819" collisions="42" teleports="13" halting="453" stopped="0" meanWaitingTime="0.60" meanTravelTime="1171.72" meanSpeed="9.32" meanSpeedRelative="0.57" discarded="0" duration="148"/>
+    <step time="8436.00" loaded="17633"
 st_0.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h01_140'; junction collision with vehicle 'h01_350', lane=':5648718756_0_1', gap=-6.36, time=5435.00, stage=move.
-Warning: Vehicle 'h01_595' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, sev
+Warning: Teleporting vehicle 'h01_1276'; waited too long (yield), lane='1382781796#2_1', time=8084.00.
+Warning: Vehicle 'h01_1035' ends telepor

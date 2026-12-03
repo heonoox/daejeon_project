@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:45:58
+﻿updated 2026-12-03T22:48:04
 sumo running: True
-    <step time="26452.00" loaded="70582" inserted="63970" running="15059" waiting="12" ended="48911" arrived="48911" collisions="232" teleports="299" halting="5848" stopped="91" meanWaitingTime="0.80" meanTravelTime="1058.72" meanSpeed="8.03" meanSpeedRelative="0.52" discarded="0" duration="3160"/>
-    <step time="26453.00" loaded="70582" inserted="63978" running="15055" waiting="13" ended="48923" arrived="48923" collisions="233" teleports="301" halting="5910" stopped="94" meanWaitingTime="0.80" meanTravelTime="1058.63" meanSpeed="8.02" meanSpeedRelative="0.52" discarded="0" duration="2231"/>
-    <step time="26454.00" loaded="70582" inserted="64002" running="15066" waiting="13" ended="48936" arrived="48936" collisions="233" teleports="301" halting="5932" stopped="97" meanWaitingTime="0.80" meanTravelTime="1058.66" meanSpeed="7.99" meanSpeedRelative="0.
+    <step time="26507.00" loaded="70582" inserted="64754" running="15248" waiting="12" ended="49506" arrived="49506" collisions="240" teleports="316" halting="6175" stopped="88" meanWaitingTime="0.80" meanTravelTime="1057.36" meanSpeed="7.84" meanSpeedRelative="0.50" discarded="0" duration="2407"/>
+    <step time="26508.00" loaded="70582" inserted="64766" running="15250" waiting="12" ended="49516" arrived="49516" collisions="240" teleports="316" halting="6187" stopped="87" meanWaitingTime="0.80" meanTravelTime="1057.38" meanSpeed="7.85" meanSpeedRelative="0.50" discarded="0" duration="2922"/>
+    <step time="26509.00" loaded="73455" inserted="64773" running="15244" waiting="13" ended="49529" arrived="49529" collisions=
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'bus_30300040.5'; junction collision with vehicle 'h07f_10166_d15850', lane=':3987517276_4_0', gap=-6.08, time=26426.00, stage=move.
-Warning: Teleporting vehicle 'bus_30300127.4'; waited too long (yield), 
+Warning: Vehicle 'h07f_5379'; junction collision with vehicle 'h07_4847', lane=':cluster_10033212731_414675501_8_1', gap=-6.49, time=26466.00, stage=move.
+Warning: Vehicle 'h07_553'; junction collision with vehicle 'h07f_5859', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.28, time=26470.0
