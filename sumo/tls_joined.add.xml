@@ -1,0 +1,27 @@
+<additional>
+    <!-- 원래 10단계 90초 -> 교차로 4곳 동시 운영, 4단계 36초 -->
+    <tlLogic id="joinedS_11958558472_11958558474_11958558520_11958558521" type="actuated" programID="join" offset="0">
+        <phase duration="13" minDur="5" maxDur="20" state="GrGGG"/>
+        <phase duration="5" state="yryyy"/>
+        <phase duration="13" minDur="5" maxDur="20" state="rGGGG"/>
+        <phase duration="5" state="ryyyy"/>
+    </tlLogic>
+    <!-- 원래 12단계 90초 -> 교차로 3곳 동시 운영, 8단계 60초 -->
+    <tlLogic id="joinedS_12016572650_12016572654_cluster_11515521733_11515521736_11515521738_277873671_#2more" type="actuated" programID="join" offset="0">
+        <phase duration="9" minDur="5" maxDur="14" state="GGGGGGGGGGGGGrrrrrrrrrrrrrrrrrr"/>
+        <phase duration="6" state="yyyyyyyyyyyyyrrrrrrrrrrrrrrrrrr"/>
+        <phase duration="9" minDur="5" maxDur="14" state="GGGGGGrrrrrrrGGGGGGGGrrrrrrrrrr"/>
+        <phase duration="6" state="yyyyyyrrrrrrryyyyyyyyrrrrrrrrrr"/>
+        <phase duration="9" minDur="5" maxDur="14" state="GGGGGGrrrrrrrrrrrrrrrGGGGGrrrrr"/>
+        <phase duration="6" state="yyyyyyrrrrrrrrrrrrrrryyyyyrrrrr"/>
+        <phase duration="9" minDur="5" maxDur="14" state="GGGGGGrrrrrrrrrrrrrrrrrrrrGGGGG"/>
+        <phase duration="6" state="yyyyyyrrrrrrrrrrrrrrrrrrrryyyyy"/>
+    </tlLogic>
+    <!-- 원래 20단계 370초 -> 교차로 8곳 동시 운영, 4단계 74초 -->
+    <tlLogic id="joinedS_12167636509_12167636512_12167636513_4628038806_#5more" type="actuated" programID="join" offset="0">
+        <phase duration="31" minDur="5" maxDur="46" state="GGGGGGGrrrrrrGGGGGGGGGGGGGrrGGG"/>
+        <phase duration="6" state="yyyyyyyrrrrrryyyyyyyyyyyyyrryyy"/>
+        <phase duration="31" minDur="5" maxDur="46" state="rrrrrrrGGGGGGGGGGGGGGGGGrrGGGGG"/>
+        <phase duration="6" state="rrrrrrryyyyyyyyyyyyyyyyyrryyyyy"/>
+    </tlLogic>
+</additional>

@@ -1,0 +1,410 @@
+<additional>
+    <trainStop id="ts_sw_101_102" name="신흥역" lane="sw_101_102_0" startPos="862.63" endPos="942.63" lines="subway_1" friendlyPos="1">
+        <access lane="110383015#2_3" pos="166.35" friendlyPos="1" length="1.4"/>
+    </trainStop>
+    <trainStop id="ts_sw_102_103" name="대동역" lane="sw_102_103_0" startPos="1216.57" endPos="1296.57" lines="subway_1" friendlyPos="1">
+        <access lane="38313759#1_2" pos="37.38" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_sw_103_104" name="대전역" lane="sw_103_104_0" startPos="940.73" endPos="1020.73" lines="subway_1" friendlyPos="1">
+        <access lane="924392602-AddedOnRampEdge_3" pos="78.58" friendlyPos="1" length="1.2"/>
+    </trainStop>
+    <trainStop id="ts_sw_104_105" name="중앙로역" lane="sw_104_105_0" startPos="654.55" endPos="734.55" lines="subway_1" friendlyPos="1">
+        <access lane="928793620#0_0" pos="24.07" friendlyPos="1" length="1.3"/>
+    </trainStop>
+    <trainStop id="ts_sw_105_106" name="중구청역" lane="sw_105_106_0" startPos="643.91" endPos="723.91" lines="subway_1" friendlyPos="1">
+        <access lane="-1300562497#2_1" pos="10.74" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_sw_106_107" name="서대전네거리역" lane="sw_106_107_0" startPos="721.18" endPos="801.18" lines="subway_1" friendlyPos="1">
+        <access lane="979798970_1" pos="14.01" friendlyPos="1" length="8.6"/>
+    </trainStop>
+    <trainStop id="ts_sw_107_108" name="오룡역" lane="sw_107_108_0" startPos="858.31" endPos="938.31" lines="subway_1" friendlyPos="1">
+        <access lane="1193781084#0_0" pos="3.41" friendlyPos="1" length="7.5"/>
+    </trainStop>
+    <trainStop id="ts_sw_108_109" name="용문역" lane="sw_108_109_0" startPos="1437.68" endPos="1517.68" lines="subway_1" friendlyPos="1">
+        <access lane="884101019#0_2" pos="36.10" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_sw_109_110" name="탄방역" lane="sw_109_110_0" startPos="1171.56" endPos="1251.56" lines="subway_1" friendlyPos="1">
+        <access lane="1318810861_1" pos="35.78" friendlyPos="1" length="7.8"/>
+    </trainStop>
+    <trainStop id="ts_sw_110_111" name="시청역" lane="sw_110_111_0" startPos="572.85" endPos="652.85" lines="subway_1" friendlyPos="1">
+        <access lane="1232828751#1_0" pos="101.01" friendlyPos="1" length="4.5"/>
+    </trainStop>
+    <trainStop id="ts_sw_111_112" name="정부청사역" lane="sw_111_112_0" startPos="921.55" endPos="1001.55" lines="subway_1" friendlyPos="1">
+        <access lane="502540416#2_1" pos="27.12" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_sw_112_113" name="갈마역" lane="sw_112_113_0" startPos="708.87" endPos="788.87" lines="subway_1" friendlyPos="1">
+        <access lane="674344965#2_1" pos="126.72" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_sw_113_114" name="월평역" lane="sw_113_114_0" startPos="670.58" endPos="750.58" lines="subway_1" friendlyPos="1">
+        <access lane="493026838#1_4" pos="304.85" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_sw_114_115" name="갑천역" lane="sw_114_115_0" startPos="964.17" endPos="1044.17" lines="subway_1" friendlyPos="1">
+        <access lane="319807887#1_1" pos="98.35" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_sw_115_116" name="유성온천역" lane="sw_115_116_0" startPos="1218.85" endPos="1298.85" lines="subway_1" friendlyPos="1">
+        <access lane="888665463#0_4" pos="21.62" friendlyPos="1" length="1.2"/>
+    </trainStop>
+    <trainStop id="ts_sw_116_117" name="구암역" lane="sw_116_117_0" startPos="951.46" endPos="1031.46" lines="subway_1" friendlyPos="1">
+        <access lane="1294936666#2_0" pos="7.31" friendlyPos="1" length="2.6"/>
+    </trainStop>
+    <trainStop id="ts_sw_117_118" name="현충원역" lane="sw_117_118_0" startPos="804.08" endPos="884.08" lines="subway_1" friendlyPos="1">
+        <access lane="1314411852#1_0" pos="23.67" friendlyPos="1" length="3.3"/>
+    </trainStop>
+    <trainStop id="ts_sw_118_119" name="월드컵경기장역" lane="sw_118_119_0" startPos="953.41" endPos="1033.41" lines="subway_1" friendlyPos="1">
+        <access lane="94501221#9_1" pos="9.12" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_sw_119_120" name="노은역" lane="sw_119_120_0" startPos="727.45" endPos="807.45" lines="subway_1" friendlyPos="1">
+        <access lane="-37976184#1_1" pos="158.98" friendlyPos="1" length="1.4"/>
+    </trainStop>
+    <trainStop id="ts_sw_120_121" name="지족역" lane="sw_120_121_0" startPos="1053.00" endPos="1133.00" lines="subway_1" friendlyPos="1">
+        <access lane="1098227659#1_0" pos="110.30" friendlyPos="1" length="14.5"/>
+    </trainStop>
+    <trainStop id="ts_sw_121_122" name="반석역" lane="sw_121_122_0" startPos="896.12" endPos="976.12" lines="subway_1" friendlyPos="1">
+        <access lane="550127058#3_3" pos="119.23" friendlyPos="1" length="7.9"/>
+    </trainStop>
+    <trainStop id="ts_sw_122_121" name="지족역" lane="sw_122_121_0" startPos="891.00" endPos="971.00" lines="subway_1" friendlyPos="1">
+        <access lane="1095594587_0" pos="35.20" friendlyPos="1" length="16.3"/>
+    </trainStop>
+    <trainStop id="ts_sw_121_120" name="노은역" lane="sw_121_120_0" startPos="1053.02" endPos="1133.02" lines="subway_1" friendlyPos="1">
+        <access lane="37976184#0_1" pos="154.36" friendlyPos="1" length="1.4"/>
+    </trainStop>
+    <trainStop id="ts_sw_120_119" name="월드컵경기장역" lane="sw_120_119_0" startPos="727.45" endPos="807.45" lines="subway_1" friendlyPos="1">
+        <access lane="94501221#13_1" pos="10.40" friendlyPos="1" length="2.0"/>
+    </trainStop>
+    <trainStop id="ts_sw_119_118" name="현충원역" lane="sw_119_118_0" startPos="972.66" endPos="1052.66" lines="subway_1" friendlyPos="1">
+        <access lane="34057271#1_0" pos="0.33" friendlyPos="1" length="10.2"/>
+    </trainStop>
+    <trainStop id="ts_sw_118_117" name="구암역" lane="sw_118_117_0" startPos="799.60" endPos="879.60" lines="subway_1" friendlyPos="1">
+        <access lane="1451254539_0" pos="24.02" friendlyPos="1" length="14.4"/>
+    </trainStop>
+    <trainStop id="ts_sw_117_116" name="유성온천역" lane="sw_117_116_0" startPos="950.84" endPos="1030.84" lines="subway_1" friendlyPos="1">
+        <access lane="487342107#2_3" pos="61.20" friendlyPos="1" length="1.3"/>
+    </trainStop>
+    <trainStop id="ts_sw_116_115" name="갑천역" lane="sw_116_115_0" startPos="1237.65" endPos="1317.65" lines="subway_1" friendlyPos="1">
+        <access lane="319807887#1_0" pos="16.44" friendlyPos="1" length="2.6"/>
+    </trainStop>
+    <trainStop id="ts_sw_115_114" name="월평역" lane="sw_115_114_0" startPos="956.32" endPos="1036.32" lines="subway_1" friendlyPos="1">
+        <access lane="493026838#1_5" pos="373.14" friendlyPos="1" length="14.9"/>
+    </trainStop>
+    <trainStop id="ts_sw_114_113" name="갈마역" lane="sw_114_113_0" startPos="672.63" endPos="752.63" lines="subway_1" friendlyPos="1">
+        <access lane="162156271#0_0" pos="42.35" friendlyPos="1" length="1.9"/>
+    </trainStop>
+    <trainStop id="ts_sw_113_112" name="정부청사역" lane="sw_113_112_0" startPos="708.41" endPos="788.41" lines="subway_1" friendlyPos="1">
+        <access lane="502540416#2-AddedOnRampEdge_2" pos="43.55" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_sw_112_111" name="시청역" lane="sw_112_111_0" startPos="903.16" endPos="983.16" lines="subway_1" friendlyPos="1">
+        <access lane="1234177988#3_0" pos="42.86" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_sw_111_110" name="탄방역" lane="sw_111_110_0" startPos="576.81" endPos="656.81" lines="subway_1" friendlyPos="1">
+        <access lane="1286794987_0" pos="3.07" friendlyPos="1" length="8.3"/>
+    </trainStop>
+    <trainStop id="ts_sw_110_109" name="용문역" lane="sw_110_109_0" startPos="1179.44" endPos="1259.44" lines="subway_1" friendlyPos="1">
+        <access lane="41014467#2_1" pos="44.94" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_sw_109_108" name="오룡역" lane="sw_109_108_0" startPos="1437.61" endPos="1517.61" lines="subway_1" friendlyPos="1">
+        <access lane="81606782_0" pos="20.64" friendlyPos="1" length="2.8"/>
+    </trainStop>
+    <trainStop id="ts_sw_108_107" name="서대전네거리역" lane="sw_108_107_0" startPos="858.53" endPos="938.53" lines="subway_1" friendlyPos="1">
+        <access lane="1193994401_0" pos="0.00" friendlyPos="1" length="4.0"/>
+    </trainStop>
+    <trainStop id="ts_sw_107_106" name="중구청역" lane="sw_107_106_0" startPos="742.33" endPos="822.33" lines="subway_1" friendlyPos="1">
+        <access lane="-792431454#0_0" pos="76.39" friendlyPos="1" length="1.2"/>
+    </trainStop>
+    <trainStop id="ts_sw_106_105" name="중앙로역" lane="sw_106_105_0" startPos="638.52" endPos="718.52" lines="subway_1" friendlyPos="1">
+        <access lane="972224161#2_0" pos="25.64" friendlyPos="1" length="5.5"/>
+    </trainStop>
+    <trainStop id="ts_sw_105_104" name="대전역" lane="sw_105_104_0" startPos="654.33" endPos="734.33" lines="subway_1" friendlyPos="1">
+        <access lane="924392593_1" pos="45.38" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_sw_104_103" name="대동역" lane="sw_104_103_0" startPos="928.84" endPos="1008.84" lines="subway_1" friendlyPos="1">
+        <access lane="768052081_0" pos="14.19" friendlyPos="1" length="1.3"/>
+    </trainStop>
+    <trainStop id="ts_sw_103_102" name="신흥역" lane="sw_103_102_0" startPos="1225.33" endPos="1305.33" lines="subway_1" friendlyPos="1">
+        <access lane="110383015#2_2" pos="75.69" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_sw_102_101" name="판암역" lane="sw_102_101_0" startPos="875.58" endPos="955.58" lines="subway_1" friendlyPos="1">
+        <access lane="110382986#1_0" pos="85.01" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_201_202" name="서대전네거리" lane="tr_201_202_0" startPos="483.44" endPos="518.44" lines="tram_2" friendlyPos="1">
+        <access lane="-1193994402#1_3" pos="63.66" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_202_201" name="서대전역" lane="tr_202_201_0" startPos="483.56" endPos="518.56" lines="tram_2" friendlyPos="1">
+        <access lane="-30328102#0_3" pos="95.08" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_202_203" name="대사(충남대병원)" lane="tr_202_203_0" startPos="561.90" endPos="596.90" lines="tram_2" friendlyPos="1">
+        <access lane="-1379308891#2_2" pos="51.87" friendlyPos="1" length="3.2"/>
+    </trainStop>
+    <trainStop id="ts_tr_203_202" name="서대전네거리" lane="tr_203_202_0" startPos="565.56" endPos="600.56" lines="tram_2" friendlyPos="1">
+        <access lane="1193994402#0_3" pos="64.15" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_203_204" name="보문산공원(대전한화생명볼파크)" lane="tr_203_204_0" startPos="1164.76" endPos="1199.76" lines="tram_2" friendlyPos="1">
+        <access lane="1193879979#2_2" pos="24.39" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_204_203" name="대사(충남대병원)" lane="tr_204_203_0" startPos="1160.81" endPos="1195.81" lines="tram_2" friendlyPos="1">
+        <access lane="-1379308891#2_1" pos="17.61" friendlyPos="1" length="1.1"/>
+    </trainStop>
+    <trainStop id="ts_tr_204_205" name="인동(동부경찰서)" lane="tr_204_205_0" startPos="1033.14" endPos="1068.14" lines="tram_2" friendlyPos="1">
+        <access lane="-774598935#1_2" pos="21.88" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_205_204" name="보문산공원(대전한화생명볼파크)" lane="tr_205_204_0" startPos="1028.57" endPos="1063.57" lines="tram_2" friendlyPos="1">
+        <access lane="-1193879979#2_2" pos="32.33" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_205_206" name="대전역(중앙시장)" lane="tr_205_206_0" startPos="818.28" endPos="853.28" lines="tram_2" friendlyPos="1">
+        <access lane="774546693#3_2" pos="18.43" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_206_205" name="인동(동부경찰서)" lane="tr_206_205_0" startPos="818.80" endPos="853.80" lines="tram_2" friendlyPos="1">
+        <access lane="-774598935#2_0" pos="87.28" friendlyPos="1" length="1.5"/>
+    </trainStop>
+    <trainStop id="ts_tr_206_207" name="대전역(혁신도시)" lane="tr_206_207_0" startPos="826.15" endPos="861.15" lines="tram_2" friendlyPos="1">
+        <access lane="1375882413#1_0" pos="51.12" friendlyPos="1" length="1.4"/>
+    </trainStop>
+    <trainStop id="ts_tr_207_206" name="대전역(중앙시장)" lane="tr_207_206_0" startPos="837.12" endPos="872.12" lines="tram_2" friendlyPos="1">
+        <access lane="774546693#2_1" pos="40.88" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_207_208" name="대동(하늘공원)" lane="tr_207_208_0" startPos="775.72" endPos="810.72" lines="tram_2" friendlyPos="1">
+        <access lane="-47026937#8_0" pos="60.33" friendlyPos="1" length="1.2"/>
+    </trainStop>
+    <trainStop id="ts_tr_208_207" name="대전역(혁신도시)" lane="tr_208_207_0" startPos="767.89" endPos="802.89" lines="tram_2" friendlyPos="1">
+        <access lane="1375882413#1_0" pos="88.41" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_208_209" name="자양(우송대·대전대)" lane="tr_208_209_0" startPos="696.87" endPos="731.87" lines="tram_2" friendlyPos="1">
+        <access lane="-979829939#6_1" pos="7.29" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_209_208" name="대동(하늘공원)" lane="tr_209_208_0" startPos="697.16" endPos="732.16" lines="tram_2" friendlyPos="1">
+        <access lane="-47026937#6_1" pos="0.00" friendlyPos="1" length="6.3"/>
+    </trainStop>
+    <trainStop id="ts_tr_209_210" name="가양(동대전도서관·대전보건대·한국폴리텍대)" lane="tr_209_210_0" startPos="1180.47" endPos="1215.47" lines="tram_2" friendlyPos="1">
+        <access lane="86579446#1_3" pos="42.32" friendlyPos="1" length="1.5"/>
+    </trainStop>
+    <trainStop id="ts_tr_210_209" name="자양(우송대·대전대)" lane="tr_210_209_0" startPos="1177.99" endPos="1212.99" lines="tram_2" friendlyPos="1">
+        <access lane="979829939#6_0" pos="6.28" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_210_211" name="대전복합터미널" lane="tr_210_211_0" startPos="933.82" endPos="968.82" lines="tram_2" friendlyPos="1">
+        <access lane="55350355#4_2" pos="75.32" friendlyPos="1" length="2.5"/>
+    </trainStop>
+    <trainStop id="ts_tr_211_210" name="가양(동대전도서관·대전보건대·한국폴리텍대)" lane="tr_211_210_0" startPos="932.85" endPos="967.85" lines="tram_2" friendlyPos="1">
+        <access lane="86579413#1_1" pos="10.50" friendlyPos="1" length="3.2"/>
+    </trainStop>
+    <trainStop id="ts_tr_211_212" name="용전(대전문학관)" lane="tr_211_212_0" startPos="627.51" endPos="662.51" lines="tram_2" friendlyPos="1">
+        <access lane="768049950-AddedOnRampEdge_9" pos="83.48" friendlyPos="1" length="2.8"/>
+    </trainStop>
+    <trainStop id="ts_tr_212_211" name="대전복합터미널" lane="tr_212_211_0" startPos="627.72" endPos="662.72" lines="tram_2" friendlyPos="1">
+        <access lane="55350360#4_2" pos="16.78" friendlyPos="1" length="1.6"/>
+    </trainStop>
+    <trainStop id="ts_tr_212_213" name="중리(중리시장)" lane="tr_212_213_0" startPos="646.71" endPos="681.71" lines="tram_2" friendlyPos="1">
+        <access lane="198743083#0_2" pos="14.90" friendlyPos="1" length="4.2"/>
+    </trainStop>
+    <trainStop id="ts_tr_213_212" name="용전(대전문학관)" lane="tr_213_212_0" startPos="644.10" endPos="679.10" lines="tram_2" friendlyPos="1">
+        <access lane="768049950-AddedOnRampEdge_9" pos="46.48" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_213_214" name="오정(한남대)" lane="tr_213_214_0" startPos="549.76" endPos="584.76" lines="tram_2" friendlyPos="1">
+        <access lane="198743086#2_3" pos="58.23" friendlyPos="1" length="4.4"/>
+    </trainStop>
+    <trainStop id="ts_tr_214_213" name="중리(중리시장)" lane="tr_214_213_0" startPos="549.77" endPos="584.77" lines="tram_2" friendlyPos="1">
+        <access lane="198743079_2" pos="45.37" friendlyPos="1" length="1.6"/>
+    </trainStop>
+    <trainStop id="ts_tr_214_215" name="오정농수산물시장" lane="tr_214_215_0" startPos="1069.29" endPos="1104.29" lines="tram_2" friendlyPos="1">
+        <access lane="774632163#3_4" pos="117.01" friendlyPos="1" length="5.7"/>
+    </trainStop>
+    <trainStop id="ts_tr_215_214" name="오정(한남대)" lane="tr_215_214_0" startPos="1068.05" endPos="1103.05" lines="tram_2" friendlyPos="1">
+        <access lane="198743086#2_3" pos="20.92" friendlyPos="1" length="2.4"/>
+    </trainStop>
+    <trainStop id="ts_tr_215_216" name="둔산" lane="tr_215_216_0" startPos="960.79" endPos="995.79" lines="tram_2" friendlyPos="1">
+        <access lane="884022756#0_2" pos="128.11" friendlyPos="1" length="2.2"/>
+    </trainStop>
+    <trainStop id="ts_tr_216_215" name="오정농수산물시장" lane="tr_216_215_0" startPos="961.83" endPos="996.83" lines="tram_2" friendlyPos="1">
+        <access lane="774632163#3_4" pos="79.73" friendlyPos="1" length="2.3"/>
+    </trainStop>
+    <trainStop id="ts_tr_216_217" name="샘머리공원(법원·검찰청·경찰청)" lane="tr_216_217_0" startPos="724.13" endPos="759.13" lines="tram_2" friendlyPos="1">
+        <access lane="967160227#7_2" pos="149.99" friendlyPos="1" length="1.8"/>
+    </trainStop>
+    <trainStop id="ts_tr_217_216" name="둔산" lane="tr_217_216_0" startPos="724.03" endPos="759.03" lines="tram_2" friendlyPos="1">
+        <access lane="884022756#0_2" pos="165.40" friendlyPos="1" length="5.2"/>
+    </trainStop>
+    <trainStop id="ts_tr_217_218" name="정부청사(서구청·둔산경찰서·을지대병원)" lane="tr_217_218_0" startPos="602.12" endPos="637.12" lines="tram_2" friendlyPos="1">
+        <access lane="502533104#1_0" pos="86.53" friendlyPos="1" length="3.9"/>
+    </trainStop>
+    <trainStop id="ts_tr_218_217" name="샘머리공원(법원·검찰청·경찰청)" lane="tr_218_217_0" startPos="602.03" endPos="637.03" lines="tram_2" friendlyPos="1">
+        <access lane="967160227#7_2" pos="112.72" friendlyPos="1" length="1.3"/>
+    </trainStop>
+    <trainStop id="ts_tr_218_219" name="둔산선사유적지(방위사업청)" lane="tr_218_219_0" startPos="600.50" endPos="635.50" lines="tram_2" friendlyPos="1">
+        <access lane="477837001#1_3" pos="44.54" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_219_218" name="정부청사(서구청·둔산경찰서·을지대병원)" lane="tr_219_218_0" startPos="605.54" endPos="640.54" lines="tram_2" friendlyPos="1">
+        <access lane="502540416#2-AddedOnRampEdge_0" pos="50.53" friendlyPos="1" length="7.1"/>
+    </trainStop>
+    <trainStop id="ts_tr_219_220" name="만년(한밭수목원·예술의전당)" lane="tr_219_220_0" startPos="707.71" endPos="742.71" lines="tram_2" friendlyPos="1">
+        <access lane="1409942263#0_3" pos="71.56" friendlyPos="1" length="4.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_220_219" name="둔산선사유적지(방위사업청)" lane="tr_220_219_0" startPos="707.63" endPos="742.63" lines="tram_2" friendlyPos="1">
+        <access lane="477837001#1_2" pos="7.22" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_220_221" name="국립중앙과학관(엑스포과학공원)" lane="tr_220_221_0" startPos="731.39" endPos="766.39" lines="tram_2" friendlyPos="1">
+        <access lane="70960852#1_0" pos="116.05" friendlyPos="1" length="2.7"/>
+    </trainStop>
+    <trainStop id="ts_tr_221_220" name="만년(한밭수목원·예술의전당)" lane="tr_221_220_0" startPos="724.33" endPos="759.33" lines="tram_2" friendlyPos="1">
+        <access lane="1409942263#0_3" pos="34.66" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_221_222" name="구성(카이스트)" lane="tr_221_222_0" startPos="1610.31" endPos="1645.31" lines="tram_2" friendlyPos="1">
+        <access lane="1255099386#2_0" pos="321.05" friendlyPos="1" length="9.1"/>
+    </trainStop>
+    <trainStop id="ts_tr_222_221" name="국립중앙과학관(엑스포과학공원)" lane="tr_222_221_0" startPos="1610.00" endPos="1645.00" lines="tram_2" friendlyPos="1">
+        <access lane="1525445536#1_0" pos="58.66" friendlyPos="1" length="9.3"/>
+    </trainStop>
+    <trainStop id="ts_tr_222_223" name="유성구청(유림공원)" lane="tr_222_223_0" startPos="1166.17" endPos="1201.17" lines="tram_2" friendlyPos="1">
+        <access lane="468281987#1_1" pos="30.45" friendlyPos="1" length="1.5"/>
+    </trainStop>
+    <trainStop id="ts_tr_223_222" name="구성(카이스트)" lane="tr_223_222_0" startPos="1166.90" endPos="1201.90" lines="tram_2" friendlyPos="1">
+        <access lane="1524378780#0_0" pos="23.83" friendlyPos="1" length="8.4"/>
+    </trainStop>
+    <trainStop id="ts_tr_223_224" name="궁동(충남대)" lane="tr_223_224_0" startPos="870.68" endPos="905.68" lines="tram_2" friendlyPos="1">
+        <access lane="1314648761#1_0" pos="24.34" friendlyPos="1" length="17.6"/>
+    </trainStop>
+    <trainStop id="ts_tr_224_223" name="유성구청(유림공원)" lane="tr_224_223_0" startPos="866.66" endPos="901.66" lines="tram_2" friendlyPos="1">
+        <access lane="468281987#0_0" pos="14.74" friendlyPos="1" length="1.3"/>
+    </trainStop>
+    <trainStop id="ts_tr_224_225" name="유성온천(유성온천공원)" lane="tr_224_225_0" startPos="960.44" endPos="995.44" lines="tram_2" friendlyPos="1">
+        <access lane="107295630#2_7" pos="23.13" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_225_224" name="궁동(충남대)" lane="tr_225_224_0" startPos="960.61" endPos="995.61" lines="tram_2" friendlyPos="1">
+        <access lane="1533028045#1_0" pos="124.83" friendlyPos="1" length="20.7"/>
+    </trainStop>
+    <trainStop id="ts_tr_225_226" name="상대정거장" lane="tr_225_226_0" startPos="646.50" endPos="681.50" lines="tram_2" friendlyPos="1">
+        <access lane="675394063#0_4" pos="46.93" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_226_225" name="유성온천(유성온천공원)" lane="tr_226_225_0" startPos="645.54" endPos="680.54" lines="tram_2" friendlyPos="1">
+        <access lane="107295630#2_8" pos="56.68" friendlyPos="1" length="3.7"/>
+    </trainStop>
+    <trainStop id="ts_tr_226_227" name="원골" lane="tr_226_227_0" startPos="523.38" endPos="558.38" lines="tram_2" friendlyPos="1">
+        <access lane="888665455#3_0" pos="9.52" friendlyPos="1" length="8.7"/>
+    </trainStop>
+    <trainStop id="ts_tr_227_226" name="상대정거장" lane="tr_227_226_0" startPos="525.47" endPos="560.47" lines="tram_2" friendlyPos="1">
+        <access lane="675394063#0_4" pos="84.03" friendlyPos="1" length="4.7"/>
+    </trainStop>
+    <trainStop id="ts_tr_227_228" name="대전시립박물관" lane="tr_227_228_0" startPos="808.12" endPos="843.12" lines="tram_2" friendlyPos="1">
+        <access lane="70118929#2_4" pos="52.57" friendlyPos="1" length="5.9"/>
+    </trainStop>
+    <trainStop id="ts_tr_228_227" name="원골" lane="tr_228_227_0" startPos="807.37" endPos="842.37" lines="tram_2" friendlyPos="1">
+        <access lane="310767364#1_0" pos="3.01" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_228_229" name="도안(목원대)" lane="tr_228_229_0" startPos="578.94" endPos="613.94" lines="tram_2" friendlyPos="1">
+        <access lane="674216595#1_3" pos="4.49" friendlyPos="1" length="3.7"/>
+    </trainStop>
+    <trainStop id="ts_tr_229_228" name="대전시립박물관" lane="tr_229_228_0" startPos="578.14" endPos="613.14" lines="tram_2" friendlyPos="1">
+        <access lane="70118929#2_4" pos="15.40" friendlyPos="1" length="2.5"/>
+    </trainStop>
+    <trainStop id="ts_tr_229_230" name="용계" lane="tr_229_230_0" startPos="793.49" endPos="828.49" lines="tram_2" friendlyPos="1">
+        <access lane="1154256538#2_0" pos="22.21" friendlyPos="1" length="13.5"/>
+    </trainStop>
+    <trainStop id="ts_tr_230_229" name="도안(목원대)" lane="tr_230_229_0" startPos="793.71" endPos="828.71" lines="tram_2" friendlyPos="1">
+        <access lane="173715789#2_4" pos="46.14" friendlyPos="1" length="6.3"/>
+    </trainStop>
+    <trainStop id="ts_tr_230_231" name="대정" lane="tr_230_231_0" startPos="720.37" endPos="755.37" lines="tram_2" friendlyPos="1">
+        <access lane="1154256538#2_0" pos="778.51" friendlyPos="1" length="7.3"/>
+    </trainStop>
+    <trainStop id="ts_tr_231_230" name="용계" lane="tr_231_230_0" startPos="719.23" endPos="754.23" lines="tram_2" friendlyPos="1">
+        <access lane="1154256537#4_0" pos="787.56" friendlyPos="1" length="15.1"/>
+    </trainStop>
+    <trainStop id="ts_tr_231_232" name="원앙네거리(어린이재활병원)" lane="tr_231_232_0" startPos="791.08" endPos="826.08" lines="tram_2" friendlyPos="1">
+        <access lane="886603622_0" pos="0.58" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_232_231" name="대정" lane="tr_232_231_0" startPos="791.97" endPos="826.97" lines="tram_2" friendlyPos="1">
+        <access lane="1154256538#2_0" pos="816.48" friendlyPos="1" length="10.8"/>
+    </trainStop>
+    <trainStop id="ts_tr_232_233" name="관저네거리" lane="tr_232_233_0" startPos="784.82" endPos="819.82" lines="tram_2" friendlyPos="1">
+        <access lane="1137072000_0" pos="5.53" friendlyPos="1" length="2.3"/>
+    </trainStop>
+    <trainStop id="ts_tr_233_232" name="원앙네거리(어린이재활병원)" lane="tr_233_232_0" startPos="780.36" endPos="815.36" lines="tram_2" friendlyPos="1">
+        <access lane="1154256537#1_4" pos="5.74" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_233_234" name="관저(건양대병원)" lane="tr_233_234_0" startPos="614.61" endPos="649.61" lines="tram_2" friendlyPos="1">
+        <access lane="883802468#0_2" pos="23.81" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_234_233" name="관저네거리" lane="tr_234_233_0" startPos="613.85" endPos="648.85" lines="tram_2" friendlyPos="1">
+        <access lane="33198331#2-AddedOnRampEdge-AddedOnRampEdge_0" pos="18.97" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_234_235" name="가수원네거리" lane="tr_234_235_0" startPos="734.93" endPos="769.93" lines="tram_2" friendlyPos="1">
+        <access lane="972224218#0_1" pos="123.84" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_235_234" name="관저(건양대병원)" lane="tr_235_234_0" startPos="734.68" endPos="769.68" lines="tram_2" friendlyPos="1">
+        <access lane="883802468#0_3" pos="61.04" friendlyPos="1" length="1.2"/>
+    </trainStop>
+    <trainStop id="ts_tr_235_236" name="정림삼거리(정림공원)" lane="tr_235_236_0" startPos="1266.18" endPos="1301.18" lines="tram_2" friendlyPos="1">
+        <access lane="1192679474-AddedOnRampEdge_4" pos="91.60" friendlyPos="1" length="1.3"/>
+    </trainStop>
+    <trainStop id="ts_tr_236_235" name="가수원네거리" lane="tr_236_235_0" startPos="1265.83" endPos="1300.83" lines="tram_2" friendlyPos="1">
+        <access lane="972224218#0_2" pos="161.10" friendlyPos="1" length="1.3"/>
+    </trainStop>
+    <trainStop id="ts_tr_236_237" name="도마·복수(서부경찰서·대전과기대·배재대)" lane="tr_236_237_0" startPos="949.68" endPos="984.68" lines="tram_2" friendlyPos="1">
+        <access lane="979798956#2_3" pos="15.06" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_237_236" name="정림삼거리(정림공원)" lane="tr_237_236_0" startPos="949.81" endPos="984.81" lines="tram_2" friendlyPos="1">
+        <access lane="1192679474-AddedOnRampEdge_3" pos="54.64" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_237_238" name="도마네거리(도마큰시장)" lane="tr_237_238_0" startPos="674.50" endPos="709.50" lines="tram_2" friendlyPos="1">
+        <access lane="979798959#2_3" pos="47.94" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_238_237" name="도마·복수(서부경찰서·대전과기대·배재대)" lane="tr_238_237_0" startPos="674.45" endPos="709.45" lines="tram_2" friendlyPos="1">
+        <access lane="28579288#3_3" pos="88.79" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_238_239" name="버드내네거리" lane="tr_238_239_0" startPos="719.40" endPos="754.40" lines="tram_2" friendlyPos="1">
+        <access lane="1194163144#2_3" pos="18.09" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_239_238" name="도마네거리(도마큰시장)" lane="tr_239_238_0" startPos="720.07" endPos="755.07" lines="tram_2" friendlyPos="1">
+        <access lane="1427332892_2" pos="160.67" friendlyPos="1" length="1.5"/>
+    </trainStop>
+    <trainStop id="ts_tr_239_240" name="유천(유천시장)" lane="tr_239_240_0" startPos="493.76" endPos="528.76" lines="tram_2" friendlyPos="1">
+        <access lane="-28579286#3_3" pos="96.49" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_240_239" name="버드내네거리" lane="tr_240_239_0" startPos="493.83" endPos="528.83" lines="tram_2" friendlyPos="1">
+        <access lane="776130178#1_3" pos="13.03" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_240_201" name="서대전역" lane="tr_240_201_0" startPos="909.81" endPos="944.81" lines="tram_2" friendlyPos="1">
+        <access lane="979798952#5_3" pos="381.73" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_201_240" name="유천(유천시장)" lane="tr_201_240_0" startPos="909.93" endPos="944.93" lines="tram_2" friendlyPos="1">
+        <access lane="28579286#3_3" pos="6.34" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_213_241" name="동춘당(법동시장·근로복지공단대전병원)" lane="tr_213_241_0" startPos="1231.98" endPos="1266.98" lines="tram_2" friendlyPos="1">
+        <access lane="1499274730#1_2" pos="138.10" friendlyPos="1" length="4.2"/>
+    </trainStop>
+    <trainStop id="ts_tr_241_213" name="중리(중리시장)" lane="tr_241_213_0" startPos="1226.33" endPos="1261.33" lines="tram_2" friendlyPos="1">
+        <access lane="198743083#0_2" pos="14.89" friendlyPos="1" length="4.2"/>
+    </trainStop>
+    <trainStop id="ts_tr_241_242" name="법동(대전지방국세청·대덕경찰서)" lane="tr_241_242_0" startPos="792.88" endPos="827.88" lines="tram_2" friendlyPos="1">
+        <access lane="-792431450#7_1" pos="144.58" friendlyPos="1" length="1.1"/>
+    </trainStop>
+    <trainStop id="ts_tr_242_241" name="동춘당(법동시장·근로복지공단대전병원)" lane="tr_242_241_0" startPos="792.58" endPos="827.58" lines="tram_2" friendlyPos="1">
+        <access lane="-1499274730#2_2" pos="0.00" friendlyPos="1" length="2.7"/>
+    </trainStop>
+    <trainStop id="ts_tr_242_243" name="읍내(계족산)" lane="tr_242_243_0" startPos="424.28" endPos="459.28" lines="tram_2" friendlyPos="1">
+        <access lane="1499296324#1_2" pos="151.64" friendlyPos="1" length="3.4"/>
+    </trainStop>
+    <trainStop id="ts_tr_243_242" name="법동(대전지방국세청·대덕경찰서)" lane="tr_243_242_0" startPos="424.15" endPos="459.15" lines="tram_2" friendlyPos="1">
+        <access lane="-792431450#7_0" pos="107.29" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_243_244" name="연축(대덕구청·수자원공사)" lane="tr_243_244_0" startPos="1582.82" endPos="1617.82" lines="tram_2" friendlyPos="1">
+        <access lane="-131834166#0_1" pos="50.08" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_244_243" name="읍내(계족산)" lane="tr_244_243_0" startPos="1582.73" endPos="1617.73" lines="tram_2" friendlyPos="1">
+        <access lane="1499292002#1_2" pos="192.57" friendlyPos="1" length="1.5"/>
+    </trainStop>
+    <trainStop id="ts_tr_233_245" name="진잠네거리(구봉산)" lane="tr_233_245_0" startPos="1060.70" endPos="1095.70" lines="tram_2" friendlyPos="1">
+        <access lane="979798927#0_3" pos="0.00" friendlyPos="1" length="3.5"/>
+    </trainStop>
+    <trainStop id="ts_tr_245_233" name="관저네거리" lane="tr_245_233_0" startPos="1058.40" endPos="1093.40" lines="tram_2" friendlyPos="1">
+        <access lane="1137072000_0" pos="6.16" friendlyPos="1" length="11.4"/>
+    </trainStop>
+    <trainStop id="ts_sw_101_102_start" name="판암역" lane="sw_101_102_0" startPos="1.00" endPos="81.00" lines="subway_1" friendlyPos="1">
+        <access lane="110382981#1_3" pos="175.39" friendlyPos="1" length="3.7"/>
+    </trainStop>
+    <trainStop id="ts_sw_122_121_start" name="반석역" lane="sw_122_121_0" startPos="1.00" endPos="81.00" lines="subway_1" friendlyPos="1">
+        <access lane="774898352#1_3" pos="14.39" friendlyPos="1" length="6.7"/>
+    </trainStop>
+    <trainStop id="ts_tr_244_243_start" name="연축(대덕구청·수자원공사)" lane="tr_244_243_0" startPos="1.00" endPos="36.00" lines="tram_2" friendlyPos="1">
+        <access lane="-131834166#0_0" pos="50.23" friendlyPos="1" length="1.0"/>
+    </trainStop>
+    <trainStop id="ts_tr_245_233_start" name="진잠네거리(구봉산)" lane="tr_245_233_0" startPos="1.00" endPos="36.00" lines="tram_2" friendlyPos="1">
+        <access lane="979798925#0_3" pos="50.30" friendlyPos="1" length="4.7"/>
+    </trainStop>
+</additional>

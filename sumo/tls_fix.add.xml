@@ -1,0 +1,25 @@
+<additional>
+    <!-- 원래 주기 370초 (20단계) -> 감응식: 초록 최소 5초~최대 원래값, 차 없으면 넘어감 -->
+    <tlLogic id="joinedS_12167636509_12167636512_12167636513_4628038806_#5more" type="actuated" programID="fix" offset="0">
+        <phase duration="15" minDur="5" maxDur="31" state="GGGGGGGrrrrrrrrrrrrrrrrrrrrrrrr"/>
+        <phase duration="6" state="yyyyyyyrrrrrrrrrrrrrrrrrrrrrrrr"/>
+        <phase duration="15" minDur="5" maxDur="31" state="rrrrrrrGGGGGGrrrrrrrrrrrrrrrrrr"/>
+        <phase duration="6" state="rrrrrrryyyyyyrrrrrrrrrrrrrrrrrr"/>
+        <phase duration="15" minDur="5" maxDur="31" state="rrrrrrrrrrrrrGGrrrrrrrrrrrrrrrr"/>
+        <phase duration="6" state="rrrrrrrrrrrrryyrrrrrrrrrrrrrrrr"/>
+        <phase duration="15" minDur="5" maxDur="31" state="rrrrrrrrrrrrrrrGGGGrrrrrrrrrrrr"/>
+        <phase duration="6" state="rrrrrrrrrrrrrrryyyyrrrrrrrrrrrr"/>
+        <phase duration="15" minDur="5" maxDur="31" state="rrrrrrrrrrrrrrrrrrrGGrrrrrrrrrr"/>
+        <phase duration="6" state="rrrrrrrrrrrrrrrrrrryyrrrrrrrrrr"/>
+        <phase duration="15" minDur="5" maxDur="31" state="rrrrrrrrrrrrrrrrrrrrrGGGrrrrrrr"/>
+        <phase duration="6" state="rrrrrrrrrrrrrrrrrrrrryyyrrrrrrr"/>
+        <phase duration="15" minDur="5" maxDur="31" state="rrrrrrrrrrrrrrrrrrrrrrrrGGrrrrr"/>
+        <phase duration="6" state="rrrrrrrrrrrrrrrrrrrrrrrryyrrrrr"/>
+        <phase duration="15" minDur="5" maxDur="31" state="rrrrrrrrrrrrrrrrrrrrrrrrrrGGrrr"/>
+        <phase duration="6" state="rrrrrrrrrrrrrrrrrrrrrrrrrryyrrr"/>
+        <phase duration="15" minDur="5" maxDur="31" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrrGGr"/>
+        <phase duration="6" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrryyr"/>
+        <phase duration="15" minDur="5" maxDur="31" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrG"/>
+        <phase duration="6" state="rrrrrrrrrrrrrrrrrrrrrrrrrrrrrry"/>
+    </tlLogic>
+</additional>

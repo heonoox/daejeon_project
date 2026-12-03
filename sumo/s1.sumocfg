@@ -1,0 +1,32 @@
+<configuration>
+    <!-- 시나리오 ① 24시간 (PC용, 상대경로): 승용차 69만, 실제 신호(UTIC), 순간이동 끔, 노약자 경로선택 모델 승객 -->
+    <input>
+        <net-file value="net.xml.gz"/>
+        <route-files value="schedule_weekday_day_norr.rou.xml,cars_69low_24h.rou.xml.gz,persons_s1_eldmodel.rou.xml.gz"/>
+        <additional-files value="bus_stops_v5.add.xml,rail_vtypes_s1.add.xml,rail_stops.add.xml,tls_inc.add.xml,tls_fix.add.xml,tls_joined.add.xml,tls_back.add.xml,tls_opp.add.xml,tls_real.add.xml,edgedata.add.xml"/>
+    </input>
+    <output>
+        <summary-output value="summary.xml"/>
+        <tripinfo-output value="tripinfo.xml.gz"/>
+        <tripinfo-output.write-unfinished value="true"/>
+        <person-summary-output value="person_summary.xml.gz"/>
+        <stop-output value="stops.xml.gz"/>
+        <statistic-output value="stats.xml"/>
+    </output>
+    <time><begin value="0"/><end value="90000"/></time>
+    <processing>
+        <time-to-teleport value="-1"/>
+        <collision.action value="warn"/>
+        <ignore-junction-blocker value="20"/>
+        <time-to-impatience value="30"/>
+        <ignore-route-errors value="true"/>
+        <pedestrian.model value="nonInteracting"/>
+    </processing>
+    <routing>
+        <device.rerouting.probability value="0.5"/>
+        <device.rerouting.period value="300"/>
+        <device.rerouting.adaptation-steps value="18"/>
+        <device.rerouting.threads value="4"/>
+    </routing>
+    <report><no-step-log value="true"/><log value="micro.log"/></report>
+</configuration>
