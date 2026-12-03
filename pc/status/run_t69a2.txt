@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T00:34:32
+﻿updated 2026-12-04T00:36:37
 sumo running: True
-    <step time="28230.00" loaded="96555" inserted="89816" running="18970" waiting="5" ended="70846" arrived="70846" collisions="352" teleports="341" halting="7487" stopped="124" meanWaitingTime="0.83" meanTravelTime="1033.82" meanSpeed="8.09" meanSpeedRelative="0.51" discarded="0" duration="960"/>
-    <step time="28231.00" loaded="96555" inserted="89828" running="18974" waiting="6" ended="70854" arrived="70854" collisions="352" teleports="341" halting="7505" stopped="129" meanWaitingTime="0.83" meanTravelTime="1033.84" meanSpeed="8.09" meanSpeedRelative="0.51" discarded="0" duration="782"/>
-    <step time="28232.00" loaded="96555" inserted="89843" running="18974" waiting="4" ended="70869" arrived="70869" collisions="352" teleports="341" halting="
+    <step time="28367.00" loaded="99339" inserted="91777" running="19092" waiting="6" ended="72685" arrived="72685" collisions="368" teleports="369" halting="7647" stopped="112" meanWaitingTime="0.83" meanTravelTime="1035.75" meanSpeed="7.99" meanSpeedRelative="0.50" discarded="0" duration="905"/>
+    <step time="28368.00" loaded="99339" inserted="91788" running="19089" waiting="5" ended="72699" arrived="72699" collisions="368" teleports="369" halting="7697" stopped="111" meanWaitingTime="0.83" meanTravelTime="1035.77" meanSpeed="7.97" meanSpeedRelative="0.50" discarded="0" duration="882"/>
+    <step time="28369.00" loaded="99339" inserted="91800" running="19084" waiting="4" ended="72716" a
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07f_4199_d5855' performs emergency braking on lane '774632163#2_3' with decel=9.00, wished=4.50, severity=1.00, time=28179.00.
-Warning: Teleporting vehicle 'h07_11665'; waited
+Warning: Teleporting vehicle 'h07_12310'; waited too long (jam), lane='38141837#16_0', time=28324.00.
+Warning: Teleportin
