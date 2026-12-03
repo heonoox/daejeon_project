@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:00:00
+﻿updated 2026-12-03T22:02:11
 sumo running: True
-    <step time="23116.00" loaded="40794" inserted="33536" running="5684" waiting="3" ended="27852" arrived="27852" collisions="111" teleports="40" halting="1640" stopped="53" meanWaitingTime="0.76" meanTravelTime="1175.34" meanSpeed="9.92" meanSpeedRelative="0.62" discarded="0" duration="292"/>
-    <step time="23117.00" loaded="40794" inserted="33539" running="5686" waiting="3" ended="27853" arrived="27853" collisions="111" teleports="40" halting="1661" stopped="56" meanWaitingTime="0.76" meanTravelTime="1175.30" meanSpeed="9.90" meanSpeedRelative="0.62" discarded="0" duration="546"/>
-    <step time="23118.00" loaded="40794" inserted="33548" running="5694" waiting="3" ended="27854" arrived="27854" collisions="111" teleports="40" halting="1694" stop
+    <step time="23531.00" loaded="43093" inserted="35978" running="6149" waiting="1" ended="29829" arrived="29829" collisions="121" teleports="43" halting="1938" stopped="71" meanWaitingTime="0.81" meanTravelTime="1149.78" meanSpeed="9.60" meanSpeedRelative="0.60" discarded="0" duration="238"/>
+    <step time="23532.00" loaded="43093" inserted="35979" running="6146" waiting="1" ended="29833" arrived="29833" collisions="121" teleports="43" halting="1963" stopped="68" meanWaitingTime="0.81" meanTravelTime="1149.74" meanSpeed="9.56" meanSpeedRelative="0.59" discarded="0" duration="166"/>
+    <step time="23533.00" loaded="43093" inserted="35981" running="6143" waiting="1" ended="29838" arrived="29838" collisions="121" teleports="43" halting="1991" stopped="70" meanWaitingTime="0.81" meanTrav
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -10,5 +10,5 @@ st_18000.00.xml.gz
 st_21600.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h06f_1259' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=23053.00.
-Warning: Vehicle 'h06f_357_d596'
+Warning: Vehicle 'h06_2050' performs emergency braking on lane ':626311551_8_3' with decel=9.00, wished=4.50, severity=1.00, time=23445.00.
+Warning: Vehicle

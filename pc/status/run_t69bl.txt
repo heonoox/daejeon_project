@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:00:00
+﻿updated 2026-12-03T22:02:11
 sumo running: True
-    <step time="26746.00" loaded="76355" inserted="68244" running="16588" waiting="24" ended="51656" arrived="51656" collisions="231" teleports="0" halting="7089" stopped="103" meanWaitingTime="0.81" meanTravelTime="1048.48" meanSpeed="7.60" meanSpeedRelative="0.48" discarded="0" duration="1320"/>
-    <step time="26747.00" loaded="76355" inserted="68260" running="16593" waiting="24" ended="51667" arrived="51667" collisions="231" teleports="0" halting="7135" stopped="107" meanWaitingTime="0.81" meanTravelTime="1048.47" meanSpeed="7.58" meanSpeedRelative="0.48" discarded="0" duration="1451"/>
-    <step time="26748.00" 
+    <step time="26828.00" loaded="76355" inserted="69465" running="16937" waiting="25" ended="52528" arrived="52528" collisions="238" teleports="0" halting="7535" stopped="91" meanWaitingTime="0.81" meanTravelTime="1045.85" meanSpeed="7.46" meanSpeedRelative="0.48" discarded="0" duration="1448"/>
+    <step time="26829.00" loaded="76355" inserted="69478" running="16947" waiting="25" ended="52531" arrived="52531" collisions="238" teleports="0" halting="7528" stopped="90" meanWaitingTime="0.81" meanTravelTime="1045.91" meanSpeed="7.46" meanSpeedRelative="0.48" discarded="0" duration="1760"/>
+    <step time="26830.00" loaded="76355" inserted="69497" running="16956" waiting="23" ended="52541" arrived="52541" collisions="2
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07_7012_d522'; junction collision with vehicle 'h07f_3949_d13617', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.41, time=26672.00, stage=move.
-Warning: Vehicle 'h07f_6840'; junction collision with vehicle 'h07_2725', lane=':5648718756_0_1', gap=-6
+Warning: Vehicle 'h06_10343' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=26785.00.
+Warning: Vehicle 'h07_14982_d2668'; junction coll
