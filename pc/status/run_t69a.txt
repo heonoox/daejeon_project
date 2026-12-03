@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:13:08
+﻿updated 2026-12-03T23:15:13
 sumo running: True
-    <step time="27133.00" loaded="82126" inserted="73820" running="17274" waiting="18" ended="56546" arrived="56546" collisions="298" teleports="542" halting="6789" stopped="114" meanWaitingTime="0.83" meanTravelTime="1039.82" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="3171"/>
-    <step time="27134.00" loaded="82126" inserted="73834" running="17271" waiting="17" ended="56563" arrived="56563" collisions="299" teleports="542" halting="6807" stopped="112" meanWaitingTime="0.83" meanTravelTime="1039.69" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="3148"/>
-    <step time="27135.00" loaded="82126" inserted="73849" running="17274" waiting="16" ended="56575" arrived="56575" collisions="299" teleports="542" halting="6779" stopped="114" meanWaitingTime="0.83" meanTravelTime="1039.73" meanSpeed="8.01" meanSpeedRelative="0.51" d
+    <step time="27174.00" loaded="82126" inserted="74427" running="17438" waiting="17" ended="56989" arrived="56989" collisions="302" teleports="555" halting="7274" stopped="118" meanWaitingTime="0.83" meanTravelTime="1039.43" meanSpeed="7.70" meanSpeedRelative="0.49" discarded="0" duration="1389"/>
+    <step time="27175.00" loaded="82126" inserted="74440" running="17436" waiting="18" ended="57004" arrived="57004" collisions="302" teleports="555" halting="7258" stopped="120" meanWaitingTime="0.83" meanTravelTime="1039.48" meanSpeed="7.71" meanSpeedRelative="0.49" discarded="0" duration="2440"/>
+    <step time="27176.00" loaded="82126" inserted="74455" running="17447" waiting="18" ended="57008" arrived="57008" collisions="302" teleports="555" halting="7265" stopped="119" meanWaitingTime="0.83" meanTravelTime=
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Teleporting vehicle 'h07_8156'; waited too long (wrong lane), lane='-28889902#1_0', time=27125.00.
-Warning: Vehicle 'h07_8156' ends teleporting on edge '7748
+Warning: Vehicle 'h07_14615_d2428' ends teleporting on edge '966971414#1', time=27161.00.
+Warning: No connection bet
