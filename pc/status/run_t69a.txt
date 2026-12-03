@@ -1,10 +1,11 @@
-﻿updated 2026-12-03T21:39:07
+﻿updated 2026-12-03T21:41:12
 sumo running: True
-    <step time="14282.00" loaded="22651" inserted="15928" running="1263" waiting="0" ended="14665" arrived="14665" collisions="54" teleports="22" halting="405" stopped="0" meanWaitingTime="0.60" meanTravelTime="1268.79" meanSpeed="9.66" meanSpeedRelative="0.58" discarded="0" duration="60"/>
-    <step time="14283.00" loaded="22651" inserted="15930" running="1265" waiting="0" ended="14665" arrived="14665" collisions="54" teleports="22" halting="405" stopped="0" meanWaitingTime="0.60" meanTravelTime="1268.79" meanSpeed="9.74" meanSpeedRelative="0.58" discarded="0" duration="76"/>
-    <step ti
+    <step time="15359.00" loaded="23847" inserted="17155" running="1454" waiting="0" ended="15701" arrived="15701" collisions="57" teleports="24" halting="429" stopped="0" meanWaitingTime="0.60" meanTravelTime="1271.21" meanSpeed="10.55" meanSpeedRelative="0.62" discarded="0" duration="134"/>
+    <step time="15360.00" loaded="23847" inserted="17155" running="1452" waiting="0" ended="15703" arrived="15703" collisions="57" teleports="24" halting="381" stopped="0" meanWaitingTime="0.60" meanTravelTime="1271.18" meanSpeed="10.59" meanSpeedRelative="0.62" discarded="0" duration="45"/>
+  
 st_0.00.xml.gz
 st_10800.00.xml.gz
+st_14400.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
 Warning: Vehicle 'h03_394' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=13920.00.
