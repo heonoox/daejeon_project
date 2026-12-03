@@ -1,11 +1,11 @@
-﻿updated 2026-12-03T23:02:41
+﻿updated 2026-12-03T23:04:47
 sumo running: True
-    <step time="13521.00" loaded="21942" inserted="15291" running="1251" waiting="0" ended="14040" arrived="14040" collisions="55" teleports="21" halting="317" stopped="0" meanWaitingTime="0.60" meanTravelTime="1261.56" meanSpeed="10.84" meanSpeedRelative="0.64" discarded="0" duration="269"/>
-    <step time="13522.00" loaded="21942" inserted="15291" running="1251" waiting="0" ended="14040" arrived="14040" collisions="55" teleports="21" halting="315" stopped="0" meanWaitingTime="0.60" meanTravelTime="1261.56" meanSpeed="10.94" meanSpeedRelative="0.64" discarded="0" duration="238"/>
-    <step time="13523.00" loaded="21942" inserted="15294" running="1254" waiting="0" ended="14040" arrived="14040" collisions="55" teleports="21" halting="318" stopped="0" meanWaitingTime="0.60" meanTravelTime="1261.56" meanSpeed="11.03" meanSpeedRelative="0.65" discarded="0
+    <step time="14331.00" loaded="22651" inserted="15975" running="1259" waiting="0" ended="14716" arrived="14716" collisions="56" teleports="21" halting="380" stopped="0" meanWaitingTime="0.60" meanTravelTime="1271.23" meanSpeed="10.33" meanSpeedRelative="0.62" discarded="0" duration="85"/>
+    <step time="14332.00" loaded="22651" inserted="15975" running="1256" waiting="0" ended="14719" arrived="14719" collisions="56" teleports="21" halting="377" stopped="0" meanWaitingTime="0.60" meanTravelTime="1271.45" meanSpeed="10.34" meanSpeedRelative="0.62" discarded="0" duration="165"/>
+    <step time="14333.00" loaded="22651" inserted="15976" running="1256" waiting="0" ended="14720" arrived="14720" collisions="56" teleports="
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h02f_400' performs emergency braking on lane '94501221#13_1' with decel=9.00, wished=4.50, severity=1.00, time=10335.00.
-Warning: Vehicle 'h02_1093' performs emergency braking on lane '929117971#1_3' with decel=9.00,
+Warning: Vehicle 'h03_1123' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=13800.00.
+Warning: Vehicle '
