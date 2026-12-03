@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:27:44
+﻿updated 2026-12-03T23:29:49
 sumo running: True
-    <step time="27487.00" loaded="84967" inserted="78924" running="18139" waiting="25" ended="60785" arrived="60785" collisions="327" teleports="667" halting="7762" stopped="121" meanWaitingTime="0.83" meanTravelTime="1037.13" meanSpeed="7.57" meanSpeedRelative="0.48" discarded="0" duration="2367"/>
-    <step time="27488.00" loaded="84967" inserted="78937" running="18141" waiting="24" ended="60796" arrived="60796" collisions="327" teleports="667" halting="7806" stopped="122" meanWaitingTime="0.83" meanTravelTime="1037.20" meanSpeed="7.56" meanSpeedRelative="0.48" discarded="0" duration="2747"/>
-    <step time="27489.00" loaded="84967" inserted="78952" running="18140" waiting="24" ended="60812" arrived="60812" collisions="327" teleports="667" halting="7821" stopped="123" meanWaitingTime="0.83" meanTravelTime="1037.20" meanSpeed=
+    <step time="27542.00" loaded="87857" inserted="79733" running="18308" waiting="23" ended="61425" arrived="61425" collisions="332" teleports="690" halting="7607" stopped="97" meanWaitingTime="0.83" meanTravelTime="1037.63" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="1829"/>
+    <step time="27543.00" loaded="87857" inserted="79747" running="18307" waiting="23" ended="61440" arrived="61440" collisions="332" teleports="692" halting="7621" stopped="95" meanWaitingTime="0.83" meanTravelTime="1037.62" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="2150"/>
+    <step time="27544.00" loaded="87857" inserted="79762" running="18315" waiting="23" 
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07_414' performs emergency braking on lane '774898352#1_3' with decel=9.00, wished=4.50, severity=1.00, time=27465.00.
-Warning: Vehicle 'h07_13579_d888' per
+Warning: Vehicle 'h07f_6774_d10187' ends teleporting on edge '1409942264#0', time=27539.00.
+Warning
