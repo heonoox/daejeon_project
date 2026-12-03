@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:29:49
+﻿updated 2026-12-03T23:31:54
 sumo running: True
-    <step time="22303.00" loaded="34950" inserted="28661" running="4012" waiting="6" ended="24649" arrived="24649" collisions="90" teleports="26" halting="1386" stopped="25" meanWaitingTime="0.69" meanTravelTime="1236.66" meanSpeed="8.77" meanSpeedRelative="0.57" discarded="0" duration="442"/>
-    <step time="22304.00" loaded="34950" inserted="28665" running="4012" waiting="6" ended="24653" arrived="24653" collisions="90" teleports="26" halting="1402" stopped="26" meanWaitingTime="0.69" meanTravelTime="1236.52" meanSpeed="8.76" meanSpeedRelative="0.57" discarded="0" duration="224"/>
-    <step time="22305.00" loaded="36113" inserted="28672" running="4017" waiting="6" ended="
+    <step time="22636.00" loaded="37275" inserted="30650" running="4824" waiting="3" ended="25826" arrived="25826" collisions="97" teleports="30" halting="1687" stopped="43" meanWaitingTime="0.73" meanTravelTime="1209.75" meanSpeed="8.92" meanSpeedRelative="0.57" discarded="0" duration="569"/>
+    <step time="22637.00" loaded="37275" inserted="30655" running="4829" waiting="3" ended="25826" arrived="25826" collisions="97" teleports="30" halting="1689" stopped="45" meanWaitingTime="0.73" meanTravelTime="1209.75" meanSpeed="8.91" meanSpeedRelative="0.57" discarded="0" duration="237"/>
+    <step time="22638.00" loaded="37275" inserted="30662" running="4831" waiting="3" ended="25831" arrived="25831" collisions="97" teleports="30" halting="1704" 
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -10,5 +10,5 @@ st_18000.00.xml.gz
 st_21600.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h05_3913' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=21178.00.
-Warning: Vehicle 'h05_3164' performs e
+Warning: Vehicle 'h05_5503'; junction collision with vehicle 'h06_497', lane=':cluster_305671688_9063941328_8_1', gap=-6.36, time=22369.00, stage=move.
+Warning: Vehicle 'h06_2243'; junction collision with vehicle 'h06_1832', lane=':cluster_12599742068_125

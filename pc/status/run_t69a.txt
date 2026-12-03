@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:29:49
+﻿updated 2026-12-03T23:31:54
 sumo running: True
-    <step time="27542.00" loaded="87857" inserted="79733" running="18308" waiting="23" ended="61425" arrived="61425" collisions="332" teleports="690" halting="7607" stopped="97" meanWaitingTime="0.83" meanTravelTime="1037.63" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="1829"/>
-    <step time="27543.00" loaded="87857" inserted="79747" running="18307" waiting="23" ended="61440" arrived="61440" collisions="332" teleports="692" halting="7621" stopped="95" meanWaitingTime="0.83" meanTravelTime="1037.62" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="2150"/>
-    <step time="27544.00" loaded="87857" inserted="79762" running="18315" waiting="23" 
+    <step time="27596.00" loaded="87857" inserted="80516" running="18429" waiting="23" ended="62087" arrived="62087" collisions="337" teleports="707" halting="7951" stopped="106" meanWaitingTime="0.83" meanTravelTime="1037.41" meanSpeed="7.58" meanSpeedRelative="0.48" discarded="0" duration="2554"/>
+    <step time="27597.00" loaded="87857" inserted="80535" running="18432" waiting="23" ended="62103" arrived="62103" collisions="337" teleports="707" halting="8002" stopped="104" meanWaitingTime="0.83" meanTravelTime="1037.40" meanSpeed="7.57" meanSpeedRelative="0.48" discarded="0" duration="2173"/>
+    <step time="27598.00" loaded="87857" inserted="80555" running="18442" waiting="22" ended="62113" arrived="62113" collisions="337" teleports="707" halting="8043" stopped="100" meanWaitingTime="0.83" meanTravelTime="1037
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07f_6774_d10187' ends teleporting on edge '1409942264#0', time=27539.00.
-Warning
+Warning: No route for vehicle 'h07f_4378_d15996' found.
+Warning: Teleporting vehicle 'h07f_11544'; waited too long (yield), lane='7767
