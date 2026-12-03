@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T00:53:17
+﻿updated 2026-12-04T00:55:22
 sumo running: True
-    <step time="29361.00" loaded="115014" inserted="107122" running="20869" waiting="4" ended="86253" arrived="86253" collisions="461" teleports="665" halting="8864" stopped="118" meanWaitingTime="0.85" meanTravelTime="1053.77" meanSpeed="7.37" meanSpeedRelative="0.47" discarded="0" duration="791"/>
-    <step time="29362.00" loaded="115014" inserted="107144" running="20877" waiting="4" ended="86267" arrived="86267" collisions="461" teleports="666" halting="8863" stopped="121" meanWaitingTime="0.85" meanTravelTime="1053.77" meanSpeed="7.39" meanSpeedRelative="0.47" discarded="0" duration="991"/>
-    <step time="29363.00" loaded="115014" inserted="107164" running="20888" waiting="6" ended="86276" arrived="86276" collisions="461" teleports="667" halting="8911" stopped="126" mea
+    <step time="29483.00" loaded="115014" inserted="109078" running="20995" waiting="8" ended="88083" arrived="88083" collisions="466" teleports="722" halting="9166" stopped="112" meanWaitingTime="0.85" meanTravelTime="1055.61" meanSpeed="7.16" meanSpeedRelative="0.46" discarded="0" duration="900"/>
+    <step time="29484.00" loaded="115014" inserted="109094" running="20999" waiting="8" ended="88095" arrived="88095" collisions="466" teleports="722" halting="9165" stopped="116" meanWaitingTime="0.85" meanTravelTime="1055.59" meanSpeed="7.19" meanSpeedRelative="0.46" discarded="0" duration="1171"/>
+    <step time="29485.00" loaded="115014" inserted="109116" running="21004" waiting="9" ended="88112" arrived="88112" collisions="466" teleports="722" halting="9084" stopped="120" meanWaitingTime="0.85" meanTravelTime="1055.62" meanSpeed=
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -12,5 +12,5 @@ st_25200.00.xml.gz
 st_28800.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Teleporting vehicle 'h07f_6380'; waited too long (jam), lane='1488524019#1_0', time=29353.00.
-Warning: Teleporting
+Warning: Teleporting vehicle 'bus_30300047.8'; waited too long (yield), lane='27840551#1_1', time=29457.00.
+Warning: Teleporting vehicle 'bus_30300037.20'; waited to
