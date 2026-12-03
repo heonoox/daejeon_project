@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T21:55:49
+﻿updated 2026-12-03T21:57:54
 sumo running: True
-    <step time="22188.00" loaded="34950" inserted="28004" running="3733" waiting="1" ended="24271" arrived="24271" collisions="90" teleports="28" halting="1330" stopped="39" meanWaitingTime="0.69" meanTravelTime="1245.44" meanSpeed="8.59" meanSpeedRelative="0.56" discarded="0" duration="263"/>
-    <step time="22189.00" loaded="34950" inserted="28011" running="3735" waiting="2" ended="24276" arrived="24276" collisions="90" teleports="28" halting="1341" stopped="40" meanWaitingTime="0.69" meanTravelTime="1245.40" meanSpeed="8.57" meanSpeedRelative="0.56" discarded="0" duration="179"/>
-    <step time="22190.00" loaded="34950" inserted="28017" running="3737
+    <step time="22673.00" loaded="37275" inserted="30858" running="4889" waiting="3" ended="25969" arrived="25969" collisions="102" teleports="36" halting="1724" stopped="37" meanWaitingTime="0.73" meanTravelTime="1207.11" meanSpeed="8.87" meanSpeedRelative="0.56" discarded="0" duration="352"/>
+    <step time="22674.00" loaded="37275" inserted="30867" running="4896" waiting="3" ended="25971" arrived="25971" collisions="102" teleports="36" halting="1742" stopped="36" meanWaitingTime="0.73" meanTravelTime="1207.07" meanSpeed="8.84" meanSpeedRelative="0.56" discarded="0" duration="319"/>
+    <step time="22675.00" loaded="37275" inserted="30873" running="4901" waiting="3" ended="25972" arrived="25972" collisions="102" teleports="36" halting="1735" stopped="37" meanWaitingTime="0.73" meanTravelTime="1207.05" 
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -10,5 +10,5 @@ st_18000.00.xml.gz
 st_21600.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h05_955' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=20936.00.
-Warning: Vehicle 'h05_3678' performs emergency braking on lane '929117971#
+Warning: Vehicle 'h05_4166' ends teleporting on edge '54224083#0', time=22658.00.
+Warning: Vehicle 'h06_1472' ends tel
