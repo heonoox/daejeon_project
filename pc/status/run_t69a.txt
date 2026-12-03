@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T22:06:21
+﻿updated 2026-12-03T22:08:26
 sumo running: True
-    <step time="24292.00" loaded="46605" inserted="40466" running="6831" waiting="0" ended="33635" arrived="33635" collisions="140" teleports="54" halting="2434" stopped="81" meanWaitingTime="0.81" meanTravelTime="1121.77" meanSpeed="9.02" meanSpeedRelative="0.55" discarded="0" duration="316"/>
-    <step time="24293.00" loaded="46605" inserted="40473" running="6838" waiting="0" ended="33635" arrived="33635" collisions="140" teleports="54" halting="2432" stopped="80" meanWaitingTime="0.81" meanTravelTime="1121.77" meanSpeed="9.02" meanSpeedRelative="0.55" discarded="0" duration="424"/>
-    <step time="24294.00" loaded="46605" inserted="40481" running="6842" waiting="0" ended="33639" arrived="33639" collisions="140" teleports="54" halting="2452" stopped="80" meanWaitingTime="0.81" meanTravelTime="1121.76" meanSpe
+    <step time="24666.00" loaded="48901" inserted="42659" running="6987" waiting="1" ended="35672" arrived="35672" collisions="148" teleports="59" halting="2302" stopped="103" meanWaitingTime="0.81" meanTravelTime="1114.21" meanSpeed="9.62" meanSpeedRelative="0.59" discarded="0" duration="303"/>
+    <step time="24667.00" loaded="48901" inserted="42663" running="6989" waiting="0" ended="35674" arrived="35674" collisions="148" teleports="59" halting="2319" stopped="103" meanWaitingTime="0.81" meanTravelTime="1114.16" meanSpeed="9.59" meanSpeedRelative="0.59" discarded="0" duration="432"/>
+    <step time="24668.00" loaded="48901" inserted="42670" running="6988" waiting="0" ended="35682" arrived="3568
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -10,5 +10,5 @@ st_18000.00.xml.gz
 st_21600.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h06f_2124' ends teleporting on edge '776768207#5', time=23915.00.
-Warning: Vehicle 'h06_5351' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished
+Warning: Teleporting vehicle 'h06_5088'; waited too long (yield), lane='776768207#4_0', time=24311.00.
+Warning: Vehicle 'h06_508
