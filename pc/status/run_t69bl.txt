@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T21:34:57
+﻿updated 2026-12-03T21:37:02
 sumo running: True
-    <step time="25715.00" loaded="61846" inserted="53193" running="11249" waiting="5" ended="41944" arrived="41944" collisions="173" teleports="0" halting="4631" stopped="96" meanWaitingTime="0.80" meanTravelTime="1095.96" meanSpeed="7.55" meanSpeedRelative="0.50" discarded="0" duration="1177"/>
-    <step time="25716.00" loaded="61846" inserted="53208" running="11258" waiting="5" ended="41950" arrived="41950" collisions="173" teleports="0" halting="4617" stopped="95" meanWaitingTime="0.80" meanTravelTime="1095.83" meanSpeed="7.53" meanSpeedRelative="0.50" discarded="0" duration="1042"/>
-    <step time="25717.00" loaded="61846" inserted="53227" running="11268" waiting="5" ended="4
+    <step time="25811.00" loaded="61846" inserted="54555" running="11834" waiting="10" ended="42721" arrived="42721" collisions="177" teleports="0" halting="4500" stopped="112" meanWaitingTime="0.80" meanTravelTime="1091.04" meanSpeed="8.19" meanSpeedRelative="0.54" discarded="0" duration="1809"/>
+    <step time="25812.00" loaded="61846" inserted="54571" running="11843" waiting="9" ended="42728" arrived="42728" collisions="177" teleports="0" halting="4499" stopped="107" meanWaitingTime="0.80" meanTravelTime="1091.03" meanSpeed="8.19" meanSpeedRelative="0.54" discarded="0" duration="1447"/>
+    <step time="25813.00" loaded="61846" inserted="54587" running="11850" waiting="9" ended="42737" arrived="42737" collisions="177" teleports="0" halting="4502" stopped="107" meanWaitingTime="0.80" meanTravelTime="1090.98" meanSpeed="8.
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h07_277' performs emergency braking on lane ':12167636509_0_1' with decel=9.00, wished=4.50, severity=1.00, time=25623.00.
-Warnin
+Warning: Vehicle 'h06f_1243' performs emergency braking on lane ':4628038811_0_1' with decel=9.00, wished=4.50, severity=1.00, time=25790.00.
+Warning: V
