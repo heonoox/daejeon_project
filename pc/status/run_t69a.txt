@@ -1,8 +1,8 @@
-﻿updated 2026-12-03T23:21:28
+﻿updated 2026-12-03T23:23:34
 sumo running: True
-    <step time="27324.00" loaded="84967" inserted="76603" running="17815" waiting="17" ended="58788" arrived="58788" collisions="313" teleports="601" halting="7513" stopped="103" meanWaitingTime="0.83" meanTravelTime="1037.35" meanSpeed="7.67" meanSpeedRelative="0.48" discarded="0" duration="2597"/>
-    <step time="27325.00" loaded="84967" inserted="76618" running="17818" waiting="17" ended="58800" arrived="58800" collisions="313" teleports="601" halting="7475" stopped="100" meanWaitingTime="0.83" meanTravelTime="1037.36" meanSpeed="7.68" meanSpeedRelative="0.48" discarded="0" duration="2356"/>
-    <step time="27326.00" loaded="84967" inserted="76630" running="17823" waiting="17" ended="58807" arrived="58807" collisions="313" telepor
+    <step time="27378.00" loaded="84967" inserted="77332" running="17901" waiting="17" ended="59431" arrived="59431" collisions="319" teleports="624" halting="7112" stopped="116" meanWaitingTime="0.83" meanTravelTime="1037.19" meanSpeed="8.04" meanSpeedRelative="0.51" discarded="0" duration="3373"/>
+    <step time="27379.00" loaded="84967" inserted="77344" running="17899" waiting="17" ended="59445" arrived="59445" collisions="319" teleports="624" halting="7097" stopped="116" meanWaitingTime="0.83" meanTravelTime="1037.15" meanSpeed="8.02" meanSpeedRelative="0.51" discarded="0" duration="2776"/>
+    <step time="27380.00" loaded="84967" inserted="77362" running="17906" waiting="17" ended="59456" arrived="59456" collisions="319" teleports="625" halting="7080" stopped="116" meanWaitingTime="0.83" meanTravelTime="1037.08" meanSpeed="8.01" meanSpeedRelative="0.51" discarde
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_14400.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_25200.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Teleporting vehicle 'h07_1023'; waited too long (wrong lane), lane='967160228#1-AddedOnRampEdge_3', time=27287.00.
-Warning: 
+Warning: Vehicle 'h07_6152' ends teleporting on edge '-924052996', time=27365.00.
+Warning: Vehicle 'h07_9440' ends tel
