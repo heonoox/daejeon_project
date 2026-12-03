@@ -1,7 +1,7 @@
-﻿updated 2026-12-03T19:42:35
+﻿updated 2026-12-03T19:44:40
 sumo running: True
-    <step time="31342.00" loaded="146721" inserted="138716" running="27360" waiting="151" ended="111356" arrived="111356" collisions="80" teleports="0" halting="16156" stopped="87" meanWaitingTime="1.06" meanTravelTime="1071.56" meanSpeed="5.33" meanSpeedRelative="0.34" discarded="0" duration="1031"/>
-    <step time="31343.00" loaded="146721" inserted="138738" running="27369" waiting="151" ended="111369" arrived="111369" collisions="80" teleports="0" halting="16175" stopped="83" meanWaitingTime="1.06" meanTravelTime="1071.61" meanSpeed="5.33" meanSpeedRelative="0.34" discarded="0" duration="796"/>
-    <step time="31344.00" loaded="146721" inserted="138755" running="27368" waiting="151" ended="111387" arrived="111387" collisions="80" teleports="0" halting="16230" stopped="84" meanWaitingTime="1.06" meanTravelTime="1071.71" meanSpeed="5.32" meanSpee
-Warning: Vehicle 'bus_30300100.22' performs emergency braking on lane ':cluster_12255475975_13614746020_13614746021_8946186901_#1more_27_0' with decel=7.00, wished=4.00, severity=1.00, time=31245.00.
-Warning: Vehicle 'h08_432'; collision with vehicle 'h07_5568', lane='1293834698#11_2', gap=-6.23, time=31251.00, st
+    <step time="31505.00" loaded="146721" inserted="141244" running="27727" waiting="169" ended="113517" arrived="113517" collisions="93" teleports="0" halting="16778" stopped="100" meanWaitingTime="1.07" meanTravelTime="1074.01" meanSpeed="5.20" meanSpeedRelative="0.33" discarded="0" duration="973"/>
+    <step time="31506.00" loaded="146721" inserted="141259" running="27732" waiting="168" ended="113527" arrived="113527" collisions="93" teleports="0" halting="16790" stopped="96" meanWaitingTime="1.07" meanTravelTime="1073.99" meanSpeed="5.22" meanSpeedRelative="0.33" discarded="0" duration="765"/>
+    <step time="31507.00" loaded="146721" inserted="141269" running="27727" waiting="167" ended="113542" arrived="113542" collisions="93" teleports="0"
+Warning: Vehicle 'h08_9661' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=31447.00.
+Warning: Vehicle 'h08f_277_d19114'; junction col
