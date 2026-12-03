@@ -1,11 +1,11 @@
-﻿updated 2026-12-03T21:37:02
+﻿updated 2026-12-03T21:39:07
 sumo running: True
-    <step time="13165.00" loaded="21624" inserted="14997" running="1229" waiting="0" ended="13768" arrived="13768" collisions="54" teleports="21" halting="352" stopped="0" meanWaitingTime="0.60" meanTravelTime="1259.77" meanSpeed="10.71" meanSpeedRelative="0.62" discarded="0" duration="223"/>
-    <step time="13166.00" loaded="21624" inserted="14998" running="1230" waiting="0" ended="13768" arrived="13768" collisions="54" teleports="21" halting="361" stopped="0" meanWaitingTime="0.60" meanTravelTime="1259.77" meanSpeed="10.70" meanSpeedRelative="0.62" discarded="0" duration="175"/>
-    <step time="13167.00" loaded="21624" ins
+    <step time="14282.00" loaded="22651" inserted="15928" running="1263" waiting="0" ended="14665" arrived="14665" collisions="54" teleports="22" halting="405" stopped="0" meanWaitingTime="0.60" meanTravelTime="1268.79" meanSpeed="9.66" meanSpeedRelative="0.58" discarded="0" duration="60"/>
+    <step time="14283.00" loaded="22651" inserted="15930" running="1265" waiting="0" ended="14665" arrived="14665" collisions="54" teleports="22" halting="405" stopped="0" meanWaitingTime="0.60" meanTravelTime="1268.79" meanSpeed="9.74" meanSpeedRelative="0.58" discarded="0" duration="76"/>
+    <step ti
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_3600.00.xml.gz
 st_7200.00.xml.gz
-Warning: Vehicle 'h02f_400' performs emergency braking on lane '94501221#13_1' with decel=9.00, wished=4.50, severity=1.00, time=10335.00.
-Warning: Vehicle 'h02_109
+Warning: Vehicle 'h03_394' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=13920.00.
+Warning: Vehicle 'h03_
