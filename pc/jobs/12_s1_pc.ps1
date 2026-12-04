@@ -1,5 +1,5 @@
-﻿# 시나리오 ① 24시간을 클라우드 저장본(sumo/st_s1.xml.gz)에서 이어서 PC로 돌림 (클라우드와 같은 설정)
-#  승용차 69만 + 실제 신호 + 안전판 버스전용차로 + 노약자 0.7m/s 승객(v5t) + 30분 기다린 승객 재탐색 + 3분 갇힌 승용차 제거(pc/replan_traci.py, TraCI)
+﻿# 시나리오 ① 24시간을 클라우드 07:30 저장본(sumo/st_s1.xml.gz)에서 이어서 PC로 돌림 (클라우드와 같은 설정)
+#  승용차 69만 + 실제 신호 + 안전판 버스전용차로 + 노약자 0.7m/s 승객(v5t) + 30분 기다린 승객 재탐색 + 3분 갇힌 승용차 제거 + 버스 구하기(양보·차로변경, pc/replan_traci.py, TraCI)
 #  SUMO가 중간에 죽으면 직전 10분 안에 재탐색한 승객을 SKIP에 더하고 마지막 저장본에서 다시(최대 8번). 결과: pc/results/s1pc/
 $R = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $S = "$R\pc\status\12_s1_pc.txt"
