@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T01:21:17
+﻿updated 2026-12-05T01:23:21
 sumo running: True
-    <step time="27294.00" loaded="82034" inserted="76190" running="16661" waiting="5" ended="59529" arrived="59529" collisions="242" teleports="0" halting="6293" stopped="110" meanWaitingTime="0.81" meanTravelTime="1028.73" meanSpeed="8.30" meanSpeedRelative="0.52" discarded="0" duration="1087"/>
-    <step time="27295.00" loaded="82034" inserted="76202" running="16664" waiting="4" ended="59538" arrived="59538" collisions="242" teleports="0" halting="6313" stopped="117" meanWaitingTime="0.81" meanTravelTime="1028.70" meanSpeed="8.27" meanSpeedRelative="0.52" discarded="0" duration="1259"/>
-    <step time="27296.00" loaded="82034" inserted="76215" running="16660" waiting="4" ended="59555" arrived="59555" collisions="242" teleports="0" halting="6351" stopped="114" meanWaitingTime="0.81" meanTravelTime="1028.66" meanSpee
+    <step time="27418.00" loaded="84862" inserted="77922" running="16828" waiting="5" ended="61094" arrived="61094" collisions="249" teleports="0" halting="6262" stopped="109" meanWaitingTime="0.81" meanTravelTime="1027.90" meanSpeed="8.44" meanSpeedRelative="0.53" discarded="0" duration="1160"/>
+    <step time="27419.00" loaded="84862" inserted="77939" running="16830" waiting="5" ended="61109" arrived="61109" collisions="249" teleports="0" halting="6272" stopped="107" meanWaitingTime="0.81" meanTravelTime="1027.85" meanSpeed="8.44" meanSpeedRelative="0.53" discarded="0" duration="1196"/>
+    <step time="27420.00" loaded="84862" inserted="77952" running="16791" waiting="7" ended="61161" arrived="61161" collisions="249" teleports="0" halting="6163" stopped="98" meanWaitingTime="0.
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Vehicle 'h07_12427_d4188'; junction collision with vehicle 'h07_9244', lane=':11483511524_4_0', gap=-6.36, time=27280.00, stage=move.
-Warning: Teleporting person 'pb238083x'; waited too long, from edge '774598938#1', time=27281
+Warning: No connection between edge '66642155#2' and edge 'tr_215_216' found.
+Warning: Invalid arrivalPos 65.94 given for person 'ps4
