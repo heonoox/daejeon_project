@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T07:16:31
+﻿updated 2026-12-05T07:18:35
 sumo running: True
-    <step time="52188.00" loaded="382907" inserted="378298" running="13843" waiting="3" ended="364455" arrived="364455" collisions="602" teleports="0" halting="5592" stopped="153" meanWaitingTime="1.41" meanTravelTime="1180.68" meanSpeed="7.91" meanSpeedRelative="0.50" discarded="0" duration="378"/>
-    <step time="52189.00" loaded="382907" inserted="378307" running="13840" waiting="3" ended="364467" arrived="364467" collisions="602" teleports="0" halting="5584" stopped="149" meanWaitingTime="1.41" meanTravelTime="1180.71" meanSpeed="7.92" meanSpeedRelative="0.50" discarded="0" duration="613"/>
-    <step time="52190.00" loaded="382907" inserted="378320" runn
+    <step time="52446.00" loaded="385271" inserted="381344" running="13533" waiting="3" ended="367811" arrived="367811" collisions="631" teleports="0" halting="5251" stopped="159" meanWaitingTime="1.41" meanTravelTime="1180.82" meanSpeed="8.20" meanSpeedRelative="0.52" discarded="0" duration="497"/>
+    <step time="52447.00" loaded="385271" inserted="381361" running="13537" waiting="3" ended="367824" arrived="367824" collisions="631" teleports="0" halting="5238" stopped="156" meanWaitingTime="1.41" meanTravelTime="1180.82" meanSpeed="8.19" meanSpeedRelative="0.52" discarded="0" duration="470"/>
+    <step time="52448.00" loaded="385271" inserted="381371" running="13534" waiting="4" ended="367837" arrived="367837" collisions="631" teleports="0" halting="5172" stopped="154" meanWaitingTime="1.41" meanTravelTime="1180.83" 
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
-Warning: Vehicle 'bus_30300088.37' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=52188.00.
-Warning: Vehicle 'bus_30300088.37' performs emergency stop at the end o
+Warning: Vehicle 'bus_30300039.26' performs emergency stop at the end of lane '1427331078#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=52439.00.
+Warning: Teleporting 
