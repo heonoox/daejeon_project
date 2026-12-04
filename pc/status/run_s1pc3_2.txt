@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T08:28:50
+﻿updated 2026-12-05T08:30:54
 sumo running: True
-    <step time="59822.00" loaded="490982" inserted="487094" running="18001" waiting="11" ended="469093" arrived="469093" collisions="1545" teleports="0" halting="7149" stopped="151" meanWaitingTime="1.33" meanTravelTime="1164.72" meanSpeed="7.75" meanSpeedRelative="0.50" discarded="0" duration="783"/>
-    <step time="59823.00" loaded="490982" inserted="487107" running="18005" waiting="11" ended="469102" arrived="469102" collisions="1545" teleports="0" halting="7141" stopped="149" meanWaitingTime="1.33" meanTravelTime="1164.71" meanSpeed="7.75" meanSpeedRelative="0.50" discarded="0" duration="557"/>
-    <step time="59824.00" loaded="490982" inserted="487120" running="18003" waiting="10" ended="469117" arrived="469117" collisions="1545" teleports="0" halting="7174" stopped="141" meanWaitingTime="1.33" meanTravelTime="1164.70" meanSpeed="7.75" meanSpe
+    <step time="60012.00" loaded="494139" inserted="490132" running="18094" waiting="10" ended="472038" arrived="472038" collisions="1559" teleports="0" halting="6445" stopped="138" meanWaitingTime="1.33" meanTravelTime="1164.24" meanSpeed="8.25" meanSpeedRelative="0.53" discarded="0" duration="480"/>
+    <step time="60013.00" loaded="494139" inserted="490145" running="18099" waiting="10" ended="472046" arrived="472046" collisions="1559" teleports="0" halting="6504" stopped="137" meanWaitingTime="1.33" meanTravelTime="1164.24" meanSpeed="8.23" meanSpeedRelative="0.53" discarded="0" duration="865"/>
+    <step time="60014.00" loaded="494139" inserted="490168" running="18100" waiting="9" ended="472068" arrived="472068" collisions="1559" te
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
@@ -11,5 +11,5 @@ st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
 st_59400.00.xml.gz
-Warning: Teleporting person 'pt505435x'; waited too long, from edge '29175659#0', time=59820.00.
-Warning: Teleporting p
+Warning: Vehicle 'bus_30300108.25' performs emergency stop at the end of lane '53259881#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=60013.00.
+Warning: Vehicle 'b
