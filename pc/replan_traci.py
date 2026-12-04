@@ -1,0 +1,124 @@
+# 정류장에서 30분 넘게 기다린 승객을 다른 노선(환승 포함)으로 다시 경로 탐색해 목적 정류장까지 보냄 (순간이동 대신)
+#  - 1분마다 모든 정류장의 대기 승객을 보고, 같은 정류장에서 WAIT초 이상 기다린 승객을 재탐색(1인 최대 2번)
+#  - 경로 탐색: 시간표 기반 CSA(가장 빨리 도착). 차 도착시각 = 출발시각 + 그 정류장까지 걸린 시간(A안-3 실행 중앙값)
+#    환승: 같은 정류장 3분, 직선 300m 안 다른 버스 정류장은 실제 보행로로 걸어서(foot_paths.json 미리 계산, 600m 이하, 노인 0.7m/s, 그 외 1.2m/s)
+#  - 새 경로가 지금 기다리는 노선 그대로면 바꾸지 않음. 찾은 경로는 OUT/replan.csv에 기록
+# - 승용차가 한자리에서 CAR초(기본 180) 넘게 못 움직이면 시뮬레이션에서 뺌(교착 풀기, 버스·철도는 절대 안 뺌). OUT/removed.csv에 기록
+# 사용: python3 replan_traci.py OUT WAIT -- <sumo 옵션들>  (환경변수 CAR로 승용차 제거 기준 초)
+import sys, os, re, math, json, bisect, statistics, collections, traci
+OUT, WAIT = sys.argv[1], float(sys.argv[2]); SARGS = sys.argv[sys.argv.index('--') + 1:]
+SB = os.environ.get('SB', '/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build')
+SCHED = os.environ.get('SCHED', SB + '/sim/schedule_weekday_day_norr_cap57.rou.xml'); REF = SB + '/sim/final/t69a3c/stops.xml'
+OFFS = os.environ.get('OFFS')  # PC용: (노선|정류장)->걸린 시간 중앙값을 미리 계산한 json(REF stops.xml 대신)
+FOOT = os.environ.get('FOOT', SB + '/sim/foot_paths.json'); SUMO_BIN = os.environ.get('SUMO_BIN', 'sumo')
+
+# ---- 시간표(연결) 만들기
+route_stops, veh = {}, []
+cur = None
+for l in open(SCHED, encoding='utf-8'):
+    m = re.search(r'<route id="([^"]+)"', l)
+    if m: cur = m.group(1); route_stops[cur] = []; continue
+    if cur and '<stop ' in l: route_stops[cur].append(re.search(r'(?:busStop|trainStop)="([^"]+)"', l).group(1))
+    if '</route>' in l: cur = None
+    m = re.search(r'<vehicle id="([^"]+)"[^>]*route="([^"]+)" depart="([\d.]+)"[^>]*line="([^"]+)"', l) or None
+    if not m:
+        m2 = re.search(r'<vehicle id="([^"]+)"[^>]*depart="([\d.]+)"[^>]*line="([^"]+)"', l)
+        if m2: veh.append((m2.group(1), re.search(r'route="([^"]+)"', l).group(1), float(m2.group(2)), m2.group(3)))
+    else: veh.append((m.group(1), m.group(2), float(m.group(3)), m.group(4)))
+vdep = {v: d for v, r, d, L in veh}
+if OFFS:
+    OM = json.load(open(OFFS, encoding='utf-8'))
+else:
+    offs = collections.defaultdict(list)
+    for l in open(REF, encoding='utf-8'):
+        m = re.search(r'id="([^"]+)".*?started="([\d.]+)".*?busStop="([^"]+)"', l)
+        if m and m.group(1) in vdep: offs[(m.group(1).rsplit('.', 1)[0], m.group(3))].append(float(m.group(2)) - vdep[m.group(1)])
+    OM = {f'{r}|{s_}': statistics.median(v) for (r, s_), v in offs.items()}
+    if os.environ.get('DUMP_OFFS'): json.dump(OM, open(os.environ['DUMP_OFFS'], 'w')); sys.exit(0)
+C = []  # (출발, 도착, 출발정류장, 도착정류장, 차, 노선)
+for v, r, d, L in veh:
+    st = route_stops.get(r, []); o = [OM.get(f'{r}|{s}') for s in st]
+    k = [i for i, x in enumerate(o) if x is not None]
+    for a, b in zip(k, k[1:]):
+        if o[b] > o[a]: C.append((d + o[a] + 20, d + o[b], st[a], st[b], v, L))
+C.sort(); CDEP = [c[0] for c in C]
+print('연결', len(C), '차', len(veh), flush=True)
+
+def csa(src, dst, t0, speed, foot):
+    INF = 1e18; arr = {src: t0}; ready = {src: t0}; how = {}; boarded = {}
+    for nb, dd in foot.get(src, ()):
+        t = t0 + dd / speed
+        if t < arr.get(nb, INF): arr[nb] = ready[nb] = t; how[nb] = ('walk', src)
+    for i in range(bisect.bisect_left(CDEP, t0), len(C)):
+        dep, ar, a, b, v, L = C[i]
+        if dep > arr.get(dst, INF) or dep > t0 + 4 * 3600: break
+        if v not in boarded:
+            if ready.get(a, INF) > dep: continue
+            boarded[v] = a
+        if ar < arr.get(b, INF):
+            arr[b] = ar; ready[b] = ar + 180; how[b] = ('ride', boarded[v], L)
+            for nb, dd in foot.get(b, ()):
+                t = ar + dd / speed
+                if t < arr.get(nb, INF): arr[nb] = ready[nb] = t; how[nb] = ('walk', b)
+    if dst not in how: return None, None
+    legs, s = [], dst
+    while s != src:
+        h = how[s]; legs.append((h[0], h[1], s, h[2] if h[0] == 'ride' else None)); s = h[1]
+    return legs[::-1], arr[dst]
+
+# ---- 실행
+os.makedirs(OUT, exist_ok=True)
+traci.start([SUMO_BIN] + SARGS)
+stops = traci.busstop.getIDList()
+edge = {s: traci.lane.getEdgeID(traci.busstop.getLaneID(s)) for s in stops}
+FP = json.load(open(FOOT))  # 'a|b' -> [걷는 도로들, 길이m]
+foot = collections.defaultdict(list)
+for k, (es, ln) in FP.items(): a, b = k.split('|'); foot[a].append((b, ln))
+# shortcut: 철도역(ts_)은 선로 위라 걸어서 갈아타기 목록에 없음(같은 역 안 환승만), 버스<->철도 도보 환승이 필요하면 역 접근로로 확장
+print('정류장', len(stops), flush=True)
+CAR = float(os.environ.get('CAR', 180)); nrm = 0
+rmlog = open(OUT + '/removed.csv', 'a', encoding='utf-8'); rmlog.write('time,vehicle,lane,waiting\n')
+log = open(OUT + '/replan.csv', 'a', encoding='utf-8'); log.write('time,person,stop,old_lines,new_legs,est_arrival\n')
+seen, tries = {}, collections.Counter(); nre = nfail = 0
+SKIP = set(filter(None, os.environ.get('SKIP', '').split(',')))  # 재탐색 뒤 SUMO가 죽은 승객(12/4 pb314221: 06:09 두 번 같은 자리에서 SUMO 비정상 종료)
+t = traci.simulation.getTime(); END = float(SARGS[SARGS.index('--end') + 1])
+while t < END and traci.simulation.getMinExpectedNumber() > 0:
+    t += 60; traci.simulationStep(t)
+    for v in traci.vehicle.getIDList():
+        if not v.startswith('h'): continue  # 승용차(h..)만, 버스·철도 제외
+        w = traci.vehicle.getWaitingTime(v)
+        if w >= CAR:
+            rmlog.write(f'{t:.0f},{v},{traci.vehicle.getLaneID(v)},{w:.0f}\n'); traci.vehicle.remove(v); nrm += 1
+    now = {}
+    for s in stops:
+        for p in traci.busstop.getPersonIDs(s): now[p] = s
+    seen = {p: (s, seen[p][1] if p in seen and seen[p][0] == s else t) for p, s in now.items()}
+    for p, (s, t1) in seen.items():
+        if t - t1 < WAIT or tries[p] >= 2 or p in SKIP: continue
+        tries[p] += 1
+        try:
+            n = traci.person.getRemainingStages(p); stg = [traci.person.getStage(p, k) for k in range(n)]
+            if stg[0].type != 3: continue  # 지금 차를 기다리는 중일 때만
+            last = max(k for k in range(n) if stg[k].type == 3); dst = stg[last].destStop
+            old = stg[0].line
+            sp = 0.7 if traci.person.getTypeID(p) == 'elderly' else 1.2
+            legs, eta = csa(s, dst, t, sp, foot)
+            if not legs or (len(legs) == 1 and legs[0][0] == 'ride' and legs[0][3] in old.split()):
+                nfail += 1; continue
+            if sum(k == 'ride' for k, *_ in legs) > 3: nfail += 1; continue  # 환승 3번 넘는 경로는 안 씀(계속 기다림)
+            if any(stg[k].type != 2 or not stg[k].edges for k in range(last + 1, n)): nfail += 1; continue  # 마지막 탑승 뒤는 걷기만, 길이 정해진 것만
+            for k in range(n - 1, 0, -1): traci.person.removeStage(p, k)
+            traci.person.appendWaitingStage(p, 0, 'replan', s)
+            for kind, a, b, L in legs:
+                if kind == 'ride': traci.person.appendDrivingStage(p, edge[b], L, b)
+                else: traci.person.appendWalkingStage(p, FP[f'{a}|{b}'][0], (traci.busstop.getStartPos(b) + traci.busstop.getEndPos(b)) / 2, stopID=b)
+            for k in range(last + 1, n):  # 마지막 탑승 뒤 걷기는 원래 길 그대로
+                g = stg[k]; Lg = traci.lane.getLength(g.edges[-1] + '_0')
+                traci.person.appendWalkingStage(p, list(g.edges), min(max(g.arrivalPos, 0), Lg), stopID=g.destStop)
+            traci.person.removeStage(p, 0)
+            nre += 1; seen[p] = (None, t)
+            log.write(f'{t:.0f},{p},{s},{old},{"|".join((L or "walk") + ":" + b for _, a, b, L in legs)},{eta:.0f}\n')
+        except traci.TraCIException as e:
+            nfail += 1; print('재탐색 실패', p, e, flush=True)
+    if int(t) % 3600 == 0: print(f'{t/3600:.0f}시 재탐색 {nre} 못찾음 {nfail} 승용차 제거 {nrm}', flush=True); log.flush(); rmlog.flush()
+traci.close(); log.close(); rmlog.close(); print('끝 재탐색', nre, '못찾음', nfail, '승용차 제거', nrm)
