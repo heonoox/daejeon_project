@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T08:55:44
+﻿updated 2026-12-05T08:57:48
 sumo running: True
-    <step time="61342.00" loaded="516230" inserted="511269" running="18489" waiting="9" ended="492780" arrived="492780" collisions="257" teleports="2" halting="7224" stopped="139" meanWaitingTime="1.31" meanTravelTime="1162.67" meanSpeed="7.86" meanSpeedRelative="0.50" discarded="0" duration="634"/>
-    <step time="61343.00" loaded="516230" inserted="511284" running="18492" waiting="9" ended="492792" arrived="492792" collisions="257" teleports="2" halting="7202" stopped="138" meanWaitingTime="1.31" meanTravelTime="1162.68" meanSpeed="7.85" meanSpeedRelative="0.50" discarded="0" duration="726"/>
-    <step time="61344.00" loaded="516230" inserted="511308" running="18497" waiting="12" ended="492811" arrived="492811" collisions="257" teleports="2" halting="7240" stopped="1
+    <step time="61546.00" loaded="519250" inserted="514488" running="18496" waiting="9" ended="495992" arrived="495992" collisions="284" teleports="3" halting="7548" stopped="159" meanWaitingTime="1.31" meanTravelTime="1162.46" meanSpeed="7.62" meanSpeedRelative="0.49" discarded="0" duration="505"/>
+    <step time="61547.00" loaded="519250" inserted="514506" running="18500" waiting="9" ended="496006" arrived="496006" collisions="284" teleports="3" halting="7548" stopped="160" meanWaitingTime="1.31" meanTravelTime="1162.45" meanSpeed="7.62" meanSpeedRelative="0.49" discarded="0" duration="533"/>
+    <step time="61548.00" loaded="519250" inserted="514520" running="18499" waiting="9" ended=
 st_59400.00.xml.gz
 st_61200.00.xml.gz
-Warning: Vehicle 'bus_30300040.53' performs emergency stop at the end of lane '468281987#1_1' because of a red traffic light (decel=0.00, offset=4.00), time=61341.00.
-Warning: Vehicle 'h16f_7862' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00,
+Warning: Vehicle 'bus_30300041.50' performs emergency stop at the end of lane '481846693#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=61543.00.
+Warni
