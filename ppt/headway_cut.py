@@ -13,7 +13,8 @@ J = lambda p: json.load(open(os.path.join(ROOT, p)))
 CAP = 57          # 버스 1대 정원(팀 확정 값). 차종별 정원 자료가 생기면 노선별 값으로
 MAX_X = 1.5       # 배차는 지금의 1.5배까지만 (102: 8→12분과 같은 비율)
 MAX_H = 20        # 새 배차 20분 이하만 (긴 배차 노선을 더 늘리면 한 사람의 대기가 너무 커짐)
-OV = 40           # 트램 겹침 후보: 정류장 40% 이상이 트램 300 m 안 (12/4 30→40%, 30·50·60% 비교는 감차후보_계산식.md 8절)
+OV = 30           # 트램 겹침 후보: 정류장 30% 이상이 트램 300 m 안 (12/4 40% 검토 후 30% 유지, 30·50·60% 비교는 감차후보_계산식.md 8절)
+MAX_ADD = 2       # 배차는 최대 +2분까지만 (12/4 팀 결정: 5분씩 늘리면 시민 불만이 큼)
 WD = ["월", "화", "수", "목", "금"]
 
 routes = J("public/data/bus/bus_route_list.json")["routes"]
@@ -33,7 +34,7 @@ for r in routes:
     cells = [(i, t) for i in OB[rid].get("월", {}) for t in OB[rid]["월"][i]]
     peak = max((sum(OB[rid].get(d, {}).get(i, {}).get(t, 0) for d in WD) / 5 for i, t in cells), default=0)
     best = None
-    for h2 in range(h + 1, math.floor(h * MAX_X) + 1):
+    for h2 in range(h + 1, min(math.floor(h * MAX_X), h + MAX_ADD) + 1):
         if peak * h2 / h > CAP or h2 > MAX_H:
             break
         if need(run, h2) < need(run, h):
@@ -57,7 +58,7 @@ assert all(x["새최대재차"] <= CAP and x["줄이는버스"] >= 1 for x in ca
 for no in ("102", "605"):  # 혼잡 기준을 지키려면 붐비는 구간 승객 중 몇 %가 트램으로 옮겨야 하나
     e = plan[no]["개편안"]; e["트램으로_옮겨야할_비율"] = round(max(0, 1 - CAP / e["새최대재차"]) * 100, 1)
 tram = [x for x in cand if (x["트램300m안_비율"] or 0) >= OV]
-res = dict(기준=dict(혼잡기준_명=CAP, 배차최대배수=MAX_X, 새배차최대_분=MAX_H, 트램겹침_퍼센트=OV), 분석노선수=len(rows), 후보노선수=len(cand),
+res = dict(기준=dict(혼잡기준_명=CAP, 배차최대배수=MAX_X, 새배차최대_분=MAX_H, 최대늘림_분=MAX_ADD, 트램겹침_퍼센트=OV), 분석노선수=len(rows), 후보노선수=len(cand),
            후보합계_줄이는버스=sum(x["줄이는버스"] for x in cand), 트램겹침후보=tram, 트램겹침후보_줄이는버스=sum(x["줄이는버스"] for x in tram), 후보=cand, 개편안_102_605=plan)
 json.dump(res, open(os.path.join(ROOT, "ppt/headway_cut_result.json"), "w"), ensure_ascii=False, indent=1)
 print(len(rows), "개 노선 중 후보", len(cand), "개, 줄일 수 있는 버스", res["후보합계_줄이는버스"])
