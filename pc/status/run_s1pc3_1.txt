@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T06:18:41
+﻿updated 2026-12-05T06:20:45
 sumo running: True
-    <step time="47503.00" loaded="327137" inserted="323429" running="14618" waiting="8" ended="308811" arrived="308811" collisions="1152" teleports="1" halting="5981" stopped="137" meanWaitingTime="1.39" meanTravelTime="1173.31" meanSpeed="7.85" meanSpeedRelative="0.50" discarded="0" duration="613"/>
-    <step time="47504.00" loaded="327137" inserted="323445" running="14623" waiting="8" ended="308822" arrived="308822" collisions="1152" teleports="1" halting="6016" stopped="137" meanWaitingTime="1.39" meanTravelTime="1173.29" meanSpeed="7.86" meanSpeedRelative="0.50" discarded="0" duration="415"/>
-    <step time="47505.00" loaded="327137" inserted="323455" running="14621" waiting="9" ended="308834" arrived="308834" collisions="1152" teleports="1" halting="5961" stopped="138" meanWaitingTime="1.39" mean
+    <step time="47747.00" loaded="331751" inserted="326264" running="14563" waiting="7" ended="311701" arrived="311701" collisions="1169" teleports="1" halting="5471" stopped="144" meanWaitingTime="1.39" meanTravelTime="1173.54" meanSpeed="8.28" meanSpeedRelative="0.52" discarded="0" duration="476"/>
+    <step time="47748.00" loaded="331751" inserted="326275" running="14560" waiting="6" ended="311715" arrived="311715" collisions="1169" teleports="1" halting="5490" stopped="142" meanWaitingTime="1.39" meanTravelTime="1173.53" meanSpeed="8.27" meanSpeedRelative="0.52" discarded="0" duration="499"/>
+    <step time="47749.00" loaded="331751" inserted="326284" running="14559" waiting="7" ended="311725" arrived="311725" collisions="1169" teleports="1" halting="5531" stopped="134" meanWaitingTime="1.39" meanTravelTime="1173.52" meanSpeed="8.
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
@@ -10,5 +10,5 @@ st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
-Warning: Invalid departPos 195.26 given for person 'pb26952' walking from edge '1192679477#0'. Using edge end instead.
-Warning: Invalid departPos 4
+Warning: Vehicle 'bus_30300045.14'; junction collision with vehicle 'h12_6794_d21156', lane=':cluster_4849256859_6313584580_6313584584_6313584586_#3more_6_0', gap=-3.67, time=47704.00, stage=move.
+Warning: Vehicle 'bus_30300045.14'; collision with vehicle 'h12f_3727', lane='49063
