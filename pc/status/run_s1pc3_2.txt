@@ -1,5 +1,8 @@
-﻿updated 2026-12-05T06:29:00
+﻿updated 2026-12-05T06:31:08
 sumo running: True
-    </random_number>
-
-</sumoConfiguration>
+    <step time="46974.00" loaded="322494" inserted="317240" running="14730" waiting="9" ended="302510" arrived="302510" collisions="23" teleports="0" halting="5208" stopped="159" meanWaitingTime="1.39" meanTravelTime="1172.33" meanSpeed="8.56" meanSpeedRelative="0.54" discarded="0" duration="402"/>
+    <step time="46975.00" loaded="322494" inserted="317248" running="14728" waiting="9" ended="302520" arrived="302520" collisions="23" teleports="0" halting="5186" stopped="160" meanWaitingTime="1.39" meanTravelTime="1172.33" meanSpeed="8.56" meanSpeedRelative="0.54" discarded="0" duration="507"/>
+    <step time="46976.00" loaded="322494" inserted="317259" running="14727" waiting="9" ended="302532" arrived="302532" collisions="24" teleports="0" halting="5204" stopped="163" meanWaitingTime="1.39" meanTravelTime="1172.33" meanSpeed="8.55" meanSpeedRelative="0.54" discarded="0" duration="549"/>
+st_46800.00.xml.gz
+Warning: Vehicle 'h12f_4232' performs emergency braking on lane ':cluster_4849256859_6313584580_6313584584_6313584586_#3more_27_0' with decel=9.00, wished=4.50, severity=1.00, time=46959.00.
+Warning: Vehicle 'bus_30300041.39' performs emergency stop at the end of lane '924392587#0_0' because of a red traffic light (decel=0.00
