@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T03:06:40
+﻿updated 2026-12-05T03:08:43
 sumo running: True
-    <step time="29618.00" loaded="118024" inserted="111266" running="19334" waiting="16" ended="91932" arrived="91932" collisions="103" teleports="0" halting="7316" stopped="137" meanWaitingTime="0.82" meanTravelTime="1053.24" meanSpeed="8.04" meanSpeedRelative="0.52" discarded="0" duration="933"/>
-    <step time="29619.00" loaded="118024" inserted="111287" running="19338" waiting="16" ended="91949" arrived="91949" collisions="103" teleports="0" halting="7309" stopped="139" meanWaitingTime="0.82" meanTravelTime="1053.33" meanSpeed="8.04" meanSpeedRelative="0.52" discarded="0" duration="922"/>
-    <step time="29620.00" loaded="118024" inserted="111303" running="19334" waiting="16" ended="91969" arrived="91969" collisions="104" teleports="0" halting="7291" stopped="138" meanWaitingTime="0.82" meanTravelTime="1053.47" meanSpeed="8.03" meanSpeedRelative="0.52" discard
+    <step time="29741.00" loaded="121308" inserted="113181" running="19316" waiting="18" ended="93865" arrived="93865" collisions="113" teleports="0" halting="7941" stopped="129" meanWaitingTime="0.82" meanTravelTime="1054.89" meanSpeed="7.72" meanSpeedRelative="0.49" discarded="0" duration="1206"/>
+    <step time="29742.00" loaded="121308" inserted="113199" running="19317" waiting="18" ended="93882" arrived="93882" collisions="114" teleports="0" halting="7952" stopped="131" meanWaitingTime="0.82" meanTravelTime="1054.91" meanSpeed="7.72" meanSpeedRelative="0.49" discarded="0" duration="1138"/>
+    <step time="29743.00" loaded="121308" inserted="113218" running="19312" waiting="17" ended="93906" arrived="93906" collisions="114" teleports="0" halting="7969
 st_28800.00.xml.gz
-Warning: No connection between edge '66642155#3' and edge 'sw_113_114' found.
-W
+Warning: Vehicle 'h07_18301'; junction collision with vehicle 'h07_12089', lane=':5422290600_4_1', gap=-5.44, time=29654.00, stage=move.
+Warning: Vehicle 'h07_4447_d12064' perfo
