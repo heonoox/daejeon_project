@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T08:26:46
+﻿updated 2026-12-05T08:28:50
 sumo running: True
-    <step time="59619.00" loaded="487823" inserted="483913" running="17982" waiting="9" ended="465931" arrived="465931" collisions="1516" teleports="0" halting="7125" stopped="116" meanWaitingTime="1.33" meanTravelTime="1165.20" meanSpeed="7.73" meanSpeedRelative="0.50" discarded="0" duration="500"/>
-    <step time="59620.00" loaded="487823" inserted="483933" running="17983" waiting="10" ended="465950" arrived="465950" collisions="1516" teleports="0" halting="7047" stopped="124" meanWaitingTime="1.33" meanTravelTime="1165.20" meanSpeed="7.75" meanSpeedRelative="0.50" discarded="0" duration="589"/>
-    <step time="59621.00" loaded="487823" inserted="483949" running="17984" waiting="9" ended="465965" arrived="465965" collisions="1516" teleports="0" halting="7016" stopped="128" meanWaitingTime="1.33" meanTravelTime="1165.19" meanSpeed="7.76
+    <step time="59822.00" loaded="490982" inserted="487094" running="18001" waiting="11" ended="469093" arrived="469093" collisions="1545" teleports="0" halting="7149" stopped="151" meanWaitingTime="1.33" meanTravelTime="1164.72" meanSpeed="7.75" meanSpeedRelative="0.50" discarded="0" duration="783"/>
+    <step time="59823.00" loaded="490982" inserted="487107" running="18005" waiting="11" ended="469102" arrived="469102" collisions="1545" teleports="0" halting="7141" stopped="149" meanWaitingTime="1.33" meanTravelTime="1164.71" meanSpeed="7.75" meanSpeedRelative="0.50" discarded="0" duration="557"/>
+    <step time="59824.00" loaded="490982" inserted="487120" running="18003" waiting="10" ended="469117" arrived="469117" collisions="1545" teleports="0" halting="7174" stopped="141" meanWaitingTime="1.33" meanTravelTime="1164.70" meanSpeed="7.75" meanSpe
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
@@ -11,5 +11,5 @@ st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
 st_59400.00.xml.gz
-Warning: Vehicle 'bus_30300108.24' performs emergency stop at the end of lane '53259881#1_1' because of a red traffic light (decel=0.00, offset=4.00), time=59619.00.
-Warning: Vehicle 'bus_30300108.24' performs emergency stop at the end of lane '53259881#1_1' because of a red traffic li
+Warning: Teleporting person 'pt505435x'; waited too long, from edge '29175659#0', time=59820.00.
+Warning: Teleporting p
