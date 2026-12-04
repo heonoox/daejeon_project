@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T05:04:25
+﻿updated 2026-12-05T05:06:28
 sumo running: True
-    <step time="38530.00" loaded="229929" inserted="223682" running="11927" waiting="3" ended="211755" arrived="211755" collisions="318" teleports="0" halting="4687" stopped="159" meanWaitingTime="1.29" meanTravelTime="1175.11" meanSpeed="7.95" meanSpeedRelative="0.51" discarded="0" duration="550"/>
-    <step time="38531.00" loaded="229929" inserted="223693" running="11927" waiting="2" ended="211766" arrived="211766" collisions="318" teleports="0" halting="4690" stopped="159" meanWaitingTime="1.29" meanTravelTime="1175.09" meanSpeed="7.96" meanSpeedRelative="0.51" discarded="0" duration="344"/>
-    <step time="38532.00" loaded="229929" inserted="223700" running="11925" waiting="2" ended="211775" arrived="211775" collisions="318" teleports="0" halting="4
+    <step time="38816.00" loaded="231937" inserted="226499" running="11878" waiting="0" ended="214621" arrived="214621" collisions="345" teleports="0" halting="4634" stopped="141" meanWaitingTime="1.29" meanTravelTime="1176.11" meanSpeed="8.13" meanSpeedRelative="0.52" discarded="0" duration="320"/>
+    <step time="38817.00" loaded="231937" inserted="226508" running="11878" waiting="0" ended="214630" arrived="214630" collisions="345" teleports="0" halting="4652" stopped="143" meanWaitingTime="1.29" meanTravelTime="1176.09" meanSpeed="8.12" meanSpeedRelative="0.52" discarded="0" duration="316"/>
+    <step time="38818.00" loaded="231937" inserted="226515" running="11876" waiting="0" end
 st_36000.00.xml.gz
 st_37800.00.xml.gz
-Warning: Vehicle 'bus_30300094.6'; collision with vehicle 'h10_785', lane='490630821#1_0', gap=-3.54, time=38344.00, stage=move.
-Warning: Vehicle 'bus_30300094.6'; junction collision with vehicle 'h10f_7160_d1835', lane=':490630821#1-AddedOffRampNode_0_3', gap=-
+Warning: No connection between stop 'stop_8002973' and stop 'ts_sw_119_118' found.
+Warning: Vehicle 'h10_11929_d418' performs emergency braking on lane '490630821#1_0' with decel=9.00, wished=4.50, severity=1.00, time=38
