@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T01:23:21
+﻿updated 2026-12-05T01:25:25
 sumo running: True
-    <step time="27418.00" loaded="84862" inserted="77922" running="16828" waiting="5" ended="61094" arrived="61094" collisions="249" teleports="0" halting="6262" stopped="109" meanWaitingTime="0.81" meanTravelTime="1027.90" meanSpeed="8.44" meanSpeedRelative="0.53" discarded="0" duration="1160"/>
-    <step time="27419.00" loaded="84862" inserted="77939" running="16830" waiting="5" ended="61109" arrived="61109" collisions="249" teleports="0" halting="6272" stopped="107" meanWaitingTime="0.81" meanTravelTime="1027.85" meanSpeed="8.44" meanSpeedRelative="0.53" discarded="0" duration="1196"/>
-    <step time="27420.00" loaded="84862" inserted="77952" running="16791" waiting="7" ended="61161" arrived="61161" collisions="249" teleports="0" halting="6163" stopped="98" meanWaitingTime="0.
+    <step time="27528.00" loaded="87760" inserted="79543" running="17075" waiting="7" ended="62468" arrived="62468" collisions="255" teleports="0" halting="5992" stopped="121" meanWaitingTime="0.81" meanTravelTime="1028.14" meanSpeed="8.74" meanSpeedRelative="0.55" discarded="0" duration="1115"/>
+    <step time="27529.00" loaded="87760" inserted="79557" running="17077" waiting="6" ended="62480" arrived="62480" collisions="255" teleports="0" halting="6029" stopped="117" meanWaitingTime="0.81" meanTravelTime="1028.07" meanSpeed="8.74" meanSpeedRelative="0.55" discarded="0" duration="1055"/>
+    <step time="27530.00" loaded="87760" inserted="79573" running="17075" waiting="6" ended="62498" arrived="62498" collisions="255" teleports="0" halting="6022" stopped="121" meanWaitingTime="0.81" meanTravelTime="1028.04" meanSpeed="8.75" meanSp
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: No connection between edge '66642155#2' and edge 'tr_215_216' found.
-Warning: Invalid arrivalPos 65.94 given for person 'ps4
+Warning: Invalid arrivalPos 80.69 given for person 'pb127407x' walking to edge '979815163#2'. Using edge end instead.
+Warning: Invalid arrivalPos 35.80 given for person 'ps436056x' walk
