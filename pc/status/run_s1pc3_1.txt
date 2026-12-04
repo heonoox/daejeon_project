@@ -1,13 +1,14 @@
-﻿updated 2026-12-05T06:10:26
+﻿updated 2026-12-05T06:12:30
 sumo running: True
-    <step time="46623.00" loaded="317831" inserted="313101" running="14712" waiting="12" ended="298389" arrived="298389" collisions="1058" teleports="1" halting="5802" stopped="142" meanWaitingTime="1.39" meanTravelTime="1171.90" meanSpeed="8.03" meanSpeedRelative="0.51" discarded="0" duration="354"/>
-    <step time="46624.00" loaded="317831" inserted="313112" running="14703" waiting="11" ended="298409" arrived="298409" collisions="1059" teleports="1" halting="5817" stopped="145" meanWaitingTime="1.39" meanTravelTime="1171.90" meanSpeed="8.02" meanSpeedRelative="0.51" discarded="0" duration="429"/>
-    <step time="46625.00" loaded="3178
+    <step time="46826.00" loaded="320146" inserted="315502" running="14698" waiting="12" ended="300804" arrived="300804" collisions="1074" teleports="1" halting="5243" stopped="154" meanWaitingTime="1.39" meanTravelTime="1172.04" meanSpeed="8.69" meanSpeedRelative="0.55" discarded="0" duration="542"/>
+    <step time="46827.00" loaded="320146" inserted="315512" running="14699" waiting="12" ended="300813" arrived="300813" collisions="1074" teleports="1" halting="5209" stopped="148" meanWaitingTime="1.39" meanTravelTime="1172.05" meanSpeed="8.67" meanSpeedRelative="0.55" discarded="0" duration="341"/>
+    <step time="46828.00" loaded="320146" inserted="315527" running="14701" waiting="11" ended="300826" arrived="30
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
 st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
-Warning: Vehicle 'h12_12036_d15012' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=46630.00.
-Warning: Vehicle 'bus_30300108.14' performs emergency stop at the end of lane '53259881#1_0' because of a red t
+st_46800.00.xml.gz
+Warning: Vehicle 'bus_30300108.14' performs emergency stop at the end of lane '53259881#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=46827.00.
+Warning: No connection between stop '
