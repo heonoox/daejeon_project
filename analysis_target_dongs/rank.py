@@ -15,9 +15,9 @@ import csv, json, math, os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 P = lambda *a: os.path.join(ROOT, *a)
-WALK_M = 485        # 노인 도보권: 걷는 거리 630 m ÷ 우회계수 1.3 (서윤님 계산과 같은 기준)
+WALK_M = 485        # 노인 도보권: 0.7 m/s × 15분 = 630 m ÷ 우회계수 1.3 (서윤님 계산과 같은 기준)
 TRAM_STOP_M = 300   # 트램역 근처 정류장 (회의록 4-1 기준)
-WALK_MIN_PER_M = 1.3 / 0.9 / 60   # 직선 1 m를 노인(0.9 m/s)이 걷는 분
+WALK_MIN_PER_M = 1.3 / 0.7 / 60   # 직선 1 m를 노인(0.7 m/s, 팀 기준)이 걷는 분
 BUS_MIN_PER_M = 60 / 14400        # 버스 14.4 km/h (102번 실제, 지선 초안과 같은 값)
 INF = float("inf")
 
