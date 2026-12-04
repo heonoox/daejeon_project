@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T01:02:40
+﻿updated 2026-12-05T01:04:44
 sumo running: True
-    <step time="26206.00" loaded="67509" inserted="60289" running="13375" waiting="1" ended="46914" arrived="46914" collisions="159" teleports="0" halting="4996" stopped="115" meanWaitingTime="0.80" meanTravelTime="1065.12" meanSpeed="8.26" meanSpeedRelative="0.53" discarded="0" duration="763"/>
-    <step time="26207.00" loaded="67509" inserted="60312" running="13384" waiting="1" ended="46928" arrived="46928" collisions="159" teleports="0" halting="5019" stopped="119" meanWaitingTime="0.80" meanTravelTime="1065.04" meanSpeed="8.27" meanSpeedRelative="0.53" discarded="0" duration="821"/>
-    <step time="26208.00" loaded="67509" inserted="60328" running="13392" waiting="2" ended="469
+    <step time="26330.00" loaded="70491" inserted="62095" running="13868" waiting="0" ended="48227" arrived="48227" collisions="167" teleports="0" halting="4730" stopped="107" meanWaitingTime="0.80" meanTravelTime="1058.54" meanSpeed="8.55" meanSpeedRelative="0.56" discarded="0" duration="969"/>
+    <step time="26331.00" loaded="70491" inserted="62108" running="13874" waiting="0" ended="48234" arrived="48234" collisions="167" teleports="0" halting="4758" stopped="108" meanWaitingTime="0.80" meanTravelTime="1058.52" meanSpeed="8.55" meanSpeedRelative="0.55" discarded="0" duration="1408"/>
+    <step time="26332.00" loaded="70491" inserted="62128" running="13882" waiting="0" ended="48246" arrived="48246" collisions="167" teleports="0
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: Invalid arrivalPos 89.41 given for person 'pb294158' walking to edge '924392596#0'. Using edge end instead.
-Warning: Invalid arrivalPos 129.50 given for person 'pb195422x' walking to edge '674241812#1'. Using edge end instead.
+Warning: Invalid arrivalPos 129.50 given for person 'pb113708' walking to edge '-34057252#3'. Using edge end instead.
+Warning:
