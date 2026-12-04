@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T05:22:58
+﻿updated 2026-12-05T05:25:01
 sumo running: True
-    <step time="41004.00" loaded="254287" inserted="248920" running="12110" waiting="11" ended="236810" arrived="236810" collisions="505" teleports="0" halting="4741" stopped="162" meanWaitingTime="1.27" meanTravelTime="1176.90" meanSpeed="8.21" meanSpeedRelative="0.52" discarded="0" duration="457"/>
-    <step time="41005.00" loaded="254287" inserted="248935" running="12121" waiting="11" ended="236814" arrived="236814" collisions="505" teleports="0" halting="4706" stopped="158" meanWaitingTime="1.27" meanTravelTime="1176.89" meanSpeed="8.22" meanSpeedRelative="0.52" discarded="0" duration="411"/>
-    <step time="41006.00" loaded="254287" inserted="248946" running="12119" waiting="11" ended="236827" arrived="236827" collisi
+    <step time="41276.00" loaded="256341" inserted="251732" running="12098" waiting="8" ended="239634" arrived="239634" collisions="532" teleports="0" halting="4356" stopped="158" meanWaitingTime="1.28" meanTravelTime="1176.75" meanSpeed="8.31" meanSpeedRelative="0.53" discarded="0" duration="393"/>
+    <step time="41277.00" loaded="256341" inserted="251741" running="12099" waiting="8" ended="239642" arrived="239642" collisions="532" teleports="0" halting="4409" stopped="165" meanWaitingTime="1.28" meanTravelTime="1176.74" meanSpeed="8.31" meanSpeedRelative="0.53" discarded="0" duration="401"/>
+    <step time="41278.00" loaded="256341" inserted="251749" running="12100" waiting="8" ended="239649" arrived="239649" collisions=
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
-Warning: Vehicle 'bus_30300090.20' performs emergency stop at the end of lane '481846693#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=41011.00.
-Warning: Vehicle 'bus_30300090.1
+Warning: Vehicle 'bus_30300053.16' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=41281.00.
+Warning: Vehicle 'bus_30300108.9' performs emergency stop at the end of lane '53259881#1_0' because of a red traffic
