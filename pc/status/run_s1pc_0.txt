@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T22:54:20
+﻿updated 2026-12-04T22:56:42
 sumo running: True
-    <step time="27052.00" loaded="79095" inserted="72705" running="16190" waiting="1" ended="56515" arrived="56515" collisions="9" teleports="0" halting="5838" stopped="113" meanWaitingTime="0.81" meanTravelTime="1033.27" meanSpeed="8.53" meanSpeedRelative="0.54" discarded="0" duration="985"/>
-    <step time="27053.00" loaded="79095" inserted="72713" running="16192" waiting="1" ended="56521" arrived="56521" collisions="9" teleports="0" halting="5875" stopped="109" meanWaitingTime="0.81" meanTravelTime="1033.28" meanSpeed="8.52" meanSpeedRelative="0.54" discarded="0" duration="658"/>
-    <step time="27054.00" loaded="79095" inserted="72727" running="16191" waiting="1" ended="56536" arrived="56536" collisions="9" teleports="0" halting="5947" stopped="108" meanWaitingTime="0.81" meanTravelTime="1033.20" meanSpeed="8.53" meanSpeedRelative="0.54" discarded="0" dura
+    <step time="27177.00" loaded="82034" inserted="74483" running="16490" waiting="4" ended="57993" arrived="57993" collisions="18" teleports="0" halting="6372" stopped="113" meanWaitingTime="0.81" meanTravelTime="1030.50" meanSpeed="8.09" meanSpeedRelative="0.52" discarded="0" duration="1215"/>
+    <step time="27178.00" loaded="82034" inserted="74493" running="16483" waiting="4" ended="58010" arrived="58010" collisions="18" teleports="0" halting="6397" stopped="110" meanWaitingTime="0.81" meanTravelTime="1030.47" meanSpeed="8.08" meanSpeedRelative="0.51" discarded="0" duration="880"/>
+    <step time="27179.00" loaded="82034" inserted="74500" running="16475" waiting="4" ended="58025" arrived="58025" collis
 st_27000.00.xml.gz
-Warning: Not using public transport line 'bus_30300052' for routing persons. It has less than two usable stops.
-Warning: Not using public transport line 'bus_30300090' for r
+Warning: Vehicle 'h07_4178' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=27161.00.
+Warning: Vehicle 'h07_46
