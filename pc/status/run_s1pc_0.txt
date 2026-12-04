@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T23:13:13
+﻿updated 2026-12-04T23:15:16
 sumo running: True
-    <step time="27936.00" loaded="93543" inserted="85543" running="17667" waiting="7" ended="67876" arrived="67876" collisions="77" teleports="1" halting="6966" stopped="117" meanWaitingTime="0.82" meanTravelTime="1027.70" meanSpeed="8.16" meanSpeedRelative="0.51" discarded="0" duration="996"/>
-    <step time="27937.00" loaded="93543" inserted="85560" running="17680" waiting="7" ended="67880" arrived="67880" collisions="77" teleports="1" halting="6972" stopped="122" meanWaitingTime="0.82" meanTravelTime="1027.71" meanSpeed="8.14" meanSpeedRelative="0.51" discarded="0" duration="1258"/>
-    <step time="27938.00" loaded="93543" inserted="85565" running="1767
+    <step time="28019.00" loaded="93543" inserted="86739" running="17804" waiting="8" ended="68935" arrived="68935" collisions="86" teleports="3" halting="6278" stopped="129" meanWaitingTime="0.82" meanTravelTime="1028.24" meanSpeed="8.67" meanSpeedRelative="0.54" discarded="0" duration="2865"/>
+    <step time="28020.00" loaded="93543" inserted="86754" running="17776" waiting="9" ended="68978" arrived="68978" collisions="86" teleports="3" halting="6236" stopped="128" meanWaitingTime="0.82" meanTravelTime="1028.33" meanSpeed="8.68" meanSpeedRelative="0.54" discarded="0" duration="1836"/>
+    <st
 st_27000.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warning: 
+Warning: Vehicle 'h07f_0_d8543'; junction collision with vehicle 'h07_4545', lane=':3987517276_4_1', gap=-6.43, time=27966.00, stage=move.
+Warning: Vehicle 'h07_7555_d2685' performs emergency braking on lane '28889900
