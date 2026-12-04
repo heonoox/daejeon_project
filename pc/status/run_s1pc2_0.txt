@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T01:06:48
+﻿updated 2026-12-05T01:08:52
 sumo running: True
-    <step time="26440.00" loaded="70491" inserted="63760" running="14332" waiting="1" ended="49428" arrived="49428" collisions="172" teleports="0" halting="5070" stopped="117" meanWaitingTime="0.80" meanTravelTime="1052.31" meanSpeed="8.63" meanSpeedRelative="0.55" discarded="0" duration="1337"/>
-    <step time="26441.00" loaded="70491" inserted="63780" running="14336" waiting="1" ended="49444" arrived="49444" collisions="173" teleports="0" halting="5049" stopped="114" meanWaitingTime="0.80" meanTravelTime="1052.30" meanSpeed="8.64" meanSpeedRelative="0.55" discarded="0" duration="1270"/>
-    <step time="26442.00" loaded="70491" inserted="63794" running="14339" waiting="1" ended="49455" arrived="49455" collisions="173" teleports="0" halting="5057" stopped="111" meanWaitingTime="0.80" meanTravelTime="1052
+    <step time="26564.00" loaded="73366" inserted="65569" running="14785" waiting="3" ended="50784" arrived="50784" collisions="186" teleports="0" halting="5254" stopped="108" meanWaitingTime="0.80" meanTravelTime="1047.47" meanSpeed="8.31" meanSpeedRelative="0.53" discarded="0" duration="712"/>
+    <step time="26565.00" loaded="73366" inserted="65582" running="14789" waiting="3" ended="50793" arrived="50793" collisions="187" teleports="0" halting="5179" stopped="105" meanWaitingTime="0.80" meanTravelTime="1047.39" meanSpeed="8.38" meanSpeedRelative="0.54" discarded="0" duration="858"/>
+    <step time="26566.00" loaded="73366" inserted="65596" running="14795" waiting="3" ended="50801" arrived="50801" collisions="188" teleports="0" halting="5134" stopped="106" meanWaitingTime="0.80" meanTravelTime="1047.36" meanSpeed="8.44" m
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: No connection between edge '493050622-AddedOffRampEdge' and edge 'sw_113_114' found.
-Warning: V
+Warning: No connection between edge '33812802' and edge 'tr_235_236' found.
+Warning: Vehicle 'h07f_10206_d7813'; junction 
