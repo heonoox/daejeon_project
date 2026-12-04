@@ -1,0 +1,1 @@
+﻿12-04 22:52:16 시작 python=C:\Users\hunwo\AppData\Local\Programs\Python\Python313\python.exe
