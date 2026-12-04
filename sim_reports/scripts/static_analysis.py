@@ -208,13 +208,14 @@ for rid, no in (('bus_30300037', '102'), ('bus_30300072', '605')):
     mb = max((v for (r, k), v in base.items() if r == rid), default=0); m2 = max((v for (r, k), v in s2.items() if r == rid), default=0)
     tb = sum(v for (r, k), v in base.items() if r == rid); t2 = sum(v for (r, k), v in s2.items() if r == rid)
     crowd[no] = dict(buses_before=nb, buses_after=n2, peak_seg_before=mb, peak_seg_after=m2, per_bus_before=round(mb / max(nb, 1), 1), per_bus_after=round(m2 / max(n2, 1), 1),
-                     over70_before=sum(1 for (r, k), v in base.items() if r == rid and v / max(nb, 1) > 70), over70_after=sum(1 for (r, k), v in s2.items() if r == rid and v / max(n2, 1) > 70))
+                     over57_before=sum(1 for (r, k), v in base.items() if r == rid and v / max(nb, 1) > 57), over57_after=sum(1 for (r, k), v in s2.items() if r == rid and v / max(n2, 1) > 57))
 tram = {}
 for rid in RS:
     if not rid.startswith('rail_tram2'): continue
     n = buses(SB + '/sim/schedule_weekday_day.rou.xml', rid); cap = n * 225   # 대전트램 공식 승차정원 225인(최대 305인)
     mb = max((v for (r, k), v in base.items() if r == rid), default=0); m2 = max((v for (r, k), v in s2.items() if r == rid), default=0)
     tram[rid] = dict(trams=n, cap=cap, peak_before=mb, peak_after=m2)
-FEEDCAP = {'내동': 60 / 16 * 70, '산성동': 60 / 24 * 70, '진잠동': 60 / 24 * 70}
+BUSCAP = 57   # 시내버스 57인승(12/4 결정, 이전 70)
+FEEDCAP = {'내동': 60 / 16 * BUSCAP, '산성동': 60 / 24 * BUSCAP, '진잠동': 60 / 24 * BUSCAP}
 json.dump(dict(crowd=crowd, tram=tram, feedcap=FEEDCAP, jobs=[(d, n) for d, p, n in JOBS]), open(R + '/sim_reports/static_crowd_tram.json', 'w'), ensure_ascii=False)
 print(crowd); print(tram)
