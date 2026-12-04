@@ -1,9 +1,10 @@
-﻿updated 2026-12-05T07:00:01
+﻿updated 2026-12-05T07:02:05
 sumo running: True
-    <step time="50283.00" loaded="359412" inserted="355785" running="14173" waiting="0" ended="341612" arrived="341612" collisions="377" teleports="0" halting="5097" stopped="140" meanWaitingTime="1.44" meanTravelTime="1178.21" meanSpeed="8.27" meanSpeedRelative="0.53" discarded="0" duration="458"/>
-    <step time="50284.00" loaded="359412" inserted="355793" running="14170" waiting="0" ended="341623" arrived="341623" collisions="377" teleports="0" halting="5102" stopped="142" meanWaitingTime="1.44" meanTravelTime="1178.19" meanSpeed="8.27" meanSpeedRelative="0.53" discarded="0" duration="602"/>
-    <step time="50285.00" loade
+    <step time="50500.00" loaded="361714" inserted="358267" running="14214" waiting="0" ended="344053" arrived="344053" collisions="407" teleports="0" halting="5633" stopped="144" meanWaitingTime="1.44" meanTravelTime="1178.98" meanSpeed="8.05" meanSpeedRelative="0.51" discarded="0" duration="501"/>
+    <step time="50501.00" loaded="361714" inserted="358278" running="14218" waiting="0" ended="344060" arrived="344060" collisions="407" teleports="0" halting="5638" stopped="144" meanWaitingTime="1.44" meanTravelTime="1178.98" meanSpeed="8.03" meanSpeedRelative="0.51" discarded="0" duration="572"/>
+    <step time="50502.00" loaded="361714" inserted="358294" running="14219" waiting="1" ended="344075" arrived="344075" collisions="407" teleports="0" halting="5641" stopped="142" meanWaitingTime="1.44" meanTravelTime="1178.99" meanSpeed="8.02" mea
 st_46800.00.xml.gz
 st_48600.00.xml.gz
-Warning: Vehicle 'bus_30300068.17' performs emergency stop at the end of lane '1193290933#5_0' because of a red traffic light (decel=0.00, offset=4.00), time=50280.00.
-Warning: Vehicle 'bus_30
+st_50400.00.xml.gz
+Warning: Vehicle 'h13_12982' performs emergency braking on lane '55350360#5_2' with decel=9.00, wished=4.50, severity=1.00, time=50401.00.
+Warning: Vehicle 'h13_13179' performs emergency braking on lane ':cluster_10262018647_cluster_10262018645_6314020999_63140210
