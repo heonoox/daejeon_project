@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T03:48:02
+﻿updated 2026-12-05T03:50:05
 sumo running: True
-    <step time="31719.00" loaded="153060" inserted="144783" running="20171" waiting="17" ended="124612" arrived="124612" collisions="394" teleports="0" halting="7962" stopped="139" meanWaitingTime="0.87" meanTravelTime="1084.11" meanSpeed="7.96" meanSpeedRelative="0.51" discarded="0" duration="1384"/>
-    <step time="31720.00" loaded="153060" inserted="144795" running="20172" waiting="18" ended="124623" arrived="124623" collisions="396" teleports="0" halting="7860" stopped="141" meanWaitingTime="0.87" meanTravelTime="1084.11" meanSpeed="7.96" meanSpeedRelative="0.51" discarded="0" duration="1432"/>
-    <step time="31721.00" loaded="153060" inserted="144812" running="20173" waiting="19" ended="124639" arrived="124639" collisions="396" teleports="0" halting="7832" stopped="141" meanWaitingTime="0.87" meanTravelTim
+    <step time="31800.00" loaded="153060" inserted="146161" running="20260" waiting="19" ended="125901" arrived="125901" collisions="405" teleports="0" halting="8284" stopped="122" meanWaitingTime="0.87" meanTravelTime="1085.70" meanSpeed="7.71" meanSpeedRelative="0.49" discarded="0" duration="1344"/>
+    <step time="31801.00" loaded="153060" inserted="146177" running="20263" waiting="18" ended="125914" arrived="125914" collisions="405" teleports="0" halting="8206" stopped="121" meanWaitingTime="0.87" meanTravelTime="1085.71" meanSpeed="7.70" meanSpeedRelative="0.49" discarded="0" duration="1394"/>
+    <step time="31802.00" loaded="153060" inserted="146189" running="20263" waiting="17" ended="125926" arrived="125926" collisions="405" teleports="0" halting="8213" stopped="127" meanWaitingTime="0.87" meanTravelTime="1085.73" meanSpeed="7.70" meanS
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: Vehicle 'h08_2255_d12984'; junction collision with vehicle 'h08_9517', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.20, time=31720.00, stage=move.
-Warning: Vehicle 'h08f_8610'; junction collision 
+Warning: Vehicle 'bus_30300127.1' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=31805.00.
+Warning: Vehicle 'bus_30300145.10' performs emergency stop at 
