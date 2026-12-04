@@ -11,7 +11,7 @@ from pyproj import Transformer
 SB = '/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build'
 D = '/home/user/daejeon_project/public/data'
 TARGET = ('내동', '산성동', '진잠동')
-WALK = 0.7  # 노약자 보행속도 m/s (일반 기본 1.39), 12/4 0.9->0.7
+WALK = 0.7  # 노약자 보행속도 m/s (일반 기본 1.39)
 rng = random.Random(65)
 inv = Transformer.from_crs("+proj=utm +zone=52 +ellps=WGS84 +datum=WGS84 +units=m +no_defs", "EPSG:4326", always_xy=True)
 fw = Transformer.from_crs("EPSG:4326", "+proj=utm +zone=52 +ellps=WGS84 +datum=WGS84 +units=m +no_defs", always_xy=True)
