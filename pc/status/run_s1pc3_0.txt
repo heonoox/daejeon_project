@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T02:54:17
+﻿updated 2026-12-05T02:56:21
 sumo running: True
-    <step time="28935.00" loaded="108464" inserted="100145" running="18500" waiting="9" ended="81645" arrived="81645" collisions="15" teleports="0" halting="7340" stopped="126" meanWaitingTime="0.82" meanTravelTime="1043.74" meanSpeed="7.82" meanSpeedRelative="0.50" discarded="0" duration="729"/>
-    <step time="28936.00" loaded="108464" inserted="100159" running="18498" waiting="9" ended="81661" arrived="81661" collisions="15" teleports="0" halting="7360" stopped="126" meanWaitingTime="0.82" meanTravelTime="1043.80" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="1128"/>
-    
+    <step time="29044.00" loaded="108464" inserted="101959" running="18636" waiting="10" ended="83323" arrived="83323" collisions="27" teleports="0" halting="6808" stopped="127" meanWaitingTime="0.82" meanTravelTime="1045.70" meanSpeed="8.22" meanSpeedRelative="0.52" discarded="0" duration="1324"/>
+    <step time="29045.00" loaded="108464" inserted="101974" running="18639" waiting="10" ended="83335" arrived="83335" collisions="27" teleports="0" halting="6799" stopped="127" meanWaitingTime="0.82" meanTravelTime="1045.72" meanSpeed="8.27" meanSpeedRelative="0.53" discarded="0" duration="1583"/>
+    <step time="29046.00" loaded="108464" inserted="101988" running="18640" waiting="11" ended="83348" arrived="83348" collisions="28" teleports="0"
 st_28800.00.xml.gz
-Warning: No connection between stop 'stop_8007541' and stop 'stop_8007540' found.
-Warning: Vehicle 'h07_13351' performs emergency braking on lane '26179253#1_1' with decel=9
+Warning: Vehicle 'h07_13995' performs emergency braking on lane '657116022#3-AddedOnRampEdge_3' with decel=9.00, wished=4.50, severity=1.00, time=29035.00.
+Warning: Vehicle 'h07_17399'; junction collision with vehic
