@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T01:44:01
+﻿updated 2026-12-05T01:46:06
 sumo running: True
-    <step time="28532.00" loaded="102185" inserted="94082" running="18269" waiting="8" ended="75813" arrived="75813" collisions="354" teleports="0" halting="6940" stopped="106" meanWaitingTime="0.81" meanTravelTime="1034.15" meanSpeed="8.22" meanSpeedRelative="0.52" discarded="0" duration="1511"/>
-    <step time="28533.00" loaded="102185" inserted="94102" running="18272" waiting="9" ended="75830" arrived="75830" collisions="354" teleports="0" halting="6952" stopped="105" meanWaitingTime="0.81" meanTravelTime="1034.10" meanSpeed="8.23" meanSpeedRelative="0.52" discarded="0" duration="1050"/>
-    <step time="28534.00" loaded="102185" inserted="94113" running="18269" waiting="9" ended="75844" arrived="75844" collisions="354" teleports="0" halting="6963" stopped="106" meanWaitingTime="0.82" meanTravelTime="1034.10" meanSpeed="8.22" meanSpe
+    <step time="28642.00" loaded="102185" inserted="95691" running="18211" waiting="11" ended="77480" arrived="77480" collisions="368" teleports="0" halting="6562" stopped="134" meanWaitingTime="0.81" meanTravelTime="1036.97" meanSpeed="8.06" meanSpeedRelative="0.51" discarded="0" duration="1038"/>
+    <step time="28643.00" loaded="102185" inserted="95703" running="18210" waiting="10" ended="77493" arrived="77493" collisions="368" teleports="0" halting="6488" stopped="135" meanWaitingTime="0.81" meanTravelTime="1037.02" meanSpeed="8.14" meanSpeedRelative="0.52" discarded="0" duration="1109"/>
+    <step time="28644.00" loaded="102185" inserted="95717" running="18213" waiting="11" ended="77504" arrived="77504" collisions="368" telep
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warning: Vehicle 'bus_30300088.8' performs emergency stop at the end of lane '43011506#0_0' because of a red t
+Warning: Invalid arrivalPos 41.10 given for person 'pb28215x' walking to edge '39201450#1'. Using edge end instead.
+Warning: Invalid arrivalPos 65.94 given for person 'ps442752x' walking to edge '-381
