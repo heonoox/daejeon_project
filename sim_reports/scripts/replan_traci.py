@@ -75,7 +75,11 @@ stops = traci.busstop.getIDList()
 edge = {s: traci.lane.getEdgeID(traci.busstop.getLaneID(s)) for s in stops}
 FP = json.load(open(FOOT))  # 'a|b' -> [걷는 도로들, 길이m]
 foot = collections.defaultdict(list)
-for k, (es, ln) in FP.items(): a, b = k.split('|'); foot[a].append((b, ln))
+edge0 = {s for s in stops if traci.busstop.getStartPos(s) < 1.0}  # 도로 맨 앞(시작 0m)에 붙은 정류장: 이곳으로(에서) 걷게 바꾼 승객 뒤에 SUMO가 세 번 비정상 종료(06:09, 10:04, 10:13)
+for k, (es, ln) in FP.items():
+    a, b = k.split('|')
+    if a not in edge0 and b not in edge0: foot[a].append((b, ln))
+print('걸어서 갈아타기에서 뺀 정류장(시작 0m)', len(edge0), flush=True)
 # shortcut: 철도역(ts_)은 선로 위라 걸어서 갈아타기 목록에 없음(같은 역 안 환승만), 버스<->철도 도보 환승이 필요하면 역 접근로로 확장
 print('정류장', len(stops), flush=True)
 CAR = float(os.environ.get('CAR', 180)); nrm = 0
