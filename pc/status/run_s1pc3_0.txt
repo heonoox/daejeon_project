@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T03:31:30
+﻿updated 2026-12-05T03:33:34
 sumo running: True
-    <step time="30975.00" loaded="140359" inserted="133021" running="20167" waiting="21" ended="112854" arrived="112854" collisions="277" teleports="0" halting="7857" stopped="151" meanWaitingTime="0.86" meanTravelTime="1071.36" meanSpeed="7.92" meanSpeedRelative="0.51" discarded="0" duration="1158"/>
-    <step time="30976.00" loaded="140359" inserted="133039" running="20172" waiting="21" ended="112867" arrived="112867" collisions="277" teleports="0" halting="7872" stopped="147" meanWaitingTime="0.86" meanTravelTime="1071.45" meanSpeed="7.92" meanSpeedRelative="0.51" discarded="0" duration="1252"/>
-    <step time="30977.00" loaded="140359" inserted="133054" running="20173" waiting="21" ended="112881" arrived="112881" collisions="277" teleports="0" halting="7886" stopped="144" meanWaitingTime="0.86" meanTravelTime="1071.45" meanSpeed="7.92" meanSpeedRelative="0.51" discar
+    <step time="31084.00" loaded="140359" inserted="134751" running="20196" waiting="20" ended="114555" arrived="114555" collisions="287" teleports="0" halting="7868" stopped="136" meanWaitingTime="0.86" meanTravelTime="1073.02" meanSpeed="7.84" meanSpeedRelative="0.50" discarded="0" duration="1368"/>
+    <step time="31085.00" loaded="140359" inserted="134763" running="20193" waiting="19" ended="114570" arrived="114570" collisions="287" teleports="0" halting="7886" stopped="133" meanWaitingTime="0.86" meanTravelTime="1073.14" meanSpeed="7.86" meanSpeedRelative="0.50" discarded="0" duration="1874"/>
+    <step time="31086.00" loaded="140359" inserted=
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: No connection between edge '972224171#1' and edge '-25381954#4' found.
-Warning: Vehicle 'bus_30300040.19' performs emergency stop at the end of lane '-468281987#2_0' because of a red tra
+Warning: No connection between edge '774546693#2' and edge 'tr_232_233' found.
+Warning: Vehicle 'bus_93000168.7' performs emergency stop at the end of lane '888670729_2' because of
