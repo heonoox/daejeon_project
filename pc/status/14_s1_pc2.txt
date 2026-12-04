@@ -1,0 +1,6 @@
+﻿12-05 00:31:42 시작 python=C:\Users\hunwo\AppData\Local\Programs\Python\Python313\python.exe
+12-05 00:31:43 예전 작업 멈춤 pid=36156
+12-05 00:31:46 예전 SUMO/파이썬 멈춤 pid=22436
+12-05 00:31:46 예전 SUMO/파이썬 멈춤 pid=32692
+12-05 00:31:52 [notice] A new release of pip is available: 26.2.1 -> 26.3 [notice] To update, run: python.exe -m pip install --upgrade pip
+12-05 00:31:52 실행 0 state=C:\tram\pcrun\sumo\st_s1_0600.xml.gz SKIP=pb314221
