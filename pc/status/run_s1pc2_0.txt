@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T01:33:41
+﻿updated 2026-12-05T01:35:45
 sumo running: True
-    <step time="27996.00" loaded="93543" inserted="86407" running="17772" waiting="9" ended="68635" arrived="68635" collisions="293" teleports="0" halting="7196" stopped="139" meanWaitingTime="0.81" meanTravelTime="1028.73" meanSpeed="8.09" meanSpeedRelative="0.50" discarded="0" duration="1034"/>
-    <step time="27997.00" loaded="93543" inserted="86427" running="17779" waiting="9" ended="68648" arrived="68648" collisions="293" teleports="0" halting="7206" stopped="131" meanWaitingTime="0.81" meanTravelTime="1028.75" meanSpeed="8.09" meanSpeedRelative="0.50" discarded="0" duration="1041"/>
-    <step time="27998.00" loaded="93543" inserted="86442" running="17775" waiting="10" ended="68667" arrived="68667" collisions="293" teleports="0" halting="7235" stopped="130" 
+    <step time="28106.00" loaded="96453" inserted="87973" running="17880" waiting="8" ended="70093" arrived="70093" collisions="297" teleports="0" halting="6747" stopped="138" meanWaitingTime="0.81" meanTravelTime="1029.30" meanSpeed="8.35" meanSpeedRelative="0.52" discarded="0" duration="1008"/>
+    <step time="28107.00" loaded="96453" inserted="87987" running="17877" waiting="8" ended="70110" arrived="70110" collisions="298" teleports="0" halting="6766" stopped="139" meanWaitingTime="0.81" meanTravelTime="1029.28" meanSpeed="8.33" meanSpeedRelative="0.52" discarded="0" duration="1120"/>
+    <step time="28108.00" loaded="96453" inserted="87997" running="17882" waiting="9" ended="70115" arrived="70115" collisions="298" teleports="0" halting="6808" stopped="133" meanWaitingTime="
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Vehicle 'bus_30300037.6' performs emergency stop at the end of lane '885012091_0' because of a red traffic light (decel=0.00, offset=4.00), time=27997.00.
-Warning: Vehicle 'bus_30300003.0' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (
+Warning: Teleporting person 'pb313906'; waited too long, from edge '928793620#0', time=28080.00.
+Warning: Invalid arrivalPos 65.94 given for person 'ps442857x' walking to 
