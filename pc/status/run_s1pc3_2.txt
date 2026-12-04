@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T06:33:12
+﻿updated 2026-12-05T06:35:15
 sumo running: True
-    <step time="47206.00" loaded="324818" inserted="319967" running="14683" waiting="11" ended="305284" arrived="305284" collisions="45" teleports="0" halting="5545" stopped="141" meanWaitingTime="1.38" meanTravelTime="1172.80" meanSpeed="8.25" meanSpeedRelative="0.52" discarded="0" duration="371"/>
-    <step time="47207.00" loaded="324818" inserted="319986" running="14682" waiting="10" ended="305304" arrived="305304" collisions="45" teleports="0" halting="5544" stopped="142" meanWaitingTime="1.38" meanTravelTime="1172.79" meanSpeed="8.28" meanSpeedRelative="0.52" discarded="0" duration="342"/>
-    <step time="47208.00" loaded="324818" inserted="319996" running="14684" waiting="10" ended="305312" arrived="305312" collisions="45" teleports="0" halting="5555" stopped="138" meanWaitingTime="1.38" meanTravelTime="1172.79" meanSpeed="8.29"
+    <step time="47424.00" loaded="327137" inserted="322510" running="14673" waiting="10" ended="307837" arrived="307837" collisions="79" teleports="0" halting="5167" stopped="158" meanWaitingTime="1.38" meanTravelTime="1173.17" meanSpeed="8.63" meanSpeedRelative="0.54" discarded="0" duration="542"/>
+    <step time="47425.00" loaded="327137" inserted="322525" running="14675" waiting="10" ended="307850" arrived="307850" collisions="79" teleports="0" halting="5168" stopped="154" meanWaitingTime="1.38" meanTravelTime="1173.19" meanSpeed="8.63" meanSpeedRelative="0.54" discarded="0" duration="432"/>
+    <step time="47426.00" loaded="327137" inserted="322537" running="14677" waiting="10" ended="307860" arrived="307860" collisions="79" teleports="0" halting="5183" stopped="152" meanWaitingTime="1.38" meanTravelTime="1173.20" meanSpeed="8.62" meanSpeedRelative="0.54" discarded="0" duration="515
 st_46800.00.xml.gz
-Warning: Vehicle 'bus_30300156.26'; collision with vehicle 'bus_30300155.16', lane='888665465#1_0', gap=-6.42, time=47069.00, stage=move.
-Warning: Vehicle 'h12_11826' performs emergency braking on lane ':8947769158_7_0' with decel=9.00, wished=4.50, s
+Warning: Vehicle 'h12_6634'; collision with vehicle 'h12_1867_d14910', lane='550122120#2_2', gap=-113.81, time=47436.00, stage=move.
+Warning: No connection between stop 'stop_8005997' and stop 'stop_8005996'
