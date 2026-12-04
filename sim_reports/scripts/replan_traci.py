@@ -102,21 +102,26 @@ while t < END and traci.simulation.getMinExpectedNumber() > 0:
                     for ln in range(traci.edge.getLaneNumber(e)):
                         if f'{e}_{ln}' != cur:
                             gone |= {c for c in traci.lane.getLastStepVehicleIDs(f'{e}_{ln}') if c.startswith('h') and -20 <= traci.vehicle.getLanePosition(c) - x <= 20}
-                    if tgt: traci.vehicle.changeLane(v, tgt[0], 60)
+                    if tgt:
+                        if w >= BUSW + 120: traci.vehicle.setLaneChangeMode(v, 1109)  # 두 번 넘게 실패하면 옆 차를 안 보고 바꿈(기본 1621에서 '남의 간격 존중'만 끔)
+                        traci.vehicle.changeLane(v, tgt[0], 60)
                 elif ld is None or ld[1] > 15:  # 맨 앞에서 양보만 하는 중: 승용차를 무시하고 지나가게
                     kind = '양보'
                     try: traci.vehicle.setParameter(v, 'junctionModel.ignoreTypes', 'car')
                     except traci.TraCIException: pass
-                    traci.vehicle.setSpeedMode(v, 23)  # 교차로 우선권 무시(신호는 지킴), 다시 달리면 31로 되돌림
-                else: kind = '정체'  # 앞차에 막혀 있음: 손대지 않음
+                    traci.vehicle.setSpeedMode(v, 55)  # 교차로 우선권 무시(교차로 안 차 포함, 신호는 지킴), 다시 달리면 31로 되돌림
+                    if w >= BUSW + 120: traci.vehicle.setSpeedMode(v, 48); traci.vehicle.setSpeed(v, 4)  # 그래도 못 가면 시속 14km로 밀고 지나감(빨간불은 지킴)
+                else:  # 앞차에 막혀 있음: 정체는 그대로 두되, 4분 넘게 꼼짝 못 하면 바로 앞 승용차만 뺌(순간이동 막기)
+                    kind = '정체'
+                    if w >= BUSW + 120 and ld[0].startswith('h'): gone.add(ld[0]); kind = '정체-앞차뺌'
                 for c in gone - dead:
                     rmlog.write(f'{t:.0f},{c},{traci.vehicle.getLaneID(c)},bus:{v}\n'); traci.vehicle.remove(c); nrm += 1; dead.add(c)
                 if kind != '정체': rescued.add(v); nbs += 1
-                bslog.write(f'{t:.0f},{v},{cur},{w:.0f},{kind},{len(gone)}\n')
+                bslog.write(f'{t:.0f},{v},{cur},{w:.0f},{kind},{len(gone)}\n'); bslog.flush()
             elif v in rescued and traci.vehicle.getSpeed(v) > 1:
                 try: traci.vehicle.setParameter(v, 'junctionModel.ignoreTypes', '')
                 except traci.TraCIException: pass
-                traci.vehicle.setSpeedMode(v, 31); rescued.discard(v)
+                traci.vehicle.setSpeedMode(v, 31); traci.vehicle.setSpeed(v, -1); traci.vehicle.setLaneChangeMode(v, 1621); rescued.discard(v)
             continue
         if not v.startswith('h'): continue  # 승용차(h..)만, 버스·철도 제외
         w = traci.vehicle.getWaitingTime(v)
