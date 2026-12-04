@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T03:19:07
+﻿updated 2026-12-05T03:21:11
 sumo running: True
-    <step time="30312.00" loaded="130850" inserted="122382" running="19724" waiting="19" ended="102658" arrived="102658" collisions="179" teleports="0" halting="7744" stopped="127" meanWaitingTime="0.84" meanTravelTime="1063.92" meanSpeed="7.94" meanSpeedRelative="0.50" discarded="0" duration="983"/>
-    <step time="30313.00" loaded="130850" inserted="122400" running="19731" waiting="16" ended="102669" arrived="102669" collisions="179" teleports="0" halting="7779" stopped="125" meanWaitingTime="0.84" meanTravelTime="1063.90" meanSpeed="7.94" meanSpeedRelative="0.50" discarded="0" duration="1206"/>
-    <step time="30314.00" loaded="130850" inserted="122412" running="19727" waiting="18" ended="102685" arrived="102685" collisions="179" teleports="0" halting="7826" stopped="126" meanWaitingTime="0.84" mea
+    <step time="30420.00" loaded="130850" inserted="124135" running="19871" waiting="19" ended="104264" arrived="104264" collisions="193" teleports="0" halting="7526" stopped="149" meanWaitingTime="0.84" meanTravelTime="1064.78" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="1161"/>
+    <step time="30421.00" loaded="130850" inserted="124148" running="19873" waiting="18" ended="104275" arrived="104275" collisions="193" teleports="0" halting="7506" stopped="146" meanWaitingTime="0.84" meanTravelTime="1064.78" meanSpeed="8.08" meanSpeedRelative="0.51" discarded="0" duration="1196"/>
+    <step time="30422.00" loaded="130850" inserted="124164" running="19874" waiting="19" ended="104290" arrived="104290" collisions="193" teleports="0" halting="7540" stopped="150" meanWaitingTime="0.84" meanTravelTime="1064.81" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" dura
 st_28800.00.xml.gz
-Warning: Vehicle 'h07_18636' performs emergency braking on lane ':cluster_12599742068_12599742072_cluster_11952286235_8947572959_1_0' with decel=9.00, wished=4.50, severity=1.00, time=30271.00.
-Warnin
+Warning: Vehicle 'bus_30300146.6' performs emergency stop at the end of lane '1416532929#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=30424.00.
+War
