@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T01:35:45
+﻿updated 2026-12-05T01:37:49
 sumo running: True
-    <step time="28106.00" loaded="96453" inserted="87973" running="17880" waiting="8" ended="70093" arrived="70093" collisions="297" teleports="0" halting="6747" stopped="138" meanWaitingTime="0.81" meanTravelTime="1029.30" meanSpeed="8.35" meanSpeedRelative="0.52" discarded="0" duration="1008"/>
-    <step time="28107.00" loaded="96453" inserted="87987" running="17877" waiting="8" ended="70110" arrived="70110" collisions="298" teleports="0" halting="6766" stopped="139" meanWaitingTime="0.81" meanTravelTime="1029.28" meanSpeed="8.33" meanSpeedRelative="0.52" discarded="0" duration="1120"/>
-    <step time="28108.00" loaded="96453" inserted="87997" running="17882" waiting="9" ended="70115" arrived="70115" collisions="298" teleports="0" halting="6808" stopped="133" meanWaitingTime="
+    <step time="28216.00" loaded="96453" inserted="89590" running="18086" waiting="9" ended="71504" arrived="71504" collisions="310" teleports="0" halting="6462" stopped="136" meanWaitingTime="0.81" meanTravelTime="1028.90" meanSpeed="8.52" meanSpeedRelative="0.53" discarded="0" duration="1638"/>
+    <step time="28217.00" loaded="96453" inserted="89608" running="18088" waiting="10" ended="71520" arrived="71520" collisions="310" teleports="0" halting="6478" stopped="139" meanWaitingTime="0.81" meanTravelTime="1028.91" meanSpeed="8.52" meanSpeedRelative="0.53" discarded="0" duration="1141"/>
+    <step time="28218.00" loaded="96453" inserted="89623" running="18091" waiting="10" ended="71532" arrived="71532" collisions="310" teleports="0" halting="6489" stopped="139" meanWaitingTime="0.81" 
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Teleporting person 'pb313906'; waited too long, from edge '928793620#0', time=28080.00.
-Warning: Invalid arrivalPos 65.94 given for person 'ps442857x' walking to 
+Warning: Invalid departPos 97.30 given for person 'pb204137x' walking from edge '-979829929#1'. Using edge end instead.
+Warning: Invalid departPos 118.10 given for person 'pb189793x' walking from edge '929117955#0-AddedOnRampEdge'. Using 
