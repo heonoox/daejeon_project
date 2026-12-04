@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T04:39:35
+﻿updated 2026-12-05T04:41:40
 sumo running: True
-    <step time="36238.00" loaded="206258" inserted="200832" running="14031" waiting="4" ended="186801" arrived="186801" collisions="978" teleports="0" halting="5881" stopped="146" meanWaitingTime="1.29" meanTravelTime="1158.35" meanSpeed="7.72" meanSpeedRelative="0.49" discarded="0" duration="422"/>
-    <step time="36239.00" loaded="206258" inserted="200841" running="14029" waiting="4" ended="186812" arrived="186812" collisions="978" teleports="0" halting="5900" stopped="135" meanWaitingTime="1.29" meanTravelTime="1158.32" meanSpeed="7.73" meanSpeedRelative="0.49" discarded="0" duration="405"/>
-    <step time="36240.00" loaded="206258" inserted="200859" running="13995" waiting="4" ended="186864" arrived="186864" collisions="980" teleports="0" halting="5709" stopped="133" meanWaitingTime="1.29" meanTravelTi
+    <step time="36496.00" loaded="208258" inserted="203444" running="13623" waiting="2" ended="189821" arrived="189821" collisions="1051" teleports="0" halting="5465" stopped="150" meanWaitingTime="1.31" meanTravelTime="1160.07" meanSpeed="7.93" meanSpeedRelative="0.50" discarded="0" duration="621"/>
+    <step time="36497.00" loaded="208258" inserted="203459" running="13623" waiting="4" ended="189836" arrived="189836" collisions="1051" teleports="0" halting="5451" stopped="149" meanWaitingTime="1.31" meanTravelTime="1160.18" meanSpeed="7.92" meanSpeedRelative="0.50" discarded="0" duration="545"/>
+    <step time="36498.00" loaded="208258" inserted="203472" running="13626" waiting="2" ended="189846" arrived="189846" collisions="1051" teleports="0" halting="5489" stopped="1
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
 st_36000.00.xml.gz
-Warning: Vehicle 'bus_30300088.17' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=36241.00.
-Warning: Vehicle 'bus_30300055.16' performs emergency stop at the end of lane '-774603107#9_0' because of a red traffic light (decel=0.00, offset=4.0
+Warning: No connection between stop 'stop_8002412' and stop 'stop_8002960' found.
+Warning: Vehicle 'h08f_11283'; junction collision with vehicle 'h10_535', lane=':cluste
