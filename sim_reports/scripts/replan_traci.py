@@ -7,8 +7,10 @@
 # 사용: python3 replan_traci.py OUT WAIT -- <sumo 옵션들>  (환경변수 CAR로 승용차 제거 기준 초)
 import sys, os, re, math, json, bisect, statistics, collections, traci
 OUT, WAIT = sys.argv[1], float(sys.argv[2]); SARGS = sys.argv[sys.argv.index('--') + 1:]
-SB = '/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build'
-SCHED = SB + '/sim/schedule_weekday_day_norr_cap57.rou.xml'; REF = SB + '/sim/final/t69a3c/stops.xml'
+SB = os.environ.get('SB', '/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build')
+SCHED = os.environ.get('SCHED', SB + '/sim/schedule_weekday_day_norr_cap57.rou.xml'); REF = SB + '/sim/final/t69a3c/stops.xml'
+OFFS = os.environ.get('OFFS')  # PC용: (노선|정류장)->걸린 시간 중앙값을 미리 계산한 json(REF stops.xml 대신)
+FOOT = os.environ.get('FOOT', SB + '/sim/foot_paths.json'); SUMO_BIN = os.environ.get('SUMO_BIN', 'sumo')
 
 # ---- 시간표(연결) 만들기
 route_stops, veh = {}, []
@@ -24,13 +26,18 @@ for l in open(SCHED, encoding='utf-8'):
         if m2: veh.append((m2.group(1), re.search(r'route="([^"]+)"', l).group(1), float(m2.group(2)), m2.group(3)))
     else: veh.append((m.group(1), m.group(2), float(m.group(3)), m.group(4)))
 vdep = {v: d for v, r, d, L in veh}
-offs = collections.defaultdict(list)
-for l in open(REF, encoding='utf-8'):
-    m = re.search(r'id="([^"]+)".*?started="([\d.]+)".*?busStop="([^"]+)"', l)
-    if m and m.group(1) in vdep: offs[(m.group(1).rsplit('.', 1)[0], m.group(3))].append(float(m.group(2)) - vdep[m.group(1)])
+if OFFS:
+    OM = json.load(open(OFFS, encoding='utf-8'))
+else:
+    offs = collections.defaultdict(list)
+    for l in open(REF, encoding='utf-8'):
+        m = re.search(r'id="([^"]+)".*?started="([\d.]+)".*?busStop="([^"]+)"', l)
+        if m and m.group(1) in vdep: offs[(m.group(1).rsplit('.', 1)[0], m.group(3))].append(float(m.group(2)) - vdep[m.group(1)])
+    OM = {f'{r}|{s_}': statistics.median(v) for (r, s_), v in offs.items()}
+    if os.environ.get('DUMP_OFFS'): json.dump(OM, open(os.environ['DUMP_OFFS'], 'w')); sys.exit(0)
 C = []  # (출발, 도착, 출발정류장, 도착정류장, 차, 노선)
 for v, r, d, L in veh:
-    st = route_stops.get(r, []); o = [statistics.median(offs[(r, s)]) if (r, s) in offs else None for s in st]
+    st = route_stops.get(r, []); o = [OM.get(f'{r}|{s}') for s in st]
     k = [i for i, x in enumerate(o) if x is not None]
     for a, b in zip(k, k[1:]):
         if o[b] > o[a]: C.append((d + o[a] + 20, d + o[b], st[a], st[b], v, L))
@@ -61,10 +68,10 @@ def csa(src, dst, t0, speed, foot):
 
 # ---- 실행
 os.makedirs(OUT, exist_ok=True)
-traci.start(['sumo'] + SARGS)
+traci.start([SUMO_BIN] + SARGS)
 stops = traci.busstop.getIDList()
 edge = {s: traci.lane.getEdgeID(traci.busstop.getLaneID(s)) for s in stops}
-FP = json.load(open(SB + '/sim/foot_paths.json'))  # 'a|b' -> [걷는 도로들, 길이m]
+FP = json.load(open(FOOT))  # 'a|b' -> [걷는 도로들, 길이m]
 foot = collections.defaultdict(list)
 for k, (es, ln) in FP.items(): a, b = k.split('|'); foot[a].append((b, ln))
 # shortcut: 철도역(ts_)은 선로 위라 걸어서 갈아타기 목록에 없음(같은 역 안 환승만), 버스<->철도 도보 환승이 필요하면 역 접근로로 확장
