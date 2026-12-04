@@ -1,13 +1,13 @@
-﻿updated 2026-12-05T07:53:42
+﻿updated 2026-12-05T07:55:48
 sumo running: True
-    <step time="56399.00" loaded="438857" inserted="434400" running="16315" waiting="14" ended="418085" arrived="418085" collisions="1062" teleports="0" halting="7001" stopped="143" meanWaitingTime="1.35" meanTravelTime="1171.79" meanSpeed="7.48" meanSpeedRelative="0.48" discarded="0" duration="663"/>
-    <step time="56400.00" loaded="438857" inserted="434424" running="16286" waiting="17" ended="418138" arrived="418138" collisions="1062" teleports="0" halting="6458" stopped="139" meanWaitingTime="1.35" meanTravelTime="1171.80" meanSpeed="7.58" meanSpeedRelative="0.48" discarded="0" duration="523"/>
-    <step time="56401.00" loaded="438857" inserted="434438" ru
+    <step time="56615.00" loaded="441740" inserted="437589" running="16423" waiting="15" ended="421166" arrived="421166" collisions="1096" teleports="0" halting="6699" stopped="139" meanWaitingTime="1.35" meanTravelTime="1171.26" meanSpeed="7.76" meanSpeedRelative="0.50" discarded="0" duration="795"/>
+    <step time="56616.00" loaded="441740" inserted="437611" running="16432" waiting="17" ended="421179" arrived="421179" collisions="1096" teleports="0" halting="6677" stopped="134" meanWaitingTime="1.35" meanTravelTime="1171.25" meanSpeed="7.75" meanSpeedRelative="0.50" discarded="0" duration="630"/>
+    <step time="56617.00" loaded="441740" inserted="437632" running="16437" waiting="15" ended="421195" arrived="421195" collisions="1096" teleports="
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
 st_54000.00.xml.gz
 st_55800.00.xml.gz
-Warning: Teleporting person 'pb302396'; waited too long, from edge '-1411391525', time=56400.00.
-Warning: Vehicle 'bus_30300045.17'; collision with vehicle 'h15_6532', lane='774886264#4_0', gap=-7.78, time=56404.
+Warning: Vehicle 'bus_30300127.17' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=56609.00.
+Warning: Vehicle 'h15f_4829_d
