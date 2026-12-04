@@ -1,9 +1,9 @@
-﻿updated 2026-12-04T23:50:24
+﻿updated 2026-12-04T23:52:28
 sumo running: True
-    <step time="29413.00" loaded="114896" inserted="107921" running="19396" waiting="13" ended="88525" arrived="88525" collisions="208" teleports="12" halting="7310" stopped="136" meanWaitingTime="0.83" meanTravelTime="1047.88" meanSpeed="8.14" meanSpeedRelative="0.52" discarded="0" duration="1005"/>
-    <step time="29414.00" loaded="114896" inserted="107930" running="19389" waiting="12" ended="88541" arrived="88541" collisions="208" teleports="12" halting="7331" stopped="142" meanWaitingTime="0.83" meanTravelTime="1047.90" meanSpeed="8.13" meanSpeedRelative="0.52" discarded="0" duration="1309"/>
-    <step time="29415.00" loaded="114896" inserted="107946" running="19396" waiting="12" ended="88550" arrived="88550" collisions="208" teleports="12" halting="7346" stopped="147" meanWaitingTime="0.83" meanTravelTime="1047.88" meanSpeed="8.12" meanSpeedRelati
+    <step time="29522.00" loaded="118024" inserted="109726" running="19466" waiting="12" ended="90260" arrived="90260" collisions="216" teleports="13" halting="7179" stopped="140" meanWaitingTime="0.83" meanTravelTime="1049.36" meanSpeed="8.04" meanSpeedRelative="0.52" discarded="0" duration="1213"/>
+    <step time="29523.00" loaded="118024" inserted="109748" running="19477" waiting="11" ended="90271" arrived="90271" collisions="216" teleports="13" halting="7157" stopped="132" meanWaitingTime="0.83" meanTravelTime="1049.35" meanSpeed="8.09" meanSpeedRelative="0.52" discarded="0" duration="1339"/>
+    <step time="29524.00" loaded="118024" inserted="109761" running="19478" waiting="11" ended="90283" arrived="90283" collisions="216" teleports="13" halting="7106" 
 st_27000.00.xml.gz
 st_28800.00.xml.gz
-Warning: Vehicle 'h08f_6320'; junction collision with vehicle 'h08f_2224_d14691', lane=':4679515128_3_0', gap=-6.50, time=29410.00, stage=move.
-Warning: Vehicle 'h07_16963'; junction collision with vehicle 'h07f_5007_d12010', lane=':cluster_1563588625_312218938_6_0', ga
+Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
+Warning: No connection between edge '7745466
