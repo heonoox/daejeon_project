@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T23:00:49
+﻿updated 2026-12-04T23:02:53
 sumo running: True
-    <step time="27384.00" loaded="84862" inserted="77438" running="16749" waiting="5" ended="60689" arrived="60689" collisions="33" teleports="0" halting="5958" stopped="129" meanWaitingTime="0.82" meanTravelTime="1027.97" meanSpeed="8.62" meanSpeedRelative="0.54" discarded="0" duration="1562"/>
-    <step time="27385.00" loaded="84862" inserted="77454" running="16754" waiting="6" ended="60700" arrived="60700" collisions="33" teleports="0" halting="5969" stopped="127" meanWaitingTime="0.82" meanTravelTime="1027.97" meanSpeed="8.60" meanSpeedRelative="0.54" discarded="0" duration="1746"/>
-    <step time="27386.00" loaded="84862" inserted="77467" running="16743" waiting="7" ended="60724" arrived="60724" collisions="33" teleports="0" halting
+    <step time="27467.00" loaded="84862" inserted="78649" running="16910" waiting="5" ended="61739" arrived="61739" collisions="39" teleports="0" halting="6477" stopped="117" meanWaitingTime="0.82" meanTravelTime="1027.93" meanSpeed="8.29" meanSpeedRelative="0.52" discarded="0" duration="1622"/>
+    <step time="27468.00" loaded="84862" inserted="78662" running="16909" waiting="5" ended="61753" arrived="61753" collisions="39" teleports="0" halting="6503" stopped="120" meanWaitingTime="0.82" meanTravelTime="1027.87" meanSpeed="8.28" meanSpeedRelative="0.52" discarded="0" duration="1293"/>
+    <step time="27469.00" loaded="84862" inserted="78675" running="16908" waiting="5" ended="61
 st_27000.00.xml.gz
 Warning: Vehicle 'h07_2294'; junction collision with vehicle 'h07f_9485', lane=':cluster_5313632196_6261202623_16_1', gap=-6.29, time=27330.00, stage=move.
 Warning: Vehicle 'h07_2533_d7481'; junction collision with vehicle 'h07f_3022', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.43, time=2
