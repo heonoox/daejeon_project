@@ -5,6 +5,7 @@
   - 선: 한 바퀴 = 길이 × 2 ÷ 14.4 km/h + 회차 10분 / 원형 한 방향: 길이 ÷ 14.4 km/h + 10분, 타면 한 방향으로만 감
     원형 한 방향은 갈 때·올 때를 평균(왕복이면 꼭 한 바퀴 → 평균 반 바퀴 탐). 원형 양방향: 버스를 두 방향에 나눔(배차는 대수가 적은 쪽 기준), 가까운 방향으로 감
   - 배차는 트램 8분의 배수(8·16·24분) 중 버스 대수로 되는 가장 짧은 것
+  - 왔다 갔다 금지: 선은 경유점이 시작 → 끝 방향으로 차례대로(200 m 여유), 도로 길이 ≤ 시작~끝 직선 × 1.6, 같은 길로 돌아옴. 원형은 중심을 한 방향으로 한 바퀴
   - 트램 선로와 나란히 25% 넘게 달리거나 같은 길을 10% 넘게 되돌아가는 노선은 뺌(트램과 중복·지그재그 방지)
   - 노선 짜기: 경유 후보(근처 트램역, 노인이 많은 정류장, 시설 앞 정류장)를 효과가 가장 크게 느는 자리에 하나씩 끼워 넣음
 출력: ppt/feeder_shapes_result.json, ppt/지선_모양비교.md     실행: python3 ppt/feeder_shapes.py
@@ -90,10 +91,23 @@ def run(name, B):
             off += Lm; pts += line
         if not loop and seq[-1].startswith("★"): stops.append((off, seq[-1], P[seq[-1]]))
         return off, stops, pts
+    def orderly(seq, loop):  # 왔다 갔다 금지: 선은 시작 → 끝 방향으로 차례대로, 원형은 중심을 한 방향으로 돎
+        q = [P[n] for n in seq]
+        if loop:
+            cx, cy = sum(x for x, _ in q) / len(q), sum(y for _, y in q) / len(q)
+            ang = [math.atan2((y - cy) * 110540, (x - cx) * 89900) for x, y in q]
+            dif = [(ang[(i + 1) % len(q)] - ang[i] + math.pi) % (2 * math.pi) - math.pi for i in range(len(q))]
+            return all(v > 0 for v in dif) or all(v < 0 for v in dif)
+        (ax, ay), (bx, by) = q[0], q[-1]; ux, uy = (bx - ax) * 89900, (by - ay) * 110540; n_ = math.hypot(ux, uy)
+        if n_ < 500: return False
+        pr = [((x - ax) * 89900 * ux + (y - ay) * 110540 * uy) / n_ for x, y in q]
+        return all(b_ >= a_ - 200 for a_, b_ in zip(pr, pr[1:]))
     def ev(seq, shape):
+        if not orderly(seq, shape.startswith("원형")): return None
         loop = shape.startswith("원형"); b_ = build(seq, loop)
         if b_ is None: return None
         Lm, stops, pts = b_; km = Lm / 1000
+        if not loop and Lm > 1.6 * d(P[seq[0]], P[seq[-1]]): return None   # 선은 시작~끝 직선의 1.6배 안 (돌아가는 길 금지)
         if not stops or not shape_ok(pts): return None
         run_min = km / V * 60
         if loop:
@@ -171,6 +185,7 @@ md = ["# 지선 모양 비교 — 방사형 · 트램역 2곳 지나는 긴 선 
       "- **원형(한 방향):** 버스가 모두 한 방향으로 돈다. 한 바퀴 = 길이 ÷ 14.4 km/h + 10분이고, 탄 사람은 그 방향으로만 간다. 갈 때 짧게 타면 올 때 길게 타야 해서, 갈 때·올 때를 평균하면 언제나 반 바퀴를 탄다고 셌다.",
       "- **원형(양방향):** 버스를 두 방향에 나눠서, 가까운 방향으로 간다. 대신 방향마다 버스가 절반이라 배차가 길다.",
       "- 배차는 트램 8분의 배수(8·16·24분) 중 버스 대수로 되는 가장 짧은 것이다. 노선은 근처 트램역, 노인이 많은 정류장, 시설 앞 정류장을 효과가 가장 크게 느는 자리에 하나씩 끼워 넣어 만들었다.",
+      "- **왔다 갔다 금지:** 선은 경유점이 시작에서 끝 방향으로 차례대로 놓이고(200 m 여유), 도로 길이가 시작~끝 직선거리의 1.6배를 넘지 않는다. 버스는 같은 길로 돌아온다. 원형은 중심을 한 방향으로 한 바퀴 돈다.",
       "- 트램 선로와 나란히 25% 넘게 달리거나 같은 길을 10% 넘게 되돌아가는 노선은 뺐다(트램과 중복, 지그재그 방지).",
       "- '더 빨라지는 노인'은 지금(걷기, 기존 버스 한 번)보다 빨라지는 노인만 센다. 옮겨 타기만 하고 시간이 안 줄면 0이다.", ""]
 for n, rows in res.items():
