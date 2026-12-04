@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T04:47:55
+﻿updated 2026-12-05T04:49:59
 sumo running: True
-    <step time="36325.00" loaded="208258" inserted="201689" running="13873" waiting="1" ended="187816" arrived="187816" collisions="70" teleports="0" halting="5388" stopped="140" meanWaitingTime="1.33" meanTravelTime="1159.15" meanSpeed="8.03" meanSpeedRelative="0.50" discarded="0" duration="421"/>
-    <step time="36326.00" loaded="208258" inserted="201695" running="13865" waiting="1" ended="187830" arrived="187830" collisions="70" teleports="0" halting="5435" stopped="136" meanWaitingTime="1.33" meanTravelTime="1159.20" meanSpeed="8.01" meanSpeedRelative="0.50" discarded="0" duration="435"/>
-    <step time="36327.00" loaded="208258" inserted="201706" running="13865" waiting="0" ended="187841" arrived="18
+    <step time="36598.00" loaded="210212" inserted="204417" running="13398" waiting="0" ended="191019" arrived="191019" collisions="109" teleports="0" halting="5645" stopped="151" meanWaitingTime="1.33" meanTravelTime="1161.37" meanSpeed="7.68" meanSpeedRelative="0.48" discarded="0" duration="332"/>
+    <step time="36599.00" loaded="210212" inserted="204426" running="13397" waiting="0" ended="191029" arrived="191029" collisions="110" teleports="0" halting="5721" stopped="153" meanWaitingTime="1.33" meanTravelTime="1161.35" meanSpeed="7.64" meanSpeedRelative="0.48" discarded="0" duration="502"/>
+    <step time="36600.00" loaded="210212" inserted="204446" ru
 st_36000.00.xml.gz
-Warning: Vehicle 'bus_30300046.12' performs emergency stop at the end of lane '924392587#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=36335.00.
-Warning: Vehicle 'bus_30300046.12' performs emergency stop at the end of lane '924392587#0_0' bec
+Warning: Vehicle 'bus_30300108.7' performs emergency stop at the end of lane '53259881#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=36599.00.
+Warning: Vehicle 'bus_30300088.11' performs emergency stop at the end of lane '487342106#3_0' because of a red t
