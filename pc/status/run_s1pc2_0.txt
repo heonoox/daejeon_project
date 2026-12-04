@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T00:54:25
+﻿updated 2026-12-05T00:56:29
 sumo running: True
-    <step time="25640.00" loaded="58908" inserted="52173" running="10511" waiting="0" ended="41662" arrived="41662" collisions="113" teleports="0" halting="3698" stopped="97" meanWaitingTime="0.80" meanTravelTime="1098.90" meanSpeed="8.46" meanSpeedRelative="0.56" discarded="0" duration="592"/>
-    <step time="25641.00" loaded="58908" inserted="52190" running="10522" waiting="0" ended="41668" arrived="41668" collisions="114" teleports="0" halting="3641" stopped="95" meanWaitingTime="0.80" meanTravelTime="1098.84" meanSpeed="8.45" meanSpeedRelative="0.56" discarded="0" duration="1169"/>
-    <step time="25642.00" loaded="58908" inserted="52207" running="10533" waiting="2" ended="41674" arrived="41674" collisions="114" teleports="0" h
+    <step time="25792.00" loaded="61752" inserted="54315" running="11379" waiting="0" ended="42936" arrived="42936" collisions="124" teleports="0" halting="4097" stopped="108" meanWaitingTime="0.80" meanTravelTime="1090.27" meanSpeed="8.43" meanSpeedRelative="0.55" discarded="0" duration="958"/>
+    <step time="25793.00" loaded="61752" inserted="54330" running="11386" waiting="1" ended="42944" arrived="42944" collisions="124" teleports="0" halting="4110" stopped="112" meanWaitingTime="0.80" meanTravelTime="1090.13" meanSpeed="8.42" meanSpeedRelative="0.55" discarded="0" duration="808"/>
+    <step time="25794.00" loaded="61752" inserted="54343" running="11390" waiting="1" ended="42953" arrived="42953" col
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: No connection between stop 'stop_8005110' and stop 'stop_8001688' found.
-Warning: Invalid departPos 55.80 given for 
+Warning: Vehicle 'h07_799_d4620'; junction collision with vehicle 'h06_11126', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.41, time=25792.00, stage=move.
+Warning: Vehicle 'h07_783' performs em
