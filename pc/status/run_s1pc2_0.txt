@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T00:39:58
+﻿updated 2026-12-05T00:42:02
 sumo running: True
-    <step time="23496.00" loaded="41913" inserted="35761" running="6085" waiting="2" ended="29676" arrived="29676" collisions="40" teleports="0" halting="2237" stopped="63" meanWaitingTime="0.80" meanTravelTime="1149.67" meanSpeed="8.97" meanSpeedRelative="0.55" discarded="0" duration="424"/>
-    <step time="23497.00" loaded="41913" inserted="35764" running="6084" waiting="2" ended="29680" arrived="29680" collisions="40" teleports="0" halting="2257" stopped="63" meanWaitingTime="0.80" meanTravelTime="1149.61" meanSpeed="8.97" meanSpeedRelative="0.55" discarded="0" duration="382"/>
-    <step time="23498.00" loaded="41913" inserted="35774" running="6094" waiting="2" ended="29680" arrived="29680" collisions="42" teleports="0" halting="2253" stopped="62" meanWaitingTime="0.80" meanTravelTime="1149.61" meanSpeed="8.96" m
+    <step time="23900.00" loaded="45419" inserted="38126" running="6577" waiting="1" ended="31549" arrived="31549" collisions="54" teleports="0" halting="2162" stopped="81" meanWaitingTime="0.82" meanTravelTime="1132.76" meanSpeed="9.33" meanSpeedRelative="0.58" discarded="0" duration="516"/>
+    <step time="23901.00" loaded="45419" inserted="38129" running="6573" waiting="1" ended="31556" arrived="31556" collisions="54" teleports="0" halting="2142" stopped="82" meanWaitingTime="0.82" meanTravelTime="1132.72" meanSpeed="9.36" meanSpeedRelative="0.58" discarded="0" duration="354"/>
+    <step time="23902.00" loaded="45419" inserted="38133" running="6575" waiting="1" ended="31558" arrived="31558" collisions="54" teleports="0" halting="2111" stopped="79" meanWaitingTime="0.82" meanTravelTime="1132.80" meanSpeed="9.37" meanSpeed
 st_21600.00.xml.gz
 st_23400.00.xml.gz
-Warning: Vehicle 'h06f_7217' performs emergency braking on lane '1193887832_0' with decel=9.00, wished=4.50, severity=1.00, time=23400.00.
-Warning: Vehicl
+Warning: Vehicle 'h06f_6105'; collision with vehicle 'h06f_4784_d1577', lane='-888670729_2', gap=-6.50, time=23804.00, stage=move.
+Warning: Vehicle 'bus_30300088.2' performs emergency stop at the end 
