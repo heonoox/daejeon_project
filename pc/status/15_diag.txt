@@ -8,3 +8,4 @@
 12-05 02:45:32 sumo 코어사용 99% (1코어=100) / CPU 성능 153% / 전체 사용 7% / 메모리 6.4GB / 많이 쓴 프로세스 sumo,System,dwm,NexonPlug,NexonPlug
 12-05 02:46:34 sumo 코어사용 98% (1코어=100) / CPU 성능 153% / 전체 사용 8% / 메모리 6.4GB / 많이 쓴 프로세스 sumo,System,dwm,NexonPlug,NexonPlug
 12-05 02:47:36 sumo 코어사용 99% (1코어=100) / CPU 성능 155% / 전체 사용 8% / 메모리 6.4GB / 많이 쓴 프로세스 sumo,System,dwm,NexonPlug,NexonPlug
+12-05 02:48:06 끝
