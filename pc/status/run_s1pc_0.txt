@@ -1,9 +1,9 @@
-﻿updated 2026-12-04T23:42:08
+﻿updated 2026-12-04T23:44:12
 sumo running: True
-    <step time="29019.00" loaded="108464" inserted="101531" running="18817" waiting="12" ended="82714" arrived="82714" collisions="168" teleports="11" halting="7165" stopped="113" meanWaitingTime="0.83" meanTravelTime="1042.14" meanSpeed="8.12" meanSpeedRelative="0.52" discarded="0" duration="1394"/>
-    <step time="29020.00" loaded="108464" inserted="101549" running="18826" waiting="12" ended="82723" arrived="82723" collisions="168" teleports="11" halting="7160" stopped="110" meanWaitingTime="0.83" meanTravelTime="1042.16" meanSpeed="8.12" meanSpeedRelative="0.52" discarded="0" duration="1277"/>
-    <step time="29021.00" loaded="108464" inserted="101567" running="18832" waiting="12" ended="82735" arrived="82735" collisions="168" teleports="11" halting="7162" stopped="108" meanWaitingTi
+    <step time="29114.00" loaded="111662" inserted="103148" running="19052" waiting="10" ended="84096" arrived="84096" collisions="179" teleports="11" halting="7803" stopped="117" meanWaitingTime="0.83" meanTravelTime="1044.56" meanSpeed="7.70" meanSpeedRelative="0.49" discarded="0" duration="1373"/>
+    <step time="29115.00" loaded="111662" inserted="103166" running="19062" waiting="11" ended="84104" arrived="84104" collisions="179" teleports="11" halting="7779" stopped="118" meanWaitingTime="0.83" meanTravelTime="1044.57" meanSpeed="7.70" meanSpeedRelative="0.49" discarded="0" duration="1045"/>
+    <step time="29116.00" loaded="111662" inserted="103175" running="19056" waiting="11" ended="84119" arrived="84119" collisions="179" teleports="11" halting="7793" stopped="122" meanWaitingTime="0.83" meanTrav
 st_27000.00.xml.gz
 st_28800.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warning: No connection between edge '774546693#2' and edge 'tr_22
+Warning: No connection between edge '479419796' and edge 'tr_211_210' found.
+Warning: No connection betwee
