@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T00:52:21
+﻿updated 2026-12-05T00:54:25
 sumo running: True
-    <step time="25474.00" loaded="56041" inserted="49709" running="9272" waiting="0" ended="40437" arrived="40437" collisions="106" teleports="0" halting="3137" stopped="114" meanWaitingTime="0.80" meanTravelTime="1106.52" meanSpeed="8.84" meanSpeedRelative="0.58" discarded="0" duration="988"/>
-    <step time="25475.00" loaded="56041" inserted="49718" running="9273" waiting="0" ended="40445" arrived="40445" collisions="106" teleports="0" halting="3136" stopped="112" meanWaitingTime="0.80" meanTravelTime="1106.41" meanSpeed="8.83" meanSpeedRelative="0.58" discarded="0" duration="710"/>
-    <step time="25476.00" loaded="56041" inserted="49728" running="9277" waiting="0" ended="40451" arrived="
+    <step time="25640.00" loaded="58908" inserted="52173" running="10511" waiting="0" ended="41662" arrived="41662" collisions="113" teleports="0" halting="3698" stopped="97" meanWaitingTime="0.80" meanTravelTime="1098.90" meanSpeed="8.46" meanSpeedRelative="0.56" discarded="0" duration="592"/>
+    <step time="25641.00" loaded="58908" inserted="52190" running="10522" waiting="0" ended="41668" arrived="41668" collisions="114" teleports="0" halting="3641" stopped="95" meanWaitingTime="0.80" meanTravelTime="1098.84" meanSpeed="8.45" meanSpeedRelative="0.56" discarded="0" duration="1169"/>
+    <step time="25642.00" loaded="58908" inserted="52207" running="10533" waiting="2" ended="41674" arrived="41674" collisions="114" teleports="0" h
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: Vehicle 'h06_10581' performs emergency braking on lane ':9065211922_4_0' with decel=9.00, wished=4.50, severity=1.00, time=25364.00.
-Warning: Invalid departPos 75.00 given for person 'pb42118x' walking fro
+Warning: No connection between stop 'stop_8005110' and stop 'stop_8001688' found.
+Warning: Invalid departPos 55.80 given for 
