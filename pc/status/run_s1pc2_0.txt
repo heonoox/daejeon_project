@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T00:44:06
+﻿updated 2026-12-05T00:46:10
 sumo running: True
-    <step time="24290.00" loaded="46575" inserted="40457" running="6776" waiting="0" ended="33681" arrived="33681" collisions="67" teleports="0" halting="2452" stopped="89" meanWaitingTime="0.81" meanTravelTime="1121.58" meanSpeed="9.08" meanSpeedRelative="0.56" discarded="0" duration="390"/>
-    <step time="24291.00" loaded="46575" inserted="40462" running="6774" waiting="1" ended="33688" arrived="33688" collisions="67" teleports="0" halting="2440" stopped="85" meanWaitingTime="0.81" meanTravelTime="1121.57" meanSpeed="9.08" meanSpeedRelative="0.56" discarded="0" duration="151"/>
-    <step time="24292.00" loaded="46575" inserted="40466" running="6776" waiting="0" ended="33690" arrived="33690" collisions="67" teleports="0" halting="2422" stopped="86" meanWaitingTime="0.81" meanTravelTime="1121.57" meanSpeed="9.11" meanSpeedRelative="0.56" discarded="0
+    <step time="24680.00" loaded="48862" inserted="42739" running="6952" waiting="0" ended="35787" arrived="35787" collisions="79" teleports="0" halting="2416" stopped="88" meanWaitingTime="0.81" meanTravelTime="1113.33" meanSpeed="9.18" meanSpeedRelative="0.57" discarded="0" duration="306"/>
+    <step time="24681.00" loaded="48862" inserted="42747" running="6950" waiting="0" ended="35797" arrived="35797" collisions="79" teleports="0" halting="2412" stopped="88" meanWaitingTime="0.81" meanTravelTime="1113.27" meanSpeed="9.20" meanSpeedRelative="0.57" discarded="0" duration="236"/>
+    <step time="24682.00" loaded="48862" inserted="42754" running="6950" waiting="0" ended="35804" arrived="35804" collisions="79" teleports="0" halting="2409" stopped="88" meanWaitingTime="0.81" meanTravelTime="1113.24" meanSpeed="9.21" meanSpeedRelative="0.57" discarded="0" duration="150"/>
 st_21600.00.xml.gz
 st_23400.00.xml.gz
-Warning: Vehicle 'h06f_1339_d539' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=24050.00.
-Warning: No connection between stop 'stop_8007184' and stop 'stop_8007244' fo
+Warning: Invalid departPos 44.90 given for person 'pb303688x' walking from edge '-28724122#4'. Using edge end instead.
+Warning: Vehicle 'h06_3664' performs emergency braking on lane '846852011#3_1' with decel=
