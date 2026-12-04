@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T00:06:55
+﻿updated 2026-12-05T00:08:59
 sumo running: True
-    <step time="30241.00" loaded="127621" inserted="121265" running="19883" waiting="18" ended="101382" arrived="101382" collisions="296" teleports="20" halting="7657" stopped="123" meanWaitingTime="0.85" meanTravelTime="1063.81" meanSpeed="7.63" meanSpeedRelative="0.49" discarded="0" duration="1495"/>
-    <step time="30242.00" loaded="127621" inserted="121278" running="19880" waiting="18" ended="101398" arrived="101398" collisions="296" teleports="20" halting="7494" stopped="121" meanWaitingTime="0.85" meanTravelTime="1063.82" meanSpeed="7.72" meanSpeedRelative="0.49" discarded="0" duration="1937"/>
-    <step time="30243.00" loaded="127621" inserted="121297" running="19884" waiting="20" ended="101413" arriv
+    <step time="30308.00" loaded="130850" inserted="122315" running="19967" waiting="16" ended="102348" arrived="102348" collisions="301" teleports="20" halting="7998" stopped="129" meanWaitingTime="0.86" meanTravelTime="1064.71" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="796"/>
+    <step time="30309.00" loaded="130850" inserted="122330" running="19967" waiting="16" ended="102363" arrived="102363" collisions="301" teleports="20" halting="8056" stopped="132" meanWaitingTime="0.86" meanTravelTime="1064.71" meanSpeed="7.84" meanSpeedRelative="0.50" discarded="0" duration="1569"/>
+    <step time="30310.00" loaded="130850" inserted="122351" running="19976" waiting="17" ended="102375" arrived="102375" collisions="301" teleports="20" halting="7976" stopped="130" meanWaitingTime="0.86" meanTravelTime="1064.69" meanSpeed="7.
 st_27000.00.xml.gz
 st_28800.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warning: Vehicle 'h08_3501' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50,
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edg
