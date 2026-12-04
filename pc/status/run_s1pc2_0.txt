@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T01:54:22
+﻿updated 2026-12-05T01:56:26
 sumo running: True
-    <step time="29038.00" loaded="108464" inserted="101834" running="18666" waiting="10" ended="83168" arrived="83168" collisions="404" teleports="0" halting="7513" stopped="128" meanWaitingTime="0.82" meanTravelTime="1044.70" meanSpeed="7.92" meanSpeedRelative="0.50" discarded="0" duration="1305"/>
-    <step time="29039.00" loaded="108464" inserted="101851" running="18666" waiting="9" ended="83185" arrived="83185" collisions="404" teleports="0" halting="7544" stopped="124" meanWaitingTime="0.82" meanTravelTime="1044.66" meanSpeed="7.91" meanSpeedRelative="0.50" discarded="0" duration="1116"/>
-    <step time="29040.00" loaded="108464" inserted="101880" running="18662" waiting="11" ended="83218" arrived="83218" collisions="405" teleports="0" halting="7240" stopped="125" meanWaitingTime="0.82" meanTravelTime="1044.66" meanSpeed="7.94" meanSpeedRelative="0.50" discarded="0" durati
+    <step time="29134.00" loaded="111662" inserted="103463" running="18829" waiting="10" ended="84634" arrived="84634" collisions="417" teleports="0" halting="7135" stopped="118" meanWaitingTime="0.82" meanTravelTime="1047.11" meanSpeed="8.15" meanSpeedRelative="0.52" discarded="0" duration="1549"/>
+    <step time="29135.00" loaded="111662" inserted="103480" running="18837" waiting="9" ended="84643" arrived="84643" collisions="417" teleports="0" halting="7161" stopped="120" meanWaitingTime="0.82" meanTravelTime="1047.11" meanSpeed="8.15" meanSpeedRelative="0.52" discarded="0" duration="1106"/>
+    <step time="29136.00" loaded="111662" inserted="103493" running="18832" waiting="8" ended="84661" arrived="84661" c
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
 st_28800.00.xml.gz
 Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warning: Vehicle 'h08_19577_d2633'; junction collision with vehicle 'h08_7611_d6791', lane=':cluster_7170696752_951131760_cluster_312220611_4213322164_22_0', gap=-5.92, time=29046.00, stage
+Warning: No connection between edge '774546693#
