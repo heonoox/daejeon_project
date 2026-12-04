@@ -1,30 +1,69 @@
-"""노선별 필요 버스 대수 추정 (공식 노선별 대수 자료가 없어 시간표로 역산).
-  대수 = 올림(운행시간 x 2 ÷ 평일 배차). 운행시간(RUN_TM)은 편도 - 버스는 갔다가 돌아와야 다음 배차를 맡으므로 x 2.
-  회차 휴식시간·예비차는 넣지 않았다 → 실제 보유 대수보다 조금 작게 나온다.
+"""노선별 운행 버스 대수 추정 (노선별 공식 대수가 공개되지 않아 시간표로 역산).
+  대수 = 올림((편도 운행시간 x 2 + 회차 휴식 L) ÷ 출퇴근 배차),  출퇴근 배차 = 평일 배차 - 2분
+  근거(대전시버스운송사업조합 답변): 운행 버스 964대로 한정, 출퇴근 시간에는 평균 배차를 약 2~3분 줄여 운행
+    → 버스 대수는 가장 자주 다니는 출퇴근 배차가 정한다. 2~3분 중 작은 쪽(2분)을 써서 적게 잡는다.
+  회차 휴식 L: 대전 시내버스 111개 노선 합계가 964대에 가장 가깝게 되는 값. 세종·계룡 등 광역 노선에도 같은 방식을 쓴다.
 출력: ppt/노선별_버스대수_추정.md     실행: python3 ppt/route_buses.py
 """
 import json, math, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-R = json.load(open(os.path.join(ROOT, "public/data/bus/bus_route_list.json")))["routes"]
-ov = {r["노선"]: r["트램300m안_비율"] for r in json.load(open(os.path.join(ROOT, "ppt/route_overlap_result.json")))["노선별"]}
-need = lambda r, h: math.ceil(2 * r["runTimeMin"] / h)
-rows = sorted(R, key=lambda r: -need(r, r["intervalMin"]))
-total = sum(need(r, r["intervalMin"]) for r in R)
-TYPE = {"1": "급행", "2": "간선", "4": "지선", "5": "마을"}  # shortcut: 노선유형 코드 뜻은 노선번호로 추정(1~4=급행1~4, 3자리=간선, 2자리=지선), 공식 코드표 확인 필요
-city = [r for r in R if r["routeType"] in TYPE]
-city_total = sum(need(r, r["intervalMin"]) for r in city)
-assert len(R) == 141 and len(city) == 111 and city_total < total
-L = [f"# 노선별 버스 대수 추정 (141개 노선, 평일)\n",
-     f"- 계산: 대수 = 올림(편도 운행시간 × 2 ÷ 배차). 출처: 대전 버스 노선정보 API(`public/data/bus/bus_route_list.json`)",
-     f"- API 141개 노선 전체 합계 {total}대. 이 중 급행·간선·지선·마을 유형이 정확히 **111개 노선 → {city_total}대** (대전 시내버스 111개 노선으로 추정)",
-     f"  - 나머지 30개 노선(유형 3·6·7·8·9: 1001·B1·M1·1000번대 등, 세종·광역 노선으로 보임) {total - city_total}대",
-     f"- 대전시 1,094대(111개 노선, 예비 포함)와 비교하면 {1094 - city_total}대({100 * (1094 - city_total) / 1094:.0f}%) 모자람 → 예비차·회차 휴식·출퇴근 시간 더 짧은 배차가 빠져서 시간표 역산은 실제보다 작게 나온다",
-     "- 노선별 공식 대수는 공개 자료에서 찾지 못함(대전시 버스정책과 문의 필요)\n",
-     "| 노선 | 유형 | 편도 운행(분) | 배차(분) | 추정 대수 | 배차 +1분 | 배차 +2분 | 트램 300 m 안 정류장 % |", "|---|---|---|---|---|---|---|---|"]
-for r in rows:
-    h = r["intervalMin"]; n = need(r, h)
-    L.append(f"| {r['routeNo']} | {TYPE.get(r['routeType'], '광역 등')} | {r['runTimeMin']} | {h} | {n} | {need(r, h + 1)} ({need(r, h + 1) - n:+d}) | {need(r, h + 2)} ({need(r, h + 2) - n:+d}) | {ov.get(r['routeNo'], '')} |")
-open(os.path.join(ROOT, "ppt/노선별_버스대수_추정.md"), "w").write("\n".join(L) + "\n")
-print("합계", total, "대전 111개", city_total)
-for t, nm in TYPE.items():
-    rs = [r for r in R if r["routeType"] == t]; print(nm, len(rs), sum(need(r, r["intervalMin"]) for r in rs)); print("\n".join(L[6:16]))
+J = lambda p: json.load(open(os.path.join(ROOT, p)))
+R = J("public/data/bus/bus_route_list.json")["routes"]
+ov = {r["노선"]: r["트램300m안_비율"] for r in J("ppt/route_overlap_result.json")["노선별"]}
+STOPS = J("public/data/bus/bus_route_stops.json")
+FLEET, SPARE = 1094, 64  # 보유 대수, 예비차 (팀 확인 값)
+RUN = 964                 # 운행 버스 (버스운송사업조합 답변). 1,094 - 64 = 1,030과 66대 차이 - 기준 시점이 다른 것으로 보임
+PEAK = 2                  # 출퇴근 배차 단축(분)
+# shortcut: 유형 코드 뜻은 노선 번호·기종점으로 추정, 공식 코드표 확인 필요
+GROUP = {"1": "대전 급행", "2": "대전 간선", "4": "대전 지선", "5": "대전 마을",
+         "6": "기타(대덕특구 순환)", "3": "세종 연계", "7": "세종 연계", "8": "청주·오송 연계", "9": "계룡·논산 연계"}
+CITY = ("1", "2", "4", "5")
+need = lambda r, h, L, d=PEAK: math.ceil((2 * r["runTimeMin"] + L) / max(h - d, 1))
+city = [r for r in R if r["routeType"] in CITY]
+L = min(range(0, 91), key=lambda L: abs(sum(need(r, r["intervalMin"], L) for r in city) - RUN))
+assert len(R) == 141 and len(city) == 111
+assert abs(sum(need(r, r["intervalMin"], L) for r in city) - RUN) <= 10, L
+
+def ends(r):
+    st = STOPS.get(r["routeId"], [])
+    return f"{st[0]['name']} ~ {max(st, key=lambda s: math.dist((s['lat'], s['lng']), (st[0]['lat'], st[0]['lng'])))['name']}" if st else ""
+
+rows = []
+for r in R:
+    h = r["intervalMin"]
+    rows.append(dict(r=r, g=GROUP[r["routeType"]], base=need(r, h, 0, 0), n=need(r, h, L), p1=need(r, h + 1, L), p2=need(r, h + 2, L)))
+sums = {}
+for x in rows:
+    s = sums.setdefault(x["g"], [0, 0, 0]); s[0] += 1; s[1] += x["base"]; s[2] += x["n"]
+cut = {no: (need(r, r["intervalMin"], L), need(r, h2, L)) for no, h2 in (("102", 12), ("605", 16)) for r in city if r["routeNo"] == no}
+spare = sum(a - b for a, b in cut.values())
+low = sum(need(r, r["intervalMin"], 0, 0) - need(r, h2, 0, 0) for no, h2 in (("102", 12), ("605", 16)) for r in city if r["routeNo"] == no)
+assert low == 13 and spare >= low, (cut, low)  # 시간표만으로 센 13대가 가장 적게 잡은 값
+
+out = [f"# 노선별 운행 버스 대수 추정 (141개 노선, 평일)\n",
+       "## 계산 방법",
+       f"- 대수 = 올림((편도 운행시간 × 2 + 회차 휴식 {L}분) ÷ 출퇴근 배차). 출퇴근 배차 = 평일 배차 − {PEAK}분. 시간표: 대전 버스 노선정보 API(`public/data/bus/bus_route_list.json`)",
+       f"- 근거: 대전시버스운송사업조합 답변 — 운행 버스 **{RUN}대**로 한정, 출퇴근 시간에는 평균 배차를 약 2~3분 줄여 운행. 버스 대수는 출퇴근 배차가 정하므로 2분(적게 잡는 쪽)을 썼다.",
+       f"- 회차 휴식 {L}분은 대전 시내버스 111개 노선 합계가 {RUN}대에 맞도록 정한 값이다. (참고: 보유 {FLEET:,}대 − 예비 {SPARE}대 = {FLEET - SPARE:,}대와 {FLEET - SPARE - RUN}대 차이, 기준 시점이 다른 것으로 보임)",
+       "- 세종·계룡 등 광역 노선도 같은 방식(같은 휴식 시간)으로 계산했다. 맞춰 볼 공식 합계가 없어 검증은 못 했다.",
+       f"- 감차 확인(개편안 102번 8→12분, 605번 11→16분): 이 방식이면 102번 {cut['102'][0]}→{cut['102'][1]}대, 605번 {cut['605'][0]}→{cut['605'][1]}대 → {spare}대. 출퇴근 단축·휴식 없이 시간표만으로 세면 {low}대 → **남는 버스는 적게 잡아도 {low}대**\n",
+       "## 합계", "| 구분 | 노선 수 | 시간표만 | 휴식 포함 추정 |", "|---|---|---|---|"]
+for g in dict.fromkeys(GROUP.values()):
+    if g in sums:
+        out.append(f"| {g} | {sums[g][0]} | {sums[g][1]} | {sums[g][2]} |")
+ct = [sum(sums[GROUP[t]][i] for t in CITY) for i in (0, 1, 2)]
+out.append(f"| **대전 시내버스 소계** | **{ct[0]}** | **{ct[1]}** | **{ct[2]}** (조합 발표 {RUN}) |")
+out.append(f"| 전체 | {len(R)} | {sum(x['base'] for x in rows)} | {sum(x['n'] for x in rows)} |\n")
+for g in dict.fromkeys(GROUP.values()):
+    grp = sorted([x for x in rows if x["g"] == g], key=lambda x: -x["n"])
+    if not grp:
+        continue
+    out += [f"## {g} ({len(grp)}개 노선, {sum(x['n'] for x in grp)}대)",
+            "| 노선 | 기점 ~ 반환점 | 편도(분) | 배차(분) | 추정 대수 | 배차 +1분 | 배차 +2분 | 트램 300 m 안 정류장 % |",
+            "|---|---|---|---|---|---|---|---|"]
+    for x in grp:
+        r, n = x["r"], x["n"]
+        out.append(f"| {r['routeNo']} | {ends(r)} | {r['runTimeMin']} | {r['intervalMin']} | {n} | {x['p1']} ({x['p1'] - n:+d}) | {x['p2']} ({x['p2'] - n:+d}) | {ov.get(r['routeNo'], '')} |")
+    out.append("")
+open(os.path.join(ROOT, "ppt/노선별_버스대수_추정.md"), "w").write("\n".join(out))
+print("L", L, "대전", ct, "남는 버스", low, "~", spare); print("\n".join(out[8:21]))
