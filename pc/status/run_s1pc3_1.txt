@@ -1,12 +1,13 @@
-﻿updated 2026-12-05T05:53:55
+﻿updated 2026-12-05T05:55:58
 sumo running: True
-    <step time="44832.00" loaded="296232" inserted="291465" running="13803" waiting="20" ended="277662" arrived="277662" collisions="863" teleports="0" halting="5253" stopped="148" meanWaitingTime="1.30" meanTravelTime="1173.00" meanSpeed="8.20" meanSpeedRelative="0.52" discarded="0" duration="485"/>
-    <step time="44833.00" loaded="296232" inserted="291477" running="13805" waiting="20" ended="277672" arrived="277672" collisions="863" teleports="0" halting="5274" stopped="151" meanWaitingTime="1.30" meanTravelTime="1172.99" meanSpeed="8.21" meanSpeedRelative="0.52" discarded="0" duration="446"/>
-    <step time="44834.00" loaded="296232" inserted="291484" running="13803" waiting=
+    <step time="45049.00" loaded="298697" inserted="294109" running="14028" waiting="18" ended="280081" arrived="280081" collisions="886" teleports="0" halting="4973" stopped="174" meanWaitingTime="1.31" meanTravelTime="1172.91" meanSpeed="8.59" meanSpeedRelative="0.55" discarded="0" duration="504"/>
+    <step time="45050.00" loaded="298697" inserted="294118" running="14025" waiting="18" ended="280093" arrived="280093" collisions="887" teleports="0" halting="4952" stopped="172" meanWaitingTime="1.31" meanTravelTime="1172.90" meanSpeed="8.60" meanSpeedRelative="0.55" discarded="0" duration="525"/>
+    <step time="45051.00" loaded="298697" inserted="294129" running="14032" waiting="
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
 st_41400.00.xml.gz
 st_43200.00.xml.gz
-Warning: Vehicle 'bus_30300127.10' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=44832.00.
-Warning: Vehicle 'bus_30300127.10' performs emergency stop at the end of lane '-442916
+st_45000.00.xml.gz
+Warning: Vehicle 'bus_30300047.20' performs emergency stop at the end of lane '-38141837#21_0' because of a red traffic light (decel=0.00, offset=4.00), time=45050.00.
+Warning: Vehicle 'h12_4252'; junction collision with vehicle 'h12_4957_d4395', lane=':cluster_318361311_473
