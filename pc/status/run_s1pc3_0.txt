@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T03:25:19
+﻿updated 2026-12-05T03:27:23
 sumo running: True
-    <step time="30651.00" loaded="134016" inserted="127868" running="19970" waiting="19" ended="107898" arrived="107898" collisions="233" teleports="0" halting="7775" stopped="131" meanWaitingTime="0.84" meanTravelTime="1067.79" meanSpeed="7.92" meanSpeedRelative="0.51" discarded="0" duration="864"/>
-    <step time="30652.00" loaded="134016" inserted="127882" running="19968" waiting="19" ended="107914" arrived="107914" collisions="233" teleports="0" halting="7834" stopped="135" meanWaitingTime="0.84" meanTravelTime="1067.74" meanSpeed="7.90" meanSpeedRelative="0.51" discarded="0" duration="1082"/>
-    <step time="30653.00" 
+    <step time="30759.00" loaded="137216" inserted="129549" running="20006" waiting="19" ended="109543" arrived="109543" collisions="247" teleports="0" halting="7817" stopped="139" meanWaitingTime="0.84" meanTravelTime="1068.54" meanSpeed="8.05" meanSpeedRelative="0.51" discarded="0" duration="887"/>
+    <step time="30760.00" loaded="137216" inserted="129570" running="20015" waiting="19" ended="109555" arrived="109555" collisions="247" teleports="0" halting="7821" stopped="136" meanWaitingTime="0.84" meanTravelTime="1068.56" meanSpeed="8.02" meanSpeedRelative="0.51" discarded="0" duration="1497"/>
+    <step time="30761.00" loaded="137216" inserted="129586" running="20018" waiting="19" ended="109568" arrived="109568" c
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: Vehicle 'h07_12056_d10578'; collision with vehicle 'h08f_3224_d11919', lane='969447129_1', gap=-6.29, time=30639.00, stage=move.
-Warning: Vehicle 'h08_11605_d10692'; junction collision with vehicle 'h08_20043
+Warning: Vehicle 'bus_30300094.5' performs emergency stop at the end of lane '1416532929#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=30764.00.
+Warning: Vehicle
