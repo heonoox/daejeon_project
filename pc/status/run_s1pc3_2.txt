@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T07:06:12
+﻿updated 2026-12-05T07:08:16
 sumo running: True
-    <step time="50977.00" loaded="368840" inserted="363987" running="14431" waiting="1" ended="349556" arrived="349556" collisions="461" teleports="0" halting="5673" stopped="149" meanWaitingTime="1.43" meanTravelTime="1179.51" meanSpeed="7.93" meanSpeedRelative="0.50" discarded="0" duration="348"/>
-    <step time="50978.00" loaded="368840" inserted="363998" running="14431" waiting="1" ended="349567" arrived="349567" collisions="461" teleports="0" halting="5696" stopped="152" meanWaitingTime="1.43" meanTravelTime="1179.51" meanSpeed="7.93" meanSpeedRelative="0.50" discarded="0" duration="469"/>
-    <step time="50979.00" loade
+    <step time="51208.00" loaded="371174" inserted="366764" running="14408" waiting="1" ended="352356" arrived="352356" collisions="476" teleports="0" halting="5708" stopped="159" meanWaitingTime="1.43" meanTravelTime="1179.89" meanSpeed="8.13" meanSpeedRelative="0.51" discarded="0" duration="616"/>
+    <step time="51209.00" loaded="371174" inserted="366775" running="14409" waiting="1" ended="352366" arrived="352366" collisions="476" teleports="0" halting="5752" stopped="155" meanWaitingTime="1.43" meanTravelTime="1179.89" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="417"/>
+    <step time="51210.00" loaded="371174" inserted="366784" running="14408" waiting="1" ended="352376" arrived="352376" collisions="
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
-Warning: Vehicle 'bus_30300108.18' performs emergency stop at the end of lane '53259881#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=50960.00.
-Warning: Vehicle 'bus_30300108.18' performs emergency stop at the end of lane '5325988
+Warning: Vehicle 'bus_30300108.18' performs emergency stop at the end of lane '53259881#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=51141.00.
+Warning: Vehicle 'bus_30300108.18' performs emergency stop at the end of lane '53259881#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=5114
