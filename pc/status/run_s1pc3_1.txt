@@ -1,10 +1,11 @@
-﻿updated 2026-12-05T05:25:01
+﻿updated 2026-12-05T05:27:05
 sumo running: True
-    <step time="41276.00" loaded="256341" inserted="251732" running="12098" waiting="8" ended="239634" arrived="239634" collisions="532" teleports="0" halting="4356" stopped="158" meanWaitingTime="1.28" meanTravelTime="1176.75" meanSpeed="8.31" meanSpeedRelative="0.53" discarded="0" duration="393"/>
-    <step time="41277.00" loaded="256341" inserted="251741" running="12099" waiting="8" ended="239642" arrived="239642" collisions="532" teleports="0" halting="4409" stopped="165" meanWaitingTime="1.28" meanTravelTime="1176.74" meanSpeed="8.31" meanSpeedRelative="0.53" discarded="0" duration="401"/>
-    <step time="41278.00" loaded="256341" inserted="251749" running="12100" waiting="8" ended="239649" arrived="239649" collisions=
+    <step time="41521.00" loaded="260487" inserted="254318" running="12092" waiting="6" ended="242226" arrived="242226" collisions="554" teleports="0" halting="4567" stopped="152" meanWaitingTime="1.29" meanTravelTime="1176.80" meanSpeed="8.14" meanSpeedRelative="0.52" discarded="0" duration="524"/>
+    <step time="41522.00" loaded="260487" inserted="254327" running="12097" waiting="6" ended="242230" arrived="242230" collisions="555" teleports="0" halting="4555" stopped="153" meanWaitingTime="1.29" meanTravelTime="1176.80" meanSpeed="8.16" meanSpeedRelative="0.52" discarded="0" duration="414"/>
+    <step time="41523.00" loaded="260487" inserted="254337" running="12095" waiting="6" ended="242242" arrived="2
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
-Warning: Vehicle 'bus_30300053.16' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=41281.00.
-Warning: Vehicle 'bus_30300108.9' performs emergency stop at the end of lane '53259881#1_0' because of a red traffic
+st_41400.00.xml.gz
+Warning: Vehicle 'bus_30300053.15' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=41522.00.
+Warning: Vehicle 'h11f_8022_d4646'; junction collision with vehicle 'h11f_1950', lane=':cluster_12599742068_1259974
