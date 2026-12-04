@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T06:24:52
+﻿updated 2026-12-05T06:26:56
 sumo running: True
-    <step time="48208.00" loaded="336336" inserted="331595" running="14364" waiting="6" ended="317231" arrived="317231" collisions="1199" teleports="1" halting="5200" stopped="136" meanWaitingTime="1.39" meanTravelTime="1174.36" meanSpeed="8.39" meanSpeedRelative="0.53" discarded="0" duration="478"/>
-    <step time="48209.00" loaded="336336" inserted="331602" running="14365" waiting="6" ended="317237" arrived="317237" collisions="1199" teleports="1" halting="5213" stopped="140" meanWaitingTime="1.39" meanTravelTime="1174.35" meanSpeed="8.39" meanSpeedRelative="0.53" discarded="0" duration="570"/>
-    <step time="48210.00" loaded="336336" inserted="331614" running="14361" waiting="6" ended="317253" arrived="317253" collisions="1199" teleports="1" halting="5243" stopped="143" meanWaitingTime="1.39" meanTravelTime="1174.34" meanSpeed="8.38" meanSpeedRelative="0.53" discarded="0
+    <step time="48439.00" loaded="338696" inserted="334300" running="14378" waiting="7" ended="319922" arrived="319922" collisions="1223" teleports="2" halting="5630" stopped="122" meanWaitingTime="1.39" meanTravelTime="1175.20" meanSpeed="8.08" meanSpeedRelative="0.51" discarded="0" duration="663"/>
+    <step time="48440.00" loaded="338696" inserted="334310" running="14377" waiting="7" ended="319933" arrived="319933" collisions="1223" teleports="2" halting="5618" stopped="126" meanWaitingTime="1.39" meanTravelTime="1175.21" meanSpeed="8.08" meanSpeedRelative="0.51" discarded="0" duration="580"/>
+    <step time="48441.00" loaded="338696" inserted="334328" running="14385" waiting="8" ended="319943" arrived="319943" collisions="1223" teleports="2" h
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
@@ -10,5 +10,5 @@ st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
-Warning: No connection between stop 'ts_sw_117_118' and stop 'stop_8002973' found.
-Warning: Vehicle 'bus_30300053.26' performs emergency stop at the end of lane '-
+Warning: No connection between stop 'stop_8007274' and stop 'stop_8007273' found.
+Warning: Vehicle 'h13_3126' performs emergency braking on lane '28889900#0_1' with decel=9.00, w
