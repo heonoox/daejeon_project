@@ -3,7 +3,7 @@
 #  - 경로 탐색: 시간표 기반 CSA(가장 빨리 도착). 차 도착시각 = 출발시각 + 그 정류장까지 걸린 시간(A안-3 실행 중앙값)
 #    환승: 같은 정류장 3분, 직선 300m 안 다른 버스 정류장은 실제 보행로로 걸어서(foot_paths.json 미리 계산, 600m 이하, 노인 0.7m/s, 그 외 1.2m/s)
 #  - 새 경로가 지금 기다리는 노선 그대로면 바꾸지 않음. 찾은 경로는 OUT/replan.csv에 기록
-# - 버스가 BUSW초(기본 200, 신호 대기와 구분) 넘게 못 움직이면: 가야 할 차로로 못 들어가는 중이면 옆 차로 ±20m 승용차를 빼서 틈을 만들고,
+# - 버스가 BUSW초(기본 120: 순간이동 300초 전에 3번 손쓸 수 있게) 넘게 못 움직이면: 가야 할 차로로 못 들어가는 중이면 옆 차로 ±20m 승용차를 빼서 틈을 만들고,
 #   맨 앞에서 양보만 하는 중이면 승용차를 무시하고 지나가게 함. 앞차에 막힌 정체는 그대로 둠. OUT/bus_rescue.csv
 # - 승용차가 한자리에서 CAR초(기본 180) 넘게 못 움직이면 시뮬레이션에서 뺌(교착 풀기, 버스·철도는 절대 안 뺌). OUT/removed.csv에 기록
 # 사용: python3 replan_traci.py OUT WAIT -- <sumo 옵션들>  (환경변수 CAR로 승용차 제거 기준 초)
@@ -79,7 +79,7 @@ for k, (es, ln) in FP.items(): a, b = k.split('|'); foot[a].append((b, ln))
 # shortcut: 철도역(ts_)은 선로 위라 걸어서 갈아타기 목록에 없음(같은 역 안 환승만), 버스<->철도 도보 환승이 필요하면 역 접근로로 확장
 print('정류장', len(stops), flush=True)
 CAR = float(os.environ.get('CAR', 180)); nrm = 0
-BUSW = float(os.environ.get('BUSW', 200)); nbs = 0; rescued = set()
+BUSW = float(os.environ.get('BUSW', 120)); nbs = 0; rescued = set()
 bslog = open(OUT + '/bus_rescue.csv', 'a', encoding='utf-8'); bslog.write('time,bus,lane,waiting,kind,cars_removed\n')
 rmlog = open(OUT + '/removed.csv', 'a', encoding='utf-8'); rmlog.write('time,vehicle,lane,waiting\n')
 log = open(OUT + '/replan.csv', 'a', encoding='utf-8'); log.write('time,person,stop,old_lines,new_legs,est_arrival\n')
@@ -96,15 +96,18 @@ while t < END and traci.simulation.getMinExpectedNumber() > 0:
                 cur = traci.vehicle.getLaneID(v); e = traci.vehicle.getRoadID(v); x = traci.vehicle.getLanePosition(v); gone = set()
                 need = any(bl[0] == cur and bl[3] != 0 for bl in traci.vehicle.getBestLanes(v))  # 가야 할 차로가 아님
                 ld = traci.vehicle.getLeader(v, 30)
-                if need and not e.startswith(':'):  # 차로 변경 실패: 옆 차로의 승용차를 빼서 틈을 만듦
+                if need and not e.startswith(':'):  # 차로 변경 실패: 옆 차로의 승용차를 빼서 틈을 만들고 가야 할 차로로 바꾸라고 지시
                     kind = '차로변경'
+                    tgt = [int(bl[0].rsplit('_', 1)[1]) for bl in traci.vehicle.getBestLanes(v) if bl[3] == 0 and bl[0].rsplit('_', 1)[0] == e]
                     for ln in range(traci.edge.getLaneNumber(e)):
                         if f'{e}_{ln}' != cur:
                             gone |= {c for c in traci.lane.getLastStepVehicleIDs(f'{e}_{ln}') if c.startswith('h') and -20 <= traci.vehicle.getLanePosition(c) - x <= 20}
+                    if tgt: traci.vehicle.changeLane(v, tgt[0], 60)
                 elif ld is None or ld[1] > 15:  # 맨 앞에서 양보만 하는 중: 승용차를 무시하고 지나가게
                     kind = '양보'
                     try: traci.vehicle.setParameter(v, 'junctionModel.ignoreTypes', 'car')
                     except traci.TraCIException: pass
+                    traci.vehicle.setSpeedMode(v, 23)  # 교차로 우선권 무시(신호는 지킴), 다시 달리면 31로 되돌림
                 else: kind = '정체'  # 앞차에 막혀 있음: 손대지 않음
                 for c in gone - dead:
                     rmlog.write(f'{t:.0f},{c},{traci.vehicle.getLaneID(c)},bus:{v}\n'); traci.vehicle.remove(c); nrm += 1; dead.add(c)
@@ -113,7 +116,7 @@ while t < END and traci.simulation.getMinExpectedNumber() > 0:
             elif v in rescued and traci.vehicle.getSpeed(v) > 1:
                 try: traci.vehicle.setParameter(v, 'junctionModel.ignoreTypes', '')
                 except traci.TraCIException: pass
-                rescued.discard(v)
+                traci.vehicle.setSpeedMode(v, 31); rescued.discard(v)
             continue
         if not v.startswith('h'): continue  # 승용차(h..)만, 버스·철도 제외
         w = traci.vehicle.getWaitingTime(v)
