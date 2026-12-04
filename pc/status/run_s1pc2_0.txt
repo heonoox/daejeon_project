@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T02:06:46
+﻿updated 2026-12-05T02:08:50
 sumo running: True
-    <step time="29652.00" loaded="118024" inserted="111762" running="19336" waiting="12" ended="92426" arrived="92426" collisions="469" teleports="0" halting="7447" stopped="120" meanWaitingTime="0.82" meanTravelTime="1053.27" meanSpeed="7.95" meanSpeedRelative="0.51" discarded="0" duration="1492"/>
-    <step time="29653.00" loaded="118024" inserted="111784" running="19343" waiting="11" ended="92441" arrived="92441" collisions="469" teleports="0" halting="7442" stopped="118" meanWaitingTime="0.82" meanTravelTime="1053.28" meanSpeed="7.97" meanSpeedRelative="0.51" discarded="0" duration="880"/>
-    <step time="29654.00" loaded="118024" inserted="111804" running="19343" waiting="12" ended="92461" arrived="92461" collisions="469" teleports="0" halting="7498" stopped="122" meanWaitingTime="0.82" mean
+    <step time="29679.00" loaded="118024" inserted="112184" running="19346" waiting="11" ended="92838" arrived="92838" collisions="473" teleports="0" halting="7779" stopped="120" meanWaitingTime="0.82" meanTravelTime="1053.47" meanSpeed="7.84" meanSpeedRelative="0.50" discarded="0" duration="1071"/>
+    <step time="29680.00" loaded="118024" inserted="112199" running="19341" waiting="12" ended="92858" arrived="92858" collisions="473" teleports="0" halting="7554" stopped="122" meanWaitingTime="0.82" meanTravelTime="1053.49" meanSpeed="7.85" meanSpeedRelative="0.50" discarded="0" duration="1359"/>
+    <step time="29681.00" loaded="118024" inserted="112225" running="19355" waiting="11" ended="92870" arrived="92870" collisions="473" teleports="0" halting="7448" stopped="119" meanWaitingTime="0.82" meanTravelTime="1053.54" meanSpeed="7.88" meanSpeedRelative="0.50" discarded="0" du
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
 st_28800.00.xml.gz
-Warning: Vehicle 'h08f_2763'; junction collision with vehicle 'h07_863_d297', lane=':cluster_7170696752_951131760_cluster_312220611_4213322164_19_1', gap=-6.18, time=29655.00, stage=move.
-Warning: No connection between edge '774546693#2' and edge '
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_2
