@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T04:43:43
+﻿updated 2026-12-05T04:45:47
 sumo running: True
-    <step time="36754.00" loaded="212216" inserted="205975" running="13217" waiting="3" ended="192758" arrived="192758" collisions="1076" teleports="0" halting="4831" stopped="160" meanWaitingTime="1.30" meanTravelTime="1162.19" meanSpeed="8.23" meanSpeedRelative="0.52" discarded="0" duration="571"/>
-    <step time="36755.00" loaded="212216" inserted="205985" running="13216" waiting="4" ended="192769" arrived="192769" collisions="1076" teleports="0" halting="4840" stopped="162" meanWaitingTime="1.30" meanTravelTime="1162.22" meanSpeed="8.29" meanSpeedRelative="0.52" discarded="0" duration="538"/>
-    <step time="36756.00" loaded="212216" inserted="205995" running="13217" waiting="
+    <step time="36778.00" loaded="212216" inserted="206248" running="13248" waiting="3" ended="193000" arrived="193000" collisions="1078" teleports="0" halting="5229" stopped="184" meanWaitingTime="1.30" meanTravelTime="1162.14" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="588"/>
+    <step time="36779.00" loaded="212216" inserted="206258" running="13247" waiting="3" ended="193011" arrived="193011" collisions="1078" teleports="0" halting="5258" stopped="182" meanWaitingTime="1.30" meanTravelTime="1162.15" meanSpeed="7.97" meanSpeedRelative="0.50" discarded="0" duration="478"/>
+</summary>
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
 st_36000.00.xml.gz
-Warning: Vehicle 'h09f_1043' performs emergency braking on lane '87137620#1_1' with decel=9.00, wished=4.50, severity=1.00, time=36750.00.
-Warning: Vehicle 'bus_30300053.7' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=36750.00
+Error: bad allocation
+Quitting (on error).
