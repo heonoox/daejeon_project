@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T02:04:42
+﻿updated 2026-12-05T02:06:46
 sumo running: True
-    <step time="29543.00" loaded="118024" inserted="110084" running="19323" waiting="11" ended="90761" arrived="90761" collisions="461" teleports="0" halting="7187" stopped="151" meanWaitingTime="0.82" meanTravelTime="1051.52" meanSpeed="8.21" meanSpeedRelative="0.53" discarded="0" duration="1362"/>
-    <step time="29544.00" loaded="118024" inserted="110097" running="19322" waiting="11" ended="90775" arrived="90775" collisions="461" teleports="0" halting="7231" stopped="152" meanWaitingTime="0.82" meanTravelTime="1051.54" meanSpeed="8.20" meanSpeedRelative="0.52" discarded="0" duration="1718"/>
-    <step time="29545.00" loaded="118024" inserted="110115" running="19332" waiting="12" ended="90783" arrived="90783" collisions="461" teleports="0" halting="7218" stopped="150" meanWaitingTime="0.82" meanTravelTi
+    <step time="29652.00" loaded="118024" inserted="111762" running="19336" waiting="12" ended="92426" arrived="92426" collisions="469" teleports="0" halting="7447" stopped="120" meanWaitingTime="0.82" meanTravelTime="1053.27" meanSpeed="7.95" meanSpeedRelative="0.51" discarded="0" duration="1492"/>
+    <step time="29653.00" loaded="118024" inserted="111784" running="19343" waiting="11" ended="92441" arrived="92441" collisions="469" teleports="0" halting="7442" stopped="118" meanWaitingTime="0.82" meanTravelTime="1053.28" meanSpeed="7.97" meanSpeedRelative="0.51" discarded="0" duration="880"/>
+    <step time="29654.00" loaded="118024" inserted="111804" running="19343" waiting="12" ended="92461" arrived="92461" collisions="469" teleports="0" halting="7498" stopped="122" meanWaitingTime="0.82" mean
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
 st_28800.00.xml.gz
-Warning: No connection between edge '66642155#3' and edge 'tr_204_203' found.
-Warning: No con
+Warning: Vehicle 'h08f_2763'; junction collision with vehicle 'h07_863_d297', lane=':cluster_7170696752_951131760_cluster_312220611_4213322164_19_1', gap=-6.18, time=29655.00, stage=move.
+Warning: No connection between edge '774546693#2' and edge '
