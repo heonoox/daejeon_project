@@ -1,9 +1,9 @@
-﻿updated 2026-12-04T23:48:20
+﻿updated 2026-12-04T23:50:24
 sumo running: True
-    <step time="29318.00" loaded="114896" inserted="106387" running="19349" waiting="7" ended="87038" arrived="87038" collisions="198" teleports="12" halting="7463" stopped="148" meanWaitingTime="0.83" meanTravelTime="1047.31" meanSpeed="8.02" meanSpeedRelative="0.51" discarded="0" duration="1128"/>
-    <step time="29319.00" loaded="114896" inserted="106402" running="19352" waiting="7" ended="87050" arrived="87050" collisions="198" teleports="12" halting="7502" stopped="153" meanWaitingTime="0.83" meanTravelTime="1047.26" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="1164"/>
-    <step time="29320.00" loaded="114896" inserted="106422" running="19356" waiting="7" ended="87066" arrived="87066" collisions="198" teleports="12" halting="7453" stopped="151" 
+    <step time="29413.00" loaded="114896" inserted="107921" running="19396" waiting="13" ended="88525" arrived="88525" collisions="208" teleports="12" halting="7310" stopped="136" meanWaitingTime="0.83" meanTravelTime="1047.88" meanSpeed="8.14" meanSpeedRelative="0.52" discarded="0" duration="1005"/>
+    <step time="29414.00" loaded="114896" inserted="107930" running="19389" waiting="12" ended="88541" arrived="88541" collisions="208" teleports="12" halting="7331" stopped="142" meanWaitingTime="0.83" meanTravelTime="1047.90" meanSpeed="8.13" meanSpeedRelative="0.52" discarded="0" duration="1309"/>
+    <step time="29415.00" loaded="114896" inserted="107946" running="19396" waiting="12" ended="88550" arrived="88550" collisions="208" teleports="12" halting="7346" stopped="147" meanWaitingTime="0.83" meanTravelTime="1047.88" meanSpeed="8.12" meanSpeedRelati
 st_27000.00.xml.gz
 st_28800.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warning: No connection between edge '774546693#2' and edge 'tr_228_2
+Warning: Vehicle 'h08f_6320'; junction collision with vehicle 'h08f_2224_d14691', lane=':4679515128_3_0', gap=-6.50, time=29410.00, stage=move.
+Warning: Vehicle 'h07_16963'; junction collision with vehicle 'h07f_5007_d12010', lane=':cluster_1563588625_312218938_6_0', ga
