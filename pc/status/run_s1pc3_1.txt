@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T05:08:32
+﻿updated 2026-12-05T05:10:36
 sumo running: True
-    <step time="39088.00" loaded="233874" inserted="229237" running="11773" waiting="0" ended="217464" arrived="217464" collisions="381" teleports="0" halting="4482" stopped="157" meanWaitingTime="1.28" meanTravelTime="1177.36" meanSpeed="8.32" meanSpeedRelative="0.53" discarded="0" duration="605"/>
-    <step time="39089.00" loaded="233874" inserted="229249" running="11772" waiting="0" ended="217477" arrived="217477" collisions="381" teleports="0" halting="4508" stopped="158" meanWaitingTime="1.28" meanTravelTime="1177.37" meanSpeed="8.31" meanSpeedRelative="0.53" discarded="0" duration="382"/>
-    <step time="39090.00" loaded="233874" inserted="229258" running="11772" waiting="1" ended="217486" arrived="217486" collisions="381" te
+    <step time="39374.00" loaded="237727" inserted="232009" running="11655" waiting="1" ended="220354" arrived="220354" collisions="395" teleports="0" halting="4560" stopped="151" meanWaitingTime="1.28" meanTravelTime="1178.24" meanSpeed="8.17" meanSpeedRelative="0.52" discarded="0" duration="515"/>
+    <step time="39375.00" loaded="237727" inserted="232024" running="11658" waiting="1" ended="220366" arrived="220366" collisions="395" teleports="0" halting="4495" stopped="158" meanWaitingTime="1.28" meanTravelTime="1178.38" meanSpeed="8.16" meanSpeedRelative="0.52" discarded="0" duration="507"/>
+    <step time="39376.00" loaded="237727" inserted="232034" running="
 st_36000.00.xml.gz
 st_37800.00.xml.gz
-Warning: Vehicle 'bus_30300127.6' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=39037.00.
-Warning: Vehicle 'bus_30300127.6' performs emergency stop at the end 
+Warning: Vehicle 'bus_30300039.10' performs emergency stop at the end of lane '924368313#0_1' because of a red traffic light (decel=0.00, offset=4.00), time=39360.00.
+Warning: Vehicle 'h10f_6744'; junction collision with vehicle 'h09_13862_d15359', lane=':cluster_1563588625_312218938_6_0', gap=-6.06, time=39360.00, s
