@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T00:42:02
+﻿updated 2026-12-05T00:44:06
 sumo running: True
-    <step time="23900.00" loaded="45419" inserted="38126" running="6577" waiting="1" ended="31549" arrived="31549" collisions="54" teleports="0" halting="2162" stopped="81" meanWaitingTime="0.82" meanTravelTime="1132.76" meanSpeed="9.33" meanSpeedRelative="0.58" discarded="0" duration="516"/>
-    <step time="23901.00" loaded="45419" inserted="38129" running="6573" waiting="1" ended="31556" arrived="31556" collisions="54" teleports="0" halting="2142" stopped="82" meanWaitingTime="0.82" meanTravelTime="1132.72" meanSpeed="9.36" meanSpeedRelative="0.58" discarded="0" duration="354"/>
-    <step time="23902.00" loaded="45419" inserted="38133" running="6575" waiting="1" ended="31558" arrived="31558" collisions="54" teleports="0" halting="2111" stopped="79" meanWaitingTime="0.82" meanTravelTime="1132.80" meanSpeed="9.37" meanSpeed
+    <step time="24290.00" loaded="46575" inserted="40457" running="6776" waiting="0" ended="33681" arrived="33681" collisions="67" teleports="0" halting="2452" stopped="89" meanWaitingTime="0.81" meanTravelTime="1121.58" meanSpeed="9.08" meanSpeedRelative="0.56" discarded="0" duration="390"/>
+    <step time="24291.00" loaded="46575" inserted="40462" running="6774" waiting="1" ended="33688" arrived="33688" collisions="67" teleports="0" halting="2440" stopped="85" meanWaitingTime="0.81" meanTravelTime="1121.57" meanSpeed="9.08" meanSpeedRelative="0.56" discarded="0" duration="151"/>
+    <step time="24292.00" loaded="46575" inserted="40466" running="6776" waiting="0" ended="33690" arrived="33690" collisions="67" teleports="0" halting="2422" stopped="86" meanWaitingTime="0.81" meanTravelTime="1121.57" meanSpeed="9.11" meanSpeedRelative="0.56" discarded="0
 st_21600.00.xml.gz
 st_23400.00.xml.gz
-Warning: Vehicle 'h06f_6105'; collision with vehicle 'h06f_4784_d1577', lane='-888670729_2', gap=-6.50, time=23804.00, stage=move.
-Warning: Vehicle 'bus_30300088.2' performs emergency stop at the end 
+Warning: Vehicle 'h06f_1339_d539' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=24050.00.
+Warning: No connection between stop 'stop_8007184' and stop 'stop_8007244' fo
