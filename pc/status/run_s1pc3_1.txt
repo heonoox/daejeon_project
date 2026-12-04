@@ -1,8 +1,9 @@
-﻿updated 2026-12-05T04:58:14
+﻿updated 2026-12-05T05:00:18
 sumo running: True
-    <step time="37714.00" loaded="221993" inserted="215465" running="12233" waiting="2" ended="203232" arrived="203232" collisions="224" teleports="0" halting="4800" stopped="145" meanWaitingTime="1.31" meanTravelTime="1170.30" meanSpeed="8.21" meanSpeedRelative="0.52" discarded="0" duration="394"/>
-    <step time="37715.00" loaded="221993" inserted="215473" running="12233" waiting="2" ended="203240" arrived="203240" collisions="224" teleports="0" halting="4800" stopped="152" meanWaitingTime="1.31" meanTravelTime="1170.31" meanSpeed="8.19" meanSpeedRelative="0.52" discarded="0" duration="284"/>
-    <step time="37
+    <step time="37972.00" loaded="223956" inserted="218042" running="12102" waiting="1" ended="205940" arrived="205940" collisions="258" teleports="0" halting="4667" stopped="179" meanWaitingTime="1.30" meanTravelTime="1172.12" meanSpeed="8.22" meanSpeedRelative="0.52" discarded="0" duration="435"/>
+    <step time="37973.00" loaded="223956" inserted="218052" running="12097" waiting="1" ended="205955" arrived="205955" collisions="258" teleports="0" halting="4689" stopped="178" meanWaitingTime="1.30" meanTravelTime="1172.18" meanSpeed="8.20" meanSpeedRelative="0.52" discarded="0" duration="387"/>
+    <step time="37974.00" loaded="223956" inserted="218066" running="12102" waiting="1" ended="205964" arrived="205964" collisions="258" teleports="0" halting="4725" stopped="182" mea
 st_36000.00.xml.gz
-Warning: Vehicle 'h10_4183'; junction collision with vehicle 'h10_2927', lane=':cluster_5313632196_6261202623_16_1', gap=-6.33, time=37712.00, stage=move.
-Warning: Vehicle 'h10_5237'; junction collision with vehicle 'h09_14180', lane=':cluster_5313632196_6261202623_19_0', gap=-6.44, time=377
+st_37800.00.xml.gz
+Warning: Vehicle 'bus_30300050.9' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=37963.00.
+Warning: Vehicle 'bus_30300050.9' performs emergency stop a
