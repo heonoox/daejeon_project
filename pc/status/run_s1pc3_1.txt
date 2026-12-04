@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T04:56:10
+﻿updated 2026-12-05T04:58:14
 sumo running: True
-    <step time="37428.00" loaded="218129" inserted="212664" running="12491" waiting="1" ended="200173" arrived="200173" collisions="200" teleports="0" halting="4826" stopped="146" meanWaitingTime="1.31" meanTravelTime="1168.25" meanSpeed="8.17" meanSpeedRelative="0.51" discarded="0" duration="278"/>
-    <step time="37429.00" loaded="218129" inserted="212672" running="12488" waiting="1" ended="200184" arrived="200184" collisions="200" teleports="0" halting="4834" stopped="145" meanWaitingTime="1.31" meanTravelTime="1168.23" meanSpeed="8.16" meanSpeedRelative="0.51" discarded="0" duration="489"/>
-    <step time="37430.00" loaded="218129" inserted="212684" running="12488" waiting="1" 
+    <step time="37714.00" loaded="221993" inserted="215465" running="12233" waiting="2" ended="203232" arrived="203232" collisions="224" teleports="0" halting="4800" stopped="145" meanWaitingTime="1.31" meanTravelTime="1170.30" meanSpeed="8.21" meanSpeedRelative="0.52" discarded="0" duration="394"/>
+    <step time="37715.00" loaded="221993" inserted="215473" running="12233" waiting="2" ended="203240" arrived="203240" collisions="224" teleports="0" halting="4800" stopped="152" meanWaitingTime="1.31" meanTravelTime="1170.31" meanSpeed="8.19" meanSpeedRelative="0.52" discarded="0" duration="284"/>
+    <step time="37
 st_36000.00.xml.gz
-Warning: Vehicle 'h09_13737_d1268' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=37248.00.
-Warning
+Warning: Vehicle 'h10_4183'; junction collision with vehicle 'h10_2927', lane=':cluster_5313632196_6261202623_16_1', gap=-6.33, time=37712.00, stage=move.
+Warning: Vehicle 'h10_5237'; junction collision with vehicle 'h09_14180', lane=':cluster_5313632196_6261202623_19_0', gap=-6.44, time=377
