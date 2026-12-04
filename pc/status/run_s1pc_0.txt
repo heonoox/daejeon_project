@@ -1,9 +1,9 @@
-﻿updated 2026-12-04T23:37:59
+﻿updated 2026-12-04T23:40:03
 sumo running: True
-    <step time="28815.00" loaded="105186" inserted="98305" running="18516" waiting="13" ended="79789" arrived="79789" collisions="149" teleports="11" halting="6596" stopped="132" meanWaitingTime="0.82" meanTravelTime="1039.17" meanSpeed="8.48" meanSpeedRelative="0.54" discarded="0" duration="1416"/>
-    <step time="28816.00" loaded="105186" inserted="98326" running="18522" waiting="12" ended="79804" arrived="79804" collisions="149" teleports="11" halting="6600" stopped="134" meanWaitingTime="0.82" meanTravelTime="1039.15" meanSpeed="8.49" meanSpeedRelative="0.54" discarded="0" duration="1320"/>
-    <step time="28817.00" loaded="105186" inserted="98338" running="18522" waiting="12" ended="79816" arrived="79816" collisions="149" teleports="11" halting="6
+    <step time="28910.00" loaded="108464" inserted="99754" running="18653" waiting="12" ended="81101" arrived="81101" collisions="159" teleports="11" halting="7586" stopped="130" meanWaitingTime="0.82" meanTravelTime="1040.64" meanSpeed="7.78" meanSpeedRelative="0.49" discarded="0" duration="1210"/>
+    <step time="28911.00" loaded="108464" inserted="99769" running="18652" waiting="12" ended="81117" arrived="81117" collisions="159" teleports="11" halting="7579" stopped="127" meanWaitingTime="0.82" meanTravelTime="1040.70" meanSpeed="7.78" meanSpeedRelative="0.49" discarded="0" duration="978"/>
+    <step time="28912.00" loaded="108464" inserted="99785" running="18651" waiting="13" ended="81134" arrived="81134" collisions="159" teleports="11" halting="7602" stopped="127" meanWaitingTime="0.82" meanTravelTime="1040.65" meanSpeed="7.78" meanSpeedRelative="0.49" discard
 st_27000.00.xml.gz
 st_28800.00.xml.gz
-Warning: No connection between edge '774546692#0' and edge 'sw_105_106' found.
-Warning: No connection between edge '774546693#2' and edge 'tr_228_2
+Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
+Warning: No connection between edge '774546693#
