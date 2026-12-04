@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T02:58:24
+﻿updated 2026-12-05T03:00:28
 sumo running: True
-    <step time="29167.00" loaded="111662" inserted="103985" running="18891" waiting="11" ended="85094" arrived="85094" collisions="54" teleports="0" halting="7126" stopped="127" meanWaitingTime="0.82" meanTravelTime="1048.22" meanSpeed="8.03" meanSpeedRelative="0.52" discarded="0" duration="844"/>
-    <step time="29168.00" loaded="111662" inserted="104003" running="18895" waiting="11" ended="85108" arrived="85108" collisions="54" teleports="0" halting="7167" stopped="122" meanWaitingTime="0.82" meanTravelTime="1048.20" meanSpeed="8.03" meanSpeedRelative="0.52" discarded="0" duration="1270"/>
-    <step time="29169.00" loaded="111662" inserted="104016" running="18885" waiting="11" ended="85131" arrived="85131" collisions="54" teleports="0" halting="7211" stopped="126" meanWaitingTime
+    <step time="29277.00" loaded="111662" inserted="105771" running="19118" waiting="9" ended="86653" arrived="86653" collisions="65" teleports="0" halting="8144" stopped="115" meanWaitingTime="0.82" meanTravelTime="1049.20" meanSpeed="7.49" meanSpeedRelative="0.48" discarded="0" duration="897"/>
+    <step time="29278.00" loaded="111662" inserted="105786" running="19115" waiting="10" ended="86671" arrived="86671" collisions="65" teleports="0" halting="8201" stopped="117" meanWaitingTime="0.82" meanTravelTime="1049.18" meanSpeed="7.47" meanSpeedRelative="0.48" discarded="0" duration="1184"/>
+    <step time="29279.00" 
 st_28800.00.xml.gz
-Warning: Vehicle 'bus_30300145.1' performs emergency stop at the end of lane '468281987#1_1' because of a red traffic light (decel=0.00, offset=4.00), time=29174.00.
-Warning: Vehicle 'bus_30300127.6' performs emergency stop at the end of lane '43011574#2_2' because
+Warning: Vehicle 'bus_30300145.1' performs emergency stop at the end of lane '-38141837#21_0' because of a red traffic light (decel=0.00, offset=4.00), time=29269.00.
+Warning: Vehicle 'bus_30300145.1' performs emergency stop at the end of lane '-38141837#21
