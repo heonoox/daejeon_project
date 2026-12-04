@@ -1644,7 +1644,7 @@ function TramTrainSimulation({ lineShape, clockMin, visible, subwayRidership, tr
             <br />
             속도: 약 {t.speedKmh}km/h (계획 배차 기반 추정)
             <br />
-            탑승 인원: {t.occupancy != null ? `약 ${t.occupancy}명 (정원 ${TRAM_CAPACITY}명, 최대 ${TRAM_MAX_CAPACITY}명 기준 추정)` : `정원 ${TRAM_CAPACITY}명 (최대 ${TRAM_MAX_CAPACITY}명)`}
+            탑승 인원: {t.occupancy != null ? `약 ${t.occupancy}명 (정원 ${TRAM_CAPACITY}명 기준 추정)` : `정원 ${TRAM_CAPACITY}명`}
             <br />
             <span style={{ color: '#888', fontSize: 11 }}>
               ※ 개통 전이라 실측 없음 - 트램 역별 예상 승차인원(tram_ridership_estimate) × 지하철1호선
@@ -1669,15 +1669,14 @@ function TramTrainSimulation({ lineShape, clockMin, visible, subwayRidership, tr
 // 있어 stopId로 구분) 트램 본선 루프와 같은 방식(영구 순환)으로 돈다.
 // ==========================================
 
-// 대전 시내버스 주력 차종인 현대 뉴 슈퍼 에어로시티 초저상(CNG) 공식 카탈로그
-// 승차정원 47명(좌석 24 + 입석 22 + 운전석 1)을 '만차' 기준으로 쓴다.
-const BUS_CAPACITY = 47
+// 버스 1대 '만차' 기준 57명 (팀 확정 값, 정적 분석·SUMO와 같은 값).
+// 참고: 현대 뉴 슈퍼 에어로시티 초저상(CNG) 카탈로그 승차정원은 47명(좌석 24 + 입석 22 + 운전석 1).
+const BUS_CAPACITY = 57
 
 // 대전 1호선 4량 1편성 승객 정원 474명(대전교통공사 차량 제원)을 '만차'(100%) 기준으로 쓴다.
 const SUBWAY_CAPACITY = 474
-// 대전 트램(2호선) 차량 1편성 승차정원 225명, 최대 승차인원 305명
-const TRAM_CAPACITY = 225
-const TRAM_MAX_CAPACITY = 305
+// 대전 트램(2호선) 1편성 최대 승차인원 305명을 '만차' 기준으로 쓴다 (팀 확정 값, 참고: 승차정원 225명).
+const TRAM_CAPACITY = 305
 
 function occupancyColor(count, capacity) {
   if (count == null) return '#9aa3ad' // 승하차 데이터 없는 노선/구간(회색)
@@ -4538,7 +4537,7 @@ export default function TransitMap() {
               day={subwayDay}
               clockMin={subwayClockMin}
               onClose={() => setRailPanel(null)}
-              note={`개통 전이라 실측 자료 없음 · 첨두(07~09, 18~20시) 8분(2호선 기본계획 공식값), 그 외 10분(공식값 없어 1호선 비첨두 배차로 추정) · 1편성 정원 ${TRAM_CAPACITY}명(최대 ${TRAM_MAX_CAPACITY}명)`}
+              note={`개통 전이라 실측 자료 없음 · 첨두(07~09, 18~20시) 8분(2호선 기본계획 공식값), 그 외 10분(공식값 없어 1호선 비첨두 배차로 추정) · 1편성 정원 ${TRAM_CAPACITY}명`}
               lines={computeTramLive({
                 lineShape: tramLineShape,
                 clockMin: subwayClockMin,
