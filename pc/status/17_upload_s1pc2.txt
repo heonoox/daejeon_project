@@ -1,0 +1,13 @@
+﻿12-05 07:51:38 복사 stops.xml.gz 1MB
+12-05 07:51:38 복사 tripinfo.xml.gz 11MB
+12-05 07:51:38 복사 person_summary.xml.gz 0MB
+12-05 07:51:38 복사 edgedata.xml 3MB
+12-05 07:51:38 복사 edgedata_vdslink.xml 2MB
+12-05 07:51:38 복사 stats.xml 0MB
+12-05 07:51:38 복사 summary.xml 2MB
+12-05 07:51:38 복사 replan.csv 0MB
+12-05 07:51:38 복사 removed.csv 0MB
+12-05 07:51:38 복사 bus_rescue.csv 0MB
+12-05 07:51:38 복사 run.out 3MB
+12-05 07:51:38 복사 micro.log 1MB
+12-05 07:51:38 끝
