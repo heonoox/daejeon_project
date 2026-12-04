@@ -1,12 +1,13 @@
-﻿updated 2026-12-05T07:47:30
+﻿updated 2026-12-05T07:49:33
 sumo running: True
-    <step time="55776.00" loaded="430306" inserted="425433" running="15922" waiting="12" ended="409511" arrived="409511" collisions="989" teleports="0" halting="6139" stopped="126" meanWaitingTime="1.36" meanTravelTime="1173.68" meanSpeed="8.02" meanSpeedRelative="0.51" discarded="0" duration="696"/>
-    <step time="55777.00" loaded="430306" inserted="425446" running="15925" waiting="13" ended="409521" arrived="409521" collisions="989" teleports="0" halting="6139" stopped="126" meanWaitingTime="1.36" meanTravelTime="1173.69" meanSpeed="8.03" meanSpeedRelative="0.51" discarded="0" duration="566"/>
-    <step time="55778.00" loaded="430306" inserted="425468" running="15937" waiting="14" ended="409531" arrived="409531" collisions="989" teleports="0" halting="6151" stopped="127" meanWaitingTime="1.36" meanTravelTime="1173.68" meanSpeed="8.04" meanSpeedRelative="0.51" discarded="0" duration=
+    <step time="55980.00" loaded="433068" inserted="428442" running="16167" waiting="17" ended="412275" arrived="412275" collisions="1006" teleports="0" halting="6349" stopped="158" meanWaitingTime="1.35" meanTravelTime="1173.04" meanSpeed="7.87" meanSpeedRelative="0.51" discarded="0" duration="486"/>
+    <step time="55981.00" loaded="433068" inserted="428452" running="16164" waiting="17" ended="412288" arrived="412288" collisions="1006" teleports="0" halting="6337" stopped="161" meanWaitingTime="1.35" meanTravelTime="1173.05" meanSpeed="7.88" meanSpeedRelative="0.51" discarded="0" duration="563"/>
+    <step time="55982.00" loaded="433068" in
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
 st_54000.00.xml.gz
-Warning: Vehicle 'h15_6837' performs emergency braking on lane ':cluster_12255475975_13614746020_13614746021_8946186901_#1more_35_0' with decel=9.00, wished=4.50, severity=1.00, time=55775.00.
-Warning: Vehicle 'bus_30300088.41' performs emergency stop at the end of lane '-44
+st_55800.00.xml.gz
+Warning: Vehicle 'h15f_2652_d21680' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=55945.00.
+Warning: Vehicle 'h14_8778'; junction collision with vehicle 'h15
