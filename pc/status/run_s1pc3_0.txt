@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T03:56:16
+﻿updated 2026-12-05T03:58:20
 sumo running: True
-    <step time="32057.00" loaded="156217" inserted="150304" running="20376" waiting="15" ended="129928" arrived="129928" collisions="431" teleports="0" halting="8062" stopped="117" meanWaitingTime="0.98" meanTravelTime="1090.10" meanSpeed="7.94" meanSpeedRelative="0.50" discarded="0" duration="1308"/>
-    <step time="32058.00" loaded="156217" inserted="150318" running="20379" waiting="15" ended="129939" arrived="129939" collisions="431" teleports="0" halting="8050" stopped="122" meanWaitingTime="0.98" meanTravelTime="1090.10" meanSpeed="7.93" meanSpeedRelative="0.50" discarded="0" duration="1093"/>
-    <step time="32059.00" loaded="156217" inserted="150335" running="20383" waiting="15" ended="129952" arrived="129952" collisions="431" teleports="0" halting="8096" stopped="122" meanWaitingTime="0.98" mean
+    <step time="32138.00" loaded="159509" inserted="151554" running="20463" waiting="19" ended="131091" arrived="131091" collisions="441" teleports="0" halting="8684" stopped="143" meanWaitingTime="0.98" meanTravelTime="1090.66" meanSpeed="7.62" meanSpeedRelative="0.48" discarded="0" duration="1429"/>
+    <step time="32139.00" loaded="159509" inserted="151572" running="20463" waiting="19" ended="131109" arrived="131109" collisions="441" teleports="0" halting="8678" stopped="143" meanWaitingTime="0.98" meanTravelTime="1090.70" meanSpeed="7.60" meanSpeedRelative="0.48" discarded="0" duration="1949"/>
+    <step time="32140.00" loaded="159509" inserted="151585" running="20460" waiting="18" ended="131125" arrived="131125" collisions="442" teleports="0" halting="8683" stopped="145" meanWaitingTime="0.98" meanTravelTime="1090.67" meanSpeed="7.
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_232_233' found.
-Warning: No connection between edge '774546693#2' and edge 'tr_232_233' 
+Warning: No connection between edge '774546693#2' and edge 'tr_227_228' found.
+Warning: Vehicle 'bus_30300053.1' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic
