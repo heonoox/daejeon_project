@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T04:18:58
+﻿updated 2026-12-05T04:21:02
 sumo running: True
-    <step time="33819.00" loaded="178818" inserted="172852" running="16576" waiting="14" ended="156276" arrived="156276" collisions="668" teleports="0" halting="6607" stopped="154" meanWaitingTime="1.04" meanTravelTime="1126.57" meanSpeed="8.00" meanSpeedRelative="0.50" discarded="0" duration="382"/>
-    <step time="33820.00" loaded="178818" inserted="172864" running="16574" waiting="15" ended="156290" arrived="156290" collisions="668" teleports="0" halting="6619" stopped="149" meanWaitingTime="1.04" meanTravelTime="1126.63" meanSpeed="7.98" meanSpeedRelative="0.50" discarded="0" duration="643"/>
-    <step time="33821.00" loaded="178818" inserted="172875" running="16565" waiting="16" ended="156310" arrived="156310" collisions="668" teleports="0" halting="6645" stopped="152" meanWaitingTime="1.04" meanTravelTime="11
+    <step time="34050.00" loaded="181158" inserted="175495" running="16158" waiting="16" ended="159337" arrived="159337" collisions="692" teleports="0" halting="7031" stopped="154" meanWaitingTime="1.04" meanTravelTime="1130.14" meanSpeed="7.53" meanSpeedRelative="0.48" discarded="0" duration="480"/>
+    <step time="34051.00" loaded="181158" inserted="175509" running="16162" waiting="17" ended="159347" arrived="159347" collisions="692" teleports="0" halting="7009" stopped="156" meanWaitingTime="1.04" meanTravelTime="1130.19" meanSpeed="7.52" meanSpeedRelative="0.48" discarded="0" duration="364"/>
+    <step time="34052.00" loaded="181158" inserted="175514" running="16153" waiting="17" end
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
-Warning: Vehicle 'h09f_6181'; junction collision with vehicle 'h09f_5744', lane=':cluster_305671688_9063941328_8_1', gap=-6.49, time=33813.00, stage=move.
-Warning: Vehicle 'bus_30300053.3' performs emergency stop at the end of lane '-44291630
+Warning: Vehicle 'bus_30300090.12' performs emergency stop at the end of lane '481846693#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=34042.00.
+Warning: Vehicle 'bus_30300090.12' perform
