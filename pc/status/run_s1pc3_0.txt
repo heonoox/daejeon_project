@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T04:02:28
+﻿updated 2026-12-05T04:04:32
 sumo running: True
-    <step time="32301.00" loaded="159509" inserted="154281" running="20507" waiting="15" ended="133774" arrived="133774" collisions="459" teleports="0" halting="8471" stopped="148" meanWaitingTime="0.99" meanTravelTime="1093.04" meanSpeed="7.67" meanSpeedRelative="0.49" discarded="0" duration="1551"/>
-    <step time="32302.00" loaded="159509" inserted="154294" running="20499" waiting="15" ended="133795" arrived="133795" collisions="459" teleports="0" halting="8479" stopped="139" meanWaitingTime="0.99" meanTravelTime="1093.11" meanSpeed="7.65" meanSpeedRelative="0.49" discarded="0" duration="1273"/>
-    <ste
+    <step time="32382.00" loaded="162248" inserted="155574" running="20539" waiting="16" ended="135035" arrived="135035" collisions="467" teleports="0" halting="8335" stopped="139" meanWaitingTime="0.99" meanTravelTime="1094.85" meanSpeed="7.82" meanSpeedRelative="0.49" discarded="0" duration="1438"/>
+    <step time="32383.00" loaded="162248" inserted="155589" running="20541" waiting="16" ended="135048" arrived="135048" collisions="467" teleports="0" halting="8364" stopped="139" meanWaitingTime="0.99" meanTravelTime="1094.94" meanSpeed="7.81" meanSpeedRelative="0.49" discarded="0" duration="1610"/>
+    <step time="32384.00" loaded="162248" in
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_227_228' found.
-Warning: No connection between edge '774546693#2' and edge '
+Warning: No connection between edge '774546693#2' and edge 'tr_232_233' found.
+Warnin
