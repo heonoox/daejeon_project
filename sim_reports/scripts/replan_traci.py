@@ -1,11 +1,11 @@
 # 정류장에서 30분 넘게 기다린 승객을 다른 노선(환승 포함)으로 다시 경로 탐색해 목적 정류장까지 보냄 (순간이동 대신)
 #  - 1분마다 모든 정류장의 대기 승객을 보고, 같은 정류장에서 WAIT초 이상 기다린 승객을 재탐색(1인 최대 2번)
 #  - 경로 탐색: 시간표 기반 CSA(가장 빨리 도착). 차 도착시각 = 출발시각 + 그 정류장까지 걸린 시간(A안-3 실행 중앙값)
-#    환승: 같은 정류장 3분, 300m 안 다른 정류장은 걸어서(직선x1.3, 노인 0.9m/s, 그 외 1.2m/s)
+#    환승: 같은 정류장 3분, 직선 300m 안 다른 버스 정류장은 실제 보행로로 걸어서(foot_paths.json 미리 계산, 600m 이하, 노인 0.9m/s, 그 외 1.2m/s)
 #  - 새 경로가 지금 기다리는 노선 그대로면 바꾸지 않음. 찾은 경로는 OUT/replan.csv에 기록
 # - 승용차가 한자리에서 CAR초(기본 180) 넘게 못 움직이면 시뮬레이션에서 뺌(교착 풀기, 버스·철도는 절대 안 뺌). OUT/removed.csv에 기록
 # 사용: python3 replan_traci.py OUT WAIT -- <sumo 옵션들>  (환경변수 CAR로 승용차 제거 기준 초)
-import sys, os, re, math, bisect, statistics, collections, traci
+import sys, os, re, math, json, bisect, statistics, collections, traci
 OUT, WAIT = sys.argv[1], float(sys.argv[2]); SARGS = sys.argv[sys.argv.index('--') + 1:]
 SB = '/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build'
 SCHED = SB + '/sim/schedule_weekday_day_norr_cap57.rou.xml'; REF = SB + '/sim/final/t69a3c/stops.xml'
@@ -40,7 +40,7 @@ print('연결', len(C), '차', len(veh), flush=True)
 def csa(src, dst, t0, speed, foot):
     INF = 1e18; arr = {src: t0}; ready = {src: t0}; how = {}; boarded = {}
     for nb, dd in foot.get(src, ()):
-        t = t0 + dd * 1.3 / speed
+        t = t0 + dd / speed
         if t < arr.get(nb, INF): arr[nb] = ready[nb] = t; how[nb] = ('walk', src)
     for i in range(bisect.bisect_left(CDEP, t0), len(C)):
         dep, ar, a, b, v, L = C[i]
@@ -51,7 +51,7 @@ def csa(src, dst, t0, speed, foot):
         if ar < arr.get(b, INF):
             arr[b] = ar; ready[b] = ar + 180; how[b] = ('ride', boarded[v], L)
             for nb, dd in foot.get(b, ()):
-                t = ar + dd * 1.3 / speed
+                t = ar + dd / speed
                 if t < arr.get(nb, INF): arr[nb] = ready[nb] = t; how[nb] = ('walk', b)
     if dst not in how: return None, None
     legs, s = [], dst
@@ -63,14 +63,11 @@ def csa(src, dst, t0, speed, foot):
 os.makedirs(OUT, exist_ok=True)
 traci.start(['sumo'] + SARGS)
 stops = traci.busstop.getIDList()
-pos = {s: traci.simulation.convert2D(traci.lane.getEdgeID(traci.busstop.getLaneID(s)), (traci.busstop.getStartPos(s) + traci.busstop.getEndPos(s)) / 2) for s in stops}
 edge = {s: traci.lane.getEdgeID(traci.busstop.getLaneID(s)) for s in stops}
-grid = collections.defaultdict(list)
-for s, (x, y) in pos.items(): grid[(int(x // 300), int(y // 300))].append(s)
-foot = {s: [(k, math.dist(pos[k], (x, y))) for gx in (-1, 0, 1) for gy in (-1, 0, 1) for k in grid[(int(x // 300) + gx, int(y // 300) + gy)]
-            if k != s and not k.startswith('ts_') and math.dist(pos[k], (x, y)) <= 300] for s, (x, y) in pos.items() if not s.startswith('ts_')}
-# shortcut: 철도역(ts_)은 선로 위라 TraCI로 걷는 길을 못 만들어 걸어서 갈아타기에서 뺌(같은 역 안 환승만), 버스<->철도 도보 환승이 필요하면 접근로 간선으로 확장
-bad = set()  # 실제로 걷는 길이 없는 정류장 쌍
+FP = json.load(open(SB + '/sim/foot_paths.json'))  # 'a|b' -> [걷는 도로들, 길이m]
+foot = collections.defaultdict(list)
+for k, (es, ln) in FP.items(): a, b = k.split('|'); foot[a].append((b, ln))
+# shortcut: 철도역(ts_)은 선로 위라 걸어서 갈아타기 목록에 없음(같은 역 안 환승만), 버스<->철도 도보 환승이 필요하면 역 접근로로 확장
 print('정류장', len(stops), flush=True)
 CAR = float(os.environ.get('CAR', 180)); nrm = 0
 rmlog = open(OUT + '/removed.csv', 'a', encoding='utf-8'); rmlog.write('time,vehicle,lane,waiting\n')
@@ -97,34 +94,19 @@ while t < END and traci.simulation.getMinExpectedNumber() > 0:
             last = max(k for k in range(n) if stg[k].type == 3); dst = stg[last].destStop
             old = stg[0].line
             sp = 0.9 if traci.person.getTypeID(p) == 'elderly' else 1.2
-            for _ in range(4):  # 걷는 길이 없는 환승이 나오면 그 쌍을 빼고 다시 탐색
-                ft = {a: [(b, d) for b, d in v if (a, b) not in bad] for a, v in foot.items()}
-                legs, eta = csa(s, dst, t, sp, ft)
-                if not legs: break
-                walks, miss = {}, None  # 바꾸기 전에 걷는 길을 모두 먼저 찾음: 못 찾으면 아무것도 안 바꿈
-                for kind, a, b, L in legs + [('walk', stg[k].edges[0], stg[k].edges[-1], k) for k in range(last + 1, n) if stg[k].type == 2]:
-                    if kind != 'walk': continue
-                    e0, e1 = (edge[a], edge[b]) if L is None else (a, b)
-                    r = [e for w in traci.simulation.findIntermodalRoute(e0, e1) for e in w.edges]
-                    if not r: miss = (a, b); break
-                    walks[(a, b)] = [e for i, e in enumerate(r) if i == 0 or e != r[i - 1]]
-                if miss is None: break
-                bad.add(miss); legs = None
+            legs, eta = csa(s, dst, t, sp, foot)
             if not legs or (len(legs) == 1 and legs[0][0] == 'ride' and legs[0][3] in old.split()):
                 nfail += 1; continue
             if sum(k == 'ride' for k, *_ in legs) > 3: nfail += 1; continue  # 환승 3번 넘는 경로는 안 씀(계속 기다림)
-            if any(stg[k].type not in (2, 3) for k in range(last + 1, n)): nfail += 1; continue
+            if any(stg[k].type != 2 or not stg[k].edges for k in range(last + 1, n)): nfail += 1; continue  # 마지막 탑승 뒤는 걷기만, 길이 정해진 것만
             for k in range(n - 1, 0, -1): traci.person.removeStage(p, k)
             traci.person.appendWaitingStage(p, 0, 'replan', s)
             for kind, a, b, L in legs:
                 if kind == 'ride': traci.person.appendDrivingStage(p, edge[b], L, b)
-                else: traci.person.appendWalkingStage(p, walks[(a, b)], (traci.busstop.getStartPos(b) + traci.busstop.getEndPos(b)) / 2, stopID=b)
-            for k in range(last + 1, n):
-                g = stg[k]
-                if g.type == 3: traci.person.appendDrivingStage(p, g.edges[-1], g.line, g.destStop)
-                else:
-                    L = traci.lane.getLength(g.edges[-1] + '_0')
-                    traci.person.appendWalkingStage(p, walks[(g.edges[0], g.edges[-1])], min(max(g.arrivalPos, 0), L), stopID=g.destStop)
+                else: traci.person.appendWalkingStage(p, FP[f'{a}|{b}'][0], (traci.busstop.getStartPos(b) + traci.busstop.getEndPos(b)) / 2, stopID=b)
+            for k in range(last + 1, n):  # 마지막 탑승 뒤 걷기는 원래 길 그대로
+                g = stg[k]; Lg = traci.lane.getLength(g.edges[-1] + '_0')
+                traci.person.appendWalkingStage(p, list(g.edges), min(max(g.arrivalPos, 0), Lg), stopID=g.destStop)
             traci.person.removeStage(p, 0)
             nre += 1; seen[p] = (None, t)
             log.write(f'{t:.0f},{p},{s},{old},{"|".join((L or "walk") + ":" + b for _, a, b, L in legs)},{eta:.0f}\n')
