@@ -79,11 +79,11 @@ for no, h2 in PLAN.items():
                           for R, x in rows.items()})
 assert res["102"]["반경별"]["300m"]["대체가능비율_하루"] < res["102"]["반경별"]["600m"]["대체가능비율_하루"]
 
-# 감차 방식별 남는 버스 (route_buses.py와 같은 식: 최소 = 시간표만, 추정 = 출퇴근 -2분·회차 18분)
+# 감차 방식별 남는 버스 (route_buses.py와 같은 식: 최소 = 시간표만, 추정 = 출퇴근 -2분·회차 15분)
 need = lambda no, h, Lr, d: math.ceil((2 * L[no]["runTimeMin"] + Lr) / max(h - d, 1))
 def spare(p102, p605):  # 버스 대수는 가장 자주 다니는 배차가 정한다
     m = sum(need(no, L[no]["intervalMin"], 0, 0) - need(no, h, 0, 0) for no, h in (("102", p102), ("605", p605)))
-    e = sum(need(no, L[no]["intervalMin"], 18, 2) - need(no, h, 18, 2) for no, h in (("102", p102), ("605", p605)))
+    e = sum(need(no, L[no]["intervalMin"], 15, 2) - need(no, h, 15, 2) for no, h in (("102", p102), ("605", p605)))
     return f"{m}~{e}대"
 res["감차방식별_남는버스"] = {
     "팀안 (102: 12분, 605: 16분)": spare(12, 16),
