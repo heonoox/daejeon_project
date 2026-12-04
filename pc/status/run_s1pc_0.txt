@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T23:07:01
+﻿updated 2026-12-04T23:09:05
 sumo running: True
-    <step time="27646.00" loaded="87760" inserted="81250" running="17184" waiting="10" ended="64066" arrived="64066" collisions="52" teleports="1" halting="6710" stopped="126" meanWaitingTime="0.82" meanTravelTime="1027.15" meanSpeed="8.20" meanSpeedRelative="0.51" discarded="0" duration="1516"/>
-    <step time="27647.00" loaded="87760" inserted="81264" running="17189" waiting="10" ended="64075" arrived="64075" collisions="52" teleports="1" halting="6763" stopped="130" meanWaitingTime="0.82" meanTravelTime="1027.08" meanSpeed="8.18" meanSpeedRelative="0.51" discarded="0" duration="2100"/>
-    <step time="27648.00" loaded="87760" inserted="81280" running="17194" waiting="10" ended="64086" arrived="64086" collisi
+    <step time="27742.00" loaded="90672" inserted="82648" running="17378" waiting="6" ended="65270" arrived="65270" collisions="61" teleports="1" halting="6377" stopped="124" meanWaitingTime="0.82" meanTravelTime="1026.73" meanSpeed="8.57" meanSpeedRelative="0.54" discarded="0" duration="1571"/>
+    <step time="27743.00" loaded="90672" inserted="82665" running="17376" waiting="6" ended="65289" arrived="65289" collisions="61" teleports="1" halting="6375" stopped="125" meanWaitingTime="0.82" meanTravelTime="1026.71" meanSpeed="8.57" meanSpeedRelative="0.54" discarded="0" duration="2020"/>
+    <step time="27744.00" loaded="90672" inserted="82683" running="17378" waiting="7" ended="65305" arrived="65305" collisions="61" teleports="1" halting="6396" stopped="121" meanWaitingTime="0.82" meanTravelTime="1026.60" meanSpeed="8.56" meanSpeedRelative="0.54" discarded="0" duration="1525"
 st_27000.00.xml.gz
-Warning: Vehicle 'h07f_2592'; collision with vehicle 'h07_5683_d1334', lane='1090351510#4_1', gap=-6.45, time=27525.00, stage=move.
-Warning: Vehicle 'h07_11702' performs emergency braking on lane ':4609304988_0_0' with decel=9.00, 
+Warning: Vehicle 'h07_16829_d9666'; junction collision with vehicle 'h07_11596', lane=':414675732_11_2', gap=-6.24, time=27715.00, stage=move.
+Warning: Vehicle 'h06f_103_d948'; junction coll
