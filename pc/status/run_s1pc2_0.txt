@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T01:25:25
+﻿updated 2026-12-05T01:27:29
 sumo running: True
-    <step time="27528.00" loaded="87760" inserted="79543" running="17075" waiting="7" ended="62468" arrived="62468" collisions="255" teleports="0" halting="5992" stopped="121" meanWaitingTime="0.81" meanTravelTime="1028.14" meanSpeed="8.74" meanSpeedRelative="0.55" discarded="0" duration="1115"/>
-    <step time="27529.00" loaded="87760" inserted="79557" running="17077" waiting="6" ended="62480" arrived="62480" collisions="255" teleports="0" halting="6029" stopped="117" meanWaitingTime="0.81" meanTravelTime="1028.07" meanSpeed="8.74" meanSpeedRelative="0.55" discarded="0" duration="1055"/>
-    <step time="27530.00" loaded="87760" inserted="79573" running="17075" waiting="6" ended="62498" arrived="62498" collisions="255" teleports="0" halting="6022" stopped="121" meanWaitingTime="0.81" meanTravelTime="1028.04" meanSpeed="8.75" meanSp
+    <step time="27638.00" loaded="87760" inserted="81123" running="17166" waiting="8" ended="63957" arrived="63957" collisions="261" teleports="0" halting="6544" stopped="118" meanWaitingTime="0.81" meanTravelTime="1027.24" meanSpeed="8.33" meanSpeedRelative="0.52" discarded="0" duration="1073"/>
+    <step time="27639.00" loaded="87760" inserted="81141" running="17173" waiting="8" ended="63968" arrived="63968" collisions="261" teleports="0" halting="6585" stopped="116" meanWaitingTime="0.81" meanTravelTime="1027.17" meanSpeed="8.31" meanSpeedRelative="0.52" discarded="0" duration="778"/>
+    <step time="27640.00" loaded="87760" inserted="81154" running="17173" waiting="9" ended="63981" arrived="63981" collisions="261" teleports="0" halting="6626" stopped="122" meanWaitingTime="0.81" meanTravelTime="1027.08" meanSpeed="8.28" meanSpeedRelative="0.52" discarded="0
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Invalid arrivalPos 80.69 given for person 'pb127407x' walking to edge '979815163#2'. Using edge end instead.
-Warning: Invalid arrivalPos 35.80 given for person 'ps436056x' walk
+Warning: No connection between edge '774546692#0' and edge 'sw_118_119' found.
+Warning: Vehicle 'bus_30300159.3' performs emergency stop a
