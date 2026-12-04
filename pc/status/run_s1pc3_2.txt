@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T06:51:44
+﻿updated 2026-12-05T06:53:48
 sumo running: True
-    <step time="49303.00" loaded="348038" inserted="344524" running="14235" waiting="1" ended="330289" arrived="330289" collisions="295" teleports="0" halting="5482" stopped="119" meanWaitingTime="1.44" meanTravelTime="1176.66" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" duration="423"/>
-    <step time="49304.00" loaded="348038" inserted="344531" running="14234" waiting="1" ended="330297" arrived="330297" collisions="295" teleports="0" halting="5496" stopped="118" meanWaitingTime="1.44" meanTravelTime="1176.66" meanSpeed="8.06" meanSpeedRelative="0.51" discarded="0" duration="354"/>
-    <step time="49305.00" loaded="348038" inserted="344547" running="14244" waiting="1" ended="3303
+    <step time="49548.00" loaded="352612" inserted="347341" running="14182" waiting="1" ended="333159" arrived="333159" collisions="318" teleports="0" halting="5362" stopped="157" meanWaitingTime="1.46" meanTravelTime="1177.15" meanSpeed="8.10" meanSpeedRelative="0.52" discarded="0" duration="415"/>
+    <step time="49549.00" loaded="352612" inserted="347353" running="14187" waiting="1" ended="333166" arrived="333166" collisions="318" teleports="0" halting="5393" stopped="157" meanWaitingTime="1.46" meanTravelTime="1177.16" meanSpeed="8.10" meanSpeedRelative="0.52" discarded="0" duration="505"/>
+    <step time="49550.00" loaded="352612" inserted="347365" running="14193" waitin
 st_46800.00.xml.gz
 st_48600.00.xml.gz
-Warning: Vehicle 'h12_1498_d9266'; junction collision with vehicle 'h13_4648', lane=':cluster_1563588625_312218938_6_0', gap=-6.43, time=49240.00, stage=move.
-Warning: Vehicle 'bus_30300159.23'; junction collision with vehicle 'h1
+Warning: Vehicle 'h13f_6574'; junction collision with vehicle 'h13_1364', lane=':11341314557_0_0', gap=-6.27, time=49497.00, stage=move.
+Warning: Vehicle 'bus_30300127.20'; collision with vehicle 'h13_7445', lane='972224213_2', gap=-7.52, time=49498.00, s
