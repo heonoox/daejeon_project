@@ -40,7 +40,7 @@ for sid, lst in AT.items():
         POS[rid].setdefault(sid, []).append((i, d))
 
 SXY = {s["stopId"]: xy(s["lng"], s["lat"]) for rid in STOPS for s in STOPS[rid]}
-WALK = 0.9 * 60                                     # 걷는 속도 m/분 (0.9 m/s)
+WALK = 0.9 * 60                                     # 걷는 속도 m/분 (0.9 m/s), 노인 0.7 m/s는 sim(walk=0.7)
 _near = {}
 def near(sid, Rm):
     if (sid, Rm) not in _near:
@@ -50,7 +50,7 @@ _alt = {}
 def alt_routes(rid, si, sj, nstops, Rm):
     """si 근처(Rm)에서 타서 sj 근처(1.5×Rm)까지 같은 방향으로 가는 다른 노선, 정류장 수가 내 노선의 1.5배+2 이하(비슷한 경로).
     반환: [(노선, 탈 순번, 배차, 걷는 분)] 노선마다 가장 덜 걷는 것 하나, 걷기+기다림 짧은 순"""
-    k = (rid, si, sj, Rm)
+    k = (rid, si, sj, Rm, WALK)
     if k not in _alt:
         best = {}
         dest = near(sj, Rm * 1.5)
@@ -66,7 +66,8 @@ def alt_routes(rid, si, sj, nstops, Rm):
         _alt[k] = sorted(best.values(), key=lambda x: x[2] / 2 + x[3])
     return _alt[k]
 
-def sim(no, h2, cap=CAP, R=None, scale=1.0, use_alt=None, tram_over=None, cut=None):  # use_alt: None=다른 노선 안 탐, 0=같은 정류장만, 200=200 m 안 정류장·비슷한 경로
+def sim(no, h2, cap=CAP, R=None, scale=1.0, use_alt=None, tram_over=None, cut=None, walk=0.9):  # use_alt: None=다른 노선 안 탐, 0=같은 정류장만, 200=200 m 안 정류장·비슷한 경로
+    global WALK; WALK = walk * 60
     r = BYNO[no]; rid = r["routeId"]; st = STOPS[rid]; n = len(st); ids = [s["stopId"] for s in st]
     turn = turn_of(rid); dt = r["runTimeMin"] / max(turn, 1)          # 정류장 사이 평균 분
     sta = [near_station(xy(s["lng"], s["lat"]), R) for s in st] if R else [None] * n
@@ -144,13 +145,18 @@ for no, hs in PLANS.items():
             for alt, lab in ((None, "다음버스만"), (0, "다른노선O"), (200, "근처노선O")):
                 s, _ = sim(no, h2, R=R, scale=sc, use_alt=alt, cut=cut)
                 rows[f"{h2}분|트램{R or 0}m|{lab}"] = s
+            s, _ = sim(no, h2, R=R, scale=sc, use_alt=200, cut=cut, walk=0.7)
+            rows[f"{h2}분|트램{R or 0}m|근처노선O_노인"] = s
         s, _ = sim(no, h2, scale=sc, use_alt=200, tram_over=500, cut=cut)
         rows[f"{h2}분|못탄사람만트램500m|근처노선O"] = s
+        s, _ = sim(no, h2, scale=sc, use_alt=200, tram_over=500, cut=cut, walk=0.7)
+        rows[f"{h2}분|못탄사람만트램500m|근처노선O_노인"] = s
     out[no] = dict(수요배율=round(sc, 3), 실측최대재차=dict(명=round(real[0], 1), 시간=hk(real[2]), 정류장=STOPS[BYNO[no]["routeId"]][real[1]]["name"]), 결과=rows)
     base = rows[f"{hs[0]}분|트램0m|다음버스만"]
     assert base["최대재차"] <= CAP + 1e-6
     assert rows[f"{hs[-1]}분|트램0m|다음버스만"]["못탄_횟수"] >= base["못탄_횟수"]          # 배차 늘리면 못 탄 사람이 줄 수 없다
     assert rows[f"{hs[-1]}분|트램0m|다른노선O"]["못탄_횟수"] <= rows[f"{hs[-1]}분|트램0m|다음버스만"]["못탄_횟수"] + 1e-6
+    assert rows[f"{hs[-1]}분|트램0m|근처노선O_노인"]["다른노선"] <= rows[f"{hs[-1]}분|트램0m|근처노선O"]["다른노선"] + 1e-6   # 느리게 걸으면 갈아타는 사람이 늘 수 없다
     assert rows[f"{hs[-1]}분|트램0m|근처노선O"]["다른노선"] >= rows[f"{hs[-1]}분|트램0m|다른노선O"]["다른노선"] - 1e-6   # 근처까지 보면 갈아탈 곳이 늘어야
 json.dump(out, open(os.path.join(ROOT, "ppt/overflow_result.json"), "w"), ensure_ascii=False, indent=1)
 
@@ -168,12 +174,14 @@ for no, hs in PLANS.items():
                    (f"{hs[-1]}분|트램0m|다음버스만", f"팀안 {hs[-1]}분, 트램 전환 없음, 다음 버스만"),
                    (f"{hs[-1]}분|트램0m|다른노선O", f"팀안 {hs[-1]}분, 트램 전환 없음, 같은 정류장 다른 노선"),
                    (f"{hs[-1]}분|트램0m|근처노선O", f"팀안 {hs[-1]}분, 트램 전환 없음, 근처(200 m) 비슷한 경로 노선까지"),
+                   (f"{hs[-1]}분|트램0m|근처노선O_노인", f"팀안 {hs[-1]}분, 트램 전환 없음, 근처 노선까지 (노인 0.7 m/s)"),
                    (f"{hs[-1]}분|못탄사람만트램500m|근처노선O", f"팀안 {hs[-1]}분, 못 탄 사람만 트램(역 500 m 안) → 근처 노선"),
+                   (f"{hs[-1]}분|못탄사람만트램500m|근처노선O_노인", f"팀안 {hs[-1]}분, 못 탄 사람만 트램 → 근처 노선 (노인 0.7 m/s)"),
                    (f"{hs[-1]}분|트램500m|근처노선O", f"팀안 {hs[-1]}분, 트램역 500 m 안 승객 다 이동, 근처 노선까지")):
         s = out[no]["결과"][k]
         md.append(f"| {no} | {lab} | {s['처음부터_트램'] + s['못탄뒤_트램']:,.0f} | {s['트램_최대시간']} | {s['못탄_횟수']:,.0f} | {s['다른노선']:,.0f} | {s['추가대기_분']:,.0f} |")
 md.append("")
-md += ["못 탄 승객이 가장 많이 갈아탄 노선 (팀안, 트램 전환 없음, 근처 노선까지):"] + [f"- {no}번 → {out[no]['결과'][f'{PLANS[no][-1]}분|트램0m|근처노선O']['갈아탄_노선']}" for no in PLANS] + [""]
+md += ["못 탄 승객이 가장 많이 갈아탄 노선 (팀안, 트램 전환 없음, 근처 노선까지):"] + [f"- {no}번 → {out[no]['결과'][f'{PLANS[no][-1]}분|트램0m|근처노선O']['갈아탄_노선']} (노인 0.7 m/s: {out[no]['결과'][f'{PLANS[no][-1]}분|트램0m|근처노선O_노인']['갈아탄_노선']})" for no in PLANS] + [""]
 lo = {no: out[no]["결과"][f"{PLANS[no][-1]}분|못탄사람만트램500m|근처노선O"] for no in PLANS}
 hi = {no: out[no]["결과"][f"{PLANS[no][-1]}분|트램500m|근처노선O"] for no in PLANS}
 tot = lambda d: sum(v["처음부터_트램"] + v["못탄뒤_트램"] for v in d.values())
@@ -190,12 +198,12 @@ for no, o in out.items():
     for k, s in o["결과"].items():
         h2, R, a = k.split("|")
         hit = s["못탄_횟수"] + s["다른노선"]
-        md.append(f"| {h2} | {'없음' if R == '트램0m' else ('못 탄 사람만 (500m)' if R.startswith('못탄') else R[2:] + ' 안 다 이동')} | {dict(다음버스만='다음 버스만', 다른노선O='같은 정류장 다른 노선 → 다음 버스', 근처노선O='근처 200 m 비슷한 경로 노선 → 다음 버스')[a]} | {s['승객']:,.0f} | {s['처음부터_트램'] + s['못탄뒤_트램']:,.0f} | {s['못탄_횟수']:,.0f} | {s['다른노선']:,.0f} | {s['추가대기_분']:,.0f} | {(s['추가대기_분'] / hit if hit else 0):.1f}분 | {s['12시_남은대기']:.0f} | {s['가장붐비는곳']} |")
+        md.append(f"| {h2} | {'없음' if R == '트램0m' else ('못 탄 사람만 (500m)' if R.startswith('못탄') else R[2:] + ' 안 다 이동')} | {dict(다음버스만='다음 버스만', 다른노선O='같은 정류장 다른 노선 → 다음 버스', 근처노선O='근처 200 m 비슷한 경로 노선 → 다음 버스', 근처노선O_노인='근처 노선 (노인 0.7 m/s) → 다음 버스')[a]} | {s['승객']:,.0f} | {s['처음부터_트램'] + s['못탄뒤_트램']:,.0f} | {s['못탄_횟수']:,.0f} | {s['다른노선']:,.0f} | {s['추가대기_분']:,.0f} | {(s['추가대기_분'] / hit if hit else 0):.1f}분 | {s['12시_남은대기']:.0f} | {s['가장붐비는곳']} |")
     md.append("")
 md += ["## 한계",
        "- 수요가 한 시간 안에 고르게 온다고 봄(실제는 출근 몇 분에 몰림 → 못 탄 사람은 이보다 많을 수 있음).",
        "- 102·605는 같이 줄인다고 보고 서로의 빈자리를 새 배차로 계산. 그 밖의 노선은 지금 배차·실측 재차 그대로.",
-       "- 근처 노선은 한 번에 가는 노선만 봄(두 번 갈아타는 경로는 안 봄). 노인 걸음(0.7 m/s)이면 걷는 시간이 약 1.3배.",
+       "- 근처 노선은 한 번에 가는 노선만 봄(두 번 갈아타는 경로는 안 봄). 노인 걸음 0.7 m/s(걷는 시간 약 1.3배) 결과를 따로 표시.",
        "- 실제로 몇 명이 기다리다 포기하는지, 도로 정체로 버스가 몰려 오는지는 SUMO(동적)로 확인."]
 open(os.path.join(ROOT, "ppt/정원초과_다음버스_분석.md"), "w").write("\n".join(md) + "\n")
 print("\n".join(md))
