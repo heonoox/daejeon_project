@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T04:52:03
+﻿updated 2026-12-05T04:54:07
 sumo running: True
-    <step time="36870.00" loaded="212216" inserted="207174" running="13097" waiting="2" ended="194077" arrived="194077" collisions="144" teleports="0" halting="5237" stopped="146" meanWaitingTime="1.32" meanTravelTime="1163.52" meanSpeed="7.98" meanSpeedRelative="0.50" discarded="0" duration="436"/>
-    <step time="36871.00" loaded="212216" inserted="207178" running="13091" waiting="2" ended="194087" arrived="194087" collisions="144" teleports="0" halting="5219" stopped="148" meanWaitingTime="1.32" meanTravelTime="1163.52" meanSpeed="7.97" meanSpeedRelative="0.50" discarded="0" duration="680"/>
-    <step time="36872.00" loaded="212216" inserted="207199" running="13103" waiting="1" ended="194096" arrived
+    <step time="37142.00" loaded="216142" inserted="209880" running="12793" waiting="6" ended="197087" arrived="197087" collisions="171" teleports="0" halting="4824" stopped="143" meanWaitingTime="1.31" meanTravelTime="1165.85" meanSpeed="8.22" meanSpeedRelative="0.52" discarded="0" duration="420"/>
+    <step time="37143.00" loaded="216142" inserted="209885" running="12792" waiting="6" ended="197093" arrived="197093" collisions="171" teleports="0" halting="4827" stopped="141" meanWaitingTime="1.31" meanTravelTime="1165.86" meanSpeed="8.20" meanSpeedRelative="0.52" discarded="0" duration="385"/>
+    <step time="37144.00" loaded="216142" inserted="209895" running="12795" waiting="5" ended="197100" arrived="197100" collisions="173" teleports="0" halting
 st_36000.00.xml.gz
-Warning: Vehicle 'bus_30300064.12' performs emergency stop at the end of lane '-754812536#4_0' because of a red traffic light (decel=0.00, offset=4.00), time=36873.00.
-Warning: Vehicle 'h09_378_d2434' performs emerg
+Warning: Vehicle 'h10_546'; junction collision with vehicle 'h10f_3523', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.21, time=37122.00, stage=move.
+Warning: Vehicle 'h10f_6706_d9574' performs emergency braking on lane '
