@@ -111,9 +111,7 @@ while t < END and traci.simulation.getMinExpectedNumber() > 0:
                     except traci.TraCIException: pass
                     traci.vehicle.setSpeedMode(v, 55)  # 교차로 우선권 무시(교차로 안 차 포함, 신호는 지킴), 다시 달리면 31로 되돌림
                     if w >= BUSW + 120: traci.vehicle.setSpeedMode(v, 48); traci.vehicle.setSpeed(v, 4)  # 그래도 못 가면 시속 14km로 밀고 지나감(빨간불은 지킴)
-                else:  # 앞차에 막혀 있음: 정체는 그대로 두되, 4분 넘게 꼼짝 못 하면 바로 앞 승용차만 뺌(순간이동 막기)
-                    kind = '정체'
-                    if w >= BUSW + 120 and ld[0].startswith('h'): gone.add(ld[0]); kind = '정체-앞차뺌'
+                else: kind = '정체'  # 앞차에 막혀 있음: 손대지 않음(버스 순간이동 시간을 30분으로 늘려 정체 속에서는 기다리게 함)
                 for c in gone - dead:
                     rmlog.write(f'{t:.0f},{c},{traci.vehicle.getLaneID(c)},bus:{v}\n'); traci.vehicle.remove(c); nrm += 1; dead.add(c)
                 if kind != '정체': rescued.add(v); nbs += 1
