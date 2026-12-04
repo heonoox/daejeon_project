@@ -1,9 +1,10 @@
-﻿updated 2026-12-05T04:04:32
+﻿updated 2026-12-05T04:06:35
 sumo running: True
-    <step time="32382.00" loaded="162248" inserted="155574" running="20539" waiting="16" ended="135035" arrived="135035" collisions="467" teleports="0" halting="8335" stopped="139" meanWaitingTime="0.99" meanTravelTime="1094.85" meanSpeed="7.82" meanSpeedRelative="0.49" discarded="0" duration="1438"/>
-    <step time="32383.00" loaded="162248" inserted="155589" running="20541" waiting="16" ended="135048" arrived="135048" collisions="467" teleports="0" halting="8364" stopped="139" meanWaitingTime="0.99" meanTravelTime="1094.94" meanSpeed="7.81" meanSpeedRelative="0.49" discarded="0" duration="1610"/>
-    <step time="32384.00" loaded="162248" in
+    <step time="32558.00" loaded="164650" inserted="157723" running="19941" waiting="12" ended="137782" arrived="137782" collisions="513" teleports="0" halting="8226" stopped="143" meanWaitingTime="1.03" meanTravelTime="1097.66" meanSpeed="7.70" meanSpeedRelative="0.48" discarded="0" duration="794"/>
+    <step time="32559.00" loaded="164650" inserted="157733" running="19933" waiting="12" ended="137800" arrived="137800" collisions="513" teleports="0" halting="8214" stopped="136" meanWaitingTime="1.03" meanTravelTime="1097.81" meanSpeed="7.70" meanSpeedRelative="0.48" discarded="0" duration="612"/>
+    <step time="32560.00" loaded="164650" inserted="157745" running="19931" waiting="13" ended="137814" arrived="137814" c
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_232_233' found.
-Warnin
+st_32400.00.xml.gz
+Warning: Vehicle 'h08f_11214_d7144'; junction collision with vehicle 'h08_15354_d8729', lane=':13854788608_0_2', gap=-4.87, time=32558.00, stage=move.
+Warning: Vehicle 'bus_30300145.3' performs emergency stop at the end of lane '
