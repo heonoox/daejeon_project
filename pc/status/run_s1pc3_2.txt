@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T07:28:54
+﻿updated 2026-12-05T07:30:58
 sumo running: True
-    <step time="53725.00" loaded="401594" inserted="396454" running="13386" waiting="8" ended="383068" arrived="383068" collisions="750" teleports="0" halting="5074" stopped="154" meanWaitingTime="1.39" meanTravelTime="1179.60" meanSpeed="8.30" meanSpeedRelative="0.52" discarded="0" duration="485"/>
-    <step time="53726.00" loaded="401594" inserted="396464" running="13381" waiting="8" ended="383083" arrived="383083" collisions="750" teleports="0" halting="5097" stopped="150" meanWaitingTime="1.39" meanTravelTime="1179.61" meanSpeed="8.25" meanSpeedRelative="0.52" discarded="0" duration="367"/>
-    <step time="53727.00" loaded="401594" inserted="396484" running="13391" waiting="8" ended="383093" arrived="383093" collisions="750" teleports="0" halting="5150" stopped="147" meanWaitingTime="1.39" mea
+    <step time="53984.00" loaded="404269" inserted="399476" running="13527" waiting="10" ended="385949" arrived="385949" collisions="770" teleports="0" halting="5489" stopped="143" meanWaitingTime="1.39" meanTravelTime="1179.19" meanSpeed="7.92" meanSpeedRelative="0.51" discarded="0" duration="425"/>
+    <step time="53985.00" loaded="404269" inserted="399490" running="13528" waiting="9" ended="385962" arrived="385962" collisions="770" teleports="0" halting="5484" stopped="142" meanWaitingTime="1.39" meanTravelTime="1179.18" meanSpeed="7.90" meanSpeedRelative="0.50" discarded="0" duration="502"/>
+    <step time="53986.00" loaded="404269" inserted="399500" run
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
-Warning: No connection between stop 'stop_8007481' and stop 'stop_8007480' found.
-Warning
+Warning: Vehicle 'bus_30300094.21'; collision with vehicle 'h14_11875', lane='25381954#2_0', gap=-4.85, time=53938.00, stage=move.
+Warning: Inva
