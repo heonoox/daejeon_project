@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T08:32:58
+﻿updated 2026-12-05T08:35:02
 sumo running: True
-    <step time="60215.00" loaded="497265" inserted="493347" running="18107" waiting="13" ended="475240" arrived="475240" collisions="1585" teleports="0" halting="6914" stopped="119" meanWaitingTime="1.33" meanTravelTime="1164.20" meanSpeed="8.02" meanSpeedRelative="0.52" discarded="0" duration="434"/>
-    <step time="60216.00" loaded="497265" inserted="493366" running="18109" waiting="12" ended="475257" arrived="475257" collisions="1585" teleports="0" halting="6921" stopped="123" meanWaitingTime="1.33" meanTravelTime="1164.19" meanSpeed="8.00" meanSpeedRelative="0.52" discarded="0" duration="671"/>
-    <step time="60217.00" loaded="497265" inserted="493375" running="18106" waiting="12" ended="475269" arrived="475269" collisions="1585" teleports="0" halting="6980" stopped="128" meanWaitingTime="1.33" meanTravelTime="
+    <step time="60238.00" loaded="497265" inserted="493676" running="18065" waiting="14" ended="475611" arrived="475611" collisions="1592" teleports="0" halting="7246" stopped="145" meanWaitingTime="1.33" meanTravelTime="1164.25" meanSpeed="7.69" meanSpeedRelative="0.50" discarded="0" duration="616"/>
+    <step time="60239.00" loaded="497265" inserted="493693" running="18060" waiting="15" ended="475633" arrived="475633" collisions="1592" teleports="0" halting="7321" stopped="141" meanWaitingTime="1.33" meanTravelTime="1164.25" meanSpeed="7.68" meanSpeedRelative="0.50" discarded="0" duration="635"/>
+</summary>
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
@@ -11,5 +11,5 @@ st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
 st_59400.00.xml.gz
-Warning: Vehicle 'bus_30300072.43' performs emergency stop at the end of lane '885012091_0' because of a red traffic light (decel=0.00, offset=4.00), time=60210.00.
-Warning: Vehicle 'bus_30300108.25' 
+Error: bad allocation
+Quitting (on error).

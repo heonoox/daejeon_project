@@ -20656,3 +20656,4 @@
         <edge id="979941418" sampledSeconds="437.36" traveltime="4.99" overlapTraveltime="7.66" density="15.25" overlapDensity="23.59" laneDensity="7.63" occupancy="5.07" waitingTime="264.00" timeLoss="331.64" speed="3.34" speedRelative="0.24" departed="0" arrived="0" entered="56" left="58" laneChangedFrom="15" laneChangedTo="15" flow="226.77" distance="1167.88"/>
         <edge id="979948502" sampledSeconds="4928.88" traveltime="40.73" overlapTraveltime="43.20" density="189.86" overlapDensity="200.90" laneDensity="47.46" occupancy="24.30" waitingTime="3956.00" timeLoss="4645.18" speed="0.76" speedRelative="0.05" departed="0" arrived="0" entered="116" left="113" laneChangedFrom="12" laneChangedTo="12" flow="457.44" distance="3117.49"/>
     </interval>
+</meandata>

@@ -1,0 +1,8 @@
+﻿updated 2026-12-05T08:35:02
+sumo running: True
+    <step time="59424.00" loaded="484641" inserted="480744" running="17779" waiting="9" ended="462965" arrived="462965" collisions="6" teleports="0" halting="6560" stopped="166" meanWaitingTime="1.34" meanTravelTime="1165.30" meanSpeed="8.32" meanSpeedRelative="0.53" discarded="0" duration="681"/>
+    <step time="59425.00" loaded="484641" inserted="480762" running="17781" waiting="11" ended="462981" arrived="462981" collisions="7" teleports="0" halting="6564" stopped="169" meanWaitingTime="1.34" meanTravelTime="1165.29" meanSpeed="8.31" meanSpeedRelative="0.53" discarded="0" duration="549"/>
+    <step time="59426.00" loaded="484641" inserted="480780" running="17792" waiting="11" ended="462988" arrived="462988" collisions="7" teleports="0" halting="6618" stopped="166" meanWaitingTime="1.34" meanTravelTime="1165.32" meanSpeed="8.28" meanSpeedRelati
+st_59400.00.xml.gz
+Warning: Vehicle 'h16_6025'; junction collision with vehicle 'h16_1388_d22339', lane=':cluster_8954523238_8954523246_9_0', gap=-6.41, time=59408.00, stage=move.
+Warning: Vehicle 'h16f_152_d10473' performs emergency braking on lane '122211234#0_2' with decel=9.00, wished=4.50, severity=1.00, time=59410.00
