@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T23:21:28
+﻿updated 2026-12-04T23:23:32
 sumo running: True
-    <step time="28212.00" loaded="96453" inserted="89535" running="18072" waiting="8" ended="71463" arrived="71463" collisions="101" teleports="4" halting="6450" stopped="129" meanWaitingTime="0.82" meanTravelTime="1028.78" meanSpeed="8.50" meanSpeedRelative="0.53" discarded="0" duration="2291"/>
-    <step time="28213.00" loaded="96453" inserted="89548" running="18069" waiting="8" ended="71479" arrived="71479" collisions="101" teleports="4" halting="6509" stopped="132" meanWaitingTime="0.82" meanTravelTime="1028.83" meanSpeed="8.50" meanSpeedRelative="0.53" discarded="0" duration="2715"/>
-    <step time="28214.
+    <step time="28280.00" loaded="96453" inserted="90513" running="18126" waiting="7" ended="72387" arrived="72387" collisions="110" teleports="4" halting="7161" stopped="119" meanWaitingTime="0.82" meanTravelTime="1029.33" meanSpeed="8.05" meanSpeedRelative="0.51" discarded="0" duration="1413"/>
+    <step time="28281.00" loaded="96453" inserted="90528" running="18135" waiting="7" ended="72393" arrived="72393" collisions="110" teleports="4" halting="7161" stopped="119" meanWaitingTime="0.82" meanTravelTime="1029.33" meanSpeed="8.05" meanSpeedRelative="0.51" discarded="0" duration="2097"/>
+    <step time="28282.00" loaded="96453" inserted="90539" running="18133" waiting="7" ended="72406" arrived="72406" collisions="110" teleports="5" halting="7154" stopped="118" meanWaitingTime="0.82" meanTravelTime="1029.32" meanSpeed="8.05" me
 st_27000.00.xml.gz
-Warning: Vehicle 'h07_8829_d13686'; junction collision with vehicle 'h07f_5867', lane=':8971251518_0_2', gap=-6.34, time=28110.00, stage=move.
-Warning: Vehicle 'h07_9439'; collision with vehicle 'h07f_11037_d15027', lane='6743213
+Warning: Vehicle 'h07f_3930'; junction collision with vehicle 'h07_15834_d1051', lane=':3987517276_4_2', gap=-6.14, time=28246.00, stage=move.
+Warning: Vehicle 'h07f_11006'; junction collision with vehicle 'h07f_4484', lane=':3987517276_4_0', gap=
