@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T05:27:05
+﻿updated 2026-12-05T05:29:09
 sumo running: True
-    <step time="41521.00" loaded="260487" inserted="254318" running="12092" waiting="6" ended="242226" arrived="242226" collisions="554" teleports="0" halting="4567" stopped="152" meanWaitingTime="1.29" meanTravelTime="1176.80" meanSpeed="8.14" meanSpeedRelative="0.52" discarded="0" duration="524"/>
-    <step time="41522.00" loaded="260487" inserted="254327" running="12097" waiting="6" ended="242230" arrived="242230" collisions="555" teleports="0" halting="4555" stopped="153" meanWaitingTime="1.29" meanTravelTime="1176.80" meanSpeed="8.16" meanSpeedRelative="0.52" discarded="0" duration="414"/>
-    <step time="41523.00" loaded="260487" inserted="254337" running="12095" waiting="6" ended="242242" arrived="2
+    <step time="41793.00" loaded="262532" inserted="257147" running="12122" waiting="8" ended="245025" arrived="245025" collisions="575" teleports="0" halting="4477" stopped="138" meanWaitingTime="1.28" meanTravelTime="1176.29" meanSpeed="8.40" meanSpeedRelative="0.53" discarded="0" duration="341"/>
+    <step time="41794.00" loaded="262532" inserted="257158" running="12120" waiting="9" ended="245038" arrived="245038" collisions="575" teleports="0" halting="4495" stopped="146" meanWaitingTime="1.28" meanTravelTime="1176.29" meanSpeed="8.41" meanSpeedRelative="0.53" discarded="0" duration="478"/>
+    <step time="41795.00" loaded="262532" inserted="257167" running="12122" waiting="9" ended="245045" arrived="245045" collisions="575" teleports="0" halting="
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
 st_41400.00.xml.gz
-Warning: Vehicle 'bus_30300053.15' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=41522.00.
-Warning: Vehicle 'h11f_8022_d4646'; junction collision with vehicle 'h11f_1950', lane=':cluster_12599742068_1259974
+Warning: Vehicle 'bus_30300127.8' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=41792.00.
+Warning: Vehicle 'h11f_1432'; junction collision wi
