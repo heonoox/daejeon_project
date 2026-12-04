@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T03:41:50
+﻿updated 2026-12-05T03:43:54
 sumo running: True
-    <step time="31462.00" loaded="146632" inserted="140699" running="20171" waiting="19" ended="120528" arrived="120528" collisions="338" teleports="0" halting="7991" stopped="142" meanWaitingTime="0.87" meanTravelTime="1079.07" meanSpeed="7.76" meanSpeedRelative="0.49" discarded="0" duration="1167"/>
-    <step time="31463.00" loaded="146632" inserted="140709" running="20173" waiting="18" ended="120536" arrived="120536" collisions="338" teleports="0" halting="8038" stopped="154" meanWaitingTime="0.87" meanTravelTime="1079.13" meanSpeed="7.76" meanSpeedRelative="0.49" discarded="0" duration="1474"/>
-    <step time="31464.00" loaded="146632" inserted="140726" running="20177" waiting="19" ended="120549" arrived="120549" collisions="338" teleports="0" halting="8073" stopped="149" meanWaitingTime="0.87" meanTravelTime="1079.14" meanSpeed="7.74" meanSpeedRelat
+    <step time="31557.00" loaded="149772" inserted="142177" running="20216" waiting="19" ended="121961" arrived="121961" collisions="362" teleports="0" halting="8166" stopped="132" meanWaitingTime="0.87" meanTravelTime="1080.12" meanSpeed="7.82" meanSpeedRelative="0.50" discarded="0" duration="1030"/>
+    <step time="31558.00" loaded="149772" inserted="142191" running="20216" waiting="20" ended="121975" arrived="121975" collisions="362" teleports="0" halting="8131" stopped="136" meanWaitingTime="0.87" meanTravelTime="1080.16" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="1333"/>
+    <step time="31559.00" loaded="149772" inserted="142210" running="20225" waiting="20" ended="121985" arrived="121985" collisions="362" teleports=
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: Vehicle 'bus_30300053.0' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=31466.00.
-Warning: Vehicle 'bus_30300050.5' performs emergency stop at the end of lane '774889140#3_0' because of a red traffic light (dec
+Warning: No connection between edge '774546693#2' and edge 'tr_227_228' found.
+Warning: Vehicle 'h08_12879' performs emergency b
