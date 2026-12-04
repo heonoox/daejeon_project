@@ -1,0 +1,201 @@
+// 정적 분석 흐름 7장 (ppt/정적분석_흐름.md).  실행: NODE_PATH=<pptxgenjs> node ppt/build_static.cjs
+const pptxgen = require("pptxgenjs");
+const { applyTheme } = require("/root/.claude/skills/synced/e93c29a1-ce0d-4b8c-a47c-a07f8457ffd8_8930bb7a-4f1a-4d3e-9921-e978842a9bf0/pptx/scripts/apply_theme.js");
+
+const OUT = process.argv[2] || "ppt/04_정적분석.pptx";
+const THEME = {  // build_plan.cjs와 같은 테마
+  name: "RingSpoke Daejeon", headFontFace: "Malgun Gothic", bodyFontFace: "Malgun Gothic",
+  colors: { dk1: "1B2430", lt1: "FFFFFF", dk2: "12355B", lt2: "EEF3F7", accent1: "1F6F8B", accent2: "F28C28", accent3: "7A8A99",
+            accent4: "C0392B", accent5: "2E8B57", accent6: "9BB7C9", hlink: "1F6F8B", folHlink: "12355B" },
+};
+const H = THEME.colors;
+const pres = new pptxgen();
+pres.layout = "LAYOUT_WIDE";
+pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
+pres.title = "링앤스포크 대전 - 정적 분석";
+pres.author = "8조 팔팔한도시";
+const C = pres.SchemeColor;
+
+pres.defineSlideMaster({
+  title: "CONTENT", background: { color: C.background1 },
+  objects: [
+    { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.3, w: 11.4, h: 0.7, fontSize: 28, bold: true, color: C.text2, valign: "middle", align: "left" }, text: "" } },
+    { placeholder: { options: { name: "body", type: "body", x: 0.5, y: 1.0, w: 11.4, h: 0.4, fontSize: 15, color: C.accent3, valign: "top", align: "left" }, text: "" } },
+    { text: { text: "링앤스포크 대전 · 8조 팔팔한도시 · 정적 분석", options: { x: 0.5, y: 7.05, w: 6, h: 0.3, fontSize: 10, color: C.accent3 } } },
+  ],
+  slideNumber: { x: 12.3, y: 7.05, w: 0.5, h: 0.3, fontSize: 10, color: C.accent3 },
+});
+
+const T = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0, fontSize: 14, color: C.text1, valign: "top" }, o));
+const card = (s, x, y, w, h, fill) => s.addShape(pres.ShapeType.roundRect, { x, y, w, h, rectRadius: 0.1, fill: { color: fill || C.background2 }, line: { type: "none" } });
+const dot = (s, x, y, n, fill) => {  // 번호 원: 모든 슬라이드에서 같은 모양
+  s.addShape(pres.ShapeType.ellipse, { x, y, w: 0.42, h: 0.42, fill: { color: fill || C.accent1 }, line: { type: "none" } });
+  T(s, String(n), { x, y, w: 0.42, h: 0.42, fontSize: 14, bold: true, color: C.background1, align: "center", valign: "middle" });
+};
+const arrow = (s, x, y, w) => s.addShape(pres.ShapeType.rightArrow, { x, y, w: w || 0.4, h: 0.35, fill: { color: C.accent6 }, line: { type: "none" } });
+const chartBase = () => ({  // 차트 라벨 모양 통일
+  catAxisLabelColor: H.dk1, valAxisLabelColor: H.accent3, catAxisLabelFontSize: 12, valAxisLabelFontSize: 10,
+  catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt", dataLabelFontFace: "+mn-lt", legendFontFace: "+mn-lt", titleFontFace: "+mn-lt",
+  valGridLine: { color: "DDE3E8", size: 0.5 }, catGridLine: { style: "none" },
+  showValue: true, dataLabelFontSize: 11, dataLabelColor: H.dk1, titleFontSize: 13, titleColor: H.dk2, showTitle: true,
+});
+const slide = (title, sub) => {
+  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "정적 분석" });
+  s.addText(title, { placeholder: "title" });
+  s.addText(sub, { placeholder: "body" });
+  return s;
+};
+pres.addSection({ title: "정적 분석" });
+
+// 1. 문제
+{
+  const s = slide("트램이 생겨도 노인은 철도까지 멀다", "1호선·트램까지 15분 안에 닿는 비율 (노인 걷는 속도 0.7 m/s)");
+  card(s, 0.5, 1.6, 4.3, 2.55);
+  T(s, "34.4%", { x: 0.8, y: 1.8, w: 3.8, h: 1.0, fontSize: 60, bold: true, color: C.accent2 });
+  T(s, "노인이 걸어서 15분 안에 철도를 타는 비율\n시민 전체는 50.0%", { x: 0.8, y: 2.9, w: 3.8, h: 1.0, fontSize: 15 });
+  card(s, 0.5, 4.35, 4.3, 2.4);
+  T(s, "30,596명", { x: 0.8, y: 4.55, w: 3.8, h: 0.9, fontSize: 44, bold: true, color: C.accent4 });
+  T(s, "철도까지 30분 넘게 걸리는 노인 (11.7%)\n24개 동에 흩어져 있음", { x: 0.8, y: 5.5, w: 3.8, h: 1.0, fontSize: 15 });
+  s.addChart(pres.ChartType.bar, [
+    { name: "노인", labels: ["걷기만", "걷기 + 버스"], values: [34.4, 50.6] },
+    { name: "시민 전체", labels: ["걷기만", "걷기 + 버스"], values: [50.0, 61.9] },
+  ], Object.assign(chartBase(), {
+    x: 5.2, y: 1.6, w: 7.6, h: 4.6, barDir: "col", barGrouping: "clustered", chartColors: [H.accent2, H.accent6],
+    title: "15분 안에 1호선·트램에 닿는 비율 (%)", dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", valAxisMaxVal: 80, valAxisMinVal: 0,
+    showLegend: true, legendPos: "t", legendFontSize: 12, legendColor: H.dk1, objectName: "reach chart",
+  }));
+  T(s, "철도까지 시간 중앙값: 노인 14.9분, 시민 12.7분", { x: 5.2, y: 6.3, w: 7.6, h: 0.4, fontSize: 14, color: C.accent3 });
+  s.addNotes("트램 2호선이 개통돼도 노인 3명 중 2명은 걸어서 15분 안에 철도를 탈 수 없습니다. 시민 전체는 절반이 닿는데 노인은 34.4%입니다. 버스를 한 번 타도 50.6%에 그칩니다. 30분 넘게 걸리는 노인이 3만 명 넘게 있습니다. 그래서 저희는 철도에서 먼 노인 동네에 집중했습니다.");
+}
+
+// 2. 구역 선정
+{
+  const s = slide("고령·철도 거리 점수로 3개 동을 골랐다", "행정동마다 4개 지표를 백분위로 바꿔 평균 (analysis_target_dongs/rank.py)");
+  const ind = ["65세 이상 인구 수", "가까운 트램역까지 거리", "트램역까지 시간 (걷기+버스)", "병원·복지관·시장까지 시간"];
+  ind.forEach((t, i) => {
+    const y = 1.7 + i * 0.95;
+    card(s, 0.5, y, 4.6, 0.75);
+    dot(s, 0.7, y + 0.165, i + 1);
+    T(s, t, { x: 1.3, y, w: 3.7, h: 0.75, fontSize: 15, bold: true, valign: "middle" });
+  });
+  T(s, "→ 4개 백분위 평균 = 종합 점수", { x: 0.5, y: 5.55, w: 4.6, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
+  T(s, "내동은 14위(73.2점)라 석교동으로 바꿨습니다.", { x: 0.5, y: 6.05, w: 4.6, h: 0.6, fontSize: 14, color: C.accent3 });
+  const names = ["1 산내동", "2 노은3동", "3 석교동", "4 산성동", "5 신탄진동", "6 구즉동", "7 진잠동", "14 내동"];
+  const vals = [94.8, 88.5, 87.0, 85.2, 84.2, 81.2, 80.5, 73.2];
+  const pick = [0, 0, 1, 1, 0, 0, 1, 0];
+  s.addChart(pres.ChartType.bar, [{ name: "종합 점수", labels: names.slice().reverse(), values: vals.slice().reverse() }], Object.assign(chartBase(), {
+    x: 5.5, y: 1.6, w: 7.3, h: 5.1, barDir: "bar", chartColors: pick.slice().reverse().map((p) => (p ? H.accent2 : H.accent6)),
+    title: "종합 점수 (주황 = 선정)", dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", valAxisMinVal: 60, valAxisMaxVal: 100, showLegend: false, objectName: "rank chart",
+  }));
+  s.addNotes("구역은 점수로 골랐습니다. 행정동마다 노인 수, 트램역까지 거리와 시간, 병원·복지관·시장까지 시간을 백분위로 바꿔 평균을 냈습니다. 석교동 3위, 산성동 4위, 진잠동 7위를 골랐습니다. 처음 정했던 내동은 14위라 석교동으로 바꿨습니다. [팀 확인 필요: 산내동·노은3동·신탄진동·구즉동을 뺀 이유 한 줄]");
+}
+
+// 3. 노약자 기준
+{
+  const s = slide("노약자 기준은 이렇게 정했다", "모든 정적 분석에 같은 값을 썼다");
+  const st = [["65세 이상", "노약자", "통계청 SGIS 집계구"], ["0.9 m/s", "노인 걷는 속도", "일반 1.2 m/s"], ["485 m", "걸어갈 수 있는 직선거리", "실제 길 630 m ÷ 1.3"],
+              ["14.4 km/h", "지선 버스 속도", "간선은 실측 구간 속도"], ["300 m", "트램역 반경", "역세권 판정"]];
+  st.forEach(([big, lab, src], i) => {
+    const x = 0.5 + i * 2.5;
+    card(s, x, 1.8, 2.3, 2.9);
+    T(s, big, { x: x + 0.2, y: 2.05, w: 1.95, h: 0.9, fontSize: 24, bold: true, color: C.text2, valign: "middle" });
+    T(s, lab, { x: x + 0.2, y: 3.05, w: 1.95, h: 0.7, fontSize: 15, bold: true });
+    T(s, src, { x: x + 0.2, y: 3.8, w: 1.95, h: 0.7, fontSize: 12, color: C.accent3 });
+  });
+  s.addShape(pres.ShapeType.roundRect, { x: 0.5, y: 5.1, w: 12.3, h: 1.5, rectRadius: 0.1, fill: { color: C.background1 }, line: { color: C.accent2, width: 1.25 } });
+  T(s, "더 느린 노인이라면?", { x: 0.8, y: 5.3, w: 3.2, h: 1.1, fontSize: 18, bold: true, color: C.accent2, valign: "middle" });
+  T(s, "보행 신호 기준 하한인 0.7 m/s로도 다시 계산했습니다.\n철도 접근(1단계)과 버스 넘침(5단계)은 0.7 m/s 결과도 함께 보여 줍니다.", { x: 4.0, y: 5.3, w: 8.5, h: 1.1, fontSize: 15, valign: "middle" });
+  s.addNotes("노약자는 65세 이상으로 정했습니다. 노인 걷는 속도는 0.9 m/s, 걸어갈 수 있는 거리는 실제 길 630 m, 직선으로 485 m입니다. 지선 버스는 시속 14.4 km, 간선 버스는 대전교통포털 실측 구간 속도를 썼습니다. 더 느린 노인을 위해 0.7 m/s로도 계산했습니다.");
+}
+
+// 4. 트램 수요 → 감차
+{
+  const s = slide("트램이 받을 만큼만 버스를 줄인다", "트램 이용 예상 → 대체되는 승객 → 줄일 수 있는 버스");
+  card(s, 0.5, 1.6, 5.6, 5.1);
+  T(s, "트램 하루 이용 예상", { x: 0.8, y: 1.8, w: 5.0, h: 0.4, fontSize: 16, bold: true, color: C.accent1 });
+  T(s, "89,813명", { x: 0.8, y: 2.2, w: 5.0, h: 0.9, fontSize: 44, bold: true, color: C.text2 });
+  const steps = ["1호선 역 주변 인구·종사자 대비 승차율 적용", "환승 많은 역 최대 1.3배 (매개중심성)", "겹치는 버스 승객과 비교해 큰 값", "현실화 계수 0.58 (우이신설·신림선)"];
+  steps.forEach((t, i) => { dot(s, 0.8, 3.3 + i * 0.75, i + 1); T(s, t, { x: 1.4, y: 3.3 + i * 0.75, w: 4.5, h: 0.42, fontSize: 14, valign: "middle" }); });
+  T(s, "공식 계획 15.8만 명보다 보수적", { x: 0.8, y: 6.25, w: 5.0, h: 0.35, fontSize: 12, color: C.accent3 });
+  arrow(s, 6.3, 3.95, 0.5);
+  const fun = [["114개 노선", "분석한 시내버스", C.background2, C.text1], ["30개 노선 64대", "배차 늘려도 정원 57명 안", C.background2, C.text1],
+               ["9개 노선 21대", "그중 트램과 겹치는 노선", C.background2, C.text1], ["13~20대", "추천: 102·201·605번 배차 +2분", C.accent2, C.background1]];
+  fun.forEach(([big, sm, fill, col], i) => {
+    const w = 5.8, x = 7.0, y = 1.6 + i * 1.3;
+    card(s, x, y, w, 1.1, fill);
+    T(s, big, { x: x + 0.25, y, w: 2.3, h: 1.1, fontSize: 20, bold: true, color: col, valign: "middle" });
+    T(s, sm, { x: x + 2.6, y, w: w - 2.75, h: 1.1, fontSize: 14, color: col, valign: "middle" });
+  });
+  s.addNotes("트램은 하루 약 9만 명이 탈 것으로 봤습니다. 1호선 역의 승차율을 트램역에 적용하고, 국내 경전철의 실제/예측 비율 0.58로 낮춘 보수적인 값입니다. 이 승객을 받는 만큼 겹치는 버스를 줄입니다. 114개 노선 중 배차를 늘려도 정원 57명 안인 노선이 30개, 그중 트램과 겹치는 노선이 9개입니다. 배차가 너무 길어지지 않게 102·201·605번만 2분씩 늘려 13~20대를 확보합니다.");
+}
+
+// 5. 넘침
+{
+  const s = slide("줄여도 못 타는 사람은 적다", "정원 57명을 넘으면 트램 → 근처 비슷한 노선 → 다음 버스 순으로 옮겨 탄다 (05~12시)");
+  const lab = ["다음 버스만", "근처 노선까지", "근처 노선 (노인 0.7 m/s)", "트램까지"];
+  s.addChart(pres.ChartType.bar, [
+    { name: "102번 (8→12분)", labels: lab, values: [2315, 1020, 1030, 472] },
+    { name: "605번 (11→16분)", labels: lab, values: [3729, 752, 982, 262] },
+  ], Object.assign(chartBase(), {
+    x: 0.5, y: 1.6, w: 8.0, h: 5.1, barDir: "col", barGrouping: "clustered", chartColors: [H.accent1, H.accent6],
+    title: "못 탄 사람 (명, 05~12시 누적)", dataLabelPosition: "outEnd", dataLabelFormatCode: "#,##0", valAxisLabelFormatCode: "#,##0",
+    showLegend: true, legendPos: "t", legendFontSize: 12, legendColor: H.dk1, objectName: "overflow chart",
+  }));
+  card(s, 8.9, 1.6, 3.9, 2.4);
+  T(s, "113명", { x: 9.15, y: 1.8, w: 3.4, h: 0.9, fontSize: 44, bold: true, color: C.accent2 });
+  T(s, "605번을 13분(+2분)만 늘리면\n못 타는 사람 (노인 0.7 m/s, 근처 노선)", { x: 9.15, y: 2.75, w: 3.5, h: 1.0, fontSize: 14 });
+  card(s, 8.9, 4.3, 3.9, 2.4);
+  T(s, "52~82%", { x: 9.15, y: 4.5, w: 3.4, h: 0.9, fontSize: 44, bold: true, color: C.accent5 });
+  T(s, "옮겨 탄 승객을 더한 트램 본선 이용률\n(시간당 수송능력 2,440명)", { x: 9.15, y: 5.45, w: 3.5, h: 1.0, fontSize: 14 });
+  s.addNotes("버스를 줄이면 정원을 넘는 버스가 생깁니다. 저희는 못 탄 사람이 트램, 근처 정류장의 비슷한 노선, 다음 버스 순으로 옮겨 탄다고 계산했습니다. 다음 버스만 기다린다면 605번에서 3,700명이 못 타지만, 근처 노선과 트램을 쓰면 262명으로 줄어듭니다. 605번을 2분만 늘리면 113명입니다. 옮겨 탄 승객을 더해도 트램 본선은 수송능력의 52~82%입니다. [남은 일: 201번 넘침 분석]");
+}
+
+// 6. 지선
+{
+  const s = slide("확보한 버스로 노인 동네에 지선 3개", "동마다 4대, 트램역까지 연결 (지선 1대 정원 57명)");
+  const sp = [["석교동", "→ 트램역 (가안)", "노인 32.5%", "배차 정하는 중"], ["산성동", "→ 버드내네거리", "노인 6,948명", "24분 배차 · 142.5명/시"], ["진잠동", "→ 관저네거리", "노인 4,681명", "24분 배차 · 142.5명/시"]];
+  sp.forEach(([dong, to, old, hw], i) => {
+    const x = 0.5 + i * 4.15;
+    card(s, x, 1.7, 3.95, 3.6);
+    dot(s, x + 0.3, 1.95, i + 1, C.accent2);
+    T(s, dong, { x: x + 0.9, y: 1.9, w: 2.9, h: 0.55, fontSize: 24, bold: true, color: C.text2, valign: "middle" });
+    T(s, to, { x: x + 0.3, y: 2.7, w: 3.4, h: 0.5, fontSize: 18, bold: true, color: C.accent1 });
+    T(s, "버스 4대", { x: x + 0.3, y: 3.35, w: 3.4, h: 0.6, fontSize: 30, bold: true });
+    T(s, old + "\n" + hw, { x: x + 0.3, y: 4.1, w: 3.4, h: 0.9, fontSize: 14, color: C.accent3 });
+  });
+  card(s, 0.5, 5.6, 12.3, 1.1);
+  T(s, [{ text: "지선 12대 ", options: { bold: true, color: C.text2 } }, { text: "≤ 감차로 확보한 13~20대  →  ", options: {} }, { text: "새 버스 없이 운영", options: { bold: true, color: C.accent2 } }],
+    { x: 0.8, y: 5.6, w: 11.7, h: 1.1, fontSize: 18, valign: "middle" });
+  s.addNotes("확보한 버스로 대상 3개 동에서 가까운 트램역까지 지선을 만듭니다. 동마다 4대, 모두 12대입니다. 감차로 확보한 13~20대 안이라 새 버스를 사지 않아도 됩니다. 지선은 24분 배차면 시간당 142.5명을 나릅니다. [남은 일: 석교동 지선 노선·배차]");
+}
+
+// 7. 효과 + 한계
+{
+  const s = slide("노인 출근이 약 3분 짧아진다", "① 현재 → ② 지선만 → ③ 지선 + 트램 시간 맞춤, 일자리 밀집 5개 동까지 평균 (08시)");
+  s.addChart(pres.ChartType.bar, [
+    { name: "① 현재", labels: ["산성동", "진잠동"], values: [75.4, 77.5] },
+    { name: "② 지선만", labels: ["산성동", "진잠동"], values: [72.3, 74.9] },
+    { name: "③ 시간 맞춤", labels: ["산성동", "진잠동"], values: [72.0, 74.6] },
+  ], Object.assign(chartBase(), {
+    x: 0.5, y: 1.6, w: 7.2, h: 4.0, barDir: "col", barGrouping: "clustered", chartColors: [H.accent6, H.accent1, H.accent2],
+    title: "노약자 출근 시간 (분)", dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", valAxisMinVal: 60, valAxisMaxVal: 80,
+    showLegend: true, legendPos: "t", legendFontSize: 12, legendColor: H.dk1, objectName: "commute chart",
+  }));
+  [["−3.4분", "산성동 노인"], ["−2.9분", "진잠동 노인"]].forEach(([big, sm], i) => {
+    const x = 8.1 + i * 2.4;
+    card(s, x, 1.6, 2.2, 1.9);
+    T(s, big, { x: x + 0.15, y: 1.75, w: 1.9, h: 0.9, fontSize: 32, bold: true, color: C.accent2, valign: "middle" });
+    T(s, sm, { x: x + 0.15, y: 2.7, w: 1.9, h: 0.5, fontSize: 14 });
+  });
+  T(s, "일반인은 약 1~2분 → 느리게 걷는 노인일수록 효과가 크다", { x: 8.1, y: 3.75, w: 4.6, h: 0.9, fontSize: 15, bold: true, color: C.text2 });
+  s.addShape(pres.ShapeType.roundRect, { x: 0.5, y: 5.85, w: 12.3, h: 0.95, rectRadius: 0.1, fill: { color: C.text2 }, line: { type: "none" } });
+  T(s, [{ text: "한계  ", options: { bold: true, color: C.accent2 } }, { text: "정적 분석은 버스가 시간표대로 온다고 본다 (도로 정체 없음)  →  같은 데이터·정원으로 SUMO 동적 분석", options: { color: C.background1 } }],
+    { x: 0.8, y: 5.85, w: 11.7, h: 0.95, fontSize: 16, valign: "middle" });
+  s.addNotes("효과입니다. 지선과 트램 시간을 맞추면 산성동 노인의 출근 시간이 3.4분, 진잠동은 2.9분 짧아집니다. 일반인은 1~2분이라 느리게 걷는 노인일수록 효과가 큽니다. 다만 정적 분석은 버스가 시간표대로 온다고 보기 때문에 도로 정체가 없습니다. 그래서 같은 데이터와 같은 정원으로 SUMO 동적 분석을 했습니다. [남은 일: 석교동 결과 다시 계산]");
+}
+
+(async () => {
+  await pres.writeFile({ fileName: OUT });
+  await applyTheme(OUT, THEME);
+  console.log("wrote", OUT);
+})();
