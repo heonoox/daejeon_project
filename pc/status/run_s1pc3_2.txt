@@ -1,11 +1,12 @@
-﻿updated 2026-12-05T07:30:58
+﻿updated 2026-12-05T07:33:02
 sumo running: True
-    <step time="53984.00" loaded="404269" inserted="399476" running="13527" waiting="10" ended="385949" arrived="385949" collisions="770" teleports="0" halting="5489" stopped="143" meanWaitingTime="1.39" meanTravelTime="1179.19" meanSpeed="7.92" meanSpeedRelative="0.51" discarded="0" duration="425"/>
-    <step time="53985.00" loaded="404269" inserted="399490" running="13528" waiting="9" ended="385962" arrived="385962" collisions="770" teleports="0" halting="5484" stopped="142" meanWaitingTime="1.39" meanTravelTime="1179.18" meanSpeed="7.90" meanSpeedRelative="0.50" discarded="0" duration="502"/>
-    <step time="53986.00" loaded="404269" inserted="399500" run
+    <step time="54201.00" loaded="407243" inserted="402635" running="14058" waiting="9" ended="388577" arrived="388577" collisions="780" teleports="0" halting="5392" stopped="154" meanWaitingTime="1.38" meanTravelTime="1179.15" meanSpeed="8.03" meanSpeedRelative="0.52" discarded="0" duration="532"/>
+    <step time="54202.00" loaded="407243" inserted="402649" running="14058" waiting="9" ended="388591" arrived="388591" collisions="782" teleports="0" halting="5442" stopped="154" meanWaitingTime="1.38" meanTravelTime="1179.13" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="786"/>
+    <step time="54203.00" loaded="407243" inserted="402672" running="14069" waiting="9" ended="388603" arrived="388603" collisions="782" teleports="0" halting="5491" stopped="158" meanWaitingTime="1.38" meanTravelTime="1179.11" meanSpeed="8.00" meanSpeed
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
-Warning: Vehicle 'bus_30300094.21'; collision with vehicle 'h14_11875', lane='25381954#2_0', gap=-4.85, time=53938.00, stage=move.
-Warning: Inva
+st_54000.00.xml.gz
+Warning: Vehicle 'bus_30300127.23' performs emergency stop at the end of lane '43011574#2_2' because of a red traffic light (decel=0.00, offset=4.00), time=54191.00.
+Warning: Vehicle 'bus_30300127.23' performs emergency stop at the end of lane '43011574#2_2' because of a red traf
