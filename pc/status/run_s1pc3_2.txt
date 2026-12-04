@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T06:47:37
+﻿updated 2026-12-05T06:49:41
 sumo running: True
-    <step time="48827.00" loaded="343430" inserted="338904" running="14325" waiting="3" ended="324579" arrived="324579" collisions="250" teleports="0" halting="5479" stopped="152" meanWaitingTime="1.42" meanTravelTime="1175.50" meanSpeed="8.12" meanSpeedRelative="0.52" discarded="0" duration="545"/>
-    <step time="48828.00" loaded="343430" inserted="338926" running="14328" waiting="5" ended="324598" arrived="324598" collisions="251" teleports="0" halting="5455" stopped="149" meanWaitingTime="1.42" meanTravelTime="1175.54" meanSpeed="8.11" meanSpeedRelative="0.52" discarded="0" duration="598"/>
-    <step time=
+    <step time="49071.00" loaded="345726" inserted="341807" running="14339" waiting="4" ended="327468" arrived="327468" collisions="277" teleports="0" halting="5235" stopped="148" meanWaitingTime="1.41" meanTravelTime="1176.38" meanSpeed="8.29" meanSpeedRelative="0.53" discarded="0" duration="470"/>
+    <step time="49072.00" loaded="345726" inserted="341822" running="14348" waiting="5" ended="327474" arrived="327474" collisions="277" teleports="0" halting="5234" stopped="149" meanWaitingTime="1.41" meanTravelTime="1176.37" meanSpeed="8.29" meanSpeedRelative="0.53" discarded="0" duration="563"/>
+    <step time="49073.00" loaded="345726" inserted="341834" running="14349" waiting="4" ended="327485" arrived="327485" collisions="277" teleports="0" halting="5264" stopped="151" meanWaitingTime="1.41" meanTravelTime="1176.38" meanSpeed="8.28" meanSpeedRelative="0.53" discarded="0" duration="440"/
 st_46800.00.xml.gz
 st_48600.00.xml.gz
-Warning: Vehicle 'bus_30300037.34' performs emergency stop at the end of lane '37867587#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=48745.00.
-Warning: No connection between stop 'stop_8007270' an
+Warning: Vehicle 'h13f_4939'; junction collision with vehicle 'h13f_8774', lane=':cluster_8954523238_8954523246_9_0', gap=-6.35, time=49059.00, stage=move.
+Warning: No conne
