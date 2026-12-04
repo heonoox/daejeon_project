@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T07:10:20
+﻿updated 2026-12-05T07:12:23
 sumo running: True
-    <step time="51466.00" loaded="373487" inserted="369789" running="14249" waiting="1" ended="355540" arrived="355540" collisions="506" teleports="0" halting="5278" stopped="157" meanWaitingTime="1.42" meanTravelTime="1180.09" meanSpeed="8.41" meanSpeedRelative="0.53" discarded="0" duration="374"/>
-    <step time="51467.00" loaded="373487" inserted="369798" running="14250" waiting="1" ended="355548" arrived="355548" collisions="506" teleports="0" halting="5299" stopped="154" meanWaitingTime="1.42" meanTravelTime="1180.09" meanSpeed="8.39" meanSpeedRelative="0.53" discarded="0" duration="571"/>
-    <step time="51468.00" loaded="373487" inserted="369813" running="14252" waiting="1" ended="355561" arrived="355561" collisions="506" teleports="0" halting="5329" stopped="151" meanWaitingTime="1.42" meanTravelTime="1180.09" meanSpeed="8.36" meanSpeedRelative="0.53" discarded="0" duration="510"
+    <step time="51711.00" loaded="375880" inserted="372680" running="14083" waiting="2" ended="358597" arrived="358597" collisions="538" teleports="0" halting="5613" stopped="139" meanWaitingTime="1.42" meanTravelTime="1180.55" meanSpeed="8.08" meanSpeedRelative="0.51" discarded="0" duration="436"/>
+    <step time="51712.00" loaded="375880" inserted="372694" running="14087" waiting="2" ended="358607" arrived="358607" collisions="538" teleports="0" halting="5604" stopped="137" meanWaitingTime="1.42" meanTravelTime="1180.54" meanSpeed="8.08" meanSpeedRelative="0.51" discarded="0" duration="421"/>
+    <step time="51713.00" loaded="375880" inserted="372706" running="14092" waiting="2" ended="358614" arrived="358614" collisions="538" teleports="0" halting="5625" stopped="138" meanWaitingTime="1.42" meanTravelTime="1180.54" meanSpeed="8.08" meanSpeedRelative="0.51" discarded="
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
-Warning: Vehicle 'bus_30300074.24' performs emergency stop at the end of lane '-28420492_0' because of a red traffic light (decel=0.00, offset=4.00), time=51467.00.
-Warn
+Warning: Vehicle 'h14_3426'; junction collision with vehicle 'h14f_4712_d1953', lane=':12246886762_0_0', gap=-6.03, time=51670.00, stage=move.
+Warning: Vehicle 'h14f_7458_d9
