@@ -1,13 +1,13 @@
-﻿updated 2026-12-05T06:06:19
+﻿updated 2026-12-05T06:08:23
 sumo running: True
-    <step time="46175.00" loaded="313167" inserted="307819" running="14670" waiting="9" ended="293149" arrived="293149" collisions="999" teleports="1" halting="5796" stopped="151" meanWaitingTime="1.39" meanTravelTime="1171.84" meanSpeed="8.09" meanSpeedRelative="0.51" discarded="0" duration="573"/>
-    <step time="46176.00" loaded="313167" inserted="307832" running="14672" waiting="9" ended="293160" arrived="293160" collisions="999" teleports="1" halting="5793" stopped="144" meanWaitingTime="1.39" meanTravelTime="1171.83" meanSpeed="8.08" meanSpeedRelative="0.51" discarded="0" duration="775"/>
-    <step time="46177.00" loaded="313167" inserted="307844" running="14674" waiting="8" ended="293170" arrived="293170" collisions="999" teleports="1" halting="5778" stopped="141" meanWaitingTime="1.39" meanTravelTime="1171.84" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" dur
+    <step time="46406.00" loaded="315527" inserted="310558" running="14802" waiting="9" ended="295756" arrived="295756" collisions="1037" teleports="1" halting="5592" stopped="149" meanWaitingTime="1.39" meanTravelTime="1171.72" meanSpeed="8.28" meanSpeedRelative="0.52" discarded="0" duration="704"/>
+    <step time="46407.00" loaded="315527" inserted="310572" running="14804" waiting="10" ended="295768" arrived="295768" collisions="1037" teleports="1" halting="5596" stopped="150" meanWaitingTime="1.39" meanTravelTime="1171.73" meanSpeed="8.29" meanSpeedRelative="0.52" discarded="0" duration="642"/>
+    <step time="46408.00" loaded="315527" inserted="310581" running="14797" waiting="10" ended="295784" arrived="295784" coll
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
 st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
-Warning: Vehicle 'h12_537' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=46164.00.
-Wa
+Warning: Invalid departPos 28.40 given for person 'pb121528x' walking from edge '94501218#2'. Using edge end instead.
+Warning: Teleporting person 'pb
