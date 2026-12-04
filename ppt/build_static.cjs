@@ -104,7 +104,7 @@ pres.addSection({ title: "정적 분석" });
   });
   s.addShape(pres.ShapeType.roundRect, { x: 0.5, y: 5.1, w: 12.3, h: 1.5, rectRadius: 0.1, fill: { color: C.background1 }, line: { color: C.accent2, width: 1.25 } });
   T(s, "더 느린 노인이라면?", { x: 0.8, y: 5.3, w: 3.2, h: 1.1, fontSize: 18, bold: true, color: C.accent2, valign: "middle" });
-  T(s, "보행 신호 기준 하한인 0.7 m/s로도 다시 계산했습니다.\n철도 접근(1단계)과 버스 넘침(5단계)은 0.7 m/s 결과도 함께 보여 줍니다.", { x: 4.0, y: 5.3, w: 8.5, h: 1.1, fontSize: 15, valign: "middle" });
+  T(s, "보행 신호 기준(일반 1.0, 노인보호구역 0.8 m/s)보다 느린 0.7 m/s로도 다시 계산했습니다.\n철도 접근(1단계)과 버스 넘침(5단계)은 0.7 m/s 결과도 함께 보여 줍니다.", { x: 4.0, y: 5.3, w: 8.5, h: 1.1, fontSize: 15, valign: "middle" });
   s.addNotes("노약자는 65세 이상으로 정했습니다. 노인 걷는 속도는 0.9 m/s, 걸어갈 수 있는 거리는 실제 길 630 m, 직선으로 485 m입니다. 지선 버스는 시속 14.4 km, 간선 버스는 대전교통포털 실측 구간 속도를 썼습니다. 더 느린 노인을 위해 0.7 m/s로도 계산했습니다.");
 }
 
