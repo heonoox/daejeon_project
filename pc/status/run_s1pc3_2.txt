@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T06:49:41
+﻿updated 2026-12-05T06:51:44
 sumo running: True
-    <step time="49071.00" loaded="345726" inserted="341807" running="14339" waiting="4" ended="327468" arrived="327468" collisions="277" teleports="0" halting="5235" stopped="148" meanWaitingTime="1.41" meanTravelTime="1176.38" meanSpeed="8.29" meanSpeedRelative="0.53" discarded="0" duration="470"/>
-    <step time="49072.00" loaded="345726" inserted="341822" running="14348" waiting="5" ended="327474" arrived="327474" collisions="277" teleports="0" halting="5234" stopped="149" meanWaitingTime="1.41" meanTravelTime="1176.37" meanSpeed="8.29" meanSpeedRelative="0.53" discarded="0" duration="563"/>
-    <step time="49073.00" loaded="345726" inserted="341834" running="14349" waiting="4" ended="327485" arrived="327485" collisions="277" teleports="0" halting="5264" stopped="151" meanWaitingTime="1.41" meanTravelTime="1176.38" meanSpeed="8.28" meanSpeedRelative="0.53" discarded="0" duration="440"/
+    <step time="49303.00" loaded="348038" inserted="344524" running="14235" waiting="1" ended="330289" arrived="330289" collisions="295" teleports="0" halting="5482" stopped="119" meanWaitingTime="1.44" meanTravelTime="1176.66" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" duration="423"/>
+    <step time="49304.00" loaded="348038" inserted="344531" running="14234" waiting="1" ended="330297" arrived="330297" collisions="295" teleports="0" halting="5496" stopped="118" meanWaitingTime="1.44" meanTravelTime="1176.66" meanSpeed="8.06" meanSpeedRelative="0.51" discarded="0" duration="354"/>
+    <step time="49305.00" loaded="348038" inserted="344547" running="14244" waiting="1" ended="3303
 st_46800.00.xml.gz
 st_48600.00.xml.gz
-Warning: Vehicle 'h13f_4939'; junction collision with vehicle 'h13f_8774', lane=':cluster_8954523238_8954523246_9_0', gap=-6.35, time=49059.00, stage=move.
-Warning: No conne
+Warning: Vehicle 'h12_1498_d9266'; junction collision with vehicle 'h13_4648', lane=':cluster_1563588625_312218938_6_0', gap=-6.43, time=49240.00, stage=move.
+Warning: Vehicle 'bus_30300159.23'; junction collision with vehicle 'h1
