@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T23:23:32
+﻿updated 2026-12-04T23:25:35
 sumo running: True
-    <step time="28280.00" loaded="96453" inserted="90513" running="18126" waiting="7" ended="72387" arrived="72387" collisions="110" teleports="4" halting="7161" stopped="119" meanWaitingTime="0.82" meanTravelTime="1029.33" meanSpeed="8.05" meanSpeedRelative="0.51" discarded="0" duration="1413"/>
-    <step time="28281.00" loaded="96453" inserted="90528" running="18135" waiting="7" ended="72393" arrived="72393" collisions="110" teleports="4" halting="7161" stopped="119" meanWaitingTime="0.82" meanTravelTime="1029.33" meanSpeed="8.05" meanSpeedRelative="0.51" discarded="0" duration="2097"/>
-    <step time="28282.00" loaded="96453" inserted="90539" running="18133" waiting="7" ended="72406" arrived="72406" collisions="110" teleports="5" halting="7154" stopped="118" meanWaitingTime="0.82" meanTravelTime="1029.32" meanSpeed="8.05" me
+    <step time="28349.00" loaded="99264" inserted="91520" running="18217" waiting="8" ended="73303" arrived="73303" collisions="116" teleports="5" halting="6548" stopped="145" meanWaitingTime="0.82" meanTravelTime="1030.05" meanSpeed="8.67" meanSpeedRelative="0.54" discarded="0" duration="2153"/>
+    <step time="28350.00" loaded="99264" inserted="91540" running="18224" waiting="8" ended="73316" arrived="73316" collisions="117" teleports="5" halting="6533" stopped="151" meanWaitingTime="0.82" meanTravelTime="1030.07" meanSpeed="8.65" meanSpeedRelative="0.54" discarded="0" duration="2419"/>
+    <step time="28351.00" loaded="99264" inserted="91553" running="18225" waiting="8" ended="73328" arrived="73328" collisions="117" teleports="5" halting="6
 st_27000.00.xml.gz
-Warning: Vehicle 'h07f_3930'; junction collision with vehicle 'h07_15834_d1051', lane=':3987517276_4_2', gap=-6.14, time=28246.00, stage=move.
-Warning: Vehicle 'h07f_11006'; junction collision with vehicle 'h07f_4484', lane=':3987517276_4_0', gap=
+Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
+Warning: Vehicle 'h06f_5580'; collision with vehicle 'h0
