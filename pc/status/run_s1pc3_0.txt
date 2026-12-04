@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T02:52:13
+﻿updated 2026-12-05T02:54:17
 sumo running: True
-    <step time="28825.00" loaded="105186" inserted="98458" running="18382" waiting="12" ended="80076" arrived="80076" collisions="4" teleports="0" halting="6418" stopped="142" meanWaitingTime="0.82" meanTravelTime="1041.28" meanSpeed="8.49" meanSpeedRelative="0.54" discarded="0" duration="1463"/>
-    <step time="28826.00" loaded="105186" inserted="98478" running="18392" waiting="11" ended="80086" arrived="80086" collisions="4" teleports="0" halting="6454" stopped="144" meanWaitingTime="0.82" meanTravelTime="1041.27" meanSpeed="8.48" meanSpeedRelative="0.54" discarded="0" duration="1231"/>
-    <step ti
+    <step time="28935.00" loaded="108464" inserted="100145" running="18500" waiting="9" ended="81645" arrived="81645" collisions="15" teleports="0" halting="7340" stopped="126" meanWaitingTime="0.82" meanTravelTime="1043.74" meanSpeed="7.82" meanSpeedRelative="0.50" discarded="0" duration="729"/>
+    <step time="28936.00" loaded="108464" inserted="100159" running="18498" waiting="9" ended="81661" arrived="81661" collisions="15" teleports="0" halting="7360" stopped="126" meanWaitingTime="0.82" meanTravelTime="1043.80" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="1128"/>
+    
 st_28800.00.xml.gz
-Warning: Not using public transport line 'bus_30300073' for routing persons. It has less than two usable stops.
-Warning: Not usi
+Warning: No connection between stop 'stop_8007541' and stop 'stop_8007540' found.
+Warning: Vehicle 'h07_13351' performs emergency braking on lane '26179253#1_1' with decel=9
