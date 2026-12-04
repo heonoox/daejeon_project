@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T05:29:09
+﻿updated 2026-12-05T05:31:13
 sumo running: True
-    <step time="41793.00" loaded="262532" inserted="257147" running="12122" waiting="8" ended="245025" arrived="245025" collisions="575" teleports="0" halting="4477" stopped="138" meanWaitingTime="1.28" meanTravelTime="1176.29" meanSpeed="8.40" meanSpeedRelative="0.53" discarded="0" duration="341"/>
-    <step time="41794.00" loaded="262532" inserted="257158" running="12120" waiting="9" ended="245038" arrived="245038" collisions="575" teleports="0" halting="4495" stopped="146" meanWaitingTime="1.28" meanTravelTime="1176.29" meanSpeed="8.41" meanSpeedRelative="0.53" discarded="0" duration="478"/>
-    <step time="41795.00" loaded="262532" inserted="257167" running="12122" waiting="9" ended="245045" arrived="245045" collisions="575" teleports="0" halting="
+    <step time="42051.00" loaded="264607" inserted="259858" running="12142" waiting="9" ended="247716" arrived="247716" collisions="591" teleports="0" halting="4364" stopped="177" meanWaitingTime="1.29" meanTravelTime="1175.97" meanSpeed="8.55" meanSpeedRelative="0.54" discarded="0" duration="313"/>
+    <step time="42052.00" loaded="264607" inserted="259867" running="12141" waiting="8" ended="247726" arrived="247726" collisions="591" teleports="0" halting="4368" stopped="182" meanWaitingTime="1.29" meanTravelTime="1175.97" meanSpeed="8.54" meanSpeedRelative="0.54" discarded="0" duration="756"/>
+    <step time="42053.00" loaded="264607" inserted="259881" running="12149" waiting="8" ended="247732" arrived="247732" collisions="591" teleports="0" halting="4394" stopped="181" meanWaitingTime="1.29" meanTravelTime="1175.96" meanSpeed="8.5
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
 st_41400.00.xml.gz
-Warning: Vehicle 'bus_30300127.8' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=41792.00.
-Warning: Vehicle 'h11f_1432'; junction collision wi
+Warning: Teleporting person 'pb47761'; waited too long, from edge '490630821#1-AddedOffRampEdge', time=42060.00.
+Warning: Tel
