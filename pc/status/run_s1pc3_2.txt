@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T07:24:46
+﻿updated 2026-12-05T07:26:51
 sumo running: True
-    <step time="53208.00" loaded="394641" inserted="390373" running="13389" waiting="9" ended="376984" arrived="376984" collisions="714" teleports="0" halting="4878" stopped="141" meanWaitingTime="1.40" meanTravelTime="1180.54" meanSpeed="8.33" meanSpeedRelative="0.53" discarded="0" duration="490"/>
-    <step time="53209.00" loaded="394641" inserted="390384" running="13393" waiting="8" ended="376991" arrived="376991" collisions="714" teleports="0" halting="4907" stopped="146" meanWaitingTime="1.40" meanTravelTime="1180.54" meanSpeed="8.33" meanSpeedRelative="0.53" discarded="0" duration="478"/>
-    <step time="53210.00" loaded="394641" inserted="390401" running="13404" waiting="8" ended="376997" arrived="376997" collisions="714" teleports="0" halting="4925" stopped="145" meanWaitingTime="1.40" meanTravelTime="1180.53" 
+    <step time="53467.00" loaded="396977" inserted="393449" running="13377" waiting="8" ended="380072" arrived="380072" collisions="734" teleports="0" halting="5103" stopped="150" meanWaitingTime="1.39" meanTravelTime="1180.19" meanSpeed="8.20" meanSpeedRelative="0.52" discarded="0" duration="538"/>
+    <step time="53468.00" loaded="396977" inserted="393460" running="13377" waiting="8" ended="380083" arrived="380083" collisions="734" teleports="0" halting="5080" stopped="139" meanWaitingTime="1.39" meanTravelTime="1180.18" meanSpeed="8.19" meanSpeedRelative="0.52" discarded="0" duration="580"/>
+    <step time="53469.00" loaded="396977" inserted="39
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
-Warning: Vehicle 'bus_30300072.34' performs emergency stop at the end of lane '885012091_0' because of a red traffic light (decel=0.00, offset=4.00), time=53184.00.
-Warning: Vehicle 'bus_30300072.34' performs emergency stop at the end of lane '885012091_0' because of a red traffic li
+Warning: Vehicle 'h14_13324_d7721' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=53442.00.
+Warning: Vehicle 'h14_9924' performs em
