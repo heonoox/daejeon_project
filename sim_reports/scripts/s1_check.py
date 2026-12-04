@@ -6,7 +6,7 @@
 #     SUMO: stop-output의 loadedPersons(실제 탄 사람), 재차 = initialPersons + loaded - unloaded 의 운행별 최대
 # 사용: python3 s1_check.py stops.xml persons.rou.xml schedule.rou.xml 결과.json
 import re, json, sys, math, statistics, collections
-STOPS, PERS, SCHED, OUTJ = sys.argv[1:5]
+STOPS, PERS, SCHED, OUTJ = sys.argv[1:5]  # STOPS는 쉼표로 여러 파일(이어 돌린 실행)
 D = '/home/user/daejeon_project/public/data/bus/'
 G = {f['properties']['stopId']: f for f in json.load(open(D + 'bus_stops.geojson'))['features']}
 N2S = {'stop_' + f['properties']['nodeId']: sid for sid, f in G.items()}
@@ -20,8 +20,10 @@ VD = {v: (r, float(d)) for v, r, d in re.findall(r'<vehicle id="([^"]+)"[^>]*rou
 perhour = collections.Counter((r, int(d // 3600)) for r, d in VD.values())  # 시간당 운행 수
 
 ev = collections.defaultdict(list)  # 운행 -> [(도착, 출발, 정류장, 차에 있던, 탄, 내린)]
-for l in open(STOPS, encoding='utf-8'):
+import itertools
+for l in itertools.chain(*(open(f, encoding='utf-8') for f in STOPS.split(','))):
     if '<stopinfo' not in l or 'id="bus_' not in l: continue
+    if 'unloadedPersons=' not in l or 'started=' not in l: continue  # 쓰는 중인 마지막 줄 등 잘린 줄
     g = lambda k: re.search(k + r'="([^"]*)"', l).group(1)
     ev[g('id')].append((float(g('started')), float(g('ended')), g('busStop'), int(g('initialPersons')), int(g('loadedPersons')), int(g('unloadedPersons'))))
 
