@@ -1,11 +1,12 @@
-﻿updated 2026-12-05T01:48:10
+﻿updated 2026-12-05T01:50:14
 sumo running: True
-    <step time="28738.00" loaded="105186" inserted="97137" running="18298" waiting="8" ended="78839" arrived="78839" collisions="382" teleports="0" halting="6881" stopped="129" meanWaitingTime="0.82" meanTravelTime="1039.44" meanSpeed="8.15" meanSpeedRelative="0.52" discarded="0" duration="1124"/>
-    <step time="28739.00" loaded="105186" inserted="97152" running="18297" waiting="8" ended="78855" arrived="78855" collisions="382" teleports="0" halting="6904" stopped="128" meanWaitingTime="0.82" meanTravelTime="1039.43" meanSpeed="8.14" meanSpeedRelative="0.52" discarded="0" duration="974"/>
-    <step time="28740.00" loaded="105186" inserted="97172" running="18250" wai
+    <step time="28847.00" loaded="105186" inserted="98839" running="18458" waiting="10" ended="80381" arrived="80381" collisions="389" teleports="0" halting="7131" stopped="148" meanWaitingTime="0.82" meanTravelTime="1041.67" meanSpeed="8.06" meanSpeedRelative="0.52" discarded="0" duration="837"/>
+    <step time="28848.00" loaded="105186" inserted="98850" running="18453" waiting="10" ended="80397" arrived="80397" collisions="389" teleports="0" halting="7134" stopped="149" meanWaitingTime="0.82" meanTravelTime="1041.71" meanSpeed="8.06" meanSpeedRelative="0.52" discarded="0" duration="1502"/>
+    <step time="28849.00" loaded="105186" inserted="98864" running="18458" waiting="10" ended="80406" arrived="80406" collisions="389" teleports="0" halting="7149" stopped="146" meanWaitingTime="0.82" meanTravelTime="1041.74" meanSpe
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warning: Vehicle 'bus_30300004.0' performs
+st_28800.00.xml.gz
+Warning: Vehicle 'bus_30300004.0' performs emergency stop at the end of lane '774889151#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=28850.00.
+Warning: No connection between edge '774546693#2' and edge 'tr_228_22
