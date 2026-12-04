@@ -28,7 +28,16 @@ for f in dongs:
     for r in rings(f["geometry"]):
         ax.add_patch(Polygon([xy(p) for p in r], closed=True, facecolor=col, edgecolor="white", lw=0.6))
 main = [xy(f["geometry"]["coordinates"]) for f in tram if f["properties"]["lineType"] == "본선"]
-ax.plot(*zip(*(main + [main[0]])), color="#12355B", lw=2.6, zorder=3)
+lines = [main + [main[0]]]
+for lt in ("연축지선", "진잠지선"):  # 지선: 갈라지는 본선 역에서 가까운 역 순서로 이어 그림 (make_maps.py와 같은 방식)
+    rest = [xy(f["geometry"]["coordinates"]) for f in tram if f["properties"]["lineType"] == lt]
+    assert rest, lt
+    chain = [min(main, key=lambda m: math.dist(m, rest[0]))]
+    while rest:
+        nxt = min(rest, key=lambda q: math.dist(chain[-1], q)); chain.append(nxt); rest.remove(nxt)
+    lines.append(chain)
+for l in lines:
+    ax.plot(*zip(*l), color="#12355B", lw=2.6, zorder=3, solid_capstyle="round")
 ax.scatter(*zip(*[xy(f["geometry"]["coordinates"]) for f in tram]), s=7, color="#12355B", zorder=4)
 ax.scatter(*zip(*[xy(f["geometry"]["coordinates"]) for f in sub]), s=9, color="#555555", marker="s", zorder=4)
 # 범례는 슬라이드(01_문제제기.html)에 따로 둔다
