@@ -73,6 +73,7 @@ CAR = float(os.environ.get('CAR', 180)); nrm = 0
 rmlog = open(OUT + '/removed.csv', 'a', encoding='utf-8'); rmlog.write('time,vehicle,lane,waiting\n')
 log = open(OUT + '/replan.csv', 'a', encoding='utf-8'); log.write('time,person,stop,old_lines,new_legs,est_arrival\n')
 seen, tries = {}, collections.Counter(); nre = nfail = 0
+SKIP = set(filter(None, os.environ.get('SKIP', '').split(',')))  # 재탐색 뒤 SUMO가 죽은 승객(12/4 pb314221: 06:09 두 번 같은 자리에서 SUMO 비정상 종료)
 t = traci.simulation.getTime(); END = float(SARGS[SARGS.index('--end') + 1])
 while t < END and traci.simulation.getMinExpectedNumber() > 0:
     t += 60; traci.simulationStep(t)
@@ -86,7 +87,7 @@ while t < END and traci.simulation.getMinExpectedNumber() > 0:
         for p in traci.busstop.getPersonIDs(s): now[p] = s
     seen = {p: (s, seen[p][1] if p in seen and seen[p][0] == s else t) for p, s in now.items()}
     for p, (s, t1) in seen.items():
-        if t - t1 < WAIT or tries[p] >= 2: continue
+        if t - t1 < WAIT or tries[p] >= 2 or p in SKIP: continue
         tries[p] += 1
         try:
             n = traci.person.getRemainingStages(p); stg = [traci.person.getStage(p, k) for k in range(n)]
