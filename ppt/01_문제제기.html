@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>01 문제 제기 — 링앤스포크 대전</title>
-<!-- 숫자 출처: ppt/rail_reach_result.json ("1호선+트램_15분"), 계산 ppt/rail_reach.py -->
+<!-- 숫자 출처: ppt/rail_reach_result.json ("30분넘는노인", "중앙값_분"), 계산 ppt/rail_reach.py, 지도 ppt/make_map_far.py -->
 <style>
   :root {
     --navy: #12355B; --teal: #1F6F8B; --sky: #9BB7C9; --orange: #F28C28; --red: #C0392B;
@@ -15,7 +15,7 @@
   .slide {
     width: 1920px; height: 1080px; margin: 0 auto; background: var(--bg);
     position: relative; overflow: hidden; padding: 72px 96px 0;
-    display: grid; grid-template-rows: auto 1fr auto auto; row-gap: 36px;
+    display: grid; grid-template-rows: auto 1fr auto auto; row-gap: 28px;
   }
   .slide::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 10px; background: linear-gradient(90deg, var(--navy), var(--teal)); }
 
@@ -26,38 +26,35 @@
   h1 em { font-style: normal; color: var(--orange); }
 
   /* 본문 3단: 큰 숫자 | 막대 | 논리 */
-  .body { display: grid; grid-template-columns: 430px 1fr 560px; gap: 48px; align-items: stretch; }
+  .body { display: grid; grid-template-columns: 430px 1fr 540px; gap: 40px; align-items: stretch; min-height: 0; }
 
-  .hero { background: var(--navy); color: #fff; border-radius: 24px; padding: 44px 40px; display: flex; flex-direction: column; justify-content: center; }
+  .hero { background: var(--navy); color: #fff; border-radius: 24px; padding: 36px 36px; display: flex; flex-direction: column; justify-content: center; }
   .hero .label { font-size: 24px; color: var(--sky); font-weight: 600; line-height: 1.45; }
   .hero .num { font-size: 150px; font-weight: 800; line-height: 1; margin: 22px 0 6px; letter-spacing: -0.03em; }
   .hero .num small { font-size: 64px; margin-left: 4px; }
   .hero .vs { font-size: 24px; line-height: 1.5; color: #DCE6EE; }
   .hero .vs strong { color: var(--orange); }
 
-  .chart { border: 2px solid var(--line); border-radius: 24px; padding: 36px 40px; display: flex; flex-direction: column; }
-  .chart h3 { font-size: 26px; color: var(--navy); font-weight: 700; }
-  .chart .sub { font-size: 19px; color: var(--muted); margin-top: 6px; }
-  .group { margin-top: 30px; }
-  .group .who { font-size: 24px; font-weight: 700; margin-bottom: 12px; }
-  .bar { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 14px; margin-bottom: 12px; }
-  .bar span { font-size: 19px; color: var(--muted); text-align: right; }
-  .track { position: relative; height: 46px; background: var(--soft); border-radius: 8px; }
-  .fill { position: absolute; inset: 0 auto 0 0; border-radius: 8px; display: flex; align-items: center; justify-content: flex-end; padding-right: 14px; color: #fff; font-size: 24px; font-weight: 800; }
-  .walk { background: var(--sky); color: var(--navy); }
-  .bus { background: var(--teal); }
-  .old .bus { background: var(--orange); }
-  .half { position: absolute; top: -10px; bottom: -10px; left: 50%; border-left: 3px dashed var(--red); }
-  .half i { position: absolute; top: 100%; left: 0; transform: translateX(-50%); margin-top: 6px; white-space: nowrap; font-style: normal; font-size: 18px; font-weight: 700; color: var(--red); }
+  .mapbox { border: 2px solid var(--line); border-radius: 24px; padding: 20px 24px; display: flex; flex-direction: column; min-height: 0; }
+  .mapbox h3 { font-size: 24px; color: var(--navy); font-weight: 700; }
+  .mapbox .sub { font-size: 18px; color: var(--muted); margin-top: 4px; }
+  .mapbox .img { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; margin-top: 8px; }
+  .mapbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .legend { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .legend i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #ccc; margin-left: 4px; }
+  .legend b { width: 26px; height: 5px; background: var(--navy); margin-left: 10px; }
+  .legend s { width: 9px; height: 9px; background: #555; margin-left: 10px; }
+  .hero .facts { margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.25); font-size: 23px; line-height: 1.6; color: #DCE6EE; }
+  .hero .facts strong { color: var(--orange); }
 
   .logic { display: flex; flex-direction: column; gap: 18px; }
-  .step { background: var(--soft); border-radius: 20px; padding: 26px 30px; border-left: 8px solid var(--teal); }
+  .step { background: var(--soft); border-radius: 20px; padding: 22px 28px; border-left: 8px solid var(--teal); }
   .step.pain { border-left-color: var(--orange); background: #FFF4EA; }
   .step.limit { border-left-color: var(--muted); }
   .step .k { font-size: 21px; font-weight: 800; color: var(--teal); }
   .step.pain .k { color: var(--orange); }
   .step.limit .k { color: var(--muted); }
-  .step p { font-size: 25px; line-height: 1.45; margin-top: 8px; }
+  .step p { font-size: 24px; line-height: 1.45; margin-top: 8px; }
 
   /* 질문 띠 */
   .question { background: linear-gradient(90deg, var(--navy), var(--teal)); color: #fff; border-radius: 22px; padding: 30px 44px; display: flex; align-items: center; gap: 28px; }
@@ -71,34 +68,27 @@
 <section class="slide">
   <header>
     <div class="tag"><b>1</b>문제 제기</div>
-    <h1>트램이 생겨도, 노인 <em>절반</em>은 철도역까지 15분 안에 못 간다</h1>
+    <h1>트램이 생겨도, 노인 <em>3만 명</em>은 역까지 30분이 넘는다</h1>
   </header>
 
   <div class="body">
     <div class="hero">
-      <div class="label">걷거나 버스를 한 번 타서<br>15분 안에 1호선·트램역에 닿는 노인</div>
-      <div class="num">50.6<small>%</small></div>
-      <div class="vs">시민은 61.9%<br>노인이 <strong>11.3%p 낮다</strong></div>
+      <div class="label">버스를 한 번 타도<br>역까지 30분 넘는 노인</div>
+      <div class="num" style="font-size:104px;white-space:nowrap">30,596<small style="font-size:44px">명</small></div>
+      <div class="vs">대전 노인의 11.7%</div>
+      <div class="facts">82개 동 중 <strong>24개 동</strong>에만<br><strong>7개 동</strong>에 3분의 2가 몰림</div>
     </div>
 
-    <div class="chart">
-      <h3>15분 안에 1호선·트램역에 닿는 비율</h3>
-      <div class="sub">1호선 + 트램 2호선 개통 후, 대전 전체</div>
-      <div class="group">
-        <div class="who">시민</div>
-        <div class="bar"><span>걷기만</span><div class="track"><div class="fill walk" style="width:50.0%">50.0%</div></div></div>
-        <div class="bar"><span>걷기 + 버스 한 번</span><div class="track"><div class="fill bus" style="width:61.9%">61.9%</div></div></div>
-      </div>
-      <div class="group old">
-        <div class="who">65세 이상</div>
-        <div class="bar"><span>걷기만</span><div class="track"><div class="fill walk" style="width:34.4%">34.4%</div></div></div>
-        <div class="bar"><span>걷기 + 버스 한 번</span><div class="track"><div class="fill bus" style="width:50.6%">50.6%</div><div class="half"><i>절반</i></div></div></div>
-      </div>
+    <div class="mapbox">
+      <h3>동별 · 버스를 타도 역까지 30분 넘는 노인</h3>
+      <div class="sub">트램 2호선 개통 후 기준</div>
+      <div class="legend"><i style="background:#F1F3F5"></i>0명<i style="background:#FDD9A8"></i>1~499<i style="background:#F8AE62"></i>500~1,499<i style="background:#E8832A"></i>1,500~2,499<i style="background:#B9561A"></i>2,500명+<b></b>트램<s></s>1호선</div>
+      <div class="img"><img src="img/map_far30.png" alt="동별 30분 넘는 노인 수 지도"></div>
     </div>
 
     <div class="logic">
-      <div class="step"><div class="k">상황</div><p>트램 2호선이 생기면 대전에 순환 간선이 생기고 철도역이 가까워진다.</p></div>
-      <div class="step pain"><div class="k">문제</div><p>그래도 노인 절반은 15분 안에 철도역에 못 간다. 걸음이 느려 같은 시간에 덜 간다.</p></div>
+      <div class="step"><div class="k">상황</div><p>트램이 생기면 노인 대부분은 걷거나 버스 한 번으로 역에 닿는다. 중앙값 15분 안팎.</p></div>
+      <div class="step pain"><div class="k">문제</div><p>그러나 3만 명은 버스를 타도 30분이 넘는다. 대전 평균이 아니라 특정 동네의 문제다.</p></div>
       <div class="step limit"><div class="k">제약</div><p>버스는 트램 이전 노선 그대로라 일부는 트램과 같은 길을 달린다. 새 버스를 사기는 어렵다.</p></div>
     </div>
   </div>
@@ -109,7 +99,7 @@
   </div>
 
   <footer class="foot">
-    <span>계산: SGIS 2024 집계구 3,050개 인구 · 1호선 22·트램 45개 역 · 걷기 = 직선 × 1.3 ÷ 속도(시민 1.0, 65세 이상 0.7 m/s) · 버스 = 배차 ÷ 2 대기 + 14.4 km/h, 갈아타지 않음</span>
+    <span>계산: SGIS 2024 집계구 인구 · 1호선 22·트램 45개 역 · 노인 걷기 직선×1.3, 0.7 m/s · 버스 한 번(대기 = 배차÷2, 14.4 km/h) · 걷기와 버스 중 빠른 쪽</span>
     <span>링앤스포크 대전 · 8조 팔팔한도시</span>
   </footer>
 </section>

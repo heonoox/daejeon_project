@@ -58,11 +58,17 @@ rank=sorted(((d,round(far[d]),round(100*far[d]/tot[d],1)) for d in far if far[d]
 acc=0;top=[]
 for d,n,pc in rank:
     acc+=n;top.append({'동':d,'30분넘는노인':n,'동노인중비율':pc,'누적비율':round(100*acc/F,1)})
+def med(i,w):  # 인구 가중 중앙값
+    a=0;h=sum(x[w] for x in T)/2
+    for x in sorted(T,key=lambda x:x[i]):
+        a+=x[w]
+        if a>=h: return round(x[i],1)
+out['중앙값_분']={'시민_걷기버스':med(3,0),'노인_걷기버스':med(5,1)}
 out['30분넘는노인']={'합계':round(F),'전체노인중비율':round(100*F/E,1),'동수':len(rank),'동별':top}
 print('30분 넘는 노인',round(F),'명, 걸친 동',len(rank),'개')
 for r in top[:15]: print(r)
 assert abs(sum(far.values())-sum(x[1] for x in T if x[5]>30))<1  # 동에 빠짐없이 배정
 assert None not in far or far[None]==0, far.get(None)
-assert all(v['시민_걷기']<=v['시민_걷기버스'] and v['노인_걷기']<=v['노인_걷기버스'] for k,v in out.items() if k!='30분넘는노인')  # 버스를 더하면 줄 수 없음
+assert all(v['시민_걷기']<=v['시민_걷기버스'] and v['노인_걷기']<=v['노인_걷기버스'] for k,v in out.items() if k.endswith('분') and '_' in k and k[0]=='1')  # 버스를 더하면 줄 수 없음
 assert out['1호선만_15분']['노인_걷기버스']<=out['1호선+트램_15분']['노인_걷기버스']  # 역이 늘면 줄 수 없음
 json.dump(out,open(R+'ppt/rail_reach_result.json','w'),ensure_ascii=False,indent=1)
