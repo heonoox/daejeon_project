@@ -134,25 +134,40 @@ T(s, [
 
 // ===== 아래: 진행 방향 (4단계) =====
 const PY = 5.42;
-T(s, "분석 진행 방향", { x: 0.67, y: PY, w: 4, h: 0.3, fontSize: 13, bold: true, color: C.accent3 });
-const STEPS = [
-  ["정적 분석", "시간표 기준으로 지선 위치를 정하고 노인 이동시간을 잰다", C.accent1],
-  ["한계 확인", "기다림·환승·혼잡은 시간표만으로 알 수 없다", C.accent3],
-  ["SUMO 시뮬레이션", "사람·버스·차를 실제처럼 움직여 혼잡까지 본다", C.accent5],
-  ["교차검증", "두 결과가 같은 방향인지 비교해 결론을 낸다", C.text2],
-];
-const BW = 2.75, BG = 0.33;
-STEPS.forEach(([h, b, col], i) => {
-  const x = 0.67 + i * (BW + BG), y = PY + 0.35;
-  s.addShape(pres.ShapeType.roundRect, { x, y, w: BW, h: 1.05, rectRadius: 0.08, fill: { color: "FFFFFF" }, line: { color: col, width: 1.5 } });
-  circleNum(s, x + 0.12, y + 0.12, i + 1, col);
-  T(s, h, { x: x + 0.7, y: y + 0.12, w: BW - 0.8, h: 0.5, fontSize: 13, bold: true, color: col, valign: "middle" });
-  T(s, b, { x: x + 0.15, y: y + 0.64, w: BW - 0.3, h: 0.38, fontSize: 10.5 });
-  if (i < STEPS.length - 1) s.addShape(pres.ShapeType.rightArrow, { x: x + BW + 0.05, y: y + 0.4, w: 0.23, h: 0.26, fill: { color: C.accent3 }, line: { type: "none" } });
-});
+T(s, "분석 진행 방향 — 정적 분석으로 수치를 얻고, 그 한계는 동적 분석으로 보완한다", { x: 0.67, y: PY, w: 10, h: 0.3, fontSize: 13, bold: true, color: C.accent3 });
+// 정적 분석 → (한계) → 동적 분석 → 교차검증 : 각 단계에서 "얻을 수치"를 적는다
+const BY = PY + 0.36, BH = 1.3;
+const box = (x, w, col, n, title, sub, lines) => {
+  s.addShape(pres.ShapeType.roundRect, { x, y: BY, w, h: BH, rectRadius: 0.08, fill: { color: "FFFFFF" }, line: { color: col, width: 1.5 } });
+  circleNum(s, x + 0.12, BY + 0.1, n, col);
+  T(s, [{ text: title, options: { bold: true, color: col } }, { text: "  " + sub, options: { fontSize: 10, color: C.accent3 } }], { x: x + 0.68, y: BY + 0.1, w: w - 0.75, h: 0.5, fontSize: 13, valign: "middle" });
+  if (lines) T(s, lines.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < lines.length - 1 } })), { x: x + 0.12, y: BY + 0.62, w: w - 0.22, h: BH - 0.66, fontSize: 10.5, valign: "top", paraSpaceAfter: 2 });
+};
+const arrow = (x) => s.addShape(pres.ShapeType.rightArrow, { x, y: BY + 0.52, w: 0.25, h: 0.26, fill: { color: C.accent3 }, line: { type: "none" } });
+box(0.67, 4.2, C.accent1, 1, "정적 분석", "시간표 기준 · 얻을 수치", [
+  "노인이 1호선·트램역까지 걸리는 시간",
+  "버스를 타도 30분 넘는 노인 → 지선 놓을 동네",
+  "감차로 남는 버스 대수",
+]);
+arrow(4.92);
+// 한계 칩: 정적 분석으로는 못 보는 것 → 동적 분석으로 넘김
+s.addShape(pres.ShapeType.roundRect, { x: 5.22, y: BY, w: 1.95, h: BH, rectRadius: 0.08, fill: { color: C.background2 }, line: { type: "none" } });
+T(s, [{ text: "정적 분석의 한계", options: { bold: true, color: C.accent3, breakLine: true } },
+      { text: "기다림·환승 대기", options: { breakLine: true } }, { text: "102·605 혼잡", options: { breakLine: true } }, { text: "도로 정체" }],
+  { x: 5.27, y: BY, w: 1.85, h: BH, fontSize: 10.5, align: "center", valign: "middle" });
+arrow(7.22);
+box(7.52, 3.6, C.accent5, 2, "동적 분석", "SUMO · 얻을 수치", [
+  "실제 대기·환승 시간 (시간 맞춤 효과)",
+  "102·605 버스 혼잡 (재차인원)",
+  "정체까지 넣은 노인 이동시간",
+]);
+arrow(11.17);
+s.addShape(pres.ShapeType.roundRect, { x: 11.47, y: BY, w: 1.2, h: BH, rectRadius: 0.08, fill: { color: C.text2 }, line: { type: "none" } });
+T(s, [{ text: "교차검증", options: { bold: true, fontSize: 13, breakLine: true } }, { text: "두 결과가 같은 방향이면 결론", options: { fontSize: 10, color: C.accent6 } }],
+  { x: 11.5, y: BY, w: 1.14, h: BH, color: C.background1, align: "center", valign: "middle" });
 T(s, "링앤스포크 대전 · 8조 팔팔한도시", { x: 10.2, y: 7.13, w: 2.46, h: 0.22, fontSize: 8, color: C.accent3, align: "right", valign: "middle" });
 
-s.addNotes(`저희가 하려는 개편 방향입니다. 새 버스를 사지 않고, 트램과 겹치는 버스를 노인 동네로 옮기려고 합니다. 트램과 가장 많이 겹치는 102번은 배차를 8분에서 12분으로, 605번은 11분에서 16분으로 늘릴 계획입니다. 필요한 버스는 왕복 시간을 배차로 나눠 구하는데, 이렇게 하면 102번은 ${CUT[0].before}대에서 ${CUT[0].after}대로, 605번은 ${CUT[1].before}대에서 ${CUT[1].after}대로 줄어 적게 잡아도 ${SPARE}대가 남습니다. 이 버스로 노인 동네에서 가까운 트램역까지 가는 지선 3개를 4대씩 만들 것이고, 어느 동네에 놓을지는 정적 분석으로 정하겠습니다. 비교는 지금 그대로, 지선과 감차, 여기에 지선이 트램 출발 3분 전에 도착하도록 시간을 맞춘 경우, 세 가지로 하겠습니다. 분석은 먼저 시간표대로 다닌다고 보고 지선 위치와 노인 이동시간을 정적으로 계산하고, 시간표만으로는 기다림과 혼잡을 알 수 없기 때문에 사람과 버스, 차가 실제로 움직이는 가상 대전을 SUMO로 만들어 확인하겠습니다. 마지막으로 두 결과가 같은 방향인지 교차검증해서 결론을 내겠습니다.`);
+s.addNotes(`저희가 하려는 개편 방향입니다. 새 버스를 사지 않고, 트램과 겹치는 버스를 노인 동네로 옮기려고 합니다. 트램과 가장 많이 겹치는 102번은 배차를 8분에서 12분으로, 605번은 11분에서 16분으로 늘릴 계획입니다. 필요한 버스는 왕복 시간을 배차로 나눠 구하는데, 이렇게 하면 102번은 ${CUT[0].before}대에서 ${CUT[0].after}대로, 605번은 ${CUT[1].before}대에서 ${CUT[1].after}대로 줄어 적게 잡아도 ${SPARE}대가 남습니다. 이 버스로 노인 동네에서 가까운 트램역까지 가는 지선 3개를 4대씩 만들 것이고, 어느 동네에 놓을지는 정적 분석으로 정하겠습니다. 비교는 지금 그대로, 지선과 감차, 여기에 지선이 트램 출발 3분 전에 도착하도록 시간을 맞춘 경우, 세 가지로 하겠습니다. 분석은 두 단계로 하겠습니다. 먼저 정적 분석으로, 시간표대로 다닌다고 보고 노인이 역까지 걸리는 시간, 버스를 타도 30분이 넘는 노인이 사는 동네, 감차로 남는 버스 대수를 구하겠습니다. 이 수치로 지선 위치와 효과를 분석하겠습니다. 다만 정적 분석은 시간표 그대로라서, 실제로 기다리고 갈아타는 시간, 102번과 605번이 얼마나 붐비는지, 도로 정체는 알 수 없습니다. 이 한계는 동적 분석으로 보완하겠습니다. SUMO로 사람과 버스, 차가 실제로 움직이는 가상 대전을 만들어 대기·환승 시간과 혼잡을 확인하고, 마지막으로 두 결과가 같은 방향인지 교차검증해서 결론을 내겠습니다.`);
 
 (async () => {
   await pres.writeFile({ fileName: OUT });
