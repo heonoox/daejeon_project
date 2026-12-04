@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T05:33:17
+﻿updated 2026-12-05T05:35:20
 sumo running: True
-    <step time="42323.00" loaded="268717" inserted="262682" running="12065" waiting="15" ended="250617" arrived="250617" collisions="606" teleports="0" halting="4333" stopped="173" meanWaitingTime="1.29" meanTravelTime="1175.92" meanSpeed="8.65" meanSpeedRelative="0.54" discarded="0" duration="289"/>
-    <step time="42324.00" loaded="268717" inserted="262691" running="12067" waiting="16" ended="250624" arrived="250624" collisions="606" teleports="0" halting="4368" stopped="172" meanWaitingTime="1.29" meanTravelTime="1175.90" meanSpeed="8.64" meanSpeedRelative="0.54" discarded="0" duration="390"/>
-    <step time="42325.00" loaded="268717" i
+    <step time="42594.00" loaded="270831" inserted="265487" running="12078" waiting="18" ended="253409" arrived="253409" collisions="635" teleports="0" halting="4647" stopped="161" meanWaitingTime="1.29" meanTravelTime="1175.79" meanSpeed="8.22" meanSpeedRelative="0.52" discarded="0" duration="381"/>
+    <step time="42595.00" loaded="270831" inserted="265495" running="12074" waiting="18" ended="253421" arrived="253421" collisions="635" teleports="0" halting="4647" stopped="158" meanWaitingTime="1.29" meanTravelTime="1175.80" meanSpeed="8.22" meanSpeedRelative="0.52" discarded="0" duration="498"/>
+    <step time="42596.00" loaded="270831" inserted="265505" running="12079" waiting="18" ended="253426" arrived="253426" 
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
 st_41400.00.xml.gz
-Warning: Vehicle 'bus_30300127.14' performs emergency stop at the end of lane '1427332887#4_1' because of a red traffic light (decel=0.00, offset=4.00), time=42329.00.
-Warning: Vehicle 'h11f_1267' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, 
+Warning: Vehicle 'bus_30300127.14' performs emergency stop at the end of lane '1427332888#3_2' because of a red traffic light (decel=0.00, offset=4.00), time=42600.00.
+Warning: Vehicle 'bus_30300127.15' performs emergency stop at the end of lane '43011574#2_2' because of a red traffic light (decel=0.00, offset=
