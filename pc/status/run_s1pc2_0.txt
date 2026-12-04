@@ -1,9 +1,10 @@
-﻿updated 2026-12-05T00:48:13
+﻿updated 2026-12-05T00:50:17
 sumo running: True
-    <step time="25070.00" loaded="51138" inserted="44981" running="6973" waiting="0" ended="38008" arrived="38008" collisions="89" teleports="0" halting="2115" stopped="73" meanWaitingTime="0.81" meanTravelTime="1110.58" meanSpeed="9.85" meanSpeedRelative="0.60" discarded="0" duration="303"/>
-    <step time="25071.00" loaded="51138" inserted="44989" running="6976" waiting="0" ended="38013" arrived="38013" collisions="89" teleports="0" halting="2135" stopped="70" meanWaitingTime="0.81" meanTravelTime="1110.51" meanSpeed="9.83" meanSpeedRelative="0.60" discarded="0" duration="435"/>
-    <step time="25072.00" loaded="51138" inserted="44997" running="6977" waiting="0" ended="38020" arrived="38020" collisions="89" teleports="0" halting="2168" stopped="72" meanWaitingTime="0.81" meanTravelTime="1110.48" meanSpeed="9.80" meanSpeedRelative="0.60" discarded="0" duration="248"/>
+    <step time="25307.00" loaded="56041" inserted="47293" running="7968" waiting="1" ended="39325" arrived="39325" collisions="98" teleports="0" halting="2691" stopped="105" meanWaitingTime="0.80" meanTravelTime="1109.91" meanSpeed="8.84" meanSpeedRelative="0.57" discarded="0" duration="566"/>
+    <step time="25308.00" loaded="56041" inserted="47305" running="7968" waiting="3" ended="39337" arrived="39337" collisions="98" teleports="0" halting="2725" stopped="102" meanWaitingTime="0.80" meanTravelTime="1109.85" meanSpeed="8.85" meanSpeedRelative="0.57" discarded="0" duration="394"/>
+    <step time="25309.00" loaded="56041" inserted="47321" running="7977" waiting="2" ended="39344" arrived="39344" collisions="98" teleports="0" halting="2738" stopped="102" meanWaitingTime="0.80" meanTravelTime
 st_21600.00.xml.gz
 st_23400.00.xml.gz
-Warning: No connection between stop 'stop_8007271' and stop 'stop_8007518' found.
-Warning: Vehicle 'h06_10266'; junction collision with vehicle 'h06f_2832_d42', lane=':cluster_278191530_894782942
+st_25200.00.xml.gz
+Warning: Invalid arrivalPos 38.50 given for person 'pt504833x' walking to edge '1294910561#2'. Using edge end instead.
+Warning: Vehicle 'h06
