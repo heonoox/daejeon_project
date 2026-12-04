@@ -1,13 +1,13 @@
-﻿updated 2026-12-05T06:00:07
+﻿updated 2026-12-05T06:02:11
 sumo running: True
-    <step time="45510.00" loaded="303562" inserted="299741" running="14428" waiting="13" ended="285313" arrived="285313" collisions="933" teleports="0" halting="5354" stopped="149" meanWaitingTime="1.35" meanTravelTime="1172.26" meanSpeed="8.33" meanSpeedRelative="0.53" discarded="0" duration="611"/>
-    <step time="45511.00" loaded="303562" inserted="299750" running="14422" waiting="13" ended="285328" arrived="285328" collisions="934" teleports="0" halting="5373" stopped="158" meanWaitingTime="1.35" meanTravelTime="1172.25" meanSpeed="8.33" meanSpeedRelative="0.53" discarded="0" duration="505"/>
-    <step time="45512.00" loaded="303562" inserted="299755" running="14417" waiting="13" ended="285338" arrived="285338" collis
+    <step time="45727.00" loaded="308462" inserted="302414" running="14494" waiting="12" ended="287920" arrived="287920" collisions="948" teleports="0" halting="5499" stopped="156" meanWaitingTime="1.36" meanTravelTime="1171.77" meanSpeed="8.25" meanSpeedRelative="0.52" discarded="0" duration="522"/>
+    <step time="45728.00" loaded="308462" inserted="302425" running="14498" waiting="12" ended="287927" arrived="287927" collisions="948" teleports="0" halting="5488" stopped="160" meanWaitingTime="1.36" meanTravelTime="1171.77" meanSpeed="8.26" meanSpeedRelative="0.52" discarded="0" duration="584"/>
+    <step time="45729.00" loaded="308462" inserted="302439" running="14500" waiting="12" ended="287939" arrived="287939" collisi
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
 st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
-Warning: Vehicle 'bus_30300043.28' performs emergency stop at the end of lane '481846693#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=45502.00.
-Warning: Vehicle 'bus_30300043.28' perfo
+Warning: Vehicle 'h12_1689_d17163' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=45739.00.
+Warning: Vehicle 'bus_30300156.25' performs emerge
