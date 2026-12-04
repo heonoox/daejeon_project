@@ -1,8 +1,9 @@
-﻿updated 2026-12-05T00:37:53
+﻿updated 2026-12-05T00:39:58
 sumo running: True
-    <step time="23078.00" loaded="39609" inserted="33282" running="5569" waiting="3" ended="27713" arrived="27713" collisions="25" teleports="0" halting="1986" stopped="48" meanWaitingTime="0.76" meanTravelTime="1175.02" meanSpeed="8.98" meanSpeedRelative="0.56" discarded="0" duration="291"/>
-    <step time="23079.00" loaded="39609" inserted="33290" running="5575" waiting="4" ended="27715" arrived="27715" collisions="25" teleports="0" halting="1989" stopped="47" meanWaitingTime="0.76" meanTravelTime="1174.97" meanSpeed="9.00" meanSpeedRelative="0.56" discarded="0" duration="287"/>
-    <step time="23080.00" loaded="39609" inserted="33296" running="5575" waiting="3" ended="27721" arrived="27721" collisions="25" teleports="0" halting="1984" stopped="51" meanWaitingTime="0.76" meanTravelTime="1174.89" meanSpeed="9.02" meanSpeedRela
+    <step time="23496.00" loaded="41913" inserted="35761" running="6085" waiting="2" ended="29676" arrived="29676" collisions="40" teleports="0" halting="2237" stopped="63" meanWaitingTime="0.80" meanTravelTime="1149.67" meanSpeed="8.97" meanSpeedRelative="0.55" discarded="0" duration="424"/>
+    <step time="23497.00" loaded="41913" inserted="35764" running="6084" waiting="2" ended="29680" arrived="29680" collisions="40" teleports="0" halting="2257" stopped="63" meanWaitingTime="0.80" meanTravelTime="1149.61" meanSpeed="8.97" meanSpeedRelative="0.55" discarded="0" duration="382"/>
+    <step time="23498.00" loaded="41913" inserted="35774" running="6094" waiting="2" ended="29680" arrived="29680" collisions="42" teleports="0" halting="2253" stopped="62" meanWaitingTime="0.80" meanTravelTime="1149.61" meanSpeed="8.96" m
 st_21600.00.xml.gz
-Warning: No connection between stop 'stop_8007277' and stop 'stop_8007278' found.
-Warning: Vehicle 'h06_1295' performs emergency braking on lane ':cluster_10815644040_10815644075_10815644076_10815644077_#7more_5_0' with decel=9.00, wished=4.50, severity=1.00, time=22643.
+st_23400.00.xml.gz
+Warning: Vehicle 'h06f_7217' performs emergency braking on lane '1193887832_0' with decel=9.00, wished=4.50, severity=1.00, time=23400.00.
+Warning: Vehicl
