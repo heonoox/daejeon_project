@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T01:19:13
+﻿updated 2026-12-05T01:21:17
 sumo running: True
-    <step time="27184.00" loaded="82034" inserted="74583" running="16413" waiting="3" ended="58170" arrived="58170" collisions="235" teleports="0" halting="6288" stopped="115" meanWaitingTime="0.81" meanTravelTime="1029.67" meanSpeed="8.17" meanSpeedRelative="0.52" discarded="0" duration="775"/>
-    <step time="27185.00" loaded="82034" inserted="74602" running="16421" waiting="4" ended="58181" arrived="58181" collisions="235" teleports="0" halting="6278" stopped="112" meanWaitingTime="0.81" meanTravelTime="1029.67" meanSpeed="8.18" meanSpeedRelative="0.52" discarded="0" duration="793"/>
-    <step time="27186.00" loaded="82034" inserted="74614" running="16428" waiting="4" ended="58186" arrived="58186" collisions="236" teleports="0" halting="6301" stopped="111" meanWait
+    <step time="27294.00" loaded="82034" inserted="76190" running="16661" waiting="5" ended="59529" arrived="59529" collisions="242" teleports="0" halting="6293" stopped="110" meanWaitingTime="0.81" meanTravelTime="1028.73" meanSpeed="8.30" meanSpeedRelative="0.52" discarded="0" duration="1087"/>
+    <step time="27295.00" loaded="82034" inserted="76202" running="16664" waiting="4" ended="59538" arrived="59538" collisions="242" teleports="0" halting="6313" stopped="117" meanWaitingTime="0.81" meanTravelTime="1028.70" meanSpeed="8.27" meanSpeedRelative="0.52" discarded="0" duration="1259"/>
+    <step time="27296.00" loaded="82034" inserted="76215" running="16660" waiting="4" ended="59555" arrived="59555" collisions="242" teleports="0" halting="6351" stopped="114" meanWaitingTime="0.81" meanTravelTime="1028.66" meanSpee
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Vehicle 'bus_30300040.13' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27170.00.
-Warning: Vehicle 'bus_30300040.13' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset
+Warning: Vehicle 'h07_12427_d4188'; junction collision with vehicle 'h07_9244', lane=':11483511524_4_0', gap=-6.36, time=27280.00, stage=move.
+Warning: Teleporting person 'pb238083x'; waited too long, from edge '774598938#1', time=27281
