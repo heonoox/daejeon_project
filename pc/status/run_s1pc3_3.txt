@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T08:45:26
+﻿updated 2026-12-05T08:47:30
 sumo running: True
-    <step time="60405.00" loaded="500469" inserted="496392" running="18228" waiting="13" ended="478164" arrived="478164" collisions="142" teleports="0" halting="7137" stopped="119" meanWaitingTime="1.33" meanTravelTime="1164.13" meanSpeed="7.78" meanSpeedRelative="0.50" discarded="0" duration="667"/>
-    <step time="60406.00" loaded="500469" inserted="496415" running="18243" waiting="11" ended="478172" arrived="478172" collisions="142" teleports="0" halting="7151" stopped="124" meanWaitingTime="1.33" meanTravelTime="1164.12" meanSpeed="7.80" meanSpeedRelative="0.50" discarded="0" duration="577"/>
-    <step time="60407.00" loaded="500469" inserted="496427" running="18241" waiting="11" ended="478186" arrived
+    <step time="60595.00" loaded="503564" inserted="499352" running="18229" waiting="9" ended="481123" arrived="481123" collisions="161" teleports="0" halting="7386" stopped="139" meanWaitingTime="1.32" meanTravelTime="1163.87" meanSpeed="7.65" meanSpeedRelative="0.49" discarded="0" duration="553"/>
+    <step time="60596.00" loaded="503564" inserted="499363" running="18225" waiting="9" ended="481138" arrived="481138" collisions="161" teleports="0" halting="7429" stopped="137" meanWaitingTime="1.32" meanTravelTime="1163.87" meanSpeed="7.63" meanSpeedRelative="0.49" discarded="0" duration="565"/>
+    <step time="60597.00" loaded="503564" inserted="499377" running="18224" waiting="9" ended="48
 st_59400.00.xml.gz
-Warning: No connection between stop 'stop_8003003' and stop 'stop_8003068' found.
-Warning: Vehicle 'h16f_5767'; junction collision with vehic
+Warning: Vehicle 'bus_30300037.95' performs emergency stop at the end of lane '1427331078#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=60594.00.
+Warning: V
