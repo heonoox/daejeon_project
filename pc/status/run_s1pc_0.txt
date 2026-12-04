@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T23:02:53
+﻿updated 2026-12-04T23:04:57
 sumo running: True
-    <step time="27467.00" loaded="84862" inserted="78649" running="16910" waiting="5" ended="61739" arrived="61739" collisions="39" teleports="0" halting="6477" stopped="117" meanWaitingTime="0.82" meanTravelTime="1027.93" meanSpeed="8.29" meanSpeedRelative="0.52" discarded="0" duration="1622"/>
-    <step time="27468.00" loaded="84862" inserted="78662" running="16909" waiting="5" ended="61753" arrived="61753" collisions="39" teleports="0" halting="6503" stopped="120" meanWaitingTime="0.82" meanTravelTime="1027.87" meanSpeed="8.28" meanSpeedRelative="0.52" discarded="0" duration="1293"/>
-    <step time="27469.00" loaded="84862" inserted="78675" running="16908" waiting="5" ended="61
+    <step time="27563.00" loaded="87760" inserted="80051" running="17129" waiting="10" ended="62922" arrived="62922" collisions="48" teleports="1" halting="6354" stopped="125" meanWaitingTime="0.82" meanTravelTime="1027.92" meanSpeed="8.43" meanSpeedRelative="0.53" discarded="0" duration="1047"/>
+    <step time="27564.00" loaded="87760" inserted="80065" running="17126" waiting="9" ended="62939" arrived="62939" collisions="48" teleports="1" halting="6359" stopped="124" meanWaitingTime="0.82" meanTravelTime="1027.82" meanSpeed="8.43" meanSpeedRelative="0.53" discarded="0" duration="1417"/>
+    <step time="27565.00" loaded="87760" inserted="80084" running="17130" waiting="9" ended="62954" arrived="62954" collisions="48" teleports="1" halting="6366" stopped="129" meanWaitingTime="0.82" meanTravelTime="1027.81" meanSpeed="8.44" meanSpeedRela
 st_27000.00.xml.gz
-Warning: Vehicle 'h07_2294'; junction collision with vehicle 'h07f_9485', lane=':cluster_5313632196_6261202623_16_1', gap=-6.29, time=27330.00, stage=move.
-Warning: Vehicle 'h07_2533_d7481'; junction collision with vehicle 'h07f_3022', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.43, time=2
+Warning: Vehicle 'h07f_2592'; collision with vehicle 'h07_5683_d1334', lane='1090351510#4_1', gap=-6.45, time=27525.00, stage=move.
+Warning: Vehicle 'h07_11702' performs emergency braking on lane ':4609304988_0_0' with decel=9.00, 
