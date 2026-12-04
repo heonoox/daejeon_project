@@ -9,11 +9,11 @@ RT=$(grep -o 'route-files value="[^"]*"' micro45.sumocfg | cut -d'"' -f2 | sed '
 ADD=$(grep -o 'additional-files value="[^"]*"' micro45.sumocfg | cut -d'"' -f2)
 ADD=${ADD/rail_vtypes.add.xml/rail_vtypes_s1.add.xml}
 echo "start $(date -u +%T) state=${ST:-없음}" >> "$OUT/run.out"
-exec python3 /home/user/daejeon_project/sim_reports/scripts/replan_traci.py "$OUT" ${WAIT:-1800} -- -c micro45.sumocfg --route-files "$RT,../persons_s1_eldmodel_v4t.rou.xml" \
+exec python3 /home/user/daejeon_project/sim_reports/scripts/replan_traci.py "$OUT" ${WAIT:-1800} -- -c micro45.sumocfg --route-files "$RT,../persons_s1_eldmodel_v5t.rou.xml" \
   --additional-files "$ADD,../v45/tls_opp.add.xml,../v45/tls_real.add.xml,../v45/buslane.add.xml,../v45/edgedata_vdslink_cloud.add.xml" \
   --pedestrian.model nonInteracting ${ST:+--load-state "$ST"} --end 90000 --output-prefix "$OUT/" --log micro.log \
   --time-to-teleport 300 --time-to-teleport.ride 3600 --collision.action warn \
   --summary-output summary.xml --tripinfo-output tripinfo.xml --tripinfo-output.write-unfinished true \
   --person-summary-output person_summary.xml --stop-output stops.xml --statistic-output stats.xml \
   --save-state.period 1800 --save-state.period.keep 6 --save-state.prefix st \
-  --device.rerouting.probability 0.5 --device.rerouting.period 300 --device.rerouting.adaptation-steps 18 --device.rerouting.threads 3 >> "$OUT/run.out" 2>&1
+  --device.rerouting.probability 0.5 --device.rerouting.period 300 --device.rerouting.adaptation-steps 18 --device.rerouting.threads 3 ${EXTRA:-} >> "$OUT/run.out" 2>&1

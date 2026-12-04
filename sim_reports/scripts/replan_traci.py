@@ -1,7 +1,7 @@
 # 정류장에서 30분 넘게 기다린 승객을 다른 노선(환승 포함)으로 다시 경로 탐색해 목적 정류장까지 보냄 (순간이동 대신)
 #  - 1분마다 모든 정류장의 대기 승객을 보고, 같은 정류장에서 WAIT초 이상 기다린 승객을 재탐색(1인 최대 2번)
 #  - 경로 탐색: 시간표 기반 CSA(가장 빨리 도착). 차 도착시각 = 출발시각 + 그 정류장까지 걸린 시간(A안-3 실행 중앙값)
-#    환승: 같은 정류장 3분, 직선 300m 안 다른 버스 정류장은 실제 보행로로 걸어서(foot_paths.json 미리 계산, 600m 이하, 노인 0.9m/s, 그 외 1.2m/s)
+#    환승: 같은 정류장 3분, 직선 300m 안 다른 버스 정류장은 실제 보행로로 걸어서(foot_paths.json 미리 계산, 600m 이하, 노인 0.7m/s, 그 외 1.2m/s)
 #  - 새 경로가 지금 기다리는 노선 그대로면 바꾸지 않음. 찾은 경로는 OUT/replan.csv에 기록
 # - 승용차가 한자리에서 CAR초(기본 180) 넘게 못 움직이면 시뮬레이션에서 뺌(교착 풀기, 버스·철도는 절대 안 뺌). OUT/removed.csv에 기록
 # 사용: python3 replan_traci.py OUT WAIT -- <sumo 옵션들>  (환경변수 CAR로 승용차 제거 기준 초)
@@ -93,7 +93,7 @@ while t < END and traci.simulation.getMinExpectedNumber() > 0:
             if stg[0].type != 3: continue  # 지금 차를 기다리는 중일 때만
             last = max(k for k in range(n) if stg[k].type == 3); dst = stg[last].destStop
             old = stg[0].line
-            sp = 0.9 if traci.person.getTypeID(p) == 'elderly' else 1.2
+            sp = 0.7 if traci.person.getTypeID(p) == 'elderly' else 1.2
             legs, eta = csa(s, dst, t, sp, foot)
             if not legs or (len(legs) == 1 and legs[0][0] == 'ride' and legs[0][3] in old.split()):
                 nfail += 1; continue

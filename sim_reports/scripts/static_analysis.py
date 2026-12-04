@@ -13,7 +13,7 @@ LAT0 = 36.35; KX = 111320 * math.cos(math.radians(LAT0)); KY = 110540
 def xy(lon, lat): return (lon * KX, lat * KY)
 def dist(a, b): return math.hypot(a[0] - b[0], a[1] - b[1])
 DET = 1.3                    # 직선 -> 실제 걷는 거리
-WALK = {'일반': 1.2, '노약자': 0.9}   # m/s
+WALK = {'일반': 1.2, '노약자': 0.7}   # m/s (12/4 노약자 0.9->0.7)
 ACCESS, XFER = 1000, 300      # 집·목적지까지 걷는 최대거리, 갈아탈 때 최대거리(직선 m)
 TRAM_V = 22.06 / 3.6          # 트램 표정속도(정차 포함, 대전시 발표)
 FEED_V = 14.4 / 3.6           # 지선 속도(팀 1번 파트 가정)

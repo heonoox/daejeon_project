@@ -1,5 +1,5 @@
 # 정적 분석 2 C-3: 82개 동 형평성을 병원급 이상·복지관·전통시장 기준으로 (① 현재 vs ③ 지선+트램 시간 맞춤, 출근 08시 시간표)
-#  동마다 800 m 칸에서 노약자(0.9 m/s)가 가장 가까운 시설까지 가는 시간(대중교통+걷기, 분), 칸의 노인 인구로 가중
+#  동마다 800 m 칸에서 노약자(0.7 m/s)가 가장 가까운 시설까지 가는 시간(대중교통+걷기, 분), 칸의 노인 인구로 가중
 # 사용: python3 static_equity_fac.py -> sim_reports/static_equity_fac.json
 import json, os, statistics
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static_access.py')
