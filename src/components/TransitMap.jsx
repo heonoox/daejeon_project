@@ -85,10 +85,7 @@ const WELFARE_FACILITIES_URL = '/data/welfare/daejeon_welfare_facilities.geojson
 
 const WELFARE_CENTERS_URL = '/data/welfare/daejeon_welfare_centers.geojson'
 const PARKS_URL = '/data/park/daejeon_parks.geojson'
-// 타슈(공영자전거) 대여소 위치와 2026년 10월 대여·반납 평균(평일/토/일, 1시간 단위) - build_tashu_ridership.cjs
 // 대전광역시 전통시장 현황(2022.6.30, 공공데이터포털) - 좌표는 OSM 주소/이름 매칭 추정(approx=true면 대략 위치)
-const TASHU_STATIONS_URL = '/data/tashu/tashu_stations.geojson'
-const TASHU_USAGE_URL = '/data/tashu/tashu_station_usage.json'
 
 const SCHOOLS_URL = '/data/facilities/daejeon_schools.geojson'
 const MARKETS_URL = '/data/facilities/daejeon_markets.geojson'
@@ -161,7 +158,6 @@ const LAYER_ITEMS = [
   { id: 'welfareFacilities', label: '장애인 편의시설(공식)', color: '#c084fc', group: '인구·시설' },
   { id: 'welfareCenters', label: '복지시설(공식)', color: '#f472b6', group: '인구·시설' },
   { id: 'parks', label: '도시공원(5개구)', color: '#4ade80', group: '인구·시설' },
-  { id: 'tashu', label: '타슈 대여소(공식)', color: '#2dd4bf', group: '인구·시설' },
   { id: 'schools', label: '학교(공식)', color: '#818cf8', group: '인구·시설' },
   { id: 'markets', label: '전통시장(공식)', color: '#fb923c', group: '인구·시설' },
   { id: 'governmentOffices', label: '관공서(공식)', color: '#94a3b8', group: '인구·시설' },
@@ -1110,45 +1106,6 @@ function bindParkPopup(feature, layer) {
       `${p.address || ''}` +
       (facilities ? `<br/>보유시설: ${facilities}` : '')
   )
-}
-
-function createTashuMarker(feature, latlng) {
-  return L.circleMarker(latlng, {
-    radius: 4,
-    color: '#134e4a',
-    weight: 1,
-    fillColor: '#2dd4bf',
-    fillOpacity: 0.85,
-  })
-}
-
-// 대여소 팝업: 2026년 10월 평균(평일/토/일)으로 출근(07~09시)·퇴근(17~19시)·하루 대여/반납 건수
-function makeBindTashuPopup(usage) {
-  const sumHours = (byHour, hours, key) =>
-    hours.reduce((acc, h) => acc + (byHour?.[h]?.[key] || 0), 0)
-  const fmt = (v) => (Math.round(v * 10) / 10).toString()
-  const ALL = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, '0')}:00`)
-  const AM = ['07:00', '08:00']
-  const PM = ['17:00', '18:00']
-  return (feature, layer) => {
-    const p = feature.properties || {}
-    const u = usage?.stations?.[p.stationId]
-    let html = `<strong>${p.name || p.stationId}</strong><br/>${p.gu || ''} ${p.dong || ''}`
-    if (u) {
-      for (const day of ['평일', '토', '일']) {
-        const d = u[day]
-        if (!d) continue
-        html +=
-          `<br/><b>${day}</b> 출근(07~09시) 대여 ${fmt(sumHours(d, AM, 'rentals'))} / 반납 ${fmt(sumHours(d, AM, 'returns'))}` +
-          `, 퇴근(17~19시) 대여 ${fmt(sumHours(d, PM, 'rentals'))} / 반납 ${fmt(sumHours(d, PM, 'returns'))}` +
-          `, 하루 대여 ${fmt(sumHours(d, ALL, 'rentals'))}건`
-      }
-      html += '<br/><span style="color:#888">2026년 10월 하루 평균</span>'
-    } else {
-      html += '<br/>이용 기록 없음'
-    }
-    layer.bindPopup(html)
-  }
 }
 
 function createPharmacyMarker(feature, latlng) {
@@ -2909,7 +2866,7 @@ function MapLegend({
         </div>
 
         <div className="legend-note">
-          정류소·시설·타슈는 확대 레벨 14, 건물은 15부터 표시됩니다.
+          정류소·시설은 확대 레벨 14, 건물은 15부터 표시됩니다.
         </div>
       </div>
     </div>
@@ -3451,8 +3408,6 @@ export default function TransitMap() {
   const [welfareFacilities, setWelfareFacilities] = useState(null)
   const [welfareCenters, setWelfareCenters] = useState(null)
   const [parks, setParks] = useState(null)
-  const [tashuStations, setTashuStations] = useState(null)
-  const [tashuUsage, setTashuUsage] = useState(null)
   const [schools, setSchools] = useState(null)
   const [markets, setMarkets] = useState(null)
   const [transferCenters, setTransferCenters] = useState(null)
@@ -3646,8 +3601,6 @@ export default function TransitMap() {
   useOptionalGeoJSON(WELFARE_FACILITIES_URL, '장애인 편의시설(공식)', setWelfareFacilities)
   useOptionalGeoJSON(WELFARE_CENTERS_URL, '복지시설(공식)', setWelfareCenters)
   useOptionalGeoJSON(PARKS_URL, '도시공원(5개구)', setParks)
-  useOptionalGeoJSON(TASHU_STATIONS_URL, '타슈 대여소', setTashuStations)
-  useOptionalGeoJSON(TASHU_USAGE_URL, '타슈 대여·반납', setTashuUsage)
   useOptionalGeoJSON(SCHOOLS_URL, '학교', setSchools)
   useOptionalGeoJSON(MARKETS_URL, '전통시장', setMarkets)
   useOptionalGeoJSON(TRANSFER_CENTERS_URL, '환승센터(계획)', setTransferCenters)
@@ -4849,16 +4802,6 @@ export default function TransitMap() {
               data={parks}
               pointToLayer={createParkMarker}
               onEachFeature={bindParkPopup}
-            />
-
-            <SimpleLayerPane
-              name="tashuPane"
-              zIndex={457}
-              layerKey={`tashu-layer-${tashuUsage ? 'u' : 'n'}`}
-              visible={layers.tashu && zoom >= POINT_MIN_ZOOM}
-              data={tashuStations}
-              pointToLayer={createTashuMarker}
-              onEachFeature={makeBindTashuPopup(tashuUsage)}
             />
 
             <SimpleLayerPane
