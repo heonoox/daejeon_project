@@ -11,7 +11,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 J = lambda p: json.load(open(os.path.join(ROOT, p)))
 KX, KY = 111320 * math.cos(math.radians(36.35)), 110540
 xy = lambda lng, lat: (lng * KX, lat * KY)
-CAP = 47                       # 버스 1대 정원 (팀 확인 값)
+CAP = 57                       # 버스 1대 정원 (팀 확정 값. 지하철 1편성 474명, 트램 1편성 305명)
 WD = ["월", "화", "수", "목", "금"]
 PLAN = {"102": 12, "605": 16}
 
