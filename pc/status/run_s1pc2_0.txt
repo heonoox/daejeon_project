@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T01:29:33
+﻿updated 2026-12-05T01:31:37
 sumo running: True
-    <step time="27762.00" loaded="90672" inserted="82950" running="17391" waiting="7" ended="65559" arrived="65559" collisions="272" teleports="0" halting="6359" stopped="103" meanWaitingTime="0.81" meanTravelTime="1027.47" meanSpeed="8.42" meanSpeedRelative="0.53" discarded="0" duration="996"/>
-    <step time="27763.00" loaded="90672" inserted="82963" running="17396" waiting="7" ended="65567" arrived="65567" collisions="273" teleports="0" halting="6399" stopped="100" meanWaitingTime="0.81" meanTravelTime="1027.48" meanSpeed="8.43" meanSpeedRelative="0.53" discarded="0" duration="711"/>
-    <step time="27764.00" loaded="90672" inserted="82983" running="17405" waiting="7" ended="65578" arrived="65578" collisions="273" teleports="0" halting="6409" stopped="103" meanWaitingTime="0.81" meanTravelTime="1027.47" meanSpeed
+    <step time="27886.00" loaded="90672" inserted="84774" running="17621" waiting="7" ended="67153" arrived="67153" collisions="280" teleports="0" halting="6642" stopped="129" meanWaitingTime="0.81" meanTravelTime="1028.15" meanSpeed="8.50" meanSpeedRelative="0.53" discarded="0" duration="772"/>
+    <step time="27887.00" loaded="90672" inserted="84793" running="17628" waiting="7" ended="67165" arrived="67165" collisions="280" teleports="0" halting="6661" stopped="130" meanWaitingTime="0.81" meanTravelTime="1028.15" meanSpeed="8.49" meanSpeedRelative="0.53" discarded="0" duration="1005"/>
+    <step time="27888.00" loaded="90672" inserted="84810" running="17631" waiting="8" ended="67179" arrived="67179" collisions="280" teleports="0" halting="6723" stopped="128" meanWaitingTime="0.81" meanTrav
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Vehicle 'h07_12362'; junction collision with vehicle 'h07_17040_d11022', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.19, time=27772.00, stage=move.
-Warning: No connection
+Warning: Vehicle 'h07_18098_d12990'; junction collision with vehicle 'h07f_11961', lane=':cluster_320428761_515658644_17_0', gap=-6.43, time=27845.00, stage=move.
+Warning: Vehicle 'h07_11448' performs emergency braking on lane ':cluster_12853655627_4634655646_5_4' with decel=9.00, wished=4.
