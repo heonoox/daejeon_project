@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T03:14:55
+﻿updated 2026-12-05T03:16:59
 sumo running: True
-    <step time="30068.00" loaded="124472" inserted="118489" running="19494" waiting="16" ended="98995" arrived="98995" collisions="153" teleports="0" halting="8163" stopped="133" meanWaitingTime="0.83" meanTravelTime="1060.03" meanSpeed="7.63" meanSpeedRelative="0.49" discarded="0" duration="1400"/>
-    <step time="30069.00" loaded="124472" inserted="118504" running="19495" waiting="17" ended="99009" arrived="99009" collisions="153" teleports="0" halting="8177" stopped="129" meanWaitingTime="0.83" meanTravelTime="1059.99" meanSpeed="7.63" meanSpeedRelative="0.49" discarded="0" duration="1083"/>
-    <step time="30070.00" loaded="124472" inserted="118519" running="19491" waiting="17" ended="99028" arrived="99028" collisions="153" teleports="0" halting="
+    <step time="30190.00" loaded="127621" inserted="120444" running="19657" waiting="16" ended="100787" arrived="100787" collisions="163" teleports="0" halting="8008" stopped="150" meanWaitingTime="0.83" meanTravelTime="1061.94" meanSpeed="7.68" meanSpeedRelative="0.49" discarded="0" duration="1418"/>
+    <step time="30191.00" loaded="127621" inserted="120456" running="19652" waiting="16" ended="100804" arrived="100804" collisions="163" teleports="0" halting="7991" stopped="160" meanWaitingTime="0.83" meanTravelTime="1061.93" meanSpeed="7.68" meanSpeedRelative="0.49" discarded="0" duration="1241"/>
+    <step time="30192.00" loaded="127621" inserted="120470" running="19650" waiting="16" ended="100820" arrived="100820" collisions="164" teleports="0" halting="7983" stopped="156" meanWaitingTime="0.83" meanTravelTime="1061.90" meanSpeed="7.67" meanSpeedRelative=
 st_28800.00.xml.gz
-Warning: Invalid arrivalPos 94.23 given for person 'pb18633' walking to edge '888665389#0'. Using edge end instead.
-Warning: Vehicle 'bus_
+Warning: Vehicle 'bus_30300127.7' performs emergency stop at the end of lane '43011574#2_2' because of a red traffic light (decel=0.00, offset=4.00), time=30191.00.
+Warning: Invalid
