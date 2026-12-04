@@ -1,10 +1,11 @@
-﻿updated 2026-12-05T07:14:27
+﻿updated 2026-12-05T07:16:31
 sumo running: True
-    <step time="51970.00" loaded="380525" inserted="375723" running="13895" waiting="2" ended="361828" arrived="361828" collisions="584" teleports="0" halting="5330" stopped="160" meanWaitingTime="1.41" meanTravelTime="1180.85" meanSpeed="8.19" meanSpeedRelative="0.51" discarded="0" duration="378"/>
-    <step time="51971.00" loaded="380525" inserted="375732" running="13892" waiting="2" ended="361840" arrived="361840" collisions="584" teleports="0" halting="5369" stopped="157" meanWaitingTime="1.41" meanTravelTime="1180.86" meanSpeed="8.18" meanSpeedRelative="0.51" discarded="0" duration="364"/>
-    <step time="51972.00" loaded="380525" inserted="375741" running="13894" waiting="2" ended="361847" arrived="361847" collisions="585" teleports
+    <step time="52188.00" loaded="382907" inserted="378298" running="13843" waiting="3" ended="364455" arrived="364455" collisions="602" teleports="0" halting="5592" stopped="153" meanWaitingTime="1.41" meanTravelTime="1180.68" meanSpeed="7.91" meanSpeedRelative="0.50" discarded="0" duration="378"/>
+    <step time="52189.00" loaded="382907" inserted="378307" running="13840" waiting="3" ended="364467" arrived="364467" collisions="602" teleports="0" halting="5584" stopped="149" meanWaitingTime="1.41" meanTravelTime="1180.71" meanSpeed="7.92" meanSpeedRelative="0.50" discarded="0" duration="613"/>
+    <step time="52190.00" loaded="382907" inserted="378320" runn
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
-Warning: Vehicle 'bus_30300048.15' performs emergency stop at the end of lane '487342106#3_0' because of a red traffic light (decel=0.00, offset=4.00), time=51968.00.
-Warning: Vehicle 'bus_30300037.46' performs emergency stop at the end of lane '493026838#1_
+st_52200.00.xml.gz
+Warning: Vehicle 'bus_30300088.37' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=52188.00.
+Warning: Vehicle 'bus_30300088.37' performs emergency stop at the end o
