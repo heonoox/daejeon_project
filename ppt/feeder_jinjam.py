@@ -84,8 +84,8 @@ def evaluate(pts, km, h):
     stops = []
     for p, n in SP:
         if min(abs(p[0] - q[0]) for q in pts[::5]) > 0.003: continue
-        dd, i = min((d(p, q), i) for i, q in enumerate(pts))
-        if dd <= 30: stops.append((cum[i], n, p))
+        dd, at = N["near_line"](p, pts)
+        if dd <= 30: stops.append((at, n, p))
     stops.sort(); stops.append((cum[-1], "★종점", pts[-1]))
     tk = {"트램역": {len(stops) - 1}, **{k: {i for i, (_, n, p) in enumerate(stops) if (k in FAC.get(n, ()) if n != "★종점" else any(d(p, q) <= NEAR for q, _ in DEST[k]))} for k in DEST}}
     gain = 0.0; per = defaultdict(lambda: dict(노인=0, 꼭필요=0, 트램인구=0, 생활노인=0, 줄어든=defaultdict(float)))

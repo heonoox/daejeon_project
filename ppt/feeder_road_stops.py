@@ -29,6 +29,16 @@ def path(a, b):
     pts, u = [], t
     while u != s: u, line = prev[u]; pts = line + pts
     return dist[t], pts
+def near_line(p, line):  # 점 p에서 꺾은선까지 거리(m)와 선 위 위치(시작부터 m) — 도로 꼭짓점이 듬성한 직선 구간도 맞게
+    best, run = (1e18, 0.0), 0.0
+    for a, b in zip(line, line[1:]):
+        L = d(a, b)
+        if L:
+            k = 89900; ax, ay, bx, by = (a[0] - p[0]) * k, (a[1] - p[1]) * 110540, (b[0] - p[0]) * k, (b[1] - p[1]) * 110540
+            t = max(0, min(1, -(ax * (bx - ax) + ay * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)))
+            best = min(best, (math.hypot(ax + t * (bx - ax), ay + t * (by - ay)), run + t * L))
+        run += L
+    return best
 STOPS = [(tuple(f["geometry"]["coordinates"]), f["properties"]["name"]) for f in J("public/data/bus/bus_stops.geojson")["features"]]
 TRAM = {f["properties"]["name"]: tuple(f["geometry"]["coordinates"]) for f in J("public/data/tram/daejeon_tram_stations.geojson")["features"]}
 def on_road(stops, tn):
@@ -39,7 +49,7 @@ def on_road(stops, tn):
         hit = {}
         for p, n in STOPS:
             if box[0] <= p[0] <= box[1] and box[2] <= p[1] <= box[3]:
-                k, m = min((d(p, q), k) for k, q in enumerate(line))
+                k, m = near_line(p, line)
                 if k <= 30 and n not in seq and n != nb and (n not in hit or m < hit[n]): hit[n] = m
         seq += [n for n, _ in sorted(hit.items(), key=lambda t: t[1])] + [nb]
     return dict(도로길이_km=round(km / 1000, 1), 정류장수=len(seq), 평균간격_m=round(km / (len(seq) - 1)), 정류장=seq)
