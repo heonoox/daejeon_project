@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T06:12:30
+﻿updated 2026-12-05T06:14:33
 sumo running: True
-    <step time="46826.00" loaded="320146" inserted="315502" running="14698" waiting="12" ended="300804" arrived="300804" collisions="1074" teleports="1" halting="5243" stopped="154" meanWaitingTime="1.39" meanTravelTime="1172.04" meanSpeed="8.69" meanSpeedRelative="0.55" discarded="0" duration="542"/>
-    <step time="46827.00" loaded="320146" inserted="315512" running="14699" waiting="12" ended="300813" arrived="300813" collisions="1074" teleports="1" halting="5209" stopped="148" meanWaitingTime="1.39" meanTravelTime="1172.05" meanSpeed="8.67" meanSpeedRelative="0.55" discarded="0" duration="341"/>
-    <step time="46828.00" loaded="320146" inserted="315527" running="14701" waiting="11" ended="300826" arrived="30
+    <step time="47056.00" loaded="322494" inserted="318193" running="14684" waiting="9" ended="303509" arrived="303509" collisions="1101" teleports="1" halting="5680" stopped="167" meanWaitingTime="1.39" meanTravelTime="1172.48" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="394"/>
+    <step time="47057.00" loaded="322494" inserted="318199" running="14673" waiting="9" ended="303526" arrived="303526" collisions="1101" teleports="1" halting="5704" stopped="164" meanWaitingTime="1.39" meanTravelTime="1172.49" meanSpeed="8.08" meanSpeedRelative="0.51" discarded="0" duration="528"/>
+    <step time="47058.00" loaded="322494" inserted="318212" running="14675" waiting="9" ended="303537" arrived="303537" collisions="1101" teleports="1" halting="5736" stopped="160" me
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
@@ -10,5 +10,5 @@ st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
-Warning: Vehicle 'bus_30300108.14' performs emergency stop at the end of lane '53259881#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=46827.00.
-Warning: No connection between stop '
+Warning: Vehicle 'bus_30300041.39' performs emergency braking on lane '888665465#1_0' with decel=7.00, wished=4.00, severity=1.00, time=46980.00.
+Warning: Vehicle 'h
