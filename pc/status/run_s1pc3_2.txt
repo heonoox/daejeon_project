@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T07:37:09
+﻿updated 2026-12-05T07:39:13
 sumo running: True
-    <step time="54677.00" loaded="412942" inserted="409514" running="14892" waiting="11" ended="394622" arrived="394622" collisions="834" teleports="0" halting="5705" stopped="150" meanWaitingTime="1.37" meanTravelTime="1177.58" meanSpeed="7.95" meanSpeedRelative="0.52" discarded="0" duration="495"/>
-    <step time="54678.00" loaded="412942" inserted="409528" running="14895" waiting="11" ended="394633" arrived="394633" collisions="835" teleports="0" halting="5744" stopped="153" meanWaitingTime="1.37" meanTravelTime="1177.57" meanSpeed="7.95" meanSpeedRelative="0.51" discarded="0" duration="378"/>
-    <step time="54679.00" loaded="412942" inserted="409544" running="14897" waiting="1
+    <step time="54894.00" loaded="415832" inserted="412668" running="15194" waiting="8" ended="397474" arrived="397474" collisions="873" teleports="0" halting="6264" stopped="139" meanWaitingTime="1.37" meanTravelTime="1176.77" meanSpeed="7.68" meanSpeedRelative="0.50" discarded="0" duration="609"/>
+    <step time="54895.00" loaded="415832" inserted="412681" running="15189" waiting="8" ended="397492" arrived="397492" collisions="874" teleports="0" halting="6224" stopped="140" meanWaitingTime="1.37" meanTravelTime="1176.75" meanSpeed="7.69" meanSpeedRelative="0.50" discarded="0" duration="461"/>
+    <step time="54896.00" loaded="415832" inserted="412694" running="15195" waiting="9" ended="397499" arrived="397499" collisions="874" teleports="0" halting="6190" stopped="134" meanWaitingTime="1.37" meanTravelTim
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
 st_54000.00.xml.gz
-Warning: Vehicle 'h14_9866'; junction collision with vehicle 'h14_10802_d4777', lane=':473404097_8_0', gap=-6.49, time=54678.00, stage=move.
-Warning: Vehicle 'bus_30300088.40' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.
+Warning: Vehicle 'bus_30300108.28' performs emergency stop at the end of lane '38141837#21_0' because of a red traffic light (decel=0.00, offset=4.00), time=54904.00.
+Warning: No connection between stop 'stop_8070012' and stop 'stop_8070017' foun
