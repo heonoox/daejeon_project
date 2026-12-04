@@ -5,7 +5,7 @@
   회차 휴식 L: 대전 시내버스 111개 노선 합계가 1,030대에 가장 가깝게 되는 값. 세종·계룡 등 광역 노선에도 같은 방식을 쓴다.
 출력: ppt/노선별_버스대수_추정.md     실행: python3 ppt/route_buses.py
 """
-import json, math, os
+import csv, json, math, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 J = lambda p: json.load(open(os.path.join(ROOT, p)))
 R = J("public/data/bus/bus_route_list.json")["routes"]
@@ -46,6 +46,8 @@ out = [f"# 노선별 운행 버스 대수 추정 (141개 노선, 평일)\n",
        f"- 운행 버스 **{RUN:,}대** = 보유 {FLEET:,}대 − 예비 {SPARE}대. 버스운송사업조합 답변: 출퇴근 시간에는 평균 배차를 약 2~3분 줄여 운행 → 버스 대수는 출퇴근 배차가 정하므로 2분(적게 잡는 쪽)을 썼다.",
        f"- 회차 휴식 {L}분은 대전 시내버스 111개 노선 합계가 {RUN:,}대에 맞도록 정한 값이다.",
        "- 세종·계룡 등 광역 노선도 같은 방식(같은 휴식 시간)으로 계산했다. 맞춰 볼 공식 합계가 없어 검증은 못 했다.",
+       "- 검증: 차량등록정보 대전 번호판 1,071대(`ppt/bus_registration_count.json`)와도 비슷하다. 등록정보는 차 1대가 평균 23개 노선에 기록돼 노선별로는 쓸 수 없다.",
+       "- 범위: 왼쪽은 출퇴근 단축·회차 휴식 없이 시간표만으로 센 최소값, 오른쪽이 추정 대수. 노선별로 ±2~3대 틀릴 수 있다.",
        f"- 감차 확인(개편안 102번 8→12분, 605번 11→16분): 이 방식이면 102번 {cut['102'][0]}→{cut['102'][1]}대, 605번 {cut['605'][0]}→{cut['605'][1]}대 → {spare}대. 출퇴근 단축·휴식 없이 시간표만으로 세면 {low}대 → **남는 버스는 적게 잡아도 {low}대**\n",
        "## 합계", "| 구분 | 노선 수 | 시간표만 | 휴식 포함 추정 |", "|---|---|---|---|"]
 for g in dict.fromkeys(GROUP.values()):
@@ -59,11 +61,17 @@ for g in dict.fromkeys(GROUP.values()):
     if not grp:
         continue
     out += [f"## {g} ({len(grp)}개 노선, {sum(x['n'] for x in grp)}대)",
-            "| 노선 | 기점 ~ 반환점 | 편도(분) | 배차(분) | 추정 대수 | 배차 +1분 | 배차 +2분 | 트램 300 m 안 정류장 % |",
-            "|---|---|---|---|---|---|---|---|"]
+            "| 노선 | 기점 ~ 반환점 | 편도(분) | 배차(분) | 추정 대수 | 범위(시간표만~추정) | 배차 +1분 | 배차 +2분 | 트램 300 m 안 정류장 % |",
+            "|---|---|---|---|---|---|---|---|---|"]
     for x in grp:
         r, n = x["r"], x["n"]
-        out.append(f"| {r['routeNo']} | {ends(r)} | {r['runTimeMin']} | {r['intervalMin']} | {n} | {x['p1']} ({x['p1'] - n:+d}) | {x['p2']} ({x['p2'] - n:+d}) | {ov.get(r['routeNo'], '')} |")
+        out.append(f"| {r['routeNo']} | {ends(r)} | {r['runTimeMin']} | {r['intervalMin']} | **{n}** | {x['base']}~{n} | {x['p1']} ({x['p1'] - n:+d}) | {x['p2']} ({x['p2'] - n:+d}) | {ov.get(r['routeNo'], '')} |")
     out.append("")
 open(os.path.join(ROOT, "ppt/노선별_버스대수_추정.md"), "w").write("\n".join(out))
+with open(os.path.join(ROOT, "ppt/노선별_버스대수_추정.csv"), "w", newline="", encoding="utf-8-sig") as f:  # 엑셀·미리캔버스 표용
+    w = csv.writer(f)
+    w.writerow(["구분", "노선", "노선ID", "기점~반환점", "편도운행_분", "평일배차_분", "추정대수", "시간표만_대수", "배차+1분_대수", "배차+2분_대수", "트램300m안_정류장_%"])
+    for x in sorted(rows, key=lambda x: (list(GROUP.values()).index(x["g"]), -x["n"])):
+        r = x["r"]
+        w.writerow([x["g"], r["routeNo"], r["routeId"], ends(r), r["runTimeMin"], r["intervalMin"], x["n"], x["base"], x["p1"], x["p2"], ov.get(r["routeNo"], "")])
 print("L", L, "대전", ct, "남는 버스", low, "~", spare); print("\n".join(out[8:21]))
