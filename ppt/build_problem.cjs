@@ -140,18 +140,29 @@ T(s, "1호선 역", { x: MX + 1.02, y: MY + 0.93, w: 0.7, h: 0.2, fontSize: 8, c
 const imgH = MH - 1.35, imgW = imgH * 1039 / 1296; // map_far30.png 비율
 s.addImage({ path: path.join(__dirname, "img/map_far30.png"), x: MX + (MW - imgW) / 2, y: MY + 1.2, w: imgW, h: imgH });
 
-// 오른쪽: 상황 → 문제 → 제약
-const LX = px(1284), LW = px(540);
+// 오른쪽: 상황 → 문제 → 제약 (제약은 3줄: 늘릴 수 없고 / 그대로 두면 겹치고 / 줄이면 손해)
+const OV = require("./route_overlap_result.json"); // python3 ppt/route_overlap.py
+const LX = px(1284), LW = px(540), GAP = 0.13, RH = [1.0, 1.1];
+RH.push(px(611) - RH[0] - RH[1] - 2 * GAP);
+const constraint = [
+  ["늘리기 어렵다 ", "준공영제라 증차하면 차량·기사·운영 적자를 시가 떠안는다."],
+  ["그대로 두면 겹친다 ", `${OV["노선수"]}개 노선 중 ${OV["30%이상"]}개는 정류장 30% 이상이 트램 300 m 안이다.`],
+  ["줄이면 손해가 생긴다 ", "겹치는 노선을 줄이면 그 노선 이용자의 대기·혼잡이 늘 수 있다."],
+].map(([h, b], i, a) => [
+  { text: h, options: { bold: true, color: C.text2 } },
+  { text: b, options: { breakLine: i < a.length - 1, paraSpaceAfter: 4 } },
+]).flat();
+let ry = px(232);
 [
   ["상황", `트램이 생기면 노인 대부분은 걷거나 버스 한 번으로 역에 닿는다. 중앙값 ${MED}분.`, C.accent1, C.background2],
   ["문제", "그러나 3만 명은 버스를 타도 30분이 넘는다. 대전 평균이 아니라 특정 동네의 문제다.", ORANGE, "FFF4EA"],
-  ["제약", "버스는 트램 이전 노선 그대로라 일부는 트램과 같은 길을 달린다. 새 버스를 사기는 어렵다.", C.accent3, C.background2],
+  ["제약 — 늘릴 수도, 그대로 둘 수도 없다", constraint, C.accent3, C.background2],
 ].forEach(([k, body, col, bg], i) => {
-  const GAP = 0.13, h = (px(611) - 2 * GAP) / 3, y = px(232) + i * (h + GAP);
+  const h = RH[i], y = ry; ry += h + GAP;
   s.addShape(pres.ShapeType.roundRect, { x: LX, y, w: LW, h, rectRadius: 0.14, fill: { color: bg }, line: { type: "none" } });
   s.addShape(pres.ShapeType.rect, { x: LX, y: y + 0.08, w: 0.06, h: h - 0.16, fill: { color: col }, line: { type: "none" } });
-  T(s, k, { x: LX + 0.25, y: y + 0.14, w: LW - 0.4, h: 0.25, fontSize: 11.5, bold: true, color: col });
-  T(s, body, { x: LX + 0.25, y: y + 0.42, w: LW - 0.4, h: h - 0.5, fontSize: 12, color: C.text1, lineSpacingMultiple: 1.2 });
+  T(s, k, { x: LX + 0.25, y: y + 0.12, w: LW - 0.4, h: 0.25, fontSize: 11.5, bold: true, color: col });
+  T(s, body, { x: LX + 0.25, y: y + 0.4, w: LW - 0.4, h: h - 0.47, fontSize: i === 2 ? 10.5 : 12, color: C.text1, lineSpacingMultiple: 1.15 });
 });
 
 // 아래: 질문 띠
@@ -164,7 +175,7 @@ T(s, "트램과 겹치는 버스를 줄여 노인 동네와 트램역을 이으�
 T(s, "계산: SGIS 2024 집계구 인구 · 1호선 22·트램 45개 역 · 노인 걷기 직선×1.3, 0.7 m/s · 버스 한 번(대기 = 배차÷2, 14.4 km/h) · 걷기와 버스 중 빠른 쪽", { x: px(96), y: 7.13, w: 9.5, h: 0.22, fontSize: 8, color: C.accent3, valign: "middle" });
 T(s, "링앤스포크 대전 · 8조 팔팔한도시", { x: 10.2, y: 7.13, w: 2.46, h: 0.22, fontSize: 8, color: C.accent3, align: "right", valign: "middle" });
 
-s.addNotes(`트램 2호선이 생기면 대전 노인 대부분은 걷거나 버스를 한 번 타고 15분 안팎이면 1호선이나 트램역에 닿습니다. 평균으로 보면 괜찮습니다. 그런데 버스를 타도 역까지 30분이 넘는 노인이 3만 명 있습니다. 대전 노인 9명에 1명, 대덕구 노인 전체와 맞먹는 규모입니다. 이분들은 82개 동 중 ${FAR["동수"]}개 동에만 있고, 7개 동에 3분의 2가 몰려 있습니다. 대전 평균의 문제가 아니라 특정 동네의 문제입니다. 한편 버스 노선은 트램 이전 그대로라 일부는 트램과 같은 길을 달리고, 버스를 새로 사기는 어렵습니다. 그래서 겹치는 버스를 노인 동네와 트램역을 잇는 데 쓰면 어떨까, 이것이 저희 질문입니다.`);
+s.addNotes(`트램 2호선이 생기면 대전 노인 대부분은 걷거나 버스를 한 번 타고 15분 안팎이면 1호선이나 트램역에 닿습니다. 평균으로 보면 괜찮습니다. 그런데 버스를 타도 역까지 30분이 넘는 노인이 3만 명 있습니다. 대전 노인 9명에 1명, 대덕구 노인 전체와 맞먹는 규모입니다. 이분들은 82개 동 중 ${FAR["동수"]}개 동에만 있고, 7개 동에 3분의 2가 몰려 있습니다. 대전 평균의 문제가 아니라 특정 동네의 문제입니다. 그렇다고 버스를 늘리기는 어렵습니다. 준공영제라 증차하면 운영 적자를 시가 떠안습니다. 그런데 버스 노선은 트램 이전 그대로라, ${OV["노선수"]}개 노선 중 ${OV["30%이상"]}개는 정류장 30% 이상이 트램 300미터 안에 있습니다. 그렇다고 겹치는 노선을 그냥 줄이면 그 노선 이용자가 손해를 볼 수 있습니다. 그래서 겹치는 버스를 노인 동네와 트램역을 잇는 데 쓰면 어떨까, 이것이 저희 질문입니다.`);
 
 (async () => {
   await pres.writeFile({ fileName: OUT });
