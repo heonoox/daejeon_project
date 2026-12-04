@@ -1,0 +1,165 @@
+"""지선 모양 비교 — 방사형(트램역 1곳) · 트램역 2곳 지나는 긴 선 · 원형(한 방향) · 원형(양방향), 석교 4 · 산성 5 · 진잠 5대.
+  목표: 노인이 트램역·생활시설(병원급·복지관·시장)에 빨리 가게. 효과 식은 feeder_life/feeder_jinjam과 같음(노인 0.7 m/s, 목적지 4종 합, 60분에서 자름).
+  - 트램역 갈아타기: 노선이 지나는 '모든' 트램역(300 m 안 정류장)에서 됨(종점만이 아님)
+  - 길: 실제 도로(표준노드링크) 최단 경로, 지나는 기존 정류장 30 m 안 모두 정차, 새 정류장 없음
+  - 선: 한 바퀴 = 길이 × 2 ÷ 14.4 km/h + 회차 10분 / 원형 한 방향: 길이 ÷ 14.4 km/h + 10분, 타면 한 방향으로만 감
+    원형 양방향: 버스를 두 방향에 나눔(배차는 대수가 적은 쪽 기준), 가까운 방향으로 감
+  - 배차는 트램 8분의 배수(8·16·24분) 중 버스 대수로 되는 가장 짧은 것
+  - 노선 짜기: 경유 후보(근처 트램역, 노인이 많은 정류장, 시설 앞 정류장)를 효과가 가장 크게 느는 자리에 하나씩 끼워 넣음
+출력: ppt/feeder_shapes_result.json, ppt/지선_모양비교.md     실행: python3 ppt/feeder_shapes.py
+shortcut: 끼워 넣기(greedy)라 최선이 아닐 수 있음, 일방통행·회차 공간 무시.
+"""
+import json, math, os
+from collections import defaultdict
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+src = open(os.path.join(ROOT, "ppt/feeder_jinjam.py")).read(); ns = {"__file__": os.path.join(ROOT, "ppt/feeder_jinjam.py")}
+exec(src[:src.index("cands = []")], ns)
+L, N, SP, FAC, TRAM, d, tree, walk, overlap, routes, KIND = (ns[k] for k in ("L", "N", "SP", "FAC", "TRAM", "d", "tree", "walk", "overlap", "routes", "KIND"))
+R, centroid, inside, t0, home, now, DEST = L["R"], L["centroid"], L["inside"], L["t0"], L["home"], L["now"], L["DEST"]
+WALK_M, NEED_M, WMIN, BMIN, CAP_T, RAIL, LIFE, NEAR = L["WALK_M"], L["NEED_M"], L["WMIN"], L["BMIN"], L["CAP_T"], L["RAIL"], L["LIFE"], L["NEAR"]
+KINDS = ["트램역"] + list(DEST)
+TRAMNEAR = {n: any(d(p, t) <= NEAR for t in TRAM.values()) for p, n in SP}
+BUSES = {"석교동": 4, "산성동": 5, "진잠동": 5}
+V, LAY = 14.4, 10
+
+def oas_of(name):
+    g = L["dong"][name]["geometry"]; out = []
+    for oa in R["oas"]:
+        e = oa["properties"]["elderlyPop"] or 0; c = centroid(oa["geometry"])
+        if e and inside(c[0], c[1], g):
+            T, need = t0(c)
+            out.append(dict(c=home(oa["geometry"], c), e=e, pop=oa["properties"]["totalPop"] or 0, need=need, T=dict(트램역=T, **{k: now(c, k) for k in DEST})))
+    return out
+
+def waypoints(oas):
+    wc = (sum(o["e"] * o["c"][0] for o in oas) / sum(o["e"] for o in oas), sum(o["e"] * o["c"][1] for o in oas) / sum(o["e"] for o in oas))
+    W = [(f"★{n}", p) for n, p in TRAM.items() if d(p, wc) <= 3500]
+    def pick(cand, k):
+        out = []
+        for n, p in cand:
+            if all(d(p, q) >= 400 for _, q in W + out): out.append((n, p))
+            if len(out) == k: break
+        return out
+    score = lambda p: sum(o["e"] for o in oas if d(o["c"], p) <= (NEED_M if o["need"] else WALK_M))
+    W += pick(sorted(((n, p) for p, n in SP if d(p, wc) <= 3000), key=lambda t: -score(t[1])), 10)            # 노인이 많은 정류장
+    W += pick(sorted(((n, p) for p, n in SP if FAC.get(n) and d(p, wc) <= 3000), key=lambda t: d(t[1], wc)), 8)  # 시설 앞 정류장
+    return W
+
+def run(name, B):
+    oas = oas_of(name); W = waypoints(oas); P = dict(W)
+    TR = {n: tree(p) for n, p in W}
+    SEG = {}
+    def seg(a, b):  # 경유점 a → b 도로 길, 그 길의 정류장
+        if (a, b) not in SEG:
+            Lm, pts = walk(TR[a], P[b])
+            st = []
+            if pts:
+                bb = (min(q[0] for q in pts) - 0.0005, max(q[0] for q in pts) + 0.0005, min(q[1] for q in pts) - 0.0005, max(q[1] for q in pts) + 0.0005)
+                for p, n in SP:
+                    if bb[0] <= p[0] <= bb[1] and bb[2] <= p[1] <= bb[3]:
+                        dd, at = N["near_line"](p, pts)
+                        if dd <= 30: st.append((at, n, p))
+            SEG[(a, b)] = (Lm or 0, pts or [], sorted(st))
+        return SEG[(a, b)]
+    def build(seq, loop):
+        legs = list(zip(seq, seq[1:] + seq[:1])) if loop else list(zip(seq, seq[1:]))
+        stops, off, pts = [], 0.0, []
+        for a, b in legs:
+            Lm, line, st = seg(a, b)
+            if a.startswith("★"): stops.append((off, a, P[a]))
+            for at, n, p in st:
+                if not stops or stops[-1][1] != n: stops.append((off + at, n, p))
+            off += Lm; pts += line
+        if not loop and seq[-1].startswith("★"): stops.append((off, seq[-1], P[seq[-1]]))
+        return off, stops, pts
+    def ev(seq, shape):
+        loop = shape.startswith("원형"); Lm, stops, pts = build(seq, loop); km = Lm / 1000
+        if not stops: return None
+        run_min = km / V * 60
+        if loop:
+            bd = (B // 2, B - B // 2) if shape == "원형양방향" else (B,)
+            h = next((h for h in (8, 16, 24, 32) if min(bd) * h >= run_min + LAY), None)
+        else: h = next((h for h in (8, 16, 24) if B * h >= 2 * run_min + LAY), None)
+        if h is None or (shape != "원형양방향" and h > 24): return None
+        tram = {i for i, (_, n, p) in enumerate(stops) if n.startswith("★") or TRAMNEAR.get(n)}
+        if not tram: return None
+        tk = {"트램역": tram, **{k: {i for i, (_, n, p) in enumerate(stops) if (k in FAC.get(n, ()) if not n.startswith("★") else any(d(p, q) <= NEAR for q, _ in DEST[k]))} for k in DEST}}
+        def ride(i, j):
+            x = stops[j][0] - stops[i][0]
+            if not loop: return abs(x)
+            return x % Lm if shape == "원형" else min(x % Lm, (-x) % Lm)
+        gain = 0.0; per = defaultdict(lambda: dict(노인=0, 꼭필요=0, 트램인구=0, 생활노인=0))
+        for o in oas:
+            ss = [(d(o["c"], p) * WMIN, i) for i, (_, n, p) in enumerate(stops) if not n.startswith("★") and d(o["c"], p) <= (NEED_M if o["need"] else WALK_M)]
+            if not ss: continue
+            best = {}
+            for k in KINDS:
+                ts = [w + h / 2 + ride(i, t) * BMIN for w, i in ss for t in tk[k] if t != i]
+                if ts: best[k] = min(ts)
+            dlt = {k: min(o["T"][k], CAP_T) - min(v, CAP_T) for k, v in best.items() if v < o["T"][k]}
+            if not dlt: continue
+            q = per[stops[min(ss)[1]][1]]; q["노인"] += o["e"]; q["꼭필요"] += o["e"] * o["need"]
+            if "트램역" in dlt: q["트램인구"] += o["pop"]
+            if set(dlt) - {"트램역"}: q["생활노인"] += o["e"]
+            gain += o["e"] * sum(dlt.values())
+        ntram = len({n for n, p in W if n.startswith("★") and any(d(p, s[2]) <= NEAR for s in stops)})
+        return dict(seq=seq, shape=shape, km=km, h=h, stops=stops, pts=pts, per=per, gain=gain, ntram=ntram)
+    trams = [n for n, _ in W if n.startswith("★")]; others = [n for n, _ in W]
+    out = {}
+    for shape in ("방사형", "트램2곳", "원형", "원형양방향"):
+        if shape == "트램2곳": seeds = [[a, b] for a in trams for b in trams if a < b]
+        elif shape == "방사형": seeds = [[w, t] for t in trams for w in others if w != t and not w.startswith("★")]
+        else: seeds = [[t, w] for t in trams for w in others if w != t]
+        cur = max((e for e in (ev(s, shape) for s in seeds) if e and (shape != "트램2곳" or e["ntram"] >= 2)), key=lambda e: e["gain"], default=None)
+        while cur:
+            tries = []
+            for w in others:
+                if w in cur["seq"]: continue
+                rng = range(0, len(cur["seq"])) if shape == "방사형" else range(0, len(cur["seq"]) + 1)   # 방사형은 끝(트램역)을 안 바꿈
+                for i in rng:
+                    e = ev(cur["seq"][:i] + [w] + cur["seq"][i:], shape)
+                    if e and e["gain"] > cur["gain"] + 300 and (shape != "트램2곳" or e["ntram"] >= 2): tries.append(e)
+            if not tries: break
+            cur = max(tries, key=lambda e: e["gain"])
+        if cur: out[shape] = cur
+    needy = sum(o["e"] for o in oas if o["need"])
+    rows = {}
+    for shape, e in out.items():
+        per = e["per"]; ben = sum(q["노인"] for q in per.values())
+        walkable = sum(o["e"] for o in oas if any(d(o["c"], p) <= (NEED_M if o["need"] else WALK_M) for _, n, p in e["stops"] if not n.startswith("★")))
+        ov = overlap(e["pts"]); fe = max([v for r, v in ov.items() if routes.get(r, {}).get("routeType") == "4"] or [0])
+        rows[shape] = dict(경유=[n.lstrip("★") + (" (트램역)" if n.startswith("★") else "") for n in e["seq"]], 도로길이_km=round(e["km"], 1), 배차=e["h"], 정류장수=len(e["stops"]),
+                           지나는_트램역=e["ntram"], 더빨라진_노인=round(ben), 노인1명당_줄어든_분=round(e["gain"] / ben, 1) if ben else 0, 줄어든_노인분_합=round(e["gain"]),
+                           꼭필요노인_덮음=round(sum(q["꼭필요"] for q in per.values())), 꼭필요노인_전체=round(needy), 걸어서_탈수있는_노인=round(walkable),
+                           트램_하루승차=round(sum(2 * q["트램인구"] * RAIL for q in per.values())), 생활_하루승차=round(sum(q["생활노인"] * LIFE for q in per.values())),
+                           기존지선_최대겹침=round(100 * fe), 정류장=[n.lstrip("★") for _, n, _ in e["stops"]], 경로=e["pts"])
+    return rows
+
+res = {n: run(n, b) for n, b in BUSES.items()}
+for n, rows in res.items():
+    assert rows, n
+    for r in rows.values(): assert r["배차"] <= 32 and r["지나는_트램역"] >= 1
+json.dump(res, open(os.path.join(ROOT, "ppt/feeder_shapes_result.json"), "w"), ensure_ascii=False, indent=1)
+
+f = lambda v: f"{round(v):,}"
+md = ["# 지선 모양 비교 — 방사형 · 트램역 2곳 지나는 긴 선 · 원형 (석교 4 · 산성 5 · 진잠 5대)", "",
+      "계산: `ppt/feeder_shapes.py` → `ppt/feeder_shapes_result.json`. 목표는 노인이 트램역·병원·복지관·시장에 빨리 가는 것이다.", "",
+      "## 계산 조건",
+      "- 실제 도로 최단 경로로 잇고, 지나는 기존 정류장에 모두 선다. 새 정류장은 없다.",
+      "- 트램은 종점만이 아니라 노선이 지나는 **모든 트램역**(300 m 안 정류장)에서 갈아탄다.",
+      "- **방사형:** 동 → 트램역 1곳(종점). **트램역 2곳:** 트램역 두 곳 이상을 지나는 선. 양방향으로 다니고, 한 바퀴 = 길이 × 2 ÷ 14.4 km/h + 회차 10분이다.",
+      "- **원형(한 방향):** 버스가 모두 한 방향으로 돈다. 한 바퀴 = 길이 ÷ 14.4 km/h + 10분이고, 탄 사람은 그 방향으로만 간다.",
+      "- **원형(양방향):** 버스를 두 방향에 나눠서, 가까운 방향으로 간다. 대신 방향마다 버스가 절반이라 배차가 길다.",
+      "- 배차는 트램 8분의 배수(8·16·24분) 중 버스 대수로 되는 가장 짧은 것이다. 노선은 근처 트램역, 노인이 많은 정류장, 시설 앞 정류장을 효과가 가장 크게 느는 자리에 하나씩 끼워 넣어 만들었다.",
+      "- '더 빨라지는 노인'은 지금(걷기, 기존 버스 한 번)보다 빨라지는 노인만 센다. 옮겨 타기만 하고 시간이 안 줄면 0이다.", ""]
+for n, rows in res.items():
+    md += [f"## {n} (버스 {BUSES[n]}대)", "", "| 모양 | 경유 | 도로 · 배차 | 정류장 | 지나는 트램역 | 더 빨라지는 노인 | 1명당 | 노인 × 줄어든 분 합 | 트램 못 가는 노인 덮음 | 하루 탑승 (트램 + 생활) | 기존 지선 겹침 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    top = max(rows.values(), key=lambda r: r["줄어든_노인분_합"])
+    for s, r in rows.items():
+        b = "**" if r is top else ""
+        md.append(f"| {b}{s}{b} | {' → '.join(r['경유'])} | {r['도로길이_km']} km · {r['배차']}분 | {r['정류장수']}곳 | {r['지나는_트램역']}곳 | {b}{f(r['더빨라진_노인'])}명{b} | {r['노인1명당_줄어든_분']}분 | {f(r['줄어든_노인분_합'])} | {f(r['꼭필요노인_덮음'])} / {f(r['꼭필요노인_전체'])} | {f(r['트램_하루승차'])} + {f(r['생활_하루승차'])} | {r['기존지선_최대겹침']}% |")
+    md.append("")
+md += ["## 한계", "- 끼워 넣기 방식이라 최선의 노선이라는 보장은 없다. 일방통행·회차 공간·도로 폭은 보지 않았다.",
+       "- 원형 한 방향은 반대쪽으로 가려면 한 바퀴를 거의 다 돌아야 해서, 효과는 노선 모양에 크게 좌우된다."]
+open(os.path.join(ROOT, "ppt/지선_모양비교.md"), "w").write("\n".join(md) + "\n")
+print("\n".join(md))
