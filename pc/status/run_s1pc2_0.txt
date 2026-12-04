@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T01:27:29
+﻿updated 2026-12-05T01:29:33
 sumo running: True
-    <step time="27638.00" loaded="87760" inserted="81123" running="17166" waiting="8" ended="63957" arrived="63957" collisions="261" teleports="0" halting="6544" stopped="118" meanWaitingTime="0.81" meanTravelTime="1027.24" meanSpeed="8.33" meanSpeedRelative="0.52" discarded="0" duration="1073"/>
-    <step time="27639.00" loaded="87760" inserted="81141" running="17173" waiting="8" ended="63968" arrived="63968" collisions="261" teleports="0" halting="6585" stopped="116" meanWaitingTime="0.81" meanTravelTime="1027.17" meanSpeed="8.31" meanSpeedRelative="0.52" discarded="0" duration="778"/>
-    <step time="27640.00" loaded="87760" inserted="81154" running="17173" waiting="9" ended="63981" arrived="63981" collisions="261" teleports="0" halting="6626" stopped="122" meanWaitingTime="0.81" meanTravelTime="1027.08" meanSpeed="8.28" meanSpeedRelative="0.52" discarded="0
+    <step time="27762.00" loaded="90672" inserted="82950" running="17391" waiting="7" ended="65559" arrived="65559" collisions="272" teleports="0" halting="6359" stopped="103" meanWaitingTime="0.81" meanTravelTime="1027.47" meanSpeed="8.42" meanSpeedRelative="0.53" discarded="0" duration="996"/>
+    <step time="27763.00" loaded="90672" inserted="82963" running="17396" waiting="7" ended="65567" arrived="65567" collisions="273" teleports="0" halting="6399" stopped="100" meanWaitingTime="0.81" meanTravelTime="1027.48" meanSpeed="8.43" meanSpeedRelative="0.53" discarded="0" duration="711"/>
+    <step time="27764.00" loaded="90672" inserted="82983" running="17405" waiting="7" ended="65578" arrived="65578" collisions="273" teleports="0" halting="6409" stopped="103" meanWaitingTime="0.81" meanTravelTime="1027.47" meanSpeed
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: No connection between edge '774546692#0' and edge 'sw_118_119' found.
-Warning: Vehicle 'bus_30300159.3' performs emergency stop a
+Warning: Vehicle 'h07_12362'; junction collision with vehicle 'h07_17040_d11022', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.19, time=27772.00, stage=move.
+Warning: No connection
