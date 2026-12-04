@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T03:43:54
+﻿updated 2026-12-05T03:45:58
 sumo running: True
-    <step time="31557.00" loaded="149772" inserted="142177" running="20216" waiting="19" ended="121961" arrived="121961" collisions="362" teleports="0" halting="8166" stopped="132" meanWaitingTime="0.87" meanTravelTime="1080.12" meanSpeed="7.82" meanSpeedRelative="0.50" discarded="0" duration="1030"/>
-    <step time="31558.00" loaded="149772" inserted="142191" running="20216" waiting="20" ended="121975" arrived="121975" collisions="362" teleports="0" halting="8131" stopped="136" meanWaitingTime="0.87" meanTravelTime="1080.16" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="1333"/>
-    <step time="31559.00" loaded="149772" inserted="142210" running="20225" waiting="20" ended="121985" arrived="121985" collisions="362" teleports=
+    <step time="31638.00" loaded="149772" inserted="143429" running="20111" waiting="17" ended="123318" arrived="123318" collisions="377" teleports="0" halting="8465" stopped="126" meanWaitingTime="0.87" meanTravelTime="1082.61" meanSpeed="7.60" meanSpeedRelative="0.48" discarded="0" duration="2259"/>
+    <step time="31639.00" loaded="149772" inserted="143439" running="20105" waiting="17" ended="123334" arrived="123334" collisions="377" teleports="0" halting="8474" stopped="129" meanWaitingTime="0.87" meanTravelTime="1082.62" meanSpeed="7.59" meanSpeedRelative="0.48" discarded="0" duration="1608"/>
+    <step time="31640.00" loaded="149772" inserted="143464" running="20115" waiting="15" ended="123349" arrived="123349" collisions="377" teleports="0" halting="8375" stopped="135" m
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_227_228' found.
-Warning: Vehicle 'h08_12879' performs emergency b
+Warning: Vehicle 'bus_30300108.2' performs emergency stop at the end of lane '53259881#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=31639.00.
+Warning: Vehicle 'bus_30300037.0' performs emergency stop at the end of lane '487342106#3_0' because of a red traffic light (decel=0.00, offset=
