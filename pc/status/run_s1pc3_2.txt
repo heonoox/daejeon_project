@@ -1,8 +1,9 @@
-﻿updated 2026-12-05T06:43:30
+﻿updated 2026-12-05T06:45:34
 sumo running: True
-    <step time="48364.00" loaded="338696" inserted="333435" running="14309" waiting="6" ended="319126" arrived="319126" collisions="185" teleports="0" halting="5343" stopped="140" meanWaitingTime="1.41" meanTravelTime="1175.19" meanSpeed="8.18" meanSpeedRelative="0.52" discarded="0" duration="449"/>
-    <step time="48365.00" loaded="338696" inserted="333444" running="14305" waiting="7" ended="319139" arrived="319139" collisions="185" teleports="0" halting="5334" stopped="136" meanWaitingTime="1.41" meanTravelTime="1175.18" meanSpeed="8.19" meanSpeedRelative="0.52" discarded="0" duration="439"/>
-    <step time="48366.00" loaded="338696" inserted="333452" running="14307" waiting="7" ended="319145" arrived="3191
+    <step time="48595.00" loaded="341072" inserted="336183" running="14413" waiting="4" ended="321770" arrived="321770" collisions="223" teleports="0" halting="5860" stopped="131" meanWaitingTime="1.40" meanTravelTime="1175.64" meanSpeed="7.88" meanSpeedRelative="0.50" discarded="0" duration="581"/>
+    <step time="48596.00" loaded="341072" inserted="336193" running="14403" waiting="4" ended="321790" arrived="321790" collisions="223" teleports="0" halting="5890" stopped="131" meanWaitingTime="1.40" meanTravelTime="1175.65" meanSpeed="7.86" meanSpeedRelative="0.50" discarded="0" duration="474"/>
+    <step time="48597.00" loaded="341072" inserted="336204" running="14402" waiting="4" ended="321802" arrived="321802" collisions="223" teleports="0" halting="5929" stopped="138" meanWaitingTime="1.40" meanTravelTime
 st_46800.00.xml.gz
-Warning: Vehicle 'bus_30300108.16' performs emergency stop at the end of lane '53259881#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=48353.00.
-Warning: Vehicle 'bus_3030010
+st_48600.00.xml.gz
+Warning: Vehicle 'bus_30300108.16' performs emergency stop at the end of lane '53259881#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=48598.00.
+Warning: Vehicle
