@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T00:35:50
+﻿updated 2026-12-05T00:37:53
 sumo running: True
-    <step time="22591.00" loaded="37240" inserted="30345" running="4688" waiting="4" ended="25657" arrived="25657" collisions="14" teleports="0" halting="1560" stopped="45" meanWaitingTime="0.71" meanTravelTime="1212.61" meanSpeed="9.07" meanSpeedRelative="0.58" discarded="0" duration="259"/>
-    <step time="22592.00" loaded="37240" inserted="30349" running="4690" waiting="4" ended="25659" arrived="25659" collisions="14" teleports="0" halting="1561" stopped="48" meanWaitingTime="0.71" meanTravelTime="1212.56" meanSpeed="9.07" meanSpeedRelative="0.58" discarded="0" duration="261"/>
-    <step time="22593.00" loaded="37240" inserted="30354" r
+    <step time="23078.00" loaded="39609" inserted="33282" running="5569" waiting="3" ended="27713" arrived="27713" collisions="25" teleports="0" halting="1986" stopped="48" meanWaitingTime="0.76" meanTravelTime="1175.02" meanSpeed="8.98" meanSpeedRelative="0.56" discarded="0" duration="291"/>
+    <step time="23079.00" loaded="39609" inserted="33290" running="5575" waiting="4" ended="27715" arrived="27715" collisions="25" teleports="0" halting="1989" stopped="47" meanWaitingTime="0.76" meanTravelTime="1174.97" meanSpeed="9.00" meanSpeedRelative="0.56" discarded="0" duration="287"/>
+    <step time="23080.00" loaded="39609" inserted="33296" running="5575" waiting="3" ended="27721" arrived="27721" collisions="25" teleports="0" halting="1984" stopped="51" meanWaitingTime="0.76" meanTravelTime="1174.89" meanSpeed="9.02" meanSpeedRela
 st_21600.00.xml.gz
-Warning: Vehicle 'h05_5518' performs emergency braking on lane ':cluster_8954425878_8954425879_9_0' with decel=9.00, wished=4.50, severity=1.00, time=21811.00.
-Warning: 
+Warning: No connection between stop 'stop_8007277' and stop 'stop_8007278' found.
+Warning: Vehicle 'h06_1295' performs emergency braking on lane ':cluster_10815644040_10815644075_10815644076_10815644077_#7more_5_0' with decel=9.00, wished=4.50, severity=1.00, time=22643.
