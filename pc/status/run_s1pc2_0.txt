@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T00:50:17
+﻿updated 2026-12-05T00:52:21
 sumo running: True
-    <step time="25307.00" loaded="56041" inserted="47293" running="7968" waiting="1" ended="39325" arrived="39325" collisions="98" teleports="0" halting="2691" stopped="105" meanWaitingTime="0.80" meanTravelTime="1109.91" meanSpeed="8.84" meanSpeedRelative="0.57" discarded="0" duration="566"/>
-    <step time="25308.00" loaded="56041" inserted="47305" running="7968" waiting="3" ended="39337" arrived="39337" collisions="98" teleports="0" halting="2725" stopped="102" meanWaitingTime="0.80" meanTravelTime="1109.85" meanSpeed="8.85" meanSpeedRelative="0.57" discarded="0" duration="394"/>
-    <step time="25309.00" loaded="56041" inserted="47321" running="7977" waiting="2" ended="39344" arrived="39344" collisions="98" teleports="0" halting="2738" stopped="102" meanWaitingTime="0.80" meanTravelTime
+    <step time="25474.00" loaded="56041" inserted="49709" running="9272" waiting="0" ended="40437" arrived="40437" collisions="106" teleports="0" halting="3137" stopped="114" meanWaitingTime="0.80" meanTravelTime="1106.52" meanSpeed="8.84" meanSpeedRelative="0.58" discarded="0" duration="988"/>
+    <step time="25475.00" loaded="56041" inserted="49718" running="9273" waiting="0" ended="40445" arrived="40445" collisions="106" teleports="0" halting="3136" stopped="112" meanWaitingTime="0.80" meanTravelTime="1106.41" meanSpeed="8.83" meanSpeedRelative="0.58" discarded="0" duration="710"/>
+    <step time="25476.00" loaded="56041" inserted="49728" running="9277" waiting="0" ended="40451" arrived="
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: Invalid arrivalPos 38.50 given for person 'pt504833x' walking to edge '1294910561#2'. Using edge end instead.
-Warning: Vehicle 'h06
+Warning: Vehicle 'h06_10581' performs emergency braking on lane ':9065211922_4_0' with decel=9.00, wished=4.50, severity=1.00, time=25364.00.
+Warning: Invalid departPos 75.00 given for person 'pb42118x' walking fro
