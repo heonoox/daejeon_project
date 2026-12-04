@@ -1,8 +1,8 @@
-﻿updated 2026-12-04T23:09:05
+﻿updated 2026-12-04T23:11:09
 sumo running: True
-    <step time="27742.00" loaded="90672" inserted="82648" running="17378" waiting="6" ended="65270" arrived="65270" collisions="61" teleports="1" halting="6377" stopped="124" meanWaitingTime="0.82" meanTravelTime="1026.73" meanSpeed="8.57" meanSpeedRelative="0.54" discarded="0" duration="1571"/>
-    <step time="27743.00" loaded="90672" inserted="82665" running="17376" waiting="6" ended="65289" arrived="65289" collisions="61" teleports="1" halting="6375" stopped="125" meanWaitingTime="0.82" meanTravelTime="1026.71" meanSpeed="8.57" meanSpeedRelative="0.54" discarded="0" duration="2020"/>
-    <step time="27744.00" loaded="90672" inserted="82683" running="17378" waiting="7" ended="65305" arrived="65305" collisions="61" teleports="1" halting="6396" stopped="121" meanWaitingTime="0.82" meanTravelTime="1026.60" meanSpeed="8.56" meanSpeedRelative="0.54" discarded="0" duration="1525"
+    <step time="27839.00" loaded="90672" inserted="84077" running="17571" waiting="7" ended="66506" arrived="66506" collisions="69" teleports="1" halting="6994" stopped="113" meanWaitingTime="0.82" meanTravelTime="1027.52" meanSpeed="8.12" meanSpeedRelative="0.51" discarded="0" duration="1193"/>
+    <step time="27840.00" loaded="90672" inserted="84100" running="17554" waiting="6" ended="66546" arrived="66546" collisions="70" teleports="1" halting="6505" stopped="115" meanWaitingTime="0.82" meanTravelTime="1027.63" meanSpeed="8.19" meanSpeedRelative="0.51" discarded="0" duration="1269"/>
+    <step time="27841.00" loaded="90672" inserted="84111" running="17552" waiting="6" ended="66559" arrived="66559" collisions="70" teleports="1" halting="6308" stopped="120" meanWaitingTime="0.82" meanT
 st_27000.00.xml.gz
-Warning: Vehicle 'h07_16829_d9666'; junction collision with vehicle 'h07_11596', lane=':414675732_11_2', gap=-6.24, time=27715.00, stage=move.
-Warning: Vehicle 'h06f_103_d948'; junction coll
+Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
+Warning: 
