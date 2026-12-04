@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T05:16:47
+﻿updated 2026-12-05T05:18:51
 sumo running: True
-    <step time="40190.00" loaded="245908" inserted="240280" running="11787" waiting="9" ended="228493" arrived="228493" collisions="447" teleports="0" halting="4604" stopped="153" meanWaitingTime="1.26" meanTravelTime="1178.74" meanSpeed="8.13" meanSpeedRelative="0.52" discarded="0" duration="401"/>
-    <step time="40191.00" loaded="245908" inserted="240288" running="11783" waiting="9" ended="228505" arrived="228505" collisions="447" teleports="0" halting="4610" stopped="154" meanWaitingTime="1.26" meanTravelTime="1178.73" meanSpeed="8.12" meanSpeedRelative="0.52" discarded="0" duration="426"/>
-    <step time="40192.00" loaded="245908" inserted="240303" running="11786" waiting="9" ended="228517" arrived="228517" collisions="447" teleports="0" halting="4653" stopped="155" meanWaiti
+    <step time="40475.00" loaded="247896" inserted="243227" running="11755" waiting="12" ended="231472" arrived="231472" collisions="465" teleports="0" halting="4827" stopped="158" meanWaitingTime="1.26" meanTravelTime="1177.92" meanSpeed="7.86" meanSpeedRelative="0.50" discarded="0" duration="637"/>
+    <step time="40476.00" loaded="247896" inserted="243239" running="11757" waiting="12" ended="231482" arrived="231482" collisions="465" teleports="0" halting="4839" stopped="158" meanWaitingTime="1.26" meanTravelTime="1177.93" meanSpeed="7.84" meanSpeedRelative="0.50" discarded="0" duration="450"/>
+    <step time="40477.00" loaded="247896" inserted="243249" running="11757" waiting="13" ended="231492" arrived="231492" collisions="465" tele
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
-Warning: Vehicle 'bus_30300108.16' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=40152.00.
-Warning: Vehicle 'bus_30300016.6' performs emergency stop at the end of lane '-28874795#3_0' because of a red traffic light (decel=0.00, o
+Warning: Invalid departPos 168.80 given for person 'pb303115' walking from edge '-28874752#4'. Using edge end instead.
+Warning: Veh
