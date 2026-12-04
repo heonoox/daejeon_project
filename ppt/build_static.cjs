@@ -68,26 +68,36 @@ pres.addSection({ title: "정적 분석" });
   s.addNotes("트램 2호선이 개통돼도 노인 3명 중 2명은 걸어서 15분 안에 철도를 탈 수 없습니다. 시민 전체는 절반이 닿는데 노인은 34.4%입니다. 버스를 한 번 타도 50.6%에 그칩니다. 30분 넘게 걸리는 노인이 3만 명 넘게 있습니다. 그래서 저희는 철도에서 먼 노인 동네에 집중했습니다.");
 }
 
-// 2. 구역 선정
+// 2. 구역 선정 (rank.py: 점수 → 지선이 필요한가 → 지선이 닿는가)
 {
-  const s = slide("고령·철도 거리 점수로 3개 동을 골랐다", "행정동마다 4개 지표를 백분위로 바꿔 평균 (analysis_target_dongs/rank.py)");
-  const ind = ["65세 이상 인구 수", "가까운 트램역까지 거리", "트램역까지 시간 (걷기+버스)", "병원·복지관·시장까지 시간"];
-  ind.forEach((t, i) => {
-    const y = 1.7 + i * 0.95;
-    card(s, 0.5, y, 4.6, 0.75);
-    dot(s, 0.7, y + 0.165, i + 1);
-    T(s, t, { x: 1.3, y, w: 3.7, h: 0.75, fontSize: 15, bold: true, valign: "middle" });
+  const s = slide("지선이 꼭 필요하고, 지선으로 닿는 3개 동", "82개 행정동을 세 단계로 걸렀다 (analysis_target_dongs/rank.py)");
+  const st = [["노인에게 불리한 순서", "노인 수 · 트램역 거리·시간 · 시설 시간\n→ 백분위 평균 = 종합 점수"],
+              ["지선이 필요한가", "걸어서도, 버스 한 번으로도\n트램에 못 가는 노인이 있다"],
+              ["지선으로 닿는가", "트램역까지 직선 3 km 이하\n(지선으로 약 16분)"]];
+  st.forEach(([h, b], i) => {
+    const y = 1.6 + i * 1.5;
+    card(s, 0.5, y, 4.5, 1.3);
+    dot(s, 0.7, y + 0.2, i + 1);
+    T(s, h, { x: 1.3, y: y + 0.17, w: 3.6, h: 0.45, fontSize: 16, bold: true, color: C.text2, valign: "middle" });
+    T(s, b, { x: 1.3, y: y + 0.62, w: 3.6, h: 0.6, fontSize: 12, color: C.text1 });
   });
-  T(s, "→ 4개 백분위 평균 = 종합 점수", { x: 0.5, y: 5.55, w: 4.6, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
-  T(s, "내동은 14위(73.2점)라 석교동으로 바꿨습니다.", { x: 0.5, y: 6.05, w: 4.6, h: 0.6, fontSize: 14, color: C.accent3 });
-  const names = ["1 산내동", "2 노은3동", "3 석교동", "4 산성동", "5 신탄진동", "6 구즉동", "7 진잠동", "14 내동"];
-  const vals = [94.8, 88.5, 87.0, 85.2, 84.2, 81.2, 80.5, 73.2];
-  const pick = [0, 0, 1, 1, 0, 0, 1, 0];
-  s.addChart(pres.ChartType.bar, [{ name: "종합 점수", labels: names.slice().reverse(), values: vals.slice().reverse() }], Object.assign(chartBase(), {
-    x: 5.5, y: 1.6, w: 7.3, h: 5.1, barDir: "bar", chartColors: pick.slice().reverse().map((p) => (p ? H.accent2 : H.accent6)),
-    title: "종합 점수 (주황 = 선정)", dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", valAxisMinVal: 60, valAxisMaxVal: 100, showLegend: false, objectName: "rank chart",
-  }));
-  s.addNotes("구역은 점수로 골랐습니다. 행정동마다 노인 수, 트램역까지 거리와 시간, 병원·복지관·시장까지 시간을 백분위로 바꿔 평균을 냈습니다. 석교동 3위, 산성동 4위, 진잠동 7위를 골랐습니다. 처음 정했던 내동은 14위라 석교동으로 바꿨습니다. [팀 확인 필요: 산내동·노은3동·신탄진동·구즉동을 뺀 이유 한 줄]");
+  T(s, "기준 거리를 2.5~4 km로 바꿔도 같은 3개 동", { x: 0.5, y: 6.2, w: 4.5, h: 0.4, fontSize: 13, bold: true, color: C.accent1 });
+  const D = [  // 순위, 동, 점수, 버스 한 번으로 못 가는 노인 %, 트램역 km, 결과
+    ["1", "산내동", "94.8", "9.4%", "5.3", "✗ 너무 멀다 ③"], ["2", "노은3동", "88.5", "0%", "4.4", "✗ 이미 버스 한 번 ②"],
+    ["3", "석교동", "87.0", "13.9%", "2.3", "● 선정"], ["4", "산성동", "85.2", "8.2%", "1.6", "● 선정"],
+    ["5", "신탄진동", "84.2", "11.0%", "6.7", "✗ 너무 멀다 ③"], ["6", "구즉동", "81.2", "9.1%", "6.4", "✗ 너무 멀다 ③"],
+    ["7", "진잠동", "80.5", "12.9%", "1.1", "● 선정"], ["14", "내동", "73.2", "0%", "2.2", "✗ 이미 버스 한 번 ②"],
+  ];
+  const hdr = ["순위", "동", "점수 ①", "버스 한 번으로\n못 가는 노인 ②", "트램역까지\nkm ③", "결과"]
+    .map((t, j) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text2 }, align: j > 1 ? "center" : "left" } }));
+  const rows = D.map((r) => {
+    const sel = r[5].startsWith("●");
+    return r.map((t, j) => ({ text: t, options: { fill: { color: sel ? "FDE8D2" : C.background1 }, bold: sel && j < 3 || j === 5 && sel,
+      color: j === 5 ? (sel ? C.accent2 : C.accent3) : C.text1, align: j > 1 ? "center" : "left" } }));
+  });
+  s.addTable([hdr, ...rows], { x: 5.4, y: 1.6, w: 7.4, colW: [0.6, 1.1, 0.9, 1.6, 1.2, 2.0], rowH: [0.6, ...Array(8).fill(0.5)],
+    fontSize: 13, fontFace: "Malgun Gothic", margin: [0, 0.08, 0, 0.08], valign: "middle", border: { type: "solid", pt: 0.5, color: "DDE3E8" } });
+  s.addNotes("구역은 세 단계로 골랐습니다. 첫째, 노인 수와 트램역까지 거리·시간, 생활시설까지 시간으로 노인에게 불리한 순서를 매겼습니다. 둘째, 지선이 정말 필요한 동만 남겼습니다. 노은3동과 내동은 점수는 높지만 노인 모두가 이미 버스 한 번으로 트램에 갑니다. 셋째, 지선으로 닿는 동만 남겼습니다. 산내동·신탄진동·구즉동은 트램역에서 5~7 km 떨어져 있어 짧은 지선이 아니라 새 간선이 필요합니다. 이 세 조건을 모두 통과한 동 중 점수가 높은 석교동, 산성동, 진잠동을 골랐습니다. 기준 거리를 2.5 km에서 4 km까지 바꿔도 결과는 같습니다. 석교동은 노인 비율 32.5%로 가장 높고, 산성동은 노인 수 6,948명으로 대전 1위, 진잠동은 버스 한 번으로 못 가는 노인이 12.9%입니다.");
 }
 
 // 3. 노약자 기준

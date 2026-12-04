@@ -144,3 +144,12 @@ with open(out, "w", newline="", encoding="utf-8-sig") as fp:
     w.writerows(rows)
 for r in rows[:20] + [r for r in rows if r["동"] in ("산성동", "내동", "진잠동")]:
     print(r["순위"], r["구"], r["동"], r["종합점수"], r["노인수"], r["노인비율"], r["트램역거리_m"], r["트램역시간_분"], r["버스한번불가_노인비율"], r["시설시간_분"])
+
+# 대상 동 선정: 점수 순으로 보되, 지선이 '필요'하고 '닿는' 동만
+#   필요: 걸어서도 버스 한 번으로도 트램에 못 가는 노인이 있다 (0%면 이미 버스 한 번으로 감)
+#   닿음: 트램역까지 직선 3 km 이하 (실제 길 3.9 km, 지선 14.4 km/h로 약 16분). 더 멀면 짧은 지선이 아니라 새 간선
+FEEDER_MAX_M = 3000
+pick = [r for r in rows if r["버스한번불가_노인비율"] > 0 and r["트램역거리_m"] <= FEEDER_MAX_M][:3]
+print("선정:", [(r["순위"], r["동"]) for r in pick])
+for th in (2500, 3000, 3500, 4000):  # 기준 거리를 바꿔도 같은 3개 동인지
+    assert [r["동"] for r in rows if r["버스한번불가_노인비율"] > 0 and r["트램역거리_m"] <= th][:3] == [r["동"] for r in pick], th
