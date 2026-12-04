@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T01:10:56
+﻿updated 2026-12-05T01:13:01
 sumo running: True
-    <step time="26702.00" loaded="73366" inserted="67589" running="15206" waiting="5" ended="52383" arrived="52383" collisions="195" teleports="0" halting="5933" stopped="94" meanWaitingTime="0.80" meanTravelTime="1041.70" meanSpeed="8.06" meanSpeedRelative="0.51" discarded="0" duration="779"/>
-    <step time="26703.00" loaded="76246" inserted="67601" running="15208" waiting="5" ended="52393" arrived="52393" collisions="195" teleports="0" halting="5985" stopped="97" meanWaitingTime="0.80" meanTravelTime="1041.64" meanSpeed="8.05" meanSpeedRelative="0.51" discarded="0" duration="1019"/>
-    <step time="26704.00" loaded="76246" inserted="67621" running="15216" waiting="3" ended="52405" arrived="52405" collisions="195" teleports="0" halting="6008" sto
+    <step time="26826.00" loaded="76246" inserted="69452" running="15698" waiting="2" ended="53754" arrived="53754" collisions="204" teleports="0" halting="5740" stopped="112" meanWaitingTime="0.80" meanTravelTime="1038.29" meanSpeed="8.37" meanSpeedRelative="0.53" discarded="0" duration="1019"/>
+    <step time="26827.00" loaded="76246" inserted="69468" running="15703" waiting="2" ended="53765" arrived="53765" collisions="204" teleports="0" halting="5751" stopped="113" meanWaitingTime="0.80" meanTravelTime="1038.23" meanSpeed="8.36" meanSpeedRelative="0.53" discarded="0" duration="1258"/>
+    <step time="26828.00" loaded="76246" inserted="69486" running="15706" waiting="4" ended="53780" arrived="53780" collisions="204" teleports="0" ha
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: No connection between edge '928793620#1' and edge 'sw_111_112' found.
-Warning: No connection between edge '928793620#1' and edge 'sw_111_112
+Warning: Vehicle 'h07_2971_d6545'; junction collision with vehicle 'h07f_10820_d18101', lane=':cluster_305671688_9063941328_10_0', gap=-6.47, time=26744.00, stage=move.
+Warning: Vehicle 'h07_4111'; junction colli
