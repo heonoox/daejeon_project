@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T03:08:43
+﻿updated 2026-12-05T03:10:47
 sumo running: True
-    <step time="29741.00" loaded="121308" inserted="113181" running="19316" waiting="18" ended="93865" arrived="93865" collisions="113" teleports="0" halting="7941" stopped="129" meanWaitingTime="0.82" meanTravelTime="1054.89" meanSpeed="7.72" meanSpeedRelative="0.49" discarded="0" duration="1206"/>
-    <step time="29742.00" loaded="121308" inserted="113199" running="19317" waiting="18" ended="93882" arrived="93882" collisions="114" teleports="0" halting="7952" stopped="131" meanWaitingTime="0.82" meanTravelTime="1054.91" meanSpeed="7.72" meanSpeedRelative="0.49" discarded="0" duration="1138"/>
-    <step time="29743.00" loaded="121308" inserted="113218" running="19312" waiting="17" ended="93906" arrived="93906" collisions="114" teleports="0" halting="7969
+    <step time="29850.00" loaded="121308" inserted="115019" running="19459" waiting="15" ended="95560" arrived="95560" collisions="133" teleports="0" halting="7330" stopped="130" meanWaitingTime="0.83" meanTravelTime="1056.87" meanSpeed="8.10" meanSpeedRelative="0.52" discarded="0" duration="1440"/>
+    <step time="29851.00" loaded="121308" inserted="115031" running="19456" waiting="15" ended="95575" arrived="95575" collisions="133" teleports="0" halting="7368" stopped="131" meanWaitingTime="0.83" meanTravelTime="1056.85" meanSpeed="8.09" meanSpeedRelative="0.52" discarded="0" duration="1154"/>
+    <step time="29852.00" loaded="121308" inserted="115050" running="19464" waiting="15" ended="95586" arrived="95586" collisions="133" teleports="0" halting="7386"
 st_28800.00.xml.gz
-Warning: Vehicle 'h07_18301'; junction collision with vehicle 'h07_12089', lane=':5422290600_4_1', gap=-5.44, time=29654.00, stage=move.
-Warning: Vehicle 'h07_4447_d12064' perfo
+Warning: Vehicle 'bus_30300063.6'; junction collision with vehicle 'h07_4237', lane=':cluster_305545864_540731590_25_0', gap=-9.12, time=29804.00, stage=move.
+Warning: Vehicle 'h08_5263'; junction collision with vehicle 'h07f_1735', lane=':cluster_139
