@@ -9,7 +9,7 @@
 import json, math, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 J = lambda p: json.load(open(os.path.join(ROOT, p)))
-CAP = 50          # shortcut: 버스 1대 혼잡 기준(명) 가정값, 차종별 정원 자료가 생기면 노선별 값으로
+CAP = 57          # 버스 1대 정원(팀 확정 값). 차종별 정원 자료가 생기면 노선별 값으로
 MAX_X = 1.5       # 배차는 지금의 1.5배까지만 (102: 8→12분과 같은 비율)
 MAX_H = 20        # 새 배차 20분 이하만 (긴 배차 노선을 더 늘리면 한 사람의 대기가 너무 커짐)
 OV = 30           # 트램 겹침 후보: 정류장 30% 이상이 트램 300 m 안 (문제제기의 30개 노선 기준)
