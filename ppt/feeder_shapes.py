@@ -3,8 +3,9 @@
   - 트램역 갈아타기: 노선이 지나는 '모든' 트램역(300 m 안 정류장)에서 됨(종점만이 아님)
   - 길: 실제 도로(표준노드링크) 최단 경로, 지나는 기존 정류장 30 m 안 모두 정차, 새 정류장 없음
   - 선: 한 바퀴 = 길이 × 2 ÷ 14.4 km/h + 회차 10분 / 원형 한 방향: 길이 ÷ 14.4 km/h + 10분, 타면 한 방향으로만 감
-    원형 양방향: 버스를 두 방향에 나눔(배차는 대수가 적은 쪽 기준), 가까운 방향으로 감
+    원형 한 방향은 갈 때·올 때를 평균(왕복이면 꼭 한 바퀴 → 평균 반 바퀴 탐). 원형 양방향: 버스를 두 방향에 나눔(배차는 대수가 적은 쪽 기준), 가까운 방향으로 감
   - 배차는 트램 8분의 배수(8·16·24분) 중 버스 대수로 되는 가장 짧은 것
+  - 트램 선로와 나란히 25% 넘게 달리거나 같은 길을 10% 넘게 되돌아가는 노선은 뺌(트램과 중복·지그재그 방지)
   - 노선 짜기: 경유 후보(근처 트램역, 노인이 많은 정류장, 시설 앞 정류장)를 효과가 가장 크게 느는 자리에 하나씩 끼워 넣음
 출력: ppt/feeder_shapes_result.json, ppt/지선_모양비교.md     실행: python3 ppt/feeder_shapes.py
 shortcut: 끼워 넣기(greedy)라 최선이 아닐 수 있음, 일방통행·회차 공간 무시.
@@ -21,6 +22,22 @@ KINDS = ["트램역"] + list(DEST)
 TRAMNEAR = {n: any(d(p, t) <= NEAR for t in TRAM.values()) for p, n in SP}
 BUSES = {"석교동": 4, "산성동": 5, "진잠동": 5}
 V, LAY = 14.4, 10
+
+# 트램 선로 격자(지선이 트램과 나란히 달리는지 판정), 같은 길 되돌아가기 판정
+TGRID = set()
+for v in json.load(open(os.path.join(ROOT, "public/data/tram/daejeon_tram_line_shape.json"))).values():
+    co = v["line"]
+    for a_, b_ in zip(co, co[1:]):
+        k = max(1, int(d(a_, b_) // 15))
+        for i in range(k + 1): TGRID.add((int((a_[0] + (b_[0] - a_[0]) * i / k) / 0.0003), int((a_[1] + (b_[1] - a_[1]) * i / k) / 0.0003)))
+def shape_ok(pts):  # 트램과 나란히 25% 넘게, 같은 길 되돌아가기 10% 넘게면 안 됨
+    tot = tram = back = 0.0; seen = {}
+    for j, (a_, b_) in enumerate(zip(pts, pts[1:])):
+        L_ = d(a_, b_); tot += L_; m = ((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2); c = (int(m[0] / 0.0003), int(m[1] / 0.0003))
+        if any((c[0] + i, c[1] + k) in TGRID for i in (-1, 0, 1) for k in (-1, 0, 1)): tram += L_
+        if c in seen and tot - seen[c] > 300: back += L_
+        seen.setdefault(c, tot)
+    return tot > 0 and tram / tot <= 0.25 and back / tot <= 0.10
 
 def oas_of(name):
     g = L["dong"][name]["geometry"]; out = []
@@ -59,12 +76,13 @@ def run(name, B):
                     if bb[0] <= p[0] <= bb[1] and bb[2] <= p[1] <= bb[3]:
                         dd, at = N["near_line"](p, pts)
                         if dd <= 30: st.append((at, n, p))
-            SEG[(a, b)] = (Lm or 0, pts or [], sorted(st))
+            SEG[(a, b)] = (Lm, pts, sorted(st)) if pts else None   # 도로가 이어지지 않는 경유점(작은 섬)은 못 씀
         return SEG[(a, b)]
     def build(seq, loop):
         legs = list(zip(seq, seq[1:] + seq[:1])) if loop else list(zip(seq, seq[1:]))
         stops, off, pts = [], 0.0, []
         for a, b in legs:
+            if seg(a, b) is None: return None
             Lm, line, st = seg(a, b)
             if a.startswith("★"): stops.append((off, a, P[a]))
             for at, n, p in st:
@@ -73,8 +91,10 @@ def run(name, B):
         if not loop and seq[-1].startswith("★"): stops.append((off, seq[-1], P[seq[-1]]))
         return off, stops, pts
     def ev(seq, shape):
-        loop = shape.startswith("원형"); Lm, stops, pts = build(seq, loop); km = Lm / 1000
-        if not stops: return None
+        loop = shape.startswith("원형"); b_ = build(seq, loop)
+        if b_ is None: return None
+        Lm, stops, pts = b_; km = Lm / 1000
+        if not stops or not shape_ok(pts): return None
         run_min = km / V * 60
         if loop:
             bd = (B // 2, B - B // 2) if shape == "원형양방향" else (B,)
@@ -87,7 +107,7 @@ def run(name, B):
         def ride(i, j):
             x = stops[j][0] - stops[i][0]
             if not loop: return abs(x)
-            return x % Lm if shape == "원형" else min(x % Lm, (-x) % Lm)
+            return Lm / 2 if shape == "원형" else min(x % Lm, (-x) % Lm)   # 한 방향 원형: 갈 때 + 올 때 = 한 바퀴 → 왕복 평균은 반 바퀴
         gain = 0.0; per = defaultdict(lambda: dict(노인=0, 꼭필요=0, 트램인구=0, 생활노인=0))
         for o in oas:
             ss = [(d(o["c"], p) * WMIN, i) for i, (_, n, p) in enumerate(stops) if not n.startswith("★") and d(o["c"], p) <= (NEED_M if o["need"] else WALK_M)]
@@ -109,7 +129,7 @@ def run(name, B):
     for shape in ("방사형", "트램2곳", "원형", "원형양방향"):
         if shape == "트램2곳": seeds = [[a, b] for a in trams for b in trams if a < b]
         elif shape == "방사형": seeds = [[w, t] for t in trams for w in others if w != t and not w.startswith("★")]
-        else: seeds = [[t, w] for t in trams for w in others if w != t]
+        else: seeds = [[t, a, b] for t in trams for a in others for b in others if t != a and a < b and b != t]   # 원형은 세 점부터(두 점은 같은 길 왕복)
         cur = max((e for e in (ev(s, shape) for s in seeds) if e and (shape != "트램2곳" or e["ntram"] >= 2)), key=lambda e: e["gain"], default=None)
         while cur:
             tries = []
@@ -148,9 +168,10 @@ md = ["# 지선 모양 비교 — 방사형 · 트램역 2곳 지나는 긴 선 
       "- 실제 도로 최단 경로로 잇고, 지나는 기존 정류장에 모두 선다. 새 정류장은 없다.",
       "- 트램은 종점만이 아니라 노선이 지나는 **모든 트램역**(300 m 안 정류장)에서 갈아탄다.",
       "- **방사형:** 동 → 트램역 1곳(종점). **트램역 2곳:** 트램역 두 곳 이상을 지나는 선. 양방향으로 다니고, 한 바퀴 = 길이 × 2 ÷ 14.4 km/h + 회차 10분이다.",
-      "- **원형(한 방향):** 버스가 모두 한 방향으로 돈다. 한 바퀴 = 길이 ÷ 14.4 km/h + 10분이고, 탄 사람은 그 방향으로만 간다.",
+      "- **원형(한 방향):** 버스가 모두 한 방향으로 돈다. 한 바퀴 = 길이 ÷ 14.4 km/h + 10분이고, 탄 사람은 그 방향으로만 간다. 갈 때 짧게 타면 올 때 길게 타야 해서, 갈 때·올 때를 평균하면 언제나 반 바퀴를 탄다고 셌다.",
       "- **원형(양방향):** 버스를 두 방향에 나눠서, 가까운 방향으로 간다. 대신 방향마다 버스가 절반이라 배차가 길다.",
       "- 배차는 트램 8분의 배수(8·16·24분) 중 버스 대수로 되는 가장 짧은 것이다. 노선은 근처 트램역, 노인이 많은 정류장, 시설 앞 정류장을 효과가 가장 크게 느는 자리에 하나씩 끼워 넣어 만들었다.",
+      "- 트램 선로와 나란히 25% 넘게 달리거나 같은 길을 10% 넘게 되돌아가는 노선은 뺐다(트램과 중복, 지그재그 방지).",
       "- '더 빨라지는 노인'은 지금(걷기, 기존 버스 한 번)보다 빨라지는 노인만 센다. 옮겨 타기만 하고 시간이 안 줄면 0이다.", ""]
 for n, rows in res.items():
     md += [f"## {n} (버스 {BUSES[n]}대)", "", "| 모양 | 경유 | 도로 · 배차 | 정류장 | 지나는 트램역 | 더 빨라지는 노인 | 1명당 | 노인 × 줄어든 분 합 | 트램 못 가는 노인 덮음 | 하루 탑승 (트램 + 생활) | 기존 지선 겹침 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
