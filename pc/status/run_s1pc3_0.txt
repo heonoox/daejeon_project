@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T04:33:24
+﻿updated 2026-12-05T04:35:28
 sumo running: True
-    <step time="35490.00" loaded="197407" inserted="192406" running="14699" waiting="10" ended="177707" arrived="177707" collisions="878" teleports="0" halting="6248" stopped="157" meanWaitingTime="1.30" meanTravelTime="1151.63" meanSpeed="7.57" meanSpeedRelative="0.48" discarded="0" duration="483"/>
-    <step time="35491.00" loaded="197407" inserted="192425" running="14708" waiting="9" ended="177717" arrived="177717" collisions="879" teleports="0" halting="6239" stopped="157" meanWaitingTime="1.30" meanTravelTime="1151.64" meanSpeed="7.56" meanSpeedRelative="0.48" discarded="0" duration="659"/>
-    <step time="35492.00" loaded="197407" inserted="192432" running="14696" waiting="8" ended="177736" arrived="177736" coll
+    <step time="35748.00" loaded="202116" inserted="195403" running="14592" waiting="8" ended="180811" arrived="180811" collisions="899" teleports="0" halting="6180" stopped="160" meanWaitingTime="1.30" meanTravelTime="1154.00" meanSpeed="7.64" meanSpeedRelative="0.48" discarded="0" duration="747"/>
+    <step time="35749.00" loaded="202116" inserted="195417" running="14599" waiting="7" ended="180818" arrived="180818" collisions="899" teleports="0" halting="6231" stopped="158" meanWaitingTime="1.30" meanTravelTime="1153.99" meanSpeed="7.63" meanSpeedRelative="0.48" discarded="0" duration="554"/>
+    <step time="35750.00" loaded="202116" inserted="195433" running="14600" waiting="7" ended="180833" arrived="180833" collisions="899" teleports="0" halting="6112" stopped="158" meanWaitingTime="1.30" meanTravelTime="1153.94" meanSpeed="7.65" meanSpeedRelative="0.
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
-Warning: Vehicle 'bus_30300004.7' performs emergency stop at the end of lane '487342106#3_0' because of a red traffic light (decel=0.00, offset=4.00), time=35501.00.
-Warning: Vehicle 'bus_30300108.11' performs emergency stop at the end of lane '774632158#1_0' because of a red traffic light (decel=0.00, offset=4.00),
+Warning: Teleporting person 'pb141682'; waited too long, from edge '-44300899#2', time=35700.00.
+Warning: Teleporting person 'pb287725x'; waited too l
