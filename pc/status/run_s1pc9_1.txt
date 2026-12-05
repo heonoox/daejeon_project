@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T02:55:20
+﻿updated 2026-12-06T02:57:25
 sumo running: True
-    <step time="70918.00" loaded="641981" inserted="640719" running="11407" waiting="12" ended="629312" arrived="629312" collisions="5042" teleports="0" halting="4654" stopped="160" meanWaitingTime="1.22" meanTravelTime="1189.23" meanSpeed="7.90" meanSpeedRelative="0.50" discarded="0" duration="670"/>
-    <step time="70919.00" loaded="641981" inserted="640723" running="11402" waiting="12" ended="629321" arrived="629321" collisions="5042" teleports="0" halting="4640" stopped="163" meanWaitingTime="1.22" meanTravelTime="1189.22" meanSpeed="7.91" meanSpeedRelative="0.50" discarded="0" duration="1006"/>
-    <step time="70920.00" loaded="641981" inserted="640736" running="11374" 
+    <step time="71080.00" loaded="643658" inserted="642061" running="11181" waiting="10" ended="630880" arrived="630880" collisions="5057" teleports="0" halting="4432" stopped="164" meanWaitingTime="1.22" meanTravelTime="1190.02" meanSpeed="7.85" meanSpeedRelative="0.50" discarded="0" duration="419"/>
+    <step time="71081.00" loaded="643658" inserted="642070" running="11178" waiting="10" ended="630892" arrived="630892" collisions="5058" teleports="0" halting="4434" stopped="166" meanWaitingTime="1.22" meanTravelTime="1190.02" meanSpeed="7.86" meanSpeedRelative="0.50" discarded="0" duration="748"/>
+    <step time="71082.00" loaded="643658" inserted="642079" running="11179" waiting="10" ended="630900" arrived="630900" collisio
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -27,5 +27,5 @@ st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
 st_70200.00.xml.gz
-Warning: Vehicle 'h19f_7731' performs emergency braking on lane ':cluster_10185405078_10185405079_1563588621_312218945_11_0' with decel=9.00, wished=4.50, severity=1.00, time=70849.00.
-Warning: Invalid arrivalPos 31.50 gi
+Warning: Invalid arrivalPos 169.40 given for person 'pb125245' walking to edge '28161124#2'. Using edge end instead.
+Warning: Invalid arrivalPos 60.69 given
