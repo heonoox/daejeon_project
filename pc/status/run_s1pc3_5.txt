@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T12:32:40
+﻿updated 2026-12-05T12:34:43
 sumo running: True
-    <step time="80431.00" loaded="706008" inserted="705295" running="7176" waiting="7" ended="698119" arrived="698119" collisions="46" teleports="0" halting="2617" stopped="170" meanWaitingTime="1.42" meanTravelTime="1202.22" meanSpeed="8.51" meanSpeedRelative="0.53" discarded="0" duration="267"/>
-    <step time="80432.00" loaded="706008" inserted="705299" running="7177" waiting="7" ended="698122" arrived="698122" collisions="46" teleports="0" halting="2635" stopped="169" meanWaitingTime="1.42" meanTravelTime="1202.22" meanSpeed="8.51" meanSpeedRelative="0.53" discarded="0" duration="222"/>
-    <step time="80433.00" loaded="706008" inserted="705305" running=
+    <step time="80869.00" loaded="707901" inserted="707419" running="6890" waiting="4" ended="700529" arrived="700529" collisions="70" teleports="0" halting="2638" stopped="148" meanWaitingTime="1.42" meanTravelTime="1202.84" meanSpeed="8.53" meanSpeedRelative="0.53" discarded="0" duration="328"/>
+    <step time="80870.00" loaded="707901" inserted="707422" running="6884" waiting="4" ended="700538" arrived="700538" collisions="70" teleports="0" halting="2627" stopped="147" meanWaitingTime="1.42" meanTravelTime="1202.85" meanSpeed="8.52" meanSpeedRelative="0.53" discarded="0" duration="132"/>
+    <step time="80871.00" loaded="707901" inserted="707431" running="6890" waiting="4" ended="700541" arrived="700541" collisions="70" teleports="0" halting="2633" stopped="143" 
 st_79200.00.xml.gz
-Warning: Vehicle 'bus_30300127.41' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=80435.00.
-Warning: Vehicle 'bus_30300037.112' performs emergency
+Warning: Vehicle 'bus_30300108.45'; side collision with vehicle 'bus_30300039.39', lane='1427332887#2_3', gap=-2.17, time=80700.00, stage=laneChange.
+Warning: Vehicle 'bus_30300037.103'; side collision with vehicle 'bus_30300108.45', lane='1427332887#2_3', gap=-12.33, time=80700.00, stage=lane
