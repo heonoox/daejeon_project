@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T18:21:10
+﻿updated 2026-12-05T18:23:15
 sumo running: True
-    <step time="29171.00" loaded="111662" inserted="104060" running="18831" waiting="10" ended="85229" arrived="85229" collisions="471" teleports="0" halting="7204" stopped="143" meanWaitingTime="0.83" meanTravelTime="1045.86" meanSpeed="8.11" meanSpeedRelative="0.52" discarded="0" duration="2035"/>
-    <step time="29172.00" loaded="111662" inserted="104074" running="18831" waiting="11" ended="85243" arrived="85243" collisions="471" teleports="0" halting="7224" stopped="142" meanWaitingTime="0.83" meanTravelTime="1045.88" meanSpeed="8.10" meanSpeedRelative="0.52" discarded="0" duration="1591"/>
-    <step time="29173.00" loaded="111662" inserted="104088" running="18830" waiting="11" ended="85258" arrived="85258" collisions="471" telepo
+    <step time="29280.00" loaded="111662" inserted="105818" running="19040" waiting="9" ended="86778" arrived="86778" collisions="481" teleports="0" halting="7536" stopped="129" meanWaitingTime="0.83" meanTravelTime="1047.21" meanSpeed="7.63" meanSpeedRelative="0.49" discarded="0" duration="1129"/>
+    <step time="29281.00" loaded="111662" inserted="105842" running="19051" waiting="8" ended="86791" arrived="86791" collisions="481" teleports="0" halting="7229" stopped="128" meanWaitingTime="0.83" meanTravelTime="1047.18" meanSpeed="7.72" meanSpeedRelative="0.49" discarded="0" duration="878"/>
+    <step time="29282.00" loaded="111662" inserted="105857" running="19056" waiting="9" ended="86801" arrived="86801" collisions="481" teleports="0" halting="7109" stopped="128" meanWaitingTime="0.83" meanTravelTime="1047.21" me
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -12,5 +12,5 @@ st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
 st_28800.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warning: No conn
+Warning: Vehicle 'bus_30300071.2'; junction collision with vehicle 'h07_6988', lane=':13854788608_0_2', gap=-6.03, time=29258.00, stage=move.
+Warning: N
