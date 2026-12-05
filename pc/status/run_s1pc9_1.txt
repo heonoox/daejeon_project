@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T19:02:47
+﻿updated 2026-12-05T19:04:52
 sumo running: True
-    <step time="29647.00" loaded="118024" inserted="111711" running="19341" waiting="9" ended="92370" arrived="92370" collisions="110" teleports="0" halting="7606" stopped="136" meanWaitingTime="0.83" meanTravelTime="1052.21" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="1085"/>
-    <step time="29648.00" loaded="118024" inserted="111720" running="19331" waiting="9" ended="92389" arrived="92389" collisions="111" teleports="0" halting="7590" stopped="134" meanWaitingTime="0.83" meanTravelTime="1052.25" meanSpeed="7.85" meanSpeedRelative="0.50" discarded="0" duration="1034"/>
-    <step time="29649.00" loaded="118024" inserte
+    <step time="29742.00" loaded="121308" inserted="113204" running="19427" waiting="13" ended="93777" arrived="93777" collisions="122" teleports="0" halting="8073" stopped="135" meanWaitingTime="0.83" meanTravelTime="1052.50" meanSpeed="7.70" meanSpeedRelative="0.49" discarded="0" duration="1453"/>
+    <step time="29743.00" loaded="121308" inserted="113222" running="19431" waiting="13" ended="93791" arrived="93791" collisions="122" teleports="0" halting="8106" stopped="131" meanWaitingTime="0.83" meanTravelTime="1052.45" meanSpeed="7.69" meanSpeedRelative="0.49" discarded="0" duration="965"/>
+    <step time="29744.00" loaded="121308" inserted="113245" running="19448" waiting="13" ended="93797" arrived="93797" collisions="123" teleports="0" halting="8089" stopped="127"
 st_28800.00.xml.gz
-Warning: Vehicle 'h07_10473' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=29599.00.
-Warning: Vehicle 'bus_30300083.5' performs emergency stop at the end of lane '-278414
+Warning: Vehicle 'h07f_2706' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=29690.00.
+Warning: Vehicle 'h08_597' performs emergency braking on lane '26179253#1_1' with decel=9.00, wished=4.50, severity=1.00, ti
