@@ -1,5 +1,8 @@
-﻿updated 2026-12-05T18:46:06
+﻿updated 2026-12-05T18:48:14
 sumo running: True
-    </random_number>
-
-</sumoConfiguration>
+    <step time="28880.00" loaded="105186" inserted="99330" running="18362" waiting="9" ended="80968" arrived="80968" collisions="10" teleports="0" halting="6883" stopped="141" meanWaitingTime="0.82" meanTravelTime="1041.28" meanSpeed="8.15" meanSpeedRelative="0.52" discarded="0" duration="1200"/>
+    <step time="28881.00" loaded="105186" inserted="99340" running="18357" waiting="8" ended="80983" arrived="80983" collisions="10" teleports="0" halting="6846" stopped="144" meanWaitingTime="0.82" meanTravelTime="1041.30" meanSpeed="8.16" meanSpeedRelative="0.52" discarded="0" duration="1115"/>
+    <step time="28882.00" loaded="105186" inserted="99358" running="18365" waiting="7" ended="80993
+st_28800.00.xml.gz
+Warning: Vehicle 'bus_93000168.5' performs emergency stop at the end of lane '550127057#0_4' because of a red traffic light (decel=0.00, offset=4.00), time=28871.00.
+Warning: Vehicle 'bus_30300047.3' performs emergency stop at the end of la
