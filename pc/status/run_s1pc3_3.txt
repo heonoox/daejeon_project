@@ -1,13 +1,13 @@
-﻿updated 2026-12-05T10:45:04
+﻿updated 2026-12-05T10:47:08
 sumo running: True
-    <step time="68832.00" loaded="625074" inserted="622904" running="16474" waiting="14" ended="606430" arrived="606430" collisions="1339" teleports="4" halting="6248" stopped="148" meanWaitingTime="1.27" meanTravelTime="1176.01" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" duration="1501"/>
-    <step time="68833.00" loaded="625074" inserted="622910" running="16475" waiting="14" ended="606435" arrived="606435" collisions="1339" teleports="4" halting="6254" stopped="148" meanWaitingTime="1.27" meanTravelTime="1176.01" meanSpeed="8.06" meanSpeedRelative="0.51" discarded="0" duration="1045"/>
-    <step time="68834.00" loaded="625074" inserted="622917" running="16460" waiting="14" ended="60645
+    <step time="68967.00" loaded="626769" inserted="624029" running="15767" waiting="14" ended="608262" arrived="608262" collisions="1356" teleports="4" halting="6019" stopped="135" meanWaitingTime="1.27" meanTravelTime="1176.63" meanSpeed="8.12" meanSpeedRelative="0.51" discarded="0" duration="832"/>
+    <step time="68968.00" loaded="626769" inserted="624039" running="15766" waiting="14" ended="608273" arrived="608273" collisions="1356" teleports="4" halting="6064" stopped="135" meanWaitingTime="1.27" meanTravelTime="1176.65" meanSpeed="8.15" meanSpeedRelative="0.51" discarded="0" duration="751"/>
+    <step time="68969.00" loaded="626769" inserted="624048" running="15768" waiting="14" ended="608280" arrived="608280" co
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: Vehicle 'bus_30300043.49' performs emergency stop at the end of lane '-1193879975_1' because of a red traffic light (decel=0.00, offset=4.00), time=68837.00.
-Warning: Vehicle 'bus_30300088.56' per
+Warning: Vehicle 'bus_30300053.51' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=68976.00.
+Warning: Vehicle 'h18f_7515_d2840'; junction collision with vehi
