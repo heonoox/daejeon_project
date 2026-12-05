@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T03:55:38
+﻿updated 2026-12-06T03:57:41
 sumo running: True
-    <step time="79971.00" loaded="704007" inserted="702980" running="7368" waiting="1" ended="695612" arrived="695612" collisions="5574" teleports="0" halting="2776" stopped="183" meanWaitingTime="1.26" meanTravelTime="1203.71" meanSpeed="8.60" meanSpeedRelative="0.53" discarded="0" duration="427"/>
-    <step time="79972.00" loaded="704007" inserted="702981" running="7364" waiting="1" ended="695617" arrived="695617" collisions="5574" teleports="0" halting="2793" stopped="185" meanWaitingTime="1.26" meanTravelTime="1203.71" meanSpeed="8.61" meanSpeedRelative="0.53" discarded="0" duration="376"/>
-    <step time="79973.00" loaded="704007" inserted="702989" running="7369" waiting="1" ended="695620" arrived="695620" collisions="5574" teleports="0" halting="2792" stopped="174" meanWaitingTime="1.26" meanTravelTime="1203.71" meanSpeed="8.60" meanSpeedRelative="0.53" discarded="0
+    <step time="80380.00" loaded="706008" inserted="705027" running="7230" waiting="0" ended="697797" arrived="697797" collisions="5582" teleports="0" halting="2722" stopped="137" meanWaitingTime="1.25" meanTravelTime="1204.21" meanSpeed="8.58" meanSpeedRelative="0.53" discarded="0" duration="308"/>
+    <step time="80381.00" loaded="706008" inserted="705032" running="7232" waiting="0" ended="697800" arrived="697800" collisions="5582" teleports="0" halting="2717" stopped="145" meanWaitingTime="1.25" meanTravelTime="1204.21" meanSpeed="8.55" meanSpeedRelative="0.53" discarded="0" duration="140"/>
+    <step time="80382.00" loaded="706008" inserted="7
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -32,5 +32,5 @@ st_73800.00.xml.gz
 st_75600.00.xml.gz
 st_77400.00.xml.gz
 st_79200.00.xml.gz
-Warning: Vehicle 'bus_30300155.39' performs emergency stop at the end of lane '1488548302#0_3' because of a red traffic light (decel=0.00, offset=4.00), time=79637.00.
-Warning: Vehicle 'bus_303
+Warning: Vehicle 'h22_1813'; junction collision with vehicle 'h21_7859', lane=':cluster_13626316133_13626316136_cluster_11664847796_13952283035_764841594_18_0', gap=-6.00, time=80055.00, stage=move.
+Warning: Vehicle 'h21f_1239'; junction collision with vehicle 'h21f_3064_d1723
