@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T04:18:26
-sumo running: True
-    <step time="88049.00" loaded="718890" inserted="718888" running="452" waiting="0" ended="718436" arrived="718436" collisions="5709" teleports="0" halting="192" stopped="54" meanWaitingTime="1.25" meanTravelTime="1221.42" meanSpeed="7.80" meanSpeedRelative="0.49" discarded="0" duration="33"/>
-    <step time="88050.00" loaded="718890" inserted="718888" running="452" waiting="0" ended="718436" arrived="718436" collisions="5709" teleports="0" halting="187" stopped="57" meanWaitingTime="1.25" meanTravelTime="1221.42" meanSpeed="7.82" meanSpeedRelative="0.50" discarded="0" duration="34"/>
-    <step time="88051.00" loaded="718890" inserted="718888" running="451" waiting="0" ended="718437" arrived="718437" collisions="5709" teleports="0" halting="188" stopped="57" meanWaitingTime="1.25" 
+﻿updated 2026-12-06T04:20:30
+sumo running: False
+    <step time="89998.00" loaded="718890" inserted="718890" running="159" waiting="0" ended="718731" arrived="718731" collisions="5709" teleports="0" halting="71" stopped="20" meanWaitingTime="1.25" meanTravelTime="1223.78" meanSpeed="5.22" meanSpeedRelative="0.38" discarded="0" duration="32"/>
+    <step time="89999.00" loaded="718890" inserted="718890" running="158" waiting="0" ended="718732" arrived="718732" collisions="5709" teleports="0" halting="72" stopped="21" meanWaitingTime="1.25" meanTravelTime="1223.79" meanSpeed="5.16" meanSpeedRelative="0.37" discarded="0" duration="32"/>
+</summary>
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -36,5 +36,6 @@ st_81000.00.xml.gz
 st_82800.00.xml.gz
 st_84600.00.xml.gz
 st_86400.00.xml.gz
-Warning: Vehicle 'bus_30300074.61' performs emergency stop at the end of lane '-28420492_0' because of a red traffic light (decel=0.00, offset=4.00), time=87887.00.
-Warning: Vehicle '
+st_88200.00.xml.gz
+DijkstraRouter answered 207016 queries and explored 69782.00 edges on average.
+DijkstraRouter spent 2134.65s answering queries (10.31ms on average).
