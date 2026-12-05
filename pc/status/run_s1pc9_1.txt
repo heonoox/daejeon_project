@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T00:04:37
+﻿updated 2026-12-06T00:06:42
 sumo running: True
-    <step time="58914.00" loaded="475273" inserted="472785" running="17700" waiting="3" ended="455085" arrived="455085" collisions="3247" teleports="0" halting="7142" stopped="143" meanWaitingTime="1.26" meanTravelTime="1166.15" meanSpeed="7.84" meanSpeedRelative="0.50" discarded="0" duration="430"/>
-    <step time="58915.00" loaded="475273" inserted="472802" running="17696" waiting="3" ended="455106" arrived="455106" collisions="3247" teleports="0" halting="7120" stopped="140" meanWaitingTime="1.26" meanTravelTime="1166.14" meanSpeed="7.82" meanSpeedRelative="0.50" discarded="0" duration="610"/>
-    <step time="58916.00" loaded="475273" inserted="472813" running="17687" waiting="3" ended="455126" arrived="455126" collisions="3247" teleports="0" hal
+    <step time="59104.00" loaded="478407" inserted="475774" running="17798" waiting="5" ended="457976" arrived="457976" collisions="3281" teleports="0" halting="6624" stopped="143" meanWaitingTime="1.26" meanTravelTime="1165.85" meanSpeed="7.90" meanSpeedRelative="0.51" discarded="0" duration="692"/>
+    <step time="59105.00" loaded="478407" inserted="475789" running="17796" waiting="6" ended="457993" arrived="457993" collisions="3281" teleports="0" halting="6636" stopped="149" meanWaitingTime="1.26" meanTravelTime="1165.87" meanSpeed="7.94" meanSpeedRelative="0.51" discarded="0" duration="569"/>
+    <step time="59106.00" loaded="478407" inserted="475799" running="17793" waiting="6" ended="458006" arrived="4580
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -20,5 +20,5 @@ st_52200.00.xml.gz
 st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
-Warning: Vehicle 'h16_11364_d26105'; junction collision with vehicle 'h16_3367', lane=':663129921_5_1', gap=-6.49, time=58847.00, stage=move.
-Warning: Vehicle 'h16_11119_d7999'; junction collision with vehicle 'h15_9016', lane=':5648718756_0_1', gap=-6.15, time=58860.00, stage=mo
+Warning: Vehicle 'h16f_8228_d5293'; junction collision with vehicle 'h15_7249_d11931', lane=':5648718756_0_3', gap=-6.35, time=59030.00, stage=move.
+Warni
