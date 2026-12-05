@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T19:09:01
+﻿updated 2026-12-05T19:11:06
 sumo running: True
-    <step time="29974.00" loaded="124472" inserted="116987" running="19665" waiting="9" ended="97322" arrived="97322" collisions="146" teleports="0" halting="7955" stopped="123" meanWaitingTime="0.86" meanTravelTime="1057.20" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="757"/>
-    <step time="29975.00" loaded="124472" inserted="116997" running="19664" waiting="8" ended="97333" arrived="97333" collisions="146" teleports="0" halting="7935" stopped="122" meanWaitingTime="0.86" meanTravelTime="1057.18" meanSpeed="7.84" meanSpeedRelative="0.50" discarded="0" duration="978"/>
-    <step time="29976.00" loaded="124472" inserted="117006" running="19659" waiting="8" ended="97347" arrived="97347" collisions="1
+    <step time="30069.00" loaded="124472" inserted="118510" running="19674" waiting="11" ended="98836" arrived="98836" collisions="158" teleports="0" halting="8226" stopped="131" meanWaitingTime="0.87" meanTravelTime="1058.78" meanSpeed="7.63" meanSpeedRelative="0.49" discarded="0" duration="1012"/>
+    <step time="30070.00" loaded="124472" inserted="118526" running="19676" waiting="10" ended="98850" arrived="98850" collisions="159" teleports="0" halting="8156" stopped="130" meanWaitingTime="0.87" meanTravelTime="1058.79" meanSpeed="7.64" meanSpeedRelative="0.49" discarded="0" duration="1501"/>
+    <step time="30071.00" loaded="124472" inserted="118541" running="19678" waiting="10" ended="98863" arrived="98863" collisions="159" teleports="0" halting="8134" stopped="134" meanWaitingTime="0.87" meanTravelTime="1058.74" meanSpeed="7.64" meanSpeedRe
 st_28800.00.xml.gz
-Warning: Vehicle 'h08_17905_d7088'; junction collision with vehicle 'h08f_1165_d16339', lane=':663129921_5_2', gap=-6.36, time=29903.00, stage=move.
-Warning: No connection betwee
+Warning: Vehicle 'bus_30300003.2' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=30073.00.
+Warning: Vehicle
