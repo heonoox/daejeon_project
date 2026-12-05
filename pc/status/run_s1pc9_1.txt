@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T03:45:14
+﻿updated 2026-12-06T03:47:19
 sumo running: True
-    <step time="78094.00" loaded="692605" inserted="691906" running="8272" waiting="0" ended="683634" arrived="683634" collisions="5500" teleports="0" halting="3344" stopped="169" meanWaitingTime="1.26" meanTravelTime="1202.14" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="167"/>
-    <step time="78095.00" loaded="692605" inserted="691910" running="8269" waiting="1" ended="683641" arrived="683641" collisions="5500" teleports="0" halting="3308" stopped="167" meanWaitingTime="1.26" meanTravelTime="1202.14" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="396"/>
-    <step ti
+    <step time="78461.00" loaded="695204" inserted="694334" running="8329" waiting="0" ended="686005" arrived="686005" collisions="5517" teleports="0" halting="2996" stopped="171" meanWaitingTime="1.26" meanTravelTime="1202.28" meanSpeed="8.73" meanSpeedRelative="0.54" discarded="0" duration="246"/>
+    <step time="78462.00" loaded="695204" inserted="694344" running="8333" waiting="0" ended="686011" arrived="686011" collisions="5517" teleports="0" halting="3005" stopped="178" meanWaitingTime="1.26" meanTravelTime="1202.27" meanSpeed="8.73" meanSpeedRelative="0.54" discarded="0" duration="354"/>
+    <step time="78463.00" loaded="695204" inserted="694352" running="8330" waiting="0" ended="686022" arrived="686022" collisions="5517" 
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -31,5 +31,5 @@ st_72000.00.xml.gz
 st_73800.00.xml.gz
 st_75600.00.xml.gz
 st_77400.00.xml.gz
-Warning: Vehicle 'bus_30300108.36' performs emergency stop at the end of lane '-38141837#21_0' because of a red traffic light (decel=0.00, offset=4.00), time=78060.00.
-Warning: Vehicle 'bus_30300108.36' performs emergency stop at the end of lane '-38141837#21_0' because of a red traffic light (decel=0.00,
+Warning: Vehicle 'bus_30300145.42' performs emergency stop at the end of lane '-38141837#21_0' because of a red traffic light (decel=0.00, offset=4.00), time=78332.00.
+Warning: Vehicle 'bus_30300145.42' perfor
