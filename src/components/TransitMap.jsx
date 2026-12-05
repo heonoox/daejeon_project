@@ -2289,7 +2289,7 @@ function BusSimulation({ zoom = 15, routeLine, route, shape, day, clockMin, visi
               <br />
               속도: 약 {speedKmh}km/h ({isReal ? '실측' : '배차표 기반 추정'})
               <br />
-              탑승 인원: {occupancy != null ? `약 ${occupancy}명 (정원 ${BUS_CAPACITY}명 기준 ${occIsReal ? '실측' : '추정'})` : '승하차 데이터 없음'}
+              탑승 인원: {occupancy != null ? `약 ${occupancy}명 (정원 ${BUS_CAPACITY}명 기준 ${occIsReal ? (route.virtual || route.virtualCut ? '가상 추정' : '실측') : '추정'})` : '승하차 데이터 없음'}
               <br />
               <span style={{ color: '#888', fontSize: 11 }}>※ 정류소마다 탄 인원을 이후 정류소 하차 비중대로 나눠 추정(회차점에서 왕복 분리)</span>
             </Popup>
@@ -2330,6 +2330,7 @@ function AllBusSimulation({ zoom = 15, routeLines, routeList, lineShapeMap, day,
         isReal,
         occupancy,
         occIsReal,
+        isVirtual: Boolean(route?.virtual || route?.virtualCut),
       })
     })
   }
@@ -2345,7 +2346,7 @@ function AllBusSimulation({ zoom = 15, routeLines, routeList, lineShapeMap, day,
             <br />
             속도: 약 {b.speedKmh}km/h ({b.isReal ? '실측' : '배차표 기반 추정'})
             <br />
-            탑승 인원: {b.occupancy != null ? `약 ${b.occupancy}명 (정원 ${BUS_CAPACITY}명 기준 ${b.occIsReal ? '실측' : '추정'})` : '승하차 데이터 없음'}
+            탑승 인원: {b.occupancy != null ? `약 ${b.occupancy}명 (정원 ${BUS_CAPACITY}명 기준 ${b.occIsReal ? (b.isVirtual ? '가상 추정' : '실측') : '추정'})` : '승하차 데이터 없음'}
             <br />
             <span style={{ color: '#888', fontSize: 11 }}>※ 정류소마다 탄 인원을 이후 정류소 하차 비중대로 나눠 추정(회차점에서 왕복 분리)</span>
           </Popup>
@@ -3337,7 +3338,7 @@ export default function TransitMap() {
       if (!V) return list
       const cut = list.map((r) => {
         const c = V.cuts[r.routeId]
-        return c ? { ...r, intervalMin: c.intervalMin[1], intervalMinSat: c.intervalMinSat[1], intervalMinSun: c.intervalMinSun[1] } : r
+        return c ? { ...r, intervalMin: c.intervalMin[1], intervalMinSat: c.intervalMinSat[1], intervalMinSun: c.intervalMinSun[1], virtualCut: true } : r
       })
       return [...cut, ...V.feeders.map((f) => f.route)]
     },
