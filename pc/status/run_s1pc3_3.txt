@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T10:10:02
+﻿updated 2026-12-05T10:12:07
 sumo running: True
-    <step time="66767.00" loaded="598527" inserted="594563" running="19091" waiting="19" ended="575472" arrived="575472" collisions="1029" teleports="4" halting="7530" stopped="146" meanWaitingTime="1.27" meanTravelTime="1170.42" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="934"/>
-    <step time="66768.00" loaded="598527" inserted="594575" running="19086" waiting="19" ended="575489" arrived="575489" collisions="1029" teleports="4" halting="7610" stopped="147" meanWaitingTime="1.27" meanTravelTime="1170.42" meanSpeed="7.81" meanSpeedRelative="0.50" discarded="0" duration="1093"/>
-    <
+    <step time="66888.00" loaded="598527" inserted="596408" running="19059" waiting="18" ended="577349" arrived="577349" collisions="1048" teleports="4" halting="7440" stopped="144" meanWaitingTime="1.27" meanTravelTime="1170.82" meanSpeed="7.79" meanSpeedRelative="0.50" discarded="0" duration="918"/>
+    <step time="66889.00" loaded="598527" inserted="596428" running="19069" waiting="20" ended="577359" arrived="577359" collisions="1048" teleports="4" halting="7488" stopped="144" meanWaitingTime="1.27" meanTravelTime="1170.84" meanSpeed="7.80" meanSpeedRelative="0.50" discarded="0" duration="1205"/>
+    <step time="66890.00" loaded="598527" inserted="596448" running="19076" waiting="17" ended="577372" arrived="577372" collisions="1049" teleports="4" haltin
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: No connection between edge '774546692#0' and edge 'sw_121_122' found.
-Warn
+Warning: Vehicle 'bus_30300060.33'; side collision with vehicle 'bus_30300071.50', lane='479417087_7', gap=-13.66, time=66840.00, stage=laneChange.
+Warning: Vehicle 'bus_30300087.59'; side collision with vehicle 'bus_30300060.33', lane='479417087_7', gap=-0.84, time=66840.00, s
