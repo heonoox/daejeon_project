@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T14:28:23
+﻿updated 2026-12-05T14:30:27
 sumo running: True
-    <step time="25331.00" loaded="56041" inserted="47644" running="8144" waiting="2" ended="39500" arrived="39500" collisions="139" teleports="0" halting="2746" stopped="106" meanWaitingTime="0.80" meanTravelTime="1108.09" meanSpeed="8.83" meanSpeedRelative="0.57" discarded="0" duration="715"/>
-    <step time="25332.00" loaded="56041" inserted="47654" running="8152" waiting="2" ended="39502" arrived="39502" collisions="139" teleports="0" halting="2761" stopped="105" meanWaitingTime="0.80" meanTravelTime="1108.11" meanSpeed="8.83" meanSpeedRelative="0.57" discarded="0" duration="524"/>
-    <step time="25333.00" loaded="56041" inserted="47672" running="8166" waiting="2" ended="39506" arrived="39506" collisions="139" teleports="0" halting="2798" stopped="104" meanWa
+    <step time="25511.00" loaded="58908" inserted="50262" running="9580" waiting="0" ended="40682" arrived="40682" collisions="144" teleports="0" halting="3398" stopped="91" meanWaitingTime="0.80" meanTravelTime="1103.75" meanSpeed="8.43" meanSpeedRelative="0.56" discarded="0" duration="574"/>
+    <step time="25512.00" loaded="58908" inserted="50281" running="9593" waiting="0" ended="40688" arrived="40688" collisions="144" teleports="0" halting="3425" stopped="91" meanWaitingTime="0.80" meanTravelTime="1103.74" meanSpeed="8.41" meanSpeedRelative="0.56" discarded="0" duration="778"/>
+    <step time="25513.00" loaded="58908" inserted="50290" running="9594" waiting="1" ended="40696" arrived="40696" collisions="144" teleports="0" halting="3454" stopped="94" meanWaitingTime="0.80" meanTravelTime="1103.64" meanSpeed="8.40" meanSpeedRelative="0.56" discarded="0
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,5 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: Vehicle 'h06f_1040_d1129' performs emergency stop at the end of lane '968945771#2_1' because of a red traffic light (decel=-17.33, offset=0.27), time=25200.00.
-Warning: Vehicle 'h06f_2372' performs emergency braking on lane '13
+Warning: No connection between stop 'stop_8002412' and stop 'stop_8002960' found.
+Warning: No connecti
