@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T10:03:51
+﻿updated 2026-12-05T10:05:55
 sumo running: True
-    <step time="66429.00" loaded="592582" inserted="589467" running="19283" waiting="14" ended="570184" arrived="570184" collisions="972" teleports="4" halting="7714" stopped="163" meanWaitingTime="1.28" meanTravelTime="1169.80" meanSpeed="7.71" meanSpeedRelative="0.50" discarded="0" duration="868"/>
-    <step time="66430.00" loaded="592582" inserted="589482" running="19279" waiting="14" ended="570203" arrived="570203" collisions="972" teleports="4" halting="7640" stopped="164" meanWaitingTime="1.28" meanTravelTime="1169.81" meanSpeed="7.72" meanSpeedRelative="0.50" discarded="0" duration="851"/>
-    <step time="66431.00" loaded="592582" inserted="589503" running="19287" waiting="13" ende
+    <step time="66537.00" loaded="595514" inserted="591155" running="19344" waiting="14" ended="571811" arrived="571811" collisions="999" teleports="4" halting="8264" stopped="130" meanWaitingTime="1.27" meanTravelTime="1170.03" meanSpeed="7.32" meanSpeedRelative="0.47" discarded="0" duration="1038"/>
+    <step time="66538.00" loaded="595514" inserted="591172" running="19351" waiting="15" ended="571821" arrived="571821" collisions="999" teleports="4" halting="8274" stopped="131" meanWaitingTime="1.27" meanTravelTime="1170.03" meanSpeed="7.33" meanSpeedRelative="0.47" discarded="0" duration="1011"/>
+    <step time="66539.00" loaded="595514" inserted="591188" running="19357" waiting="14" ended="571831" arrived="571831" collisions="999" teleports="4" halting="8320" stopped="133
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
-Warning: Vehicle 'bus_30300060.30'; junction collision with vehicle 'h17_9479', lane=':cluster_1039244910_11397893804_11397893807_11397893810_#1more_1_0', gap=-1.85, time=66427.00, stage=move.
-Warning: Vehicle 'bus_30300155.21' performs emergency stop at the end of lane '550127062_0' be
+Warning: Vehicle 'bus_30300060.30' performs emergency stop at the end of lane '-28724147#5_0' because of a red traffic light (decel=0.00, offset=4.00), time=66535.00.
+Warning: No connection between edge '-792431457#1' and ed
