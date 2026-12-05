@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T23:56:15
+﻿updated 2026-12-05T23:58:19
 sumo running: True
-    <step time="58127.00" loaded="465841" inserted="460327" running="17109" waiting="3" ended="443218" arrived="443218" collisions="3150" teleports="0" halting="6361" stopped="142" meanWaitingTime="1.27" meanTravelTime="1168.15" meanSpeed="8.18" meanSpeedRelative="0.53" discarded="0" duration="569"/>
-    <step time="58128.00" loaded="465841" inserted="460344" running="17109" waiting="5" ended="443235" arrived="443235" collisions="3151" teleports="0" halting="6342" stopped="148" meanWaitingTime="1.27" meanTravelTime="1168.15" meanSpeed="8.19" meanSpeedRelative="0.53" discarded="0" duration="717"/>
-    <step time="58129.00" loaded="465841" inserted="460360" running="17114" waiting="6" ended="443246" arrived="443246" collisions="3151" teleports="0" halting="6357" stopped="146" meanWaitingTime="1.27" meanTravelTime="1168.14" meanSpeed="8.19" meanSpeedRelative="0.
+    <step time="58331.00" loaded="468949" inserted="463534" running="17159" waiting="5" ended="446375" arrived="446375" collisions="3180" teleports="0" halting="6291" stopped="139" meanWaitingTime="1.27" meanTravelTime="1167.57" meanSpeed="8.21" meanSpeedRelative="0.53" discarded="0" duration="754"/>
+    <step time="58332.00" loaded="468949" inserted="463549" running="17161" waiting="4" ended="446388" arrived="446388" collisions="3180" teleports="0" halting="6320" stopped="142" meanWaitingTime="1.27" meanTravelTime="1167.57" meanSpeed="8.21" meanSpeedRelative="0.53" discarded="0" duration="578"/>
+    <step time="58333.00" loaded="468949" inserted="463564" running="17166" waiting="4" ended="446
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -20,5 +20,5 @@ st_52200.00.xml.gz
 st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
-Warning: Vehicle 'h15_12944_d187'; collision with vehicle 'h15f_264_d18241', lane='725728106#0_0', gap=-6.10, time=58116.00, stage=move.
-Warning: Vehicle 'h16_264'; junction collision with vehicle 'h15_10832_d17340', lane=':8971251518_0_2', gap=-6.16, time=58122.00, stag
+Warning: Vehicle 'h15_9775_d19634' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=58281.00.
+Warning: Vehicle 'h15f_748'; junc
