@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T19:17:20
+﻿updated 2026-12-05T19:19:25
 sumo running: True
-    <step time="30395.00" loaded="130850" inserted="123716" running="19973" waiting="15" ended="103743" arrived="103743" collisions="185" teleports="0" halting="8212" stopped="142" meanWaitingTime="0.87" meanTravelTime="1064.92" meanSpeed="7.76" meanSpeedRelative="0.49" discarded="0" duration="1236"/>
-    <step time="30396.00" loaded="130850" inserted="123726" running="19966" waiting="15" ended="103760" arrived="103760" collisions="185" teleports="0" halting="8268" stopped="142" meanWaitingTime="0.87" meanTravelTime="1064.90" meanSpeed="7.75" meanSpeedRelative="0.49" discarded="0" duration="1257"/>
-    <step time="30397.00" loa
+    <step time="30503.00" loaded="130850" inserted="125474" running="20012" waiting="14" ended="105462" arrived="105462" collisions="197" teleports="0" halting="7626" stopped="144" meanWaitingTime="0.87" meanTravelTime="1066.25" meanSpeed="8.08" meanSpeedRelative="0.52" discarded="0" duration="1028"/>
+    <step time="30504.00" loaded="130850" inserted="125491" running="20013" waiting="12" ended="105478" arrived="105478" collisions="197" teleports="0" halting="7688" stopped="142" meanWaitingTime="0.87" meanTravelTime="1066.32" meanSpeed="8.07" meanSpeedRelative="0.52" discarded="0" duration="1294"/>
+    <step time="30505.00" loaded="134016" inserted="125511" running="20017" waiting="11" ended="105494" 
 st_28800.00.xml.gz
-Warning: Vehicle 'h08f_3562_d16543' performs emergency braking on lane '550127058#2_3' with decel=9.00, wished=4.50, severity=1.00, time=30373.00.
-Warning: Vehicle 'h08f_4610_d6651' performs emergency braking on 
+Warning: Vehicle 'bus_30300153.3' performs emergency stop at the end of lane '-754812536#6_0' because of a red traffic light (decel=0.00, offset=4.00), time=30507.00.
+Warning: Vehicle 'bus_30300153.13' performs emergency stop at the end of lane '1306183424_1' because of a red 
