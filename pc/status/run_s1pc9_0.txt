@@ -1,13 +1,14 @@
-﻿updated 2026-12-05T17:14:27
+﻿updated 2026-12-05T17:16:32
 sumo running: True
-    <step time="25010.00" loaded="51138" inserted="44639" running="6969" waiting="0" ended="37670" arrived="37670" collisions="126" teleports="0" halting="2313" stopped="88" meanWaitingTime="0.81" meanTravelTime="1110.46" meanSpeed="9.36" meanSpeedRelative="0.58" discarded="0" duration="396"/>
-    <step time="25011.00" loaded="51138" inserted="44653" running="6975" waiting="0" ended="37678" arrived="37678" collisions="126" teleports="0" halting="2338" stopped="93" meanWaitingTime="0.81" meanTravelTime="1110.56" meanSpeed="9.32" meanSpeedRelative="0.58" discarded="0" duration="440"/>
-    <step time="25012.00" loaded="51138" inserted="44662" running="6977" waiting="0" ended="37685" arrived="37685" collisions="126" teleports="0" halting="2344" stopped="94" meanWaitingT
+    <step time="25274.00" loaded="53165" inserted="46841" running="7727" waiting="0" ended="39114" arrived="39114" collisions="135" teleports="0" halting="3083" stopped="77" meanWaitingTime="0.80" meanTravelTime="1109.70" meanSpeed="8.05" meanSpeedRelative="0.52" discarded="0" duration="497"/>
+    <step time="25275.00" loaded="53165" inserted="46862" running="7743" waiting="0" ended="39119" arrived="39119" collisions="135" teleports="0" halting="3065" stopped="76" meanWaitingTime="0.80" meanTravelTime="1109.64" meanSpeed="8.07" meanSpeedRelative="0.52" discarded="0" duration="486"/>
+    <step time="25276.00" loaded="53165" inserted="46876" running="7750"
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
-Warning: Vehicle 'h06_9174'; junction collision with vehicle 'h06_9771', lane=':cluster_13647471800_8946214763_6_0', gap=-6.42, time=24928.00, stage=move.
-Warning: Vehicle 'h06_8397' performs emergenc
+st_25200.00.xml.gz
+Warning: Vehicle 'h06_9931' performs emergency stop at the end of lane '1416038545_5' because of a red traffic light (decel=-17.75, offset=3.23), time=25200.00.
+Warning: Vehicle 'h06_10726' performs emergency braking on lane '487342107#2_1' with decel=9.00, wished=4.50, severit
