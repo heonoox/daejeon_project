@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T00:37:56
+﻿updated 2026-12-06T00:40:00
 sumo running: True
-    <step time="61911.00" loaded="522301" inserted="520045" running="18566" waiting="6" ended="501479" arrived="501479" collisions="3673" teleports="0" halting="7965" stopped="143" meanWaitingTime="1.24" meanTravelTime="1162.86" meanSpeed="7.47" meanSpeedRelative="0.48" discarded="0" duration="773"/>
-    <step time="61912.00" loaded="522301" inserted="520061" running="18561" waiting="5" ended="501500" arrived="501500" collisions="3673" teleports="0" halting="7954" stopped="144" meanWaitingTime="1.24" meanTravelTime="1162.85" meanSpeed="7.47" meanSpeedRelative="0.48" discarded="0" duration="657"/>
-    <step time="61913.00" loaded="522301" inserted="520076" running="18562" waiting="4" ended="501514" arrived="501514" collisions="3673" teleports="0" halting="7948" stopped="136" meanWaitingTime="1.24" meanTravelTime="1162.85" meanSpeed="7.46" me
+    <step time="62088.00" loaded="525360" inserted="522773" running="18635" waiting="2" ended="504138" arrived="504138" collisions="3687" teleports="0" halting="7296" stopped="146" meanWaitingTime="1.24" meanTravelTime="1162.97" meanSpeed="7.91" meanSpeedRelative="0.51" discarded="0" duration="658"/>
+    <step time="62089.00" loaded="525360" inserted="522784" running="18636" waiting="3" ended="504148" arrived="504148" collisions="3687" teleports="0" halting="7343" stopped="144" meanWaitingTime="1.24" meanTravelTime="1162.97" meanSpeed="7.91" meanSpeedRelative="0.51" discarded="0" duration="639"/>
+    <step time="62090.00" loaded="525360
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -22,5 +22,5 @@ st_55800.00.xml.gz
 st_57600.00.xml.gz
 st_59400.00.xml.gz
 st_61200.00.xml.gz
-Warning: Vehicle 'h17f_6999_d3763' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=61858.00.
-Warning: Vehicle 'bus_30300154.34'; collision with vehicle 'h15_4035_d14966', lane='6
+Warning: No connection between stop 'stop_8001296' and stop 'stop_8001192' found.
+Warning: Vehicle 'h17f_2187_d12821'; junction collision with vehicle 'h17f_3740', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap
