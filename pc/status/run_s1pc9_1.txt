@@ -1,8 +1,9 @@
-﻿updated 2026-12-05T19:19:25
+﻿updated 2026-12-05T19:21:29
 sumo running: True
-    <step time="30503.00" loaded="130850" inserted="125474" running="20012" waiting="14" ended="105462" arrived="105462" collisions="197" teleports="0" halting="7626" stopped="144" meanWaitingTime="0.87" meanTravelTime="1066.25" meanSpeed="8.08" meanSpeedRelative="0.52" discarded="0" duration="1028"/>
-    <step time="30504.00" loaded="130850" inserted="125491" running="20013" waiting="12" ended="105478" arrived="105478" collisions="197" teleports="0" halting="7688" stopped="142" meanWaitingTime="0.87" meanTravelTime="1066.32" meanSpeed="8.07" meanSpeedRelative="0.52" discarded="0" duration="1294"/>
-    <step time="30505.00" loaded="134016" inserted="125511" running="20017" waiting="11" ended="105494" 
+    <step time="30598.00" loaded="134016" inserted="126976" running="20028" waiting="13" ended="106948" arrived="106948" collisions="207" teleports="0" halting="7938" stopped="137" meanWaitingTime="0.87" meanTravelTime="1067.23" meanSpeed="7.99" meanSpeedRelative="0.50" discarded="0" duration="1086"/>
+    <step time="30599.00" loaded="134016" inserted="126992" running="20031" waiting="13" ended="106961" arrived="106961" collisions="207" teleports="0" halting="7958" stopped="140" meanWaitingTime="0.87" meanTravelTime="1067.24" meanSpeed="7.97" meanSpeedRelative="0.50" discarded="0" duration="1187"/>
+    <step time="
 st_28800.00.xml.gz
-Warning: Vehicle 'bus_30300153.3' performs emergency stop at the end of lane '-754812536#6_0' because of a red traffic light (decel=0.00, offset=4.00), time=30507.00.
-Warning: Vehicle 'bus_30300153.13' performs emergency stop at the end of lane '1306183424_1' because of a red 
+st_30600.00.xml.gz
+Warning: Vehicle 'bus_30300153.3' performs emergency stop at the end of lane '-754812536#4_0' because of a red traffic light (decel=0.00, offset=4.00), time=30596.00.
+Warning: Vehicle 'bus_30300153.3' performs emergency stop at the end of lane '-754812536#4_0' because of a red traffic light (decel=0.00, offset=4.00), ti
