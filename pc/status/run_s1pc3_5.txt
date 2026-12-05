@@ -1,9 +1,10 @@
-﻿updated 2026-12-05T12:42:59
+﻿updated 2026-12-05T12:45:02
 sumo running: True
-    <step time="82496.00" loaded="715560" inserted="715260" running="6484" waiting="3" ended="708776" arrived="708776" collisions="140" teleports="0" halting="2480" stopped="152" meanWaitingTime="1.41" meanTravelTime="1205.44" meanSpeed="8.54" meanSpeedRelative="0.53" discarded="0" duration="395"/>
-    <step time="82497.00" loaded="715560" inserted="715266" running="6488" waiting="3" ended="708778" arrived="708778" collisions="140" teleports="0" halting="2511" stopped="154" meanWaitingTime="1.41" meanTravelTime="1205.45" meanSpeed="8.50" meanSpeedRelative="0.53" discarded="0" duration="397"/>
-    <step time="82498.00" loaded="715560" inserted="715274" running="6490" waiting="3" ended="708784" arrived="708784" collisions="141" teleports="0" halting="2528" stopped="154" meanWaitingTime="1.41" meanTravelTime="1205.45" meanSpeed="8.47" meanSpeedRelative=
+    <step time="82865.00" loaded="716888" inserted="716775" running="6082" waiting="2" ended="710693" arrived="710693" collisions="162" teleports="0" halting="2321" stopped="143" meanWaitingTime="1.41" meanTravelTime="1205.98" meanSpeed="8.71" meanSpeedRelative="0.52" discarded="0" duration="280"/>
+    <step time="82866.00" loaded="716888" inserted="716775" running="6079" waiting="2" ended="710696" arrived="710696" collisions="162" teleports="0" halting="2314" stopped="142" meanWaitingTime="1.41" meanTravelTime="1205.97" meanSpeed="8.72" meanSpeedRelative="0.52" discarded="0" duration="228"/>
+    <step time="82867.00" loaded="716888" inserted="716775" running="6074" waiting="2" ended="710701" arrived="710701" collisions="162" teleports="0" ha
 st_79200.00.xml.gz
 st_81000.00.xml.gz
-Warning: Vehicle 'bus_30300063.65' performs emergency stop at the end of lane '-754812536#4_0' because of a red traffic light (decel=0.00, offset=4.00), time=82486.00.
-Warning: Ve
+st_82800.00.xml.gz
+Warning: Vehicle 'h22_5608' performs emergency braking on lane ':cluster_4347033850_4347033853_13_0' with decel=9.00, wished=4.50, severity=1.00, time=82638.00.
+Warning: Vehicle 'h22f_5236'; junction collision with vehicle 'h22_4245', lane=':cluster_12599742068_1259974
