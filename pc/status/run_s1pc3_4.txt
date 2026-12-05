@@ -1,0 +1,8 @@
+﻿updated 2026-12-05T11:36:50
+sumo running: True
+    <step time="72120.00" loaded="651966" inserted="650833" running="10677" waiting="10" ended="640156" arrived="640156" collisions="16" teleports="0" halting="4411" stopped="160" meanWaitingTime="1.39" meanTravelTime="1189.47" meanSpeed="7.70" meanSpeedRelative="0.49" discarded="0" duration="449"/>
+    <step time="72121.00" loaded="651966" inserted="650845" running="10684" waiting="10" ended="640161" arrived="640161" collisions="16" teleports="0" halting="4354" stopped="161" meanWaitingTime="1.39" meanTravelTime="1189.47" meanSpeed="7.72" meanSpeedRelative="0.49" discarded="0" duration="306"/>
+    <step time="72122.00" loaded="651966" inserted="650851" running="10680" wai
+st_72000.00.xml.gz
+Warning: Vehicle 'bus_30300041.65' performs emergency stop at the end of lane '1294765720#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=72125.00.
+Warning: Vehicle 'bus_30300040.89' perform
