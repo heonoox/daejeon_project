@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T12:26:26
+﻿updated 2026-12-05T12:28:32
 sumo running: True
-    <step time="79252.00" loaded="700168" inserted="699441" running="8311" waiting="3" ended="691130" arrived="691130" collisions="1" teleports="0" halting="3165" stopped="141" meanWaitingTime="1.42" meanTravelTime="1200.62" meanSpeed="8.57" meanSpeedRelative="0.53" discarded="0" duration="442"/>
-    <step time="79253.00" loaded="700168" inserted="699448" running="8315" waiting="3" ended="691133" arrived="691133" collisions="1" teleports="0" halting="3198" stopped="142" meanWaitingTime="1.42" meanTravelTime="1200.62" meanSpeed="8.54" meanSpeedRelative="0.52" discarded="0" duration="181"/>
-    <step time="79254.00" loaded="700168" inserted="699453" running="8314" waiting="3" ended="691139" arrived="691139" collisions="1" teleports="0" h
+    <step time="79581.00" loaded="702105" inserted="701058" running="7828" waiting="4" ended="693230" arrived="693230" collisions="16" teleports="0" halting="2943" stopped="158" meanWaitingTime="1.42" meanTravelTime="1200.95" meanSpeed="8.61" meanSpeedRelative="0.53" discarded="0" duration="296"/>
+    <step time="79582.00" loaded="702105" inserted="701061" running="7828" waiting="4" ended="693233" arrived="693233" collisions="16" teleports="0" halting="2950" stopped="152" meanWaitingTime="1.42" meanTravelTime="1200.95" meanSpeed="8.61" meanSpeedRelative="0.53" discarded="0" duration="366"/>
+    <step time="79583.00" loaded="702105" inserted="701068" running="7833" waiting="3" ended="693235" arrived="693235" collisions="16" teleports="0" halting="2913" stopped="151" meanWaitingTime="1.42" meanTravelTime="1200.95" meanSpeed="8.62" meanSpeedRelative="0.53" 
 st_79200.00.xml.gz
-Warning: Not using public transport line 'bus_30300074' for routing persons. It has less than two usable stops.
-Warning: Not using public transport line 'bus_30300041' for routing persons. It has less than two usable stops.
+Warning: Vehicle 'bus_30300001.32' performs emergency stop at the end of lane '38141837#21_0' because of a red traffic light (decel=0.00, offset=4.00), time=79477.00.
+Warning: Vehicle 'bus_30300001.32'; collision with vehicle 'bus_30300004.37', l
