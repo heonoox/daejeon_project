@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T22:32:48
+﻿updated 2026-12-05T22:34:53
 sumo running: True
-    <step time="49136.00" loaded="348038" inserted="342567" running="14439" waiting="0" ended="328128" arrived="328128" collisions="2196" teleports="0" halting="5863" stopped="142" meanWaitingTime="1.33" meanTravelTime="1175.50" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="346"/>
-    <step time="49137.00" loaded="348038" inserted="342577" running="14437" waiting="0" ended="328140" arrived="328140" collisions="2196" teleports="0" halting="5880" stopped="144" meanWaitingTime="1.33" meanTravelTime="1175.49" meanSpeed="7.81" meanSpeedRelative="0.50" discarded="0" duration="419"/>
-    <step time="49138.00" loaded="348038" inserted="342590" running=
+    <step time="49366.00" loaded="350336" inserted="345236" running="14454" waiting="0" ended="330782" arrived="330782" collisions="2217" teleports="0" halting="5203" stopped="143" meanWaitingTime="1.33" meanTravelTime="1175.64" meanSpeed="8.42" meanSpeedRelative="0.54" discarded="0" duration="391"/>
+    <step time="49367.00" loaded="350336" inserted="345243" running="14449" waiting="0" ended="330794" arrived="330794" collisions="2217" teleports="0" halting="5249" stopped="145" meanWaitingTime="1.33" meanTravelTime="1175.64" meanSpeed="8.40" meanSpeedRelative="0.54" discarded="0" duration="626"/>
+    <step time="49368.00" loaded="350336" inserted="345252" running="14453" waiting="0" ended="330799" arrived="330799" collisions="2217" teleports="0" halting="5299" stopped="152" meanWaitingTime="1.33" meanTravelTime="1175.65" meanSpeed="
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -15,5 +15,5 @@ st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
 st_48600.00.xml.gz
-Warning: Vehicle 'h13_6385' performs emergency braking on lane '550127058#2_3' with decel=9.00, wished=4.50, severity=1.00, time=49113.00.
-Warning: Vehicle 'h13f_41
+Warning: No connection between stop 'stop_8007280' and stop 'ts_tr_216_215' found.
+Warning: Vehicle 'h12_1305_d13856'; junction collision with vehicle 'h13f_4939', lane=':7045321265_1_0', gap=-6.13, time=49308.00, 
