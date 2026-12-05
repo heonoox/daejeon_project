@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T02:13:44
+﻿updated 2026-12-06T02:15:51
 sumo running: True
-    <step time="68080.00" loaded="616285" inserted="614142" running="19016" waiting="12" ended="595126" arrived="595126" collisions="4741" teleports="0" halting="7994" stopped="149" meanWaitingTime="1.22" meanTravelTime="1175.28" meanSpeed="7.41" meanSpeedRelative="0.48" discarded="0" duration="1252"/>
-    <step time="68081.00" loaded="616285" inserted="614159" running="19014" waiting="11" ended="595145" arrived="595145" collisions="4741" teleports="0" halting="7958" stopped="152" meanWaitingTime="1.22" meanTravelTime="1175.28" meanSpeed="7.43" meanSpeedRelative="0.48" discarded="0" duration="738"/>
-    <step time="68082.00" loaded="616285" inserted="614173" running="19017" waiting="11" ended="595156" arrived="595156" collisions="4742" teleports="0" halting="7959" stopped="151" meanWaitingTime="1.22" meanTravelTime="1175.27" meanSpeed="7.45" meanSpeedRelative="0.48" disc
+    <step time="68202.00" loaded="619385" inserted="616016" running="19137" waiting="12" ended="596879" arrived="596879" collisions="4757" teleports="0" halting="7736" stopped="146" meanWaitingTime="1.22" meanTravelTime="1175.56" meanSpeed="7.61" meanSpeedRelative="0.49" discarded="0" duration="1051"/>
+    <step time="68203.00" loaded="619385" inserted="616025" running="19137" waiting="12" ended="596888" arrived="596888" collisions="4757" teleports="0" halting="7764" stopped="145" meanWaitingTime="1.22" meanTravelTime="1175.57" meanSpeed="7.62" meanSpeedRelative="0.49" discarded="0" duration="1170"/>
+    <step time="68204.00" loaded="619385" inserted="616043" running="19142" waiting="13" ended
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -25,5 +25,5 @@ st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: Vehicle 'bus_30300108.30' performs emergency stop at the end of lane '53259881#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=68065.00.
-Warning: Vehicle 'bus_30300108.30' performs emergency stop at the end of lane '53259881#2
+Warning: No connection between edge '66642155#3' and edge 'sw_113_114' found.
+Warning: No connection between edge '66642155#3' and edge 'sw_105_106' fo
