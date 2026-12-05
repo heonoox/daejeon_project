@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T16:30:39
+﻿updated 2026-12-05T16:32:44
 sumo running: True
-    <step time="20660.00" loaded="29907" inserted="23402" running="1380" waiting="0" ended="22022" arrived="22022" collisions="31" teleports="0" halting="462" stopped="10" meanWaitingTime="0.62" meanTravelTime="1273.02" meanSpeed="9.51" meanSpeedRelative="0.58" discarded="0" duration="155"/>
-    <step time="20661.00" loaded="29907" inserted="23403" running="1381" waiting="0" ended="22022" arrived="22022" collisions="31" teleports="0" halting="469" stopped="11" meanWaitingTime="0.62" meanTravelTime="1273.02" meanSpeed="9.54" meanSpeedRelative="0.58" discarded="0" duration="151"/>
-    <step time="20662.00" loaded="29907" inserted="23404" running="1381" waiting="0" ended="22023" arrived="22023" collisions="31" teleports="0" halting="476" stopped="11" meanWaitingTime="0.62" meanTravelTime="1272.96" meanSpeed="9.57" meanSpeedRelati
+    <step time="21478.00" loaded="30800" inserted="24399" running="1436" waiting="0" ended="22963" arrived="22963" collisions="31" teleports="0" halting="466" stopped="28" meanWaitingTime="0.63" meanTravelTime="1269.39" meanSpeed="9.58" meanSpeedRelative="0.59" discarded="0" duration="147"/>
+    <step time="21479.00" loaded="30800" inserted="24401" running="1437" waiting="0" ended="22964" arrived="22964" collisions="31" teleports="0" halting="468" stopped="27" meanWaitingTime="0.63" meanTravelTime="1269.48" meanSpeed="9.58" meanSpeedRelative="0.59" discarded="0" duration="59"/>
+</summary>
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
-Warning: Teleporting person 'pt499521'; waited too long, from edge '888665465#1', time=20508.00.
-Warning: Teleporting person 'pb212598'; waited too long, 
+Error: bad allocation
+Quitting (on error).
