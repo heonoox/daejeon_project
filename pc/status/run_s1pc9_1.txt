@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T03:07:50
+﻿updated 2026-12-06T03:09:55
 sumo running: True
-    <step time="71932.00" loaded="651966" inserted="649363" running="10841" waiting="9" ended="638522" arrived="638522" collisions="5124" teleports="0" halting="4226" stopped="164" meanWaitingTime="1.24" meanTravelTime="1192.43" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="598"/>
-    <step time="71933.00" loaded="651966" inserted="649369" running="10836" waiting="9" ended="638533" arrived="638533" collisions="5124" teleports="0" halting="4265" stopped="168" meanWaitingTime="1.24" meanTravelTime="1192.43" meanSpeed="8.00" meanSpeedRelative="0.51" discarded="0" duration="547"/>
-    <step time="7
+    <step time="72162.00" loaded="653464" inserted="651131" running="10516" waiting="9" ended="640615" arrived="640615" collisions="5134" teleports="0" halting="4038" stopped="172" meanWaitingTime="1.24" meanTravelTime="1192.96" meanSpeed="8.22" meanSpeedRelative="0.52" discarded="0" duration="314"/>
+    <step time="72163.00" loaded="653464" inserted="651137" running="10507" waiting="9" ended="640630" arrived="640630" collisions="5134" teleports="0" halting="4016" stopped="168" meanWaitingTime="1.24" meanTravelTime="1192.99" meanSpeed="8.25" meanSpeedRelative="0.52" discarded="0" duration="389"/>
+    <step time="72164.00" loaded="65346
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -27,5 +27,6 @@ st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
 st_70200.00.xml.gz
-Warning: Vehicle 'bus_30300153.54' performs emergency stop at the end of lane '-754812536#4_0' because of a red traffic light (decel=0.00, offset=4.00), time=71832.00.
-Warning: Vehicle 'h18_4663
+st_72000.00.xml.gz
+Warning: Vehicle 'h18_350'; junction collision with vehicle 'h19f_7495', lane=':cluster_1563588625_312218938_6_0', gap=-6.36, time=72120.00, stage=move.
+Warning: Vehicle 'h19_10789'; junction collision with vehicle 'h19_12424', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.47, 
