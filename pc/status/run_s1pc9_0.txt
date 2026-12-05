@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T18:08:26
+﻿updated 2026-12-05T18:10:30
 sumo running: True
-    <step time="28514.00" loaded="102185" inserted="93841" running="18116" waiting="7" ended="75725" arrived="75725" collisions="392" teleports="0" halting="6629" stopped="145" meanWaitingTime="0.82" meanTravelTime="1034.24" meanSpeed="8.38" meanSpeedRelative="0.53" discarded="0" duration="1562"/>
-    <step time="28515.00" loaded="102185" inserted="93857" running="18118" waiting="6" ended="75739" arrived="75739" collisions="392" teleports="0" halting="6649" stopped="150" meanWaitingTime="0.82" meanTravelTime="1034.29" meanSpeed="8.36" meanSpeedRelative="0.53" discarded="0" duration="1244"/>
-    <step time="28516.00" loaded="102185" inserted="93870" running="18117" waiting="7" ended="75753" arrived="75753" collisions="392" teleports=
+    <step time="28624.00" loaded="102185" inserted="95428" running="18089" waiting="7" ended="77339" arrived="77339" collisions="408" teleports="0" halting="7297" stopped="114" meanWaitingTime="0.82" meanTravelTime="1037.24" meanSpeed="7.87" meanSpeedRelative="0.50" discarded="0" duration="1073"/>
+    <step time="28625.00" loaded="102185" inserted="95444" running="18087" waiting="6" ended="77357" arrived="77357" collisions="408" teleports="0" halting="7294" stopped="108" meanWaitingTime="0.82" meanTravelTime="1037.27" meanSpeed="7.87" meanSpeedRelative="0.50" discarded="0" duration="964"/>
+    <step time="28626.00" loaded="102185" inserted="954
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warning: Invalid arrivalPos 121.20 given for person 'pb353726' 
+Warning: Vehicle 'bus_30300037.0' performs emergency stop at the end of lane '768049954_2' because of a red traffic light (decel=0.00, offset=4.00), time=28626.00.
+Warning: Vehicle 'h07_5054' performs emergency braking on lane ':cluster_8954425878_8954425879_30_0' with d
