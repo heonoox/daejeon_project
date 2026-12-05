@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T22:34:53
+﻿updated 2026-12-05T22:36:57
 sumo running: True
-    <step time="49366.00" loaded="350336" inserted="345236" running="14454" waiting="0" ended="330782" arrived="330782" collisions="2217" teleports="0" halting="5203" stopped="143" meanWaitingTime="1.33" meanTravelTime="1175.64" meanSpeed="8.42" meanSpeedRelative="0.54" discarded="0" duration="391"/>
-    <step time="49367.00" loaded="350336" inserted="345243" running="14449" waiting="0" ended="330794" arrived="330794" collisions="2217" teleports="0" halting="5249" stopped="145" meanWaitingTime="1.33" meanTravelTime="1175.64" meanSpeed="8.40" meanSpeedRelative="0.54" discarded="0" duration="626"/>
-    <step time="49368.00" loaded="350336" inserted="345252" running="14453" waiting="0" ended="330799" arrived="330799" collisions="2217" teleports="0" halting="5299" stopped="152" meanWaitingTime="1.33" meanTravelTime="1175.65" meanSpeed="
+    <step time="49597.00" loaded="352612" inserted="347910" running="14428" waiting="2" ended="333482" arrived="333482" collisions="2237" teleports="0" halting="5992" stopped="139" meanWaitingTime="1.33" meanTravelTime="1176.33" meanSpeed="7.76" meanSpeedRelative="0.49" discarded="0" duration="665"/>
+    <step time="49598.00" loaded="352612" inserted="347919" running="14427" waiting="3" ended="333492" arrived="333492" collisions="2237" teleports="0" halting="6052" stopped="143" meanWaitingTime="1.33" meanTravelTime="1176.32" meanSpeed="7.75" meanSpeedRelative="0.49" discarded="0" duration="493"/>
+    <step time="49599.00" loaded="352612" inserted="347927" running="14424" waiting="3" ended="333503" arrived
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -15,5 +15,5 @@ st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
 st_48600.00.xml.gz
-Warning: No connection between stop 'stop_8007280' and stop 'ts_tr_216_215' found.
-Warning: Vehicle 'h12_1305_d13856'; junction collision with vehicle 'h13f_4939', lane=':7045321265_1_0', gap=-6.13, time=49308.00, 
+Warning: No connection between stop 'stop_8002961' and stop 'stop_8002997' found.
+Warning: Vehicle 'h13_8683_d12799' performs emergency b
