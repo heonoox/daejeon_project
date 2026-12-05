@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T18:04:17
+﻿updated 2026-12-05T18:06:21
 sumo running: True
-    <step time="28321.00" loaded="99264" inserted="91118" running="18042" waiting="9" ended="73076" arrived="73076" collisions="374" teleports="0" halting="6590" stopped="128" meanWaitingTime="0.82" meanTravelTime="1030.45" meanSpeed="8.08" meanSpeedRelative="0.51" discarded="0" duration="1679"/>
-    <step time="28322.00" loaded="99264" inserted="91138" running="18054" waiting="8" ended="73084" arrived="73084" collisions="375" teleports="0" halting="6478" stopped="126" meanWaitingTime="0.82" meanTravelTime="1030.46" meanSpeed="8.17" meanSpeedRelative="0.51" discarded="0" duration="1263"/>
-    <step time="28323.00" loaded="99264" inserted="91153" running="18051" waiting="8" ended="73102" arrived="73102" collisions="375" teleports="0" halting="6391" stopped="126" meanWaitingTime="0.82" meanTravelTime="1030.53" meanSpeed="8.26" meanSpeedRelative="0.52" discarded="0" duration
+    <step time="28418.00" loaded="99264" inserted="92477" running="18089" waiting="6" ended="74388" arrived="74388" collisions="378" teleports="0" halting="6996" stopped="114" meanWaitingTime="0.82" meanTravelTime="1032.70" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="1420"/>
+    <step time="28419.00" loaded="99264" inserted="92490" running="18091" waiting="6" ended="74399" arrived="74399" collisions="378" teleports="0" halting="7064" stopped="120" meanWaitingTime="0.82" meanTravelTime="1032.66" meanSpeed="8.09" meanSpeedRelative="0.51" discarded="0" duration="1101"/>
+    <step time="28420.00" loaded="99264" inserted="92504" running="18087" w
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: No connection between edge '-792431457#1' and edge 'sw_102_101' found.
-Warning: No connection between edge '-792431457#1' and edge 'sw_107_108' found
+Warning: Vehicle 'bus_30300088.8' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=28414.00.
+Warning: No connection between edge '7
