@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T02:42:51
+﻿updated 2026-12-06T02:44:56
 sumo running: True
-    <step time="69931.00" loaded="635260" inserted="632394" running="13013" waiting="11" ended="619381" arrived="619381" collisions="4966" teleports="0" halting="4913" stopped="172" meanWaitingTime="1.22" meanTravelTime="1183.73" meanSpeed="8.26" meanSpeedRelative="0.52" discarded="0" duration="1001"/>
-    <step time="69932.00" loaded="635260" inserted="632408" running="13020" waiting="10" ended="619388" arrived="619388" collisions="4967" teleports="0" halting="4944" stopped="176" meanWaitingTime="1.22" meanTravelTime="1183.73" meanSpeed="8.27" meanSpeedRelative="0.52" discarded="0" duration="961"/>
-    <step time="69933.00" loaded="635260" inserted="632415" running="13014" waiting="10" ended="619401" arrived="619401" collisions="4967" teleports="0" halting="4993" stopped="174" meanWaitingTime="1.22" meanTravelTime="1183.73" meanSpeed="8.
+    <step time="70107.00" loaded="635260" inserted="633798" running="12519" waiting="10" ended="621279" arrived="621279" collisions="4976" teleports="0" halting="4665" stopped="170" meanWaitingTime="1.22" meanTravelTime="1184.89" meanSpeed="8.42" meanSpeedRelative="0.53" discarded="0" duration="673"/>
+    <step time="70108.00" loaded="635260" inserted="633805" running="12521" waiting="10" ended="621284" arrived="621284" collisions="4976" teleports="0" halting="4667" stopped="172" meanWaitingTime="1.22" meanTravelTime="1184.88" meanSpeed="8.42" meanSpeedRelative="0.53" discarded="0" duration="825"/>
+    <step time="70109.00" loaded="635260" inserted="633812" running="12520" waiting="10" ended="621292" arrived="621292" collisions="4976" teleports="0" halti
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -26,5 +26,5 @@ st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: No connection between stop 'stop_8002725' and stop 'stop_8005516' found.
-Warning: No connection between edge '28161122#3' and
+Warning: No connection between edge '1239558222#1' and edge 'sw_121_122' found.
+Warning: No connection between edge '1239558222#1' a
