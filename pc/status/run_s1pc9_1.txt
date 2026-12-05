@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T22:36:57
+﻿updated 2026-12-05T22:39:04
 sumo running: True
-    <step time="49597.00" loaded="352612" inserted="347910" running="14428" waiting="2" ended="333482" arrived="333482" collisions="2237" teleports="0" halting="5992" stopped="139" meanWaitingTime="1.33" meanTravelTime="1176.33" meanSpeed="7.76" meanSpeedRelative="0.49" discarded="0" duration="665"/>
-    <step time="49598.00" loaded="352612" inserted="347919" running="14427" waiting="3" ended="333492" arrived="333492" collisions="2237" teleports="0" halting="6052" stopped="143" meanWaitingTime="1.33" meanTravelTime="1176.32" meanSpeed="7.75" meanSpeedRelative="0.49" discarded="0" duration="493"/>
-    <step time="49599.00" loaded="352612" inserted="347927" running="14424" waiting="3" ended="333503" arrived
+    <step time="49841.00" loaded="354803" inserted="350638" running="14307" waiting="1" ended="336331" arrived="336331" collisions="2264" teleports="0" halting="5528" stopped="158" meanWaitingTime="1.32" meanTravelTime="1176.67" meanSpeed="8.03" meanSpeedRelative="0.51" discarded="0" duration="409"/>
+    <step time="49842.00" loaded="354803" inserted="350649" running="14306" waiting="1" ended="336343" arrived="336343" collisions="2264" teleports="0" halting="5523" stopped="153" meanWaitingTime="1.32" meanTravelTime="1176.66" meanSpeed="8.03" meanSpeedRelative="0.51" discarded="0" duration="452"/>
+    <step time="49843.00" loaded="354803" inserted="350662" running="14311" waiting="0" ended="336351" arrived="336351" collisions="2264" teleports="0
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -15,5 +15,5 @@ st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
 st_48600.00.xml.gz
-Warning: No connection between stop 'stop_8002961' and stop 'stop_8002997' found.
-Warning: Vehicle 'h13_8683_d12799' performs emergency b
+Warning: Vehicle 'bus_30300064.28' performs emergency stop at the end of lane '-754812536#4_0' because of a red traffic light (decel=0.00, offset=4.00), time=49756.00.
+Warning: Vehicle 'h13f_3614_d18616'; collision with vehicle 'bus_30300042.2
