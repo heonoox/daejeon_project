@@ -45,8 +45,9 @@ for name in ('replan.csv', 'removed.csv', 'bus_rescue.csv'):
             if a <= t < b: o.write(l); n += 1
         cnt[f'{name} {d}'] = n
     o.close()
-o = open(f'{OUT}/tripinfo.xml', 'w', encoding='utf-8'); o.write('<tripinfos>\n')
-for i, (d, a, b) in enumerate(parts):
+NOTRIP = os.environ.get('NOTRIP')  # 1이면 tripinfo는 건너뜀(크고 오래 걸림)
+o = open(os.devnull if NOTRIP else f'{OUT}/tripinfo.xml', 'w', encoding='utf-8'); o.write('<tripinfos>\n')
+for i, (d, a, b) in enumerate([] if NOTRIP else parts):
     fh = op(d, 'tripinfo.xml'); buf = None; n = 0; last = i == len(parts) - 1
     for l in lines(fh) if fh else []:
         if buf is None:
