@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T09:49:25
+﻿updated 2026-12-05T09:51:28
 sumo running: True
-    <step time="65603.00" loaded="580382" inserted="576853" running="19188" waiting="14" ended="557665" arrived="557665" collisions="870" teleports="4" halting="7227" stopped="128" meanWaitingTime="1.28" meanTravelTime="1168.08" meanSpeed="7.75" meanSpeedRelative="0.50" discarded="0" duration="837"/>
-    <step time="65604.00" loaded="580382" inserted="576866" running="19194" waiting="15" ended="557672" arrived="557672" collisions="870" teleports="4" halting="7198" stopped="129" meanWaitingTime="1.28" meanTravelTime="1168.08" meanSpeed="7.84" meanSpeedRelative="0.50" discarded="0" duration="646"/>
-    <step time="65605.00" loaded="580382" inserted="576884" running="19197" waitin
+    <step time="65725.00" loaded="583440" inserted="578682" running="19209" waiting="13" ended="559473" arrived="559473" collisions="884" teleports="4" halting="8095" stopped="140" meanWaitingTime="1.28" meanTravelTime="1168.38" meanSpeed="7.50" meanSpeedRelative="0.48" discarded="0" duration="1034"/>
+    <step time="65726.00" loaded="583440" inserted="578694" running="19203" waiting="14" ended="559491" arrived="559491" collisions="884" teleports="4" halting="8096" stopped="135" meanWaitingTime="1.28" meanTravelTime="1168.39" meanSpeed="7.50" meanSpeedRelative="0.48" discarded="0" duration="1132"/>
+    <step time="65727.00" loaded="583440" ins
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
-Warning: Vehicle 'bus_30300127.23' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=65602.00.
-Warning: Vehicle 'h17_11963_d21746'; collision with vehicle 'h18_278', lane='776768207#5_0', gap=-6.38, time=65602.00, 
+Warning: Vehicle 'h18f_9421'; junction collision with vehicle 'h17_14848_d20623', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.44, time=65715.00, stage=move.
+Warning: Vehicle 'h18f_14633_d2311'; junction collision with vehicle 'h16_10026', lane=':8964537390_3_2', gap=-2.00, time=65717.00, stag
