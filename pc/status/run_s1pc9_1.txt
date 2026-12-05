@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T22:22:24
+﻿updated 2026-12-05T22:24:29
 sumo running: True
-    <step time="48010.00" loaded="334071" inserted="329374" running="14529" waiting="2" ended="314845" arrived="314845" collisions="2054" teleports="0" halting="5015" stopped="154" meanWaitingTime="1.35" meanTravelTime="1173.37" meanSpeed="8.58" meanSpeedRelative="0.55" discarded="0" duration="540"/>
-    <step time="48011.00" loaded="334071" inserted="329382" running="14525" waiting="1" ended="314857" arrived="314857" collisions="2054" teleports="0" halting="5019" stopped="155" meanWaitingTime="1.35" meanTravelTime="1173.42" meanSpeed="8.60" meanSpeedRelative="0.55" discarded="0" duration="548"/>
-    <step time="48012.00" loaded="334071" inserted="329395" running="14526" waiting="1" ended="314869" arrived="314869" collisions="2055" teleports="0" ha
+    <step time="48227.00" loaded="336336" inserted="331831" running="14369" waiting="0" ended="317462" arrived="317462" collisions="2083" teleports="0" halting="5392" stopped="156" meanWaitingTime="1.35" meanTravelTime="1173.64" meanSpeed="8.29" meanSpeedRelative="0.52" discarded="0" duration="686"/>
+    <step time="48228.00" loaded="336336" inserted="331840" running="14370" waiting="0" ended="317470" arrived="317470" collisions="2084" teleports="0" halting="5409" stopped="157" meanWaitingTime="1.35" meanTravelTime="1173.63" meanSpeed="8.29" meanSpeedRelative="0.52" discarded="0" duration="683"/>
+    <step time="48229.00" loaded="336336" inserted="331853" running="14375" waiting="0" ended="317478" arrived="317478" collisions="2084" teleports="0" halt
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -14,5 +14,5 @@ st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
-Warning: Vehicle 'h12_7647_d21539' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=47947.00.
-Warning: No connect
+Warning: Vehicle 'bus_30300037.52' performs emergency stop at the end of lane '885012091_0' because of a red traffic light (decel=-4.00, offset=1.21), time=48202.00.
+Warning: No connection between stop 'ts_s
