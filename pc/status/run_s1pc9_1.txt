@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T19:00:42
+﻿updated 2026-12-05T19:02:47
 sumo running: True
-    <step time="29538.00" loaded="118024" inserted="109979" running="19228" waiting="12" ended="90751" arrived="90751" collisions="103" teleports="0" halting="7159" stopped="149" meanWaitingTime="0.83" meanTravelTime="1050.14" meanSpeed="8.30" meanSpeedRelative="0.53" discarded="0" duration="1361"/>
-    <step time="29539.00" loaded="118024" inserted="110012" running="19244" waiting="11" ended="90768" arrived="90768" collisions="103" teleports="0" halting="7189" stopped="144" meanWaitingTime="0.83" meanTravelTime="1050.15" meanSpeed="8.27" meanSpeedRelative="0.52" discarded="0" duration="1143"/>
-    <step time="29540.00" loaded="118
+    <step time="29647.00" loaded="118024" inserted="111711" running="19341" waiting="9" ended="92370" arrived="92370" collisions="110" teleports="0" halting="7606" stopped="136" meanWaitingTime="0.83" meanTravelTime="1052.21" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="1085"/>
+    <step time="29648.00" loaded="118024" inserted="111720" running="19331" waiting="9" ended="92389" arrived="92389" collisions="111" teleports="0" halting="7590" stopped="134" meanWaitingTime="0.83" meanTravelTime="1052.25" meanSpeed="7.85" meanSpeedRelative="0.50" discarded="0" duration="1034"/>
+    <step time="29649.00" loaded="118024" inserte
 st_28800.00.xml.gz
-Warning: Vehicle 'h08f_277'; junction collision with vehicle 'h07_12714', lane=':473404097_8_0', gap=-3.49, time=29528.00, stage=move.
-Warning: Vehicle 'bus_30300108.0' performs emergency stop at the end of lane '53259881#2_0' because of 
+Warning: Vehicle 'h07_10473' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=29599.00.
+Warning: Vehicle 'bus_30300083.5' performs emergency stop at the end of lane '-278414
