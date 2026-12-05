@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T01:46:43
+﻿updated 2026-12-06T01:48:48
 sumo running: True
-    <step time="66637.00" loaded="595514" inserted="592671" running="19478" waiting="10" ended="573193" arrived="573193" collisions="4444" teleports="0" halting="8201" stopped="143" meanWaitingTime="1.22" meanTravelTime="1171.04" meanSpeed="7.44" meanSpeedRelative="0.48" discarded="0" duration="739"/>
-    <step time="66638.00" loaded="595514" inserted="592682" running="19472" waiting="10" ended="573210" arrived="573210" collisions="4444" teleports="0" halting="8241" stopped="142" meanWaitingTime="1.22" meanTravelTime="1171.04" meanSpeed="7.42" meanSpeedRelative="0.48" discarded="0" duration="1489"/>
-    <step time="66639.00" loaded="595514" inserted="592702" running="19476" waiting="10" ended="573226" ar
+    <step time="66745.00" loaded="598527" inserted="594246" running="19394" waiting="13" ended="574852" arrived="574852" collisions="4468" teleports="0" halting="7754" stopped="140" meanWaitingTime="1.22" meanTravelTime="1171.17" meanSpeed="7.65" meanSpeedRelative="0.49" discarded="0" duration="1178"/>
+    <step time="66746.00" loaded="598527" inserted="594261" running="19396" waiting="11" ended="574865" arrived="574865" collisions="4468" teleports="0" halting="7801" stopped="140" meanWaitingTime="1.22" meanTravelTime="1171.17" meanSpeed="7.63" meanSpeedRelative="0.49" discarded="0" duration="1279"/>
+    <step time="66747.00" loaded="598527" inserted="594278" running="19397" w
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -25,5 +25,5 @@ st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: Vehicle 'bus_30300047.43' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=66641.00.
-Warning: Vehicle 'bus_30300127.31' performs emergency stop at the end of lane 
+Warning: No connection between edge '774546693#1' and edge 'tr_206_205' found.
+Warning: Vehicle 'bus_30300145.38'; junction collision with vehicle 'bus_30300042.34', lane=':cluster_12165038103_579252434_5_0', gap=-0.46, time=66739.00, st
