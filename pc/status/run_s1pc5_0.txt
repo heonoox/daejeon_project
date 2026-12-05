@@ -1,8 +1,9 @@
-﻿updated 2026-12-05T13:18:06
+﻿updated 2026-12-05T13:20:10
 sumo running: True
-    <step time="15115.00" loaded="23588" inserted="16862" running="1417" waiting="0" ended="15445" arrived="15445" collisions="1" teleports="0" halting="494" stopped="0" meanWaitingTime="0.60" meanTravelTime="1274.99" meanSpeed="9.55" meanSpeedRelative="0.56" discarded="0" duration="75"/>
-    <step time="15116.00" loaded="23588" inserted="16862" running="1416" waiting="0" ended="15446" arrived="15446" collisions="1" teleports="0" halting="495" stopped="0" meanWaitingTime="0.60" meanTravelTime="1275.11" meanSpeed="9.51" meanSpeedRelative="0.56" discarded="0" duration="97"/>
-    <step time="15117.00" loaded="23588" inserted="16864" running="1418" waiting="0" ended="15446" arrived="15446" collisions="1" teleports="0" halting="506" stopped="0" meanWaitingTime="0.60" meanTravelTime="1275.
+    <step time="16199.00" loaded="24800" inserted="18162" running="1541" waiting="0" ended="16621" arrived="16621" collisions="11" teleports="0" halting="562" stopped="0" meanWaitingTime="0.60" meanTravelTime="1276.60" meanSpeed="9.18" meanSpeedRelative="0.56" discarded="0" duration="35"/>
+    <step time="16200.00" loaded="24800" inserted="18162" running="1539" waiting="0" ended="16623" arrived="16623" collisions="11" teleports="0" halting="481" stopped="0" meanWaitingTime="0.60" meanTravelTime="1276.58" meanSpeed="9.25" meanSpeedRelative="0.56" discarded="0" duration="2743"/>
+    <step time="16201.00" loaded="24800" inserted="18163" running="1538" waiting="0" ended="16625" arrived="16625" collisions="11" teleports="0" halting="475" stopped="0" meanWaitingTime="0.60" meanTravelTime="1276.50" meanSpeed="9.37" meanSpeedRelative="0.57" discarded="0" du
 st_14400.00.xml.gz
+st_16200.00.xml.gz
 Warning: Vehicle 'h04f_70' performs emergency braking on lane ':cluster_11998756405_414675693_33_0' with decel=9.00, wished=4.50, severity=1.00, time=14586.00.
 Warning: Vehicle 'h03_382' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, se
