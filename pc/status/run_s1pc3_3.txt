@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T10:24:30
+﻿updated 2026-12-05T10:26:33
 sumo running: True
-    <step time="67603.00" loaded="610311" inserted="606985" running="18904" waiting="19" ended="588081" arrived="588081" collisions="1157" teleports="4" halting="7433" stopped="157" meanWaitingTime="1.27" meanTravelTime="1172.81" meanSpeed="7.66" meanSpeedRelative="0.50" discarded="0" duration="1057"/>
-    <step time="67604.00" loaded="610311" inserted="606995" running="18902" waiting="19" ended="588093" arrived="588093" collisions="1157" teleports="4" halting="7444" stopped="157" meanWaitingTime="1.27" meanTravelTime="1172.81" meanSpeed="7.69" meanSpeedRelative="0.50" discarded="0" duration="747"/>
-    <step time="67605.00" loaded="610311" inserted="607010" running="18904" waiting="19" ended="588106" arrived="588106" collisions="1158" teleports="4" halting="7444" stopped="153" meanWaitingTime="1.27" meanTravelTime="1172.81" meanSpeed="7.71" meanSpeedRelative="0.
+    <step time="67725.00" loaded="613235" inserted="608799" running="18878" waiting="20" ended="589921" arrived="589921" collisions="1177" teleports="4" halting="7801" stopped="159" meanWaitingTime="1.26" meanTravelTime="1173.08" meanSpeed="7.59" meanSpeedRelative="0.49" discarded="0" duration="1191"/>
+    <step time="67726.00" loaded="613235" inserted="608818" running="18886" waiting="22" ended="589932" arrived="589932" collisions="1177" teleports="4" halting="7847" stopped="158" meanWaitingTime="1.26" meanTravelTime="1173.08" meanSpeed="7.58" meanSpeedRelative="0.49" discarded="0" duration="1080"/>
+    <step time="67727.00" loaded="613235" inserted="608834" running="18888" waiting="21" ended="589946" arri
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: Vehicle 'bus_30300046.36' performs emergency stop at the end of lane '774898351#2_2' because of a red traffic light (decel=0.00, offset=4.00), time=67571.00.
-Warning: Vehicle 'bus_30300046.36' performs emergency stop at the end of lan
+Warning: No connection between edge '66642155#3' and edge 'sw_119_120' found.
+Warning: N
