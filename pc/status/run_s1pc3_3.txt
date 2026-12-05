@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T11:11:53
+﻿updated 2026-12-05T11:13:57
 sumo running: True
-    <step time="70872.00" loaded="641981" inserted="640343" running="11464" waiting="15" ended="628879" arrived="628879" collisions="1563" teleports="5" halting="4879" stopped="149" meanWaitingTime="1.35" meanTravelTime="1186.14" meanSpeed="7.60" meanSpeedRelative="0.48" discarded="0" duration="812"/>
-    <step time="70873.00" loaded="641981" inserted="640352" running="11464" waiting="15" ended="628888" arrived="628888" collisions="1564" teleports="5" halting="4873" stopped="153" meanWaitingTime="1.35" meanTravelTime="1186.14" meanSpeed="7.60" meanSpeedRelative="0.48" discarded="0" duration="1018"/>
-    <step time="70874.00" loaded="641981" inserted="640362" running="11467" waiting="15" ended="628895" arrived="628895" collisions="1564" teleports="5" halting="4890
+    <step time="71048.00" loaded="643658" inserted="641796" running="11241" waiting="16" ended="630555" arrived="630555" collisions="1584" teleports="5" halting="4208" stopped="157" meanWaitingTime="1.35" meanTravelTime="1186.82" meanSpeed="8.22" meanSpeedRelative="0.52" discarded="0" duration="743"/>
+    <step time="71049.00" loaded="643658" inserted="641806" running="11246" waiting="15" ended="630560" arrived="630560" collisions="1584" teleports="5" halting="4236" stopped="156" meanWaitingTime="1.35" meanTravelTime="1186.82" meanSpeed="8.21" meanSpeedRelative="0.52" discarded="0" duration="745"/>
+    <step time="71050.00" loaded="643658" inserted="641812" running="1
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
@@ -10,5 +10,5 @@ st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
 st_70200.00.xml.gz
-Warning: No connection between edge '28161122#3' and edge 'sw_104_103' found.
-Warning: Vehicle 'bus_30300063.51' performs emergency stop at the end of lane '-754812536#4_0' because of a red traffic light
+Warning: Vehicle 'bus_30300042.36' performs emergency stop at the end of lane '774889140#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=71047.00.
+Warning: Vehicle 'bus_30300047.49' performs emergency stop at the end of lane '924392587#0_0' because of a red traffic light (decel=0.
