@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T17:24:50
+﻿updated 2026-12-05T17:26:55
 sumo running: True
-    <step time="25938.00" loaded="64590" inserted="56385" running="12170" waiting="3" ended="44215" arrived="44215" collisions="172" teleports="0" halting="3957" stopped="111" meanWaitingTime="0.80" meanTravelTime="1081.20" meanSpeed="8.78" meanSpeedRelative="0.57" discarded="0" duration="1148"/>
-    <step time="25939.00" loaded="64590" inserted="56408" running="12178" waiting="3" ended="44230" arrived="44230" collisions="172" teleports="0" halting="3991" stopped="114" meanWaitingTime="0.80" meanTravelTime="1081.15" meanSpeed="8.78" meanSpeedRelative="0.57" discarded="0" duration="822"/>
-    <step time="25940.00" loaded="64590" inserted="56421" running="12183" waiting="3" ended="44238" arrived="44238" collisions="
+    <step time="26090.00" loaded="64590" inserted="58566" running="12831" waiting="0" ended="45735" arrived="45735" collisions="183" teleports="0" halting="4250" stopped="92" meanWaitingTime="0.80" meanTravelTime="1071.96" meanSpeed="8.70" meanSpeedRelative="0.56" discarded="0" duration="937"/>
+    <step time="26091.00" loaded="64590" inserted="58582" running="12838" waiting="1" ended="45744" arrived="45744" collisions="183" teleports="0" halting="4248" stopped="94" meanWaitingTime="0.80" meanTravelTime="1071.89" meanSpeed="8.71" meanSpeedRelative="0.56" discarded="0" duration="869"/>
+    <step time="26092.00" loaded="64590" inserted="58601" running="12849" waiting="0" end
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,5 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: Vehicle 'h06_8340'; junction collision with vehicle 'h06_8632', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.20, time=25870.00, stage=move.
-Warning: Vehicle 'h07_8917_d19421'; junction collision with vehicle 'h06_10814', lane=':cluster_
+Warning: Vehicle 'bus_30300088.5' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=26074.00.
+Warning: Vehicle 'bus_303000
