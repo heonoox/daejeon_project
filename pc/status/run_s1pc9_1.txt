@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T23:29:01
+﻿updated 2026-12-05T23:31:06
 sumo running: True
-    <step time="55429.00" loaded="424506" inserted="420495" running="15816" waiting="6" ended="404679" arrived="404679" collisions="2875" teleports="0" halting="6478" stopped="113" meanWaitingTime="1.28" meanTravelTime="1175.08" meanSpeed="7.60" meanSpeedRelative="0.49" discarded="0" duration="420"/>
-    <step time="55430.00" loaded="424506" inserted="420516" running="15830" waiting="6" ended="404686" arrived="404686" collisions="2875" teleports="0" halting="6437" stopped="122" meanWaitingTime="1.28" meanTravelTime="1175.07" meanSpeed="7.62" meanSpeedRelative="0.49" discarded="0" duration="635"/>
-    <step time="55431.00" loaded=
+    <step time="55632.00" loaded="427389" inserted="423407" running="15825" waiting="5" ended="407582" arrived="407582" collisions="2894" teleports="0" halting="6045" stopped="150" meanWaitingTime="1.28" meanTravelTime="1174.22" meanSpeed="8.12" meanSpeedRelative="0.52" discarded="0" duration="490"/>
+    <step time="55633.00" loaded="427389" inserted="423422" running="15823" waiting="5" ended="407599" arrived="407599" collisions="2894" teleports="0" halting="6065" stopped="149" meanWaitingTime="1.28" meanTravelTime="1174.20" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="566"/>
+    <step time="55634.00" loaded="427389" inserted="423433" running="15821" waiting="5" ended="407612" arrived="407612" collisions="2894" teleports="0" halting="6094" 
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -18,5 +18,5 @@ st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
 st_54000.00.xml.gz
-Warning: Vehicle 'bus_30300037.55'; collision with vehicle 'h14_11956', lane='490630821#1_0', gap=-3.13, time=55349.00, stage=move.
-Warning: Vehicle 'bus_3030
+Warning: Vehicle 'bus_30300003.14' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=55644.00.
+Warning: Vehicle 'bus_30300003.14' performs emergency stop at the end of
