@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T15:32:32
+﻿updated 2026-12-05T15:34:36
 sumo running: True
-    <step time="29186.00" loaded="111662" inserted="104312" running="18987" waiting="9" ended="85325" arrived="85325" collisions="451" teleports="0" halting="7359" stopped="125" meanWaitingTime="0.82" meanTravelTime="1044.63" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="1560"/>
-    <step time="29187.00" loaded="111662" inserted="104324" running="18985" waiting="9" ended="85339" arrived="85339" collisions="451" teleports="0" halting="7376" stopped="129" meanWaitingTime="0.82" meanTravelTime="1044.59" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="1261"/>
-    <step time="29188.00" loaded="111662" inserted="104341" running="18988" waiting="8" ended="85353" arrived="85353" collisions="451" teleports="0" halting="7391" stopped="134" meanWaitingTime="0.82" meanTravelTime="1044.67" meanSpeed="8.01" meanSpe
+    <step time="29296.00" loaded="111662" inserted="106058" running="19085" waiting="8" ended="86973" arrived="86973" collisions="462" teleports="0" halting="7027" stopped="129" meanWaitingTime="0.82" meanTravelTime="1045.79" meanSpeed="8.25" meanSpeedRelative="0.52" discarded="0" duration="1148"/>
+    <step time="29297.00" loaded="111662" inserted="106075" running="19087" waiting="8" ended="86988" arrived="86988" collisions="462" teleports="0" halting="7036" stopped="128" meanWaitingTime="0.82" meanTravelTime="1045.86" meanSpeed="8.24" meanSpeedRelative="0.52" discarded="0" duration="957"/>
+    <step time="29298.00" loade
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -12,5 +12,5 @@ st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
 st_28800.00.xml.gz
-Warning: Vehicle 'h07_13418' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=29172.00.
-Warning: No connection between edge '774546693#2' and edge 'tr_228_229' foun
+Warning: No connection between edge '33812802' and edge 'sw_116_115' found.
+Warning: No connection 
