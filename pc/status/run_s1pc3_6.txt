@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T12:57:25
-sumo running: True
-    <step time="88448.00" loaded="718890" inserted="718890" running="369" waiting="0" ended="718521" arrived="718521" collisions="0" teleports="0" halting="156" stopped="49" meanWaitingTime="1.50" meanTravelTime="1220.65" meanSpeed="6.63" meanSpeedRelative="0.43" discarded="0" duration="34"/>
-    <step time="88449.00" loaded="718890" inserted="718890" running="368" waiting="0" ended="718522" arrived="718522" collisions="0" teleports="0" halting="159" stopped="51" meanWaitingTime="1.50" meanTravelTime="1220.67" meanSpeed="6.62" meanSpeedRelative="0.43" discarded="0" duration="33"/>
-    <step time="88450.00" loaded="718890" inserted="718890" running="368" waitin
+﻿updated 2026-12-05T12:59:31
+sumo running: False
+    <step time="89998.00" loaded="718890" inserted="718890" running="164" waiting="0" ended="718726" arrived="718726" collisions="1" teleports="0" halting="61" stopped="17" meanWaitingTime="1.50" meanTravelTime="1222.49" meanSpeed="6.18" meanSpeedRelative="0.45" discarded="0" duration="31"/>
+    <step time="89999.00" loaded="718890" inserted="718890" running="163" waiting="0" ended="718727" arrived="718727" collisions="1" teleports="0" halting="62" stopped="16" meanWaitingTime="1.50" meanTravelTime="1222.50" meanSpeed="6.14" meanSpeedRelative="0.44" discarded="0" duration="31"/>
+</summary>
 st_88200.00.xml.gz
-Warning: At actuated tlLogic 'cluster_cluster_11230559462_13630137242_13630137243_13630137265_#10more_cluster_11230559537_13645241523', actuated phase 7 has no controlling detector.
-Warning: At actuated tlLogic 'cluster_cluster_11230559462_13630137242_13630137243_13630137265_#10more_cluster_11230559537_13645241523', linkIndex 12,13,14,15,16,19,20,2
+DijkstraRouter answered 136 queries and explored 1470.44 edges on average.
+DijkstraRouter spent 0.24s answering queries (1.74ms on average).
