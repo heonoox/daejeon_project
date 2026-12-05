@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T14:49:03
+﻿updated 2026-12-05T14:51:07
 sumo running: True
-    <step time="26767.00" loaded="76246" inserted="68573" running="15467" waiting="4" ended="53106" arrived="53106" collisions="232" teleports="0" halting="5750" stopped="108" meanWaitingTime="0.80" meanTravelTime="1041.18" meanSpeed="8.36" meanSpeedRelative="0.53" discarded="0" duration="675"/>
-    <step time="26768.00" loaded="76246" inserted="68591" running="15476" waiting="4" ended="53115" arrived="53115" collisions="232" teleports="0" halting="5788" stopped="107" meanWaitingTime="0.80" meanTravelTime="1041.15" meanSpeed="8.37" meanSpeedRelative="0.53" discarded="0" duration="842"/>
-    <step time="26769.00" loaded="76246" inserted="68612" running="15484" waiting="4" ended="53128" arrived="53128" collisions="232" teleports="0" halting="5819" stopped="113" meanWaitingTime="0.80" mean
+    <step time="26905.00" loaded="79095" inserted="70539" running="15767" waiting="3" ended="54772" arrived="54772" collisions="247" teleports="0" halting="5690" stopped="129" meanWaitingTime="0.80" meanTravelTime="1036.73" meanSpeed="8.62" meanSpeedRelative="0.54" discarded="0" duration="1323"/>
+    <step time="26906.00" loaded="79095" inserted="70547" running="15766" waiting="3" ended="54781" arrived="54781" collisions="247" teleports="0" halting="5688" stopped="122" meanWaitingTime="0.80" meanTravelTime="1036.68" meanSpeed="8.61" meanSpeedRelative="0.54" discarded="0" duration="1038"/>
+    <step time="26907.00" loaded="79095" inserted="70570" running="15777" waiting="1" ended="54793" arrived="54793" collisions="247" teleports="0" hal
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,5 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: Vehicle 'bus_30300088.6' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=26769.00.
-Warning: Vehicle 'bus_30300088.6' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=26770.00.
+Warning: No connection between edge '66642155#3' and edge 'sw_116_117' found.
+Warning: No connection between edge '774
