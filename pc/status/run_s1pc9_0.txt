@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T17:55:59
+﻿updated 2026-12-05T17:58:03
 sumo running: True
-    <step time="27853.00" loaded="90672" inserted="84285" running="17447" waiting="6" ended="66838" arrived="66838" collisions="326" teleports="0" halting="6106" stopped="140" meanWaitingTime="0.82" meanTravelTime="1027.11" meanSpeed="8.63" meanSpeedRelative="0.54" discarded="0" duration="763"/>
-    <step time="27854.00" loaded="90672" inserted="84299" running="17447" waiting="5" ended="66852" arrived="66852" collisions="326" teleports="0" halting="6106" stopped="143" meanWaitingTime="0.82" meanTravelTime="1027.08" meanSpeed="8.66" meanSpeedRelative="0.54" discarded="0" duration="1214"/>
-    <step time="27855.00" loaded="90672" inserted="84309" running="17444" waiting="5" ended="66865" arrived="66865" collisions="326" teleports="0" halting="6098" stopped="140" meanWaitingTime="0.82" meanTravelTime="1027.08" meanSpeed="8.68" meanSpeedRelative="0.54" discarded=
+    <step time="27977.00" loaded="93543" inserted="86117" running="17590" waiting="8" ended="68527" arrived="68527" collisions="336" teleports="0" halting="6712" stopped="128" meanWaitingTime="0.82" meanTravelTime="1027.69" meanSpeed="8.20" meanSpeedRelative="0.52" discarded="0" duration="1059"/>
+    <step time="27978.00" loaded="93543" inserted="86135" running="17600" waiting="8" ended="68535" arrived="68535" collisions="336" teleports="0" halting="6722" stopped="122" meanWaitingTime="0.82" meanTravelTime="1027.65" meanSpeed="8.18" meanSpeedRelative="0.52" discarded="0" duration="1337"/>
+    <step time="27979.00" loaded="93543" inserted="86148" running="17605" waiting="8" ended="68543" arrived="68543" collisions="336" teleports="0" halting="6779" stopped="116" meanWaitingTime="0.82" meanTravelTime="1027.72" meanSpeed="8.17" meanSpeedRelative="0.
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: No connection between edge '774546692#0' and edge 'sw_116_117' found.
-Warning: No connection between ed
+Warning: Vehicle 'bus_30300003.1' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=27964.00.
+Warning: Vehicle 'bus_30300003.1' performs emergency st
