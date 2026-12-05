@@ -123,7 +123,7 @@ while t < END and traci.simulation.getMinExpectedNumber() > 0:
     t += 60; traci.simulationStep(t); dead = set()  # 이번 분에 뺀 차(같은 목록에서 다시 묻지 않게)
     for v in traci.vehicle.getIDList():
         if v in dead: continue
-        if v.startswith('bus_'):  # 버스 구하기: 순간이동(5분) 전에 BUSW초 넘게 못 움직이면 승용차에 양보 안 함 + 앞·옆 승용차 뺌
+        if v.startswith(('bus_', 'feeder_')):  # 버스 구하기(② 지선 포함): 순간이동(5분) 전에 BUSW초 넘게 못 움직이면 승용차에 양보 안 함 + 앞·옆 승용차 뺌
             w = traci.vehicle.getWaitingTime(v)
             if w >= BUSW:
                 cur = traci.vehicle.getLaneID(v); e = traci.vehicle.getRoadID(v); x = traci.vehicle.getLanePosition(v); gone = set()
@@ -149,7 +149,7 @@ while t < END and traci.simulation.getMinExpectedNumber() > 0:
                     if w >= 600:
                         lv = ld[0]
                         if lv.startswith('h'): gone.add(lv); kind = '교착-앞차뺌'
-                        elif lv.startswith('bus_'):
+                        elif lv.startswith(('bus_', 'feeder_')):
                             try: traci.vehicle.setParameter(lv, 'junctionModel.ignoreTypes', 'car')
                             except traci.TraCIException: pass
                             traci.vehicle.setSpeedMode(lv, 48); traci.vehicle.setSpeed(lv, 4); rescued.add(lv); kind = '교착-앞버스'
