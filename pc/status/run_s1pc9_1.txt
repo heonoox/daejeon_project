@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T19:42:16
+﻿updated 2026-12-05T19:44:20
 sumo running: True
-    <step time="31544.00" loaded="149772" inserted="141985" running="19978" waiting="13" ended="122007" arrived="122007" collisions="339" teleports="0" halting="7948" stopped="141" meanWaitingTime="0.89" meanTravelTime="1082.48" meanSpeed="7.93" meanSpeedRelative="0.50" discarded="0" duration="1992"/>
-    <step time="31545.00" loaded="149772" inserted="142006" running="19983" waiting="13" ended="122023" arrived="122023" collisions="339" teleports="0" halting="7954" stopped="142" meanWaitingTime="0.89" meanTravelTime="1082.51" meanSpeed="7.93" meanSpeedRelative="0.50" discarded="0" duration="1278"/>
-    <step time="31546.00" loaded="149772" inserted="142017" running="19968" waiting="13" ended="122049" arrived="122049" collisions="339" teleports="0" halting="7981" stopped="138" meanWaitingTime="0.89" meanTravelTime="1082.53" meanSpeed="7.92" mean
+    <step time="31625.00" loaded="149772" inserted="143247" running="20001" waiting="11" ended="123246" arrived="123246" collisions="354" teleports="0" halting="8112" stopped="147" meanWaitingTime="0.89" meanTravelTime="1083.38" meanSpeed="7.80" meanSpeedRelative="0.50" discarded="0" duration="1885"/>
+    <step time="31626.00" loaded="149772" inserted="143256" running="19991" waiting="11" ended="123265" arrived="123265" collisions="354" teleports="0" halting="8118" stopped="139" meanWaitingTime="0.89" meanTravelTime="1083.46" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="1132"/>
+    <step time="31627.00" loaded="149772" inserted="143271" running="19990" waiting="12" ended="123281" arrived="123281" collisions="354" teleports="0" halting="8137" stopped="143" meanWaitingTime="0.89" meanTravelTime="1083.49" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_227_228' found.
-Warning: No conne
+Warning: No connection between edge '774546693#2' and edge 'tr_232_233' found.
+Warning: No connection between edge '1239558222#1' and edge 'sw_
