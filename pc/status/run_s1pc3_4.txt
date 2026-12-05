@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T12:01:41
+﻿updated 2026-12-05T12:03:45
 sumo running: True
-    <step time="76299.00" loaded="680870" inserted="680020" running="8541" waiting="6" ended="671479" arrived="671479" collisions="297" teleports="0" halting="3418" stopped="166" meanWaitingTime="1.44" meanTravelTime="1197.92" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="213"/>
-    <step time="76300.00" loaded="680870" inserted="680027" running="8541" waiting="5" ended="671486" arrived="671486" collisions="297" teleports="0" halting="3356" stopped="168" meanWaitingTime="1.44" meanTravelTime="1197.91" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="271"/>
-    <step time="76301.00" loaded="680870" inserted="680035" running="8541" waiting="5" ended="671494" arrived="671494" collisions="297" teleports="0" halting="3322" stopped="166" meanWaitingTime="1.44" meanTravelTime="1197.91" meanSpeed="8.10" meanS
+    <step time="76668.00" loaded="683468" inserted="682422" running="8478" waiting="2" ended="673944" arrived="673944" collisions="311" teleports="0" halting="3157" stopped="162" meanWaitingTime="1.44" meanTravelTime="1198.33" meanSpeed="8.69" meanSpeedRelative="0.54" discarded="0" duration="388"/>
+    <step time="76669.00" loaded="683468" inserted="682428" running="8475" waiting="2" ended="673953" arrived="673953" collisions="311" teleports="0" halting="3187" stopped="160" meanWaitingTime="1.44" meanTravelTime="1198.32" meanSpeed="8.65" meanSpeedRelative="0.54" discarded="0" duration="447"/>
+    <step time="76670.00" loaded="683468" inserted="682430" running="8468" waiting="2" ended="673962" arrived="673962" collisions="311" telep
 st_72000.00.xml.gz
 st_73800.00.xml.gz
 st_75600.00.xml.gz
-Warning: Vehicle 'bus_30300145.48' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=76296.00.
-Warning: Vehicle 'bus_30300145.48' performs emergency stop at the end o
+Warning: Vehicle 'h21_855' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=76657.00.
+Warning: V
