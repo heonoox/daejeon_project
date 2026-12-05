@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T09:03:59
+﻿updated 2026-12-05T09:06:03
 sumo running: True
-    <step time="62116.00" loaded="525360" inserted="523184" running="18450" waiting="10" ended="504734" arrived="504734" collisions="358" teleports="4" halting="7490" stopped="151" meanWaitingTime="1.31" meanTravelTime="1162.74" meanSpeed="7.71" meanSpeedRelative="0.49" discarded="0" duration="515"/>
-    <step time="62117.00" loaded="525360" inserted="523199" running="18453" waiting="10" ended="504746" arrived="504746" collisions="359" teleports="4" halting="7535" stopped="153" meanWaitingTime="1.31" meanTravelTime="1162.72" meanSpeed="7.69" meanSpeedRelative="0.49" discarded="0" duration="555"/>
-    <step time="62118.00" loaded="525360" inserted="52321
+    <step time="62306.00" loaded="528442" inserted="526134" running="18605" waiting="7" ended="507529" arrived="507529" collisions="390" teleports="4" halting="7512" stopped="144" meanWaitingTime="1.31" meanTravelTime="1162.89" meanSpeed="7.76" meanSpeedRelative="0.50" discarded="0" duration="739"/>
+    <step time="62307.00" loaded="528442" inserted="526156" running="18611" waiting="7" ended="507545" arrived="507545" collisions="390" teleports="4" halting="7501" stopped="147" meanWaitingTime="1.31" meanTravelTime="1162.89" meanSpeed="7.78" meanSpeedRelative="0.50" discarded="0" duration="593"/>
+    <step time="62308.00" loaded="528442" inserted="526170" running="18614" waiting="7" ended="507556" arrived="507556" collisions
 st_59400.00.xml.gz
 st_61200.00.xml.gz
-Warning: Vehicle 'bus_30300047.37' performs emergency stop at the end of lane '38141837#19_0' because of a red traffic light (decel=0.00, offset=4.00), time=62119.00.
-Warning: V
+Warning: Vehicle 'bus_30300041.49' performs emergency stop at the end of lane '481846693#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=62276.00.
+Warning: Vehicle 'bus_30300041.49' performs emergency stop at the end of lane '481846693#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=62277.00
