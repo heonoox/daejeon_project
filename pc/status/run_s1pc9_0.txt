@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T18:25:19
+﻿updated 2026-12-05T18:27:24
 sumo running: True
-    <step time="29376.00" loaded="114896" inserted="107351" running="19192" waiting="7" ended="88159" arrived="88159" collisions="487" teleports="0" halting="7334" stopped="136" meanWaitingTime="0.83" meanTravelTime="1047.72" meanSpeed="8.06" meanSpeedRelative="0.51" discarded="0" duration="1137"/>
-    <step time="29377.00" loaded="114896" inserted="107362" running="19191" waiting="7" ended="88171" arrived="88171" collisions="487" teleports="0" halting="7338" stopped="136" meanWaitingTime="0.83" meanTravelTime="1047.75" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" duration="1423"/>
-    <step time="29378.00" loaded="114896" inserted="107378" running="19190" waiting="6" ended="88188" arrived="88188" collisions=
+    <step time="29485.00" loaded="114896" inserted="109116" running="19230" waiting="9" ended="89886" arrived="89886" collisions="496" teleports="0" halting="7382" stopped="125" meanWaitingTime="0.83" meanTravelTime="1048.74" meanSpeed="7.93" meanSpeedRelative="0.51" discarded="0" duration="758"/>
+    <step time="29486.00" loaded="114896" inserted="109135" running="19228" waiting="9" ended="89907" arrived="89907" collisions="496" teleports="0" halting="7390" stopped="123" meanWaitingTime="0.83" meanTravelTime="1048.73" meanSpeed="7.95" meanSpeedRelative="0.51" discarded="0" duration="634"/>
+    <step time="29487.00" loaded="114896" inserted="109158" running="19235" waiting="9" ended="89923" arrived="89923" collisions="496" teleports="0" halting="7409" stopped="119" meanWai
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -12,5 +12,5 @@ st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
 st_28800.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warn
+Warning: Vehicle 'h08f_461_d14781'; junction collision with vehicle 'h07f_12398_d1466', lane=':cluster_305671688_9063941328_10_0', gap=-6.13, time=29464.00, stage=move.
+Warning: No connection between edge '77454669
