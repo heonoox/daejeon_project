@@ -20,7 +20,7 @@ DIRR = J("ppt/대화_분석/지선_방향별_경로.json")["노선"]
 R = {}
 for n in ("석교동", "산성동"):
     x = DIRR[n[:2] + " 지선"]; st = x["갈때"]["정류장"] + x["올때"]["정류장"]
-    R[n] = {"경로": x["갈때"]["경로"] + x["올때"]["경로"], "정류장": [s["이름"] for s in st], "점": [(s["lng"], s["lat"]) for s in st]}
+    R[n] = {"경로": x["갈때"]["경로"] + x["올때"]["경로"], "정류장": [s["이름"] for s in st], "점": [(s["lng"], s["lat"]) for s in st], "갈때": {s["이름"] for s in x["갈때"]["정류장"]}}
     STOP.update({s["이름"]: (s["lng"], s["lat"]) for s in reversed(st)})   # 이름표는 갈 때 정류장 위치에
 BUS = {"석교동": 6, "산성동": 7}
 COL = {"석교동": "#E8422E", "산성동": "#2F6FE0"}
@@ -65,7 +65,7 @@ def panel(ax, n, r):
     for j, s in enumerate(seq):
         if s in STOP:
             ax.scatter(*STOP[s], s=60, color="white", ec=c, lw=2, zorder=5)
-            ax.annotate(f"{j + 1} {s.split('(')[0]}", STOP[s], xytext=FIX.get(s, OFF[j % 2])[0], ha=FIX.get(s, OFF[j % 2])[1], va="center", textcoords="offset points", fontsize=11, color="#333", zorder=8,
+            ax.annotate(f"{j + 1} {s.split('(')[0]}" if s in r["갈때"] else f"{s.split('(')[0]} (올 때만)", STOP[s], xytext=FIX.get(s, OFF[j % 2])[0], ha=FIX.get(s, OFF[j % 2])[1], va="center", textcoords="offset points", fontsize=11, color="#333", zorder=8,
                         bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
     for p, nm in TRAM:
         if x0 < p[0] < x1 and y0 < p[1] < y1:
