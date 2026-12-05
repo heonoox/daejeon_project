@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T09:26:41
+﻿updated 2026-12-05T09:28:44
 sumo running: True
-    <step time="64139.00" loaded="559392" inserted="554760" running="19403" waiting="8" ended="535357" arrived="535357" collisions="634" teleports="4" halting="8140" stopped="142" meanWaitingTime="1.29" meanTravelTime="1164.56" meanSpeed="7.54" meanSpeedRelative="0.48" discarded="0" duration="840"/>
-    <step time="64140.00" loaded="559392" inserted="554773" running="19358" waiting="8" ended="535415" arrived="535415" collisions="634" teleports="4" halting="8071" stopped="141" meanWaitingTime="1.29" meanTravelTime="1164.66" meanSpeed="7.55" meanSpeedRelative="0.48" discarded="0" duration="724"/>
-    <step time="64141.00" loaded="559392" inserted="554787" running="19356" waiting="8" ended="535431" arrived="535431" collisions="635" teleports="4" halting="8037" stopped="141" meanWaitingTime="1.29" meanTravelTime="1164.65" meanSpeed="7.55" meanSpe
+    <step time="64316.00" loaded="559392" inserted="557410" running="19432" waiting="12" ended="537978" arrived="537978" collisions="652" teleports="4" halting="8491" stopped="133" meanWaitingTime="1.29" meanTravelTime="1164.98" meanSpeed="7.36" meanSpeedRelative="0.47" discarded="0" duration="972"/>
+    <step time="64317.00" loaded="559392" inserted="557430" running="19437" waiting="14" ended="537993" arrived="537993" collisions="652" teleports="4" halting="8515" stopped="132" meanWaitingTime="1.29" meanTravelTime="1164.98" meanSpeed="7.36" meanSpeedRelative="0.47" discarded="0" duration="717"/>
+    <step time="64318.00" loaded="559392" inserted="557447" running="19443" waiting="14"
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
-Warning: Vehicle 'bus_30300068.33' performs emergency stop at the end of lane '-1409951158_0' because of a red traffic light (decel=0.00, offset=4.00), time=64144.00.
-Warning: Vehicle 'bus_30300108.27' performs emergency stop at the end of lane '53259881#1_0' because of a red traffic light (decel=0.00, off
+Warning: No connection between stop 'stop_8007565' and stop 'ts_sw_118_117' found.
+Warning: Vehicle 'bu
