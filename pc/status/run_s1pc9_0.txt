@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T17:47:40
+﻿updated 2026-12-05T17:49:45
 sumo running: True
-    <step time="27344.00" loaded="84862" inserted="76905" running="16591" waiting="3" ended="60314" arrived="60314" collisions="275" teleports="0" halting="6567" stopped="106" meanWaitingTime="0.82" meanTravelTime="1026.83" meanSpeed="8.16" meanSpeedRelative="0.51" discarded="0" duration="1237"/>
-    <step time="27345.00" loaded="84862" inserted="76914" running="16589" waiting="3" ended="60325" arrived="60325" collisions="275" teleports="0" halting="6589" stopped="110" meanWaitingTime="0.82" meanTravelTime="1026.78" meanSpeed="8.14" meanSpeedRelative="0.51" discarded="0" duration="1160"/>
-    <step time="27346.00" loaded="84862" inserted="76924" running="16585" waiting="3" ended="60339" arr
+    <step time="27468.00" loaded="84862" inserted="78662" running="16746" waiting="5" ended="61916" arrived="61916" collisions="288" teleports="0" halting="6312" stopped="117" meanWaitingTime="0.82" meanTravelTime="1026.45" meanSpeed="8.38" meanSpeedRelative="0.53" discarded="0" duration="1076"/>
+    <step time="27469.00" loaded="84862" inserted="78675" running="16746" waiting="5" ended="61929" arrived="61929" collisions="288" teleports="0" halting="6334" stopped="111" meanWaitingTime="0.82" meanTravelTime="1026.38" meanSpeed="8.35" meanSpeedRelative="0.53" discarded="0" duration="794"/>
+    <step time="27470.00" loaded="84862" inserted="78687" running="16741" waitin
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Invalid arrivalPos 169.20 given for person 'pb354145x' walking to edge '774882400#0'. Using edge end instead.
-Warning: Vehicle 'h07f_9062'; junction collision with vehicle 'h07_7164', lane=':cluster_5313632196_6261202623_1
+Warning: Vehicle 'h07_18313_d10784'; junction collision with vehicle 'h07f_6592_d18608', lane=':cluster_13954729705_13954743384_13954743387_3399376536_3_0', gap=-6.49, time=27465.00, stage=move.
+Warning: No connection betwe
