@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T17:53:54
+﻿updated 2026-12-05T17:55:59
 sumo running: True
-    <step time="27729.00" loaded="90672" inserted="82467" running="17205" waiting="5" ended="65262" arrived="65262" collisions="308" teleports="0" halting="6039" stopped="119" meanWaitingTime="0.82" meanTravelTime="1026.36" meanSpeed="8.74" meanSpeedRelative="0.55" discarded="0" duration="707"/>
-    <step time="27730.00" loaded="90672" inserted="82480" running="17213" waiting="5" ended="65267" arrived="65267" collisions="308" teleports="0" halting="6081" stopped="120" meanWaitingTime="0.82" meanTravelTime="1026.34" meanSpeed="8.74" meanSpeedRelative="0.55" discarded="0" duration="853"/>
-    <step time="27731.00" loaded="90672" inserted="82491" running="17198" waiting="5" ended="65293" arrived="65293" collisions="308" teleports="0" halting="6109" stopped="118" meanWaitingTime="0.82" meanTravelTime="1026.46" meanSpeed="8.73" meanSpeedRelative="0.55" discarded="0" dur
+    <step time="27853.00" loaded="90672" inserted="84285" running="17447" waiting="6" ended="66838" arrived="66838" collisions="326" teleports="0" halting="6106" stopped="140" meanWaitingTime="0.82" meanTravelTime="1027.11" meanSpeed="8.63" meanSpeedRelative="0.54" discarded="0" duration="763"/>
+    <step time="27854.00" loaded="90672" inserted="84299" running="17447" waiting="5" ended="66852" arrived="66852" collisions="326" teleports="0" halting="6106" stopped="143" meanWaitingTime="0.82" meanTravelTime="1027.08" meanSpeed="8.66" meanSpeedRelative="0.54" discarded="0" duration="1214"/>
+    <step time="27855.00" loaded="90672" inserted="84309" running="17444" waiting="5" ended="66865" arrived="66865" collisions="326" teleports="0" halting="6098" stopped="140" meanWaitingTime="0.82" meanTravelTime="1027.08" meanSpeed="8.68" meanSpeedRelative="0.54" discarded=
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Vehicle 'bus_30300039.1'; collision with vehicle 'h07_2873', lane='923326981_3', gap=-5.98, time=27670.00, stage=move.
-Warning: Vehicle 'h07f_9579'; junction collision with vehicle 'h07_284_d829', lane=':cluster_12853655627_4634655646_13_0', gap=-6.02, time=2767
+Warning: No connection between edge '774546692#0' and edge 'sw_116_117' found.
+Warning: No connection between ed
