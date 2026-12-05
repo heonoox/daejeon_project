@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T14:40:48
+﻿updated 2026-12-05T14:42:52
 sumo running: True
-    <step time="26257.00" loaded="67509" inserted="61060" running="13640" waiting="0" ended="47420" arrived="47420" collisions="192" teleports="0" halting="4878" stopped="101" meanWaitingTime="0.80" meanTravelTime="1061.89" meanSpeed="8.50" meanSpeedRelative="0.55" discarded="0" duration="685"/>
-    <step time="26258.00" loaded="67509" inserted="61078" running="13644" waiting="0" ended="47434" arrived="47434" collisions="192" teleports="0" halting="4940" stopped="104" meanWaitingTime="0.80" meanTravelTime="1061.82" meanSpeed="8.47" meanSpeedRelative="0.55" discarded="0" duration="717"/>
-    <step time="26259.00" loaded="67509" inserted="61093" running="13643" waiting="0" ended="47450" arrived="47450" collisions="192" teleports="0" halting="4952" stopped="100" meanWaiti
+    <step time="26395.00" loaded="70491" inserted="63096" running="14211" waiting="3" ended="48885" arrived="48885" collisions="203" teleports="0" halting="5768" stopped="91" meanWaitingTime="0.80" meanTravelTime="1054.55" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="622"/>
+    <step time="26396.00" loaded="70491" inserted="63104" running="14209" waiting="3" ended="48895" arrived="48895" collisions="203" teleports="0" halting="5778" stopped="94" meanWaitingTime="0.80" meanTravelTime="1054.50" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="847"/>
+    <step time="26397.00" loaded="70491" inserted="63123" running="14214" waiting="2" ended="48909" arrived="48909" collisions="203" teleports="0" halting="5813" stop
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,5 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: Vehicle 'h07f_768_d13416' performs emergency braking on lane '972224190#1_2' with decel=9.00, wished=4.50, severity=1.00, time=26261.00.
-Warning: Vehicle 'bus_30300088.5' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=
+Warning: Invalid arrivalPos 89.41 given for person 'pb253326x' walking to edge '1239558223#0'. Using edge end instead.
+Warning: Vehicle 'h07f_4107_d7570'; junction col
