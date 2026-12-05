@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T17:20:41
+﻿updated 2026-12-05T17:22:46
 sumo running: True
-    <step time="25634.00" loaded="58908" inserted="52082" running="10512" waiting="2" ended="41570" arrived="41570" collisions="152" teleports="0" halting="3657" stopped="108" meanWaitingTime="0.80" meanTravelTime="1098.73" meanSpeed="8.47" meanSpeedRelative="0.56" discarded="0" duration="1360"/>
-    <step time="25635.00" loaded="58908" inserted="52105" running="10525" waiting="0" ended="41580" arrived="41580" collisions="152" teleports="0" halting="3673" stopped="106" meanWaitingTime="0.80" meanTravelTime="1098.67" meanSpeed="8.45" meanSpeedRelative="0.56" discarded="0" duration="1027"/>
-    <step time="25636.00" loaded="58908" inserted="52122" running="10533" waiting="0" ended="41589" arrived="41589" collisions="152" teleports="0" halting="3701" stopped="107" meanWaitingTime="0.80" me
+    <step time="25786.00" loaded="61752" inserted="54228" running="11387" waiting="0" ended="42841" arrived="42841" collisions="162" teleports="0" halting="3931" stopped="103" meanWaitingTime="0.80" meanTravelTime="1089.61" meanSpeed="8.53" meanSpeedRelative="0.56" discarded="0" duration="720"/>
+    <step time="25787.00" loaded="61752" inserted="54242" running="11396" waiting="0" ended="42846" arrived="42846" collisions="162" teleports="0" halting="3941" stopped="101" meanWaitingTime="0.80" meanTravelTime="1089.66" meanSpeed="8.52" meanSpeedRelative="0.56" discarded="0" duration="1074"/>
+    <step time="25788.00" loaded="61752" inserted="54249" running="11395" waiting="0" ended="42854" arrived="42854" collisions="162" teleports
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,5 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: No connection between edge '929117953#2' and edge 'sw_107_106' found.
-Warning: No connection between stop 'stop_8005110' and stop 's
+Warning: Vehicle 'h07_494' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=25764.00.
+Warning: Vehicle 'h07f_3238_d8452' performs emergenc
