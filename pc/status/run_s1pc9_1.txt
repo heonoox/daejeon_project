@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T01:36:16
+﻿updated 2026-12-06T01:38:21
 sumo running: True
-    <step time="66083.00" loaded="586480" inserted="584167" running="19595" waiting="12" ended="564572" arrived="564572" collisions="4323" teleports="0" halting="7799" stopped="138" meanWaitingTime="1.22" meanTravelTime="1169.62" meanSpeed="7.35" meanSpeedRelative="0.47" discarded="0" duration="805"/>
-    <step time="66084.00" loaded="586480" inserted="584181" running="19594" waiting="11" ended="564587" arrived="564587" collisions="4323" teleports="0" halting="7765" stopped="138" meanWaitingTime="1.22" meanTravelTime="1169.63" meanSpeed="7.44" meanSpeedRelative="0.48" discarded="0" duration="756"/>
-    <step time="66085.00" loaded="586480" inserted="584192" running="19584" waiting="14" ended="564608" arrived="564608" collisions="4323" teleports="0" halting="7719" stopped="137" meanWaitingTime="1.22" meanTravelTime="1169.62" meanSpeed="7.53" meanSpeedRelative
+    <step time="66178.00" loaded="589539" inserted="585667" running="19590" waiting="11" ended="566077" arrived="566077" collisions="4339" teleports="0" halting="8515" stopped="124" meanWaitingTime="1.22" meanTravelTime="1169.78" meanSpeed="7.19" meanSpeedRelative="0.47" discarded="0" duration="1286"/>
+    <step time="66179.00" loaded="589539" inserted="585680" running="19591" waiting="11" ended="566089" arrived="566089" collisions="4339" teleports="0" halting="8569" stopped="125" meanWaitingTime="1.22" meanTravelTime="1169.79" meanSpeed="7.19" meanSpeedRelative="0.47" discarded="0" duration="1015"/>
+    <step time="66180.00" loaded="589539" inserted="585702" running="19515" waiting="11" ended="566187" arrived="56
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -24,5 +24,5 @@ st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
-Warning: Vehicle 'bus_30300045.24' performs emergency braking on lane ':cluster_12160165930_323136258_5_0' with decel=7.00, wished=4.00, severity=1.00, time=66050.00.
-Warning: Vehicle 'bus_30300041.68' performs emergency stop at th
+Warning: Vehicle 'bus_30300077.42'; side collision with vehicle 'bus_30300049.31', lane='291090300#0_0', gap=-9.84, time=66180.00, stage=laneChange.
+Warning: Vehicle 'bus_30300131.41'; 
