@@ -1,2 +1,16 @@
 ﻿12-05 13:57:24 시작
 12-05 13:57:33 실행 0 state=C:\tram\pcrun\sumo\st_s1_0400.xml.gz seed=501 SKIP=pb314221
+12-05 16:04:38 실행 0 시뮬레이션 시간 30292 에서 10분째 멈춤 -> 끄고 다시
+12-05 16:04:43 실행 0 끝 t=30292 멈춤=True
+12-05 16:04:43 결과 복사 stops.xml.gz 1MB
+12-05 16:04:43 결과 복사 tripinfo.xml.gz 14MB
+12-05 16:04:43 결과 복사 person_summary.xml.gz 0MB
+12-05 16:04:44 결과 복사 edgedata.xml 7MB
+12-05 16:04:44 결과 복사 edgedata_vdslink.xml 3MB
+12-05 16:04:44 결과 복사 stats.xml 0MB
+12-05 16:04:44 결과 복사 summary.xml 4MB
+12-05 16:04:44 결과 복사 replan.csv 0MB
+12-05 16:04:44 결과 복사 removed.csv 0MB
+12-05 16:04:44 결과 복사 bus_rescue.csv 0MB
+12-05 16:04:44 결과 복사 run.out 0MB
+12-05 16:04:44 실행 1 state=C:\tram\pcrun\runs\s1pc6_0\st_28800.00.xml.gz seed=502 SKIP=pb314221

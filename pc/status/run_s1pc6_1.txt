@@ -1,0 +1,7 @@
+﻿updated 2026-12-05T16:05:41
+sumo running: False
+
+<summary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/summary_file.xsd">
+</summary>
+Error: Bus stop 'stop_8001647' is not connected to arrival edge '395949120#0' for person 'pb101226x' walking from edge '928793620#1'.
+Quitting (on error).
