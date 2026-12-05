@@ -7,19 +7,20 @@ src = open(os.path.join(ROOT, "ppt/feeder_life.py")).read(); L = {"__file__": os
 exec(src[:src.index("def plan(")], L)
 D = L["dong"]; rows = {n: [] for n in D}
 TRAM = [tuple(f["geometry"]["coordinates"]) for f in json.load(open(os.path.join(ROOT, "public/data/tram/daejeon_tram_stations.geojson")))["features"]]
+BUS = [tuple(f["geometry"]["coordinates"]) for f in L["STOPS"]]
 SUB = [tuple(f["geometry"]["coordinates"]) for f in json.load(open(os.path.join(ROOT, "public/data/subway/daejeon_subway_stations.geojson")))["features"]]
 for oa in L["R"]["oas"]:
     e = oa["properties"]["elderlyPop"] or 0
     if not e: continue
     c = L["centroid"](oa["geometry"])
     n = next((n for n, f in D.items() if L["inside"](c[0], c[1], f["geometry"])), None)
-    if n: T, need = L["t0"](c); rows[n].append((e, T, need, min(L["dist"](c, q) for q in SUB) <= L["WALK_M"]))
+    if n: T, need = L["t0"](c); rows[n].append((e, T, need, min(L["dist"](c, q) for q in SUB) <= L["WALK_M"], min(L["dist"](c, q) for q in BUS)))
 out = []
 for n, rs in rows.items():
     E = sum(e for e, *_ in rs)
     if not E: continue
-    o20 = sum(e for e, T, nd, _ in rs if nd or T > 20); o30 = sum(e for e, T, nd, _ in rs if nd or T > 30)
-    out.append(dict(동=n, 구=D[n]["properties"]["gu"], 노인=round(E), 못감=round(sum(e for e, _, nd, _ in rs if nd)), 밖20=round(o20), 밖30=round(o30), 밖20_비율=round(100 * o20 / E), 밖30_비율=round(100 * o30 / E), 트램역_km=round(min(L["dist"](L["centroid"](D[n]["geometry"]), q) for q in TRAM) / 1000, 1), 지하철_걸어서=round(100 * sum(e for e, _, _, sb in rs if sb) / E)))
+    o20 = sum(e for e, T, nd, *_ in rs if nd or T > 20); o30 = sum(e for e, T, nd, *_ in rs if nd or T > 30)
+    out.append(dict(동=n, 구=D[n]["properties"]["gu"], 노인=round(E), 못감=round(sum(e for e, _, nd, *_ in rs if nd)), 밖20=round(o20), 밖30=round(o30), 밖20_비율=round(100 * o20 / E), 밖30_비율=round(100 * o30 / E), 트램역_km=round(min(L["dist"](L["centroid"](D[n]["geometry"]), q) for q in TRAM) / 1000, 1), 버스정류장_m=round(sum(e * bm for e, *_, bm in rs) / E), 지하철_걸어서=round(100 * sum(e for e, _, _, sb, _ in rs if sb) / E)))
 out.sort(key=lambda r: -r["밖30"])
 assert len(out) > 70
 json.dump(out, open(os.path.join(ROOT, "ppt/대화_분석/동별_트램접근_순위.json"), "w"), ensure_ascii=False, indent=1)
@@ -37,5 +38,9 @@ for i, r in enumerate(out[:25], 1):
     md.append(f"| {i} | {s}{r['동']} | {r['구']} | {r['노인']:,} | **{r['밖30']:,}** | {r['밖30_비율']}% | {r['밖20']:,} | {r['밖20_비율']}% | {r['못감']:,} | {r['지하철_걸어서']}% | {r['트램역_km']} km |")
 for t in TG:
     i = next(i for i, r in enumerate(out, 1) if r["동"] == t); md.append(f"\n- {t}: 30분 밖 {i}위 / 20분 밖 {sorted(out, key=lambda r: -r['밖20']).index(out[i - 1]) + 1}위")
+md += ["", "## 20분 밖 노인 수 순위", "", "버스 정류장 = 노인이 사는 집계구에서 가장 가까운 버스 정류장까지 직선거리(노인 수로 가중 평균).", "",
+       "| 순위 | 동 | 구 | 노인 | 20분 밖 | (비율) | 못 감 | 가까운 버스 정류장 | 트램역 거리 | 지하철 걸어서 |", "|---|---|---|---|---|---|---|---|---|---|"]
+for i, r in enumerate(sorted(out, key=lambda r: -r["밖20"])[:30], 1):
+    md.append(f"| {i} | {'★' if r['동'] in TG else ''}{r['동']} | {r['구']} | {r['노인']:,} | **{r['밖20']:,}** | {r['밖20_비율']}% | {r['못감']:,} | {r['버스정류장_m']} m | {r['트램역_km']} km | {r['지하철_걸어서']}% |")
 open(os.path.join(ROOT, "ppt/동별_트램접근_순위.md"), "w").write("\n".join(md) + "\n")
 print("\n".join(md))
