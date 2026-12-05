@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T17:31:04
+﻿updated 2026-12-05T17:33:08
 sumo running: True
-    <step time="26352.00" loaded="70491" inserted="62441" running="13991" waiting="3" ended="48450" arrived="48450" collisions="199" teleports="0" halting="5229" stopped="113" meanWaitingTime="0.80" meanTravelTime="1057.08" meanSpeed="8.24" meanSpeedRelative="0.53" discarded="0" duration="1163"/>
-    <step time="26353.00" loaded="70491" inserted="62460" running="13998" waiting="1" ended="48462" arrived="48462" collisions="199" teleports="0" halting="5275" stopped="110" meanWaitingTime="0.80" meanTravelTime="1057.05" meanSpeed="8.22" meanSpeedRelative="0.53" discarded="0" duration="1172"/>
-    <step time="26354.00" loaded="70491" inserted="62475" running="14008" w
+    <step time="26490.00" loaded="70491" inserted="64508" running="14557" waiting="2" ended="49951" arrived="49951" collisions="208" teleports="0" halting="5567" stopped="95" meanWaitingTime="0.80" meanTravelTime="1049.95" meanSpeed="8.17" meanSpeedRelative="0.52" discarded="0" duration="700"/>
+    <step time="26491.00" loaded="70491" inserted="64523" running="14562" waiting="2" ended="49961" arrived="49961" collisions="208" teleports="0" halting="5566" stopped="99" meanWaitingTime="0.80" meanTravelTime="1049.92" meanSpeed="8.17" meanSpeedRelative="0.52" discarded="0" duration="977"/>
+    <step time="26492.00" loaded="70491" inse
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,5 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: Vehicle 'h06_10764' performs emergency braking on lane ':312218745_1_1' with decel=9.00, wished=4.50, severity=1.00, time=26306.00.
-Warning: Invalid arrivalPos 129.50 given for person 'pb113708' walking to edge '-34057252#
+Warning: Vehicle 'h07f_9784_d14713'; junction collision with vehicle 'h07_5192', lane=':cluster_13626316133_13626316136_cluster_11664847796_13952283035_764841594_18_0', gap=-6.41, time=26422.00, stage=move.
+Warning: Vehicle 'bus_30300040.5'; junction collision w
