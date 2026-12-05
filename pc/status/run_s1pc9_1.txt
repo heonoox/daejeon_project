@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T20:34:13
+﻿updated 2026-12-05T20:36:17
 sumo running: True
-    <step time="35366.00" loaded="197407" inserted="190919" running="14815" waiting="14" ended="176104" arrived="176104" collisions="861" teleports="0" halting="5504" stopped="138" meanWaitingTime="1.02" meanTravelTime="1150.75" meanSpeed="8.10" meanSpeedRelative="0.52" discarded="0" duration="470"/>
-    <step time="35367.00" loaded="197407" inserted="190932" running="14813" waiting="14" ended="176119" arrived="176119" collisions="861" teleports="0" halting="5555" stopped="142" meanWaitingTime="1.02" meanTravelTime="1150.77" meanSpeed="8.12" meanSpeedRelative="0.52" discarded="0" duration="618"/>
-    <step time="35368.00" loaded="197407" inserted="190940" running="14808" waiting="14" ended="176132" arrived="176132" collisions="861" teleports="0" halting="5598" stopped="146" meanWaitingTime="1.02" meanTravel
+    <step time="35597.00" loaded="199752" inserted="193661" running="14722" waiting="14" ended="178939" arrived="178939" collisions="891" teleports="0" halting="6245" stopped="152" meanWaitingTime="1.02" meanTravelTime="1153.14" meanSpeed="7.69" meanSpeedRelative="0.49" discarded="0" duration="542"/>
+    <step time="35598.00" loaded="199752" inserted="193670" running="14720" waiting="15" ended="178950" arrived="178950" collisions="891" teleports="0" halting="6263" stopped="157" meanWaitingTime="1.02" meanTravelTime="1153.14" meanSpeed="7.69" meanSpeedRelative="0.49" discarded="0" duration="377"/>
+    <step time="35599.00" loaded="199752" inserted="193682" running="14718" waiting=
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
-Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-38141837#21_0' because of a red traffic light (decel=0.00, offset=4.00), time=35370.00.
-Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-38141837
+Warning: Vehicle 'bus_30300094.4'; junction collision with vehicle 'h09f_9674', lane=':490630821#1-AddedOffRampNode_0_4', gap=-3.92, time=35494.00, stage=move.
+Warning: Vehicle 'h08f_4247_d13568'; junction collision with vehicle 'h09_3487', lane=':cluster
