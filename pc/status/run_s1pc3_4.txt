@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T11:41:04
+﻿updated 2026-12-05T11:43:08
 sumo running: True
-    <step time="72775.00" loaded="657556" inserted="655514" running="9934" waiting="5" ended="645580" arrived="645580" collisions="73" teleports="0" halting="4009" stopped="192" meanWaitingTime="1.43" meanTravelTime="1190.82" meanSpeed="8.04" meanSpeedRelative="0.51" discarded="0" duration="251"/>
-    <step time="72776.00" loaded="657556" inserted="655521" running="9933" waiting="5" ended="645588" arrived="645588" collisions="73" teleports="0" halting="4046" stopped="196" meanWaitingTime="1.43" meanTravelTime="1190.82" meanSpeed="8.03" meanSpeedRelative="0.51" discarded="0" duration="366"/>
-    <step time="72777.00" loaded="657556" inserted="655531" running="9933" waiting="5" ended="645598" arrived="645598" collisions="73" teleports="0" halting="4069" stopped="194" meanWaitingTime="1.43" meanTravelTime="1190.83" meanSpeed="8.01" m
+    <step time="73118.00" loaded="658973" inserted="657911" running="9621" waiting="7" ended="648290" arrived="648290" collisions="93" teleports="0" halting="3815" stopped="170" meanWaitingTime="1.46" meanTravelTime="1191.64" meanSpeed="8.13" meanSpeedRelative="0.51" discarded="0" duration="415"/>
+    <step time="73119.00" loaded="658973" inserted="657923" running="9627" waiting="7" ended="648296" arrived="648296" collisions="93" teleports="0" halting="3818" stopped="171" meanWaitingTime="1.46" meanTravelTime="1191.64" meanSpeed="8.12" meanSpeedRelative="0.51" discarded="0" duration="322"/>
+    <step time="73120.00" loaded="658973" inserted="657931" running="9625" waiting="6"
 st_72000.00.xml.gz
-Warning: Vehicle 'bus_30300053.55' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=72765.00.
-Warning: Vehicle 'h20_1657'; junction collision 
+Warning: Vehicle 'bus_30300108.31' performs emergency stop at the end of lane '468281987#1_1' because of a red traffic light (decel=0.00, offset=4.00), time=73117.00.
+Warning: Vehicle 'bus_3030
