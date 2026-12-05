@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T18:52:23
+﻿updated 2026-12-05T18:54:28
 sumo running: True
-    <step time="29086.00" loaded="108464" inserted="102661" running="18726" waiting="8" ended="83935" arrived="83935" collisions="42" teleports="0" halting="7641" stopped="146" meanWaitingTime="0.83" meanTravelTime="1044.21" meanSpeed="7.79" meanSpeedRelative="0.50" discarded="0" duration="1192"/>
-    <step time="29087.00" loaded="108464" inserted="102679" running="18730" waiting="9" ended="83949" arrived="83949" collisions="42" teleports="0" halting="7659" stopped="148" meanWaitingTime="0.83" meanTravelTime="1044.29" meanSpeed="7.79" meanSpeedRelative="0.50" discarded="0" duration="915"/>
-    <ste
+    <step time="29195.00" loaded="111662" inserted="104462" running="18949" waiting="6" ended="85513" arrived="85513" collisions="54" teleports="0" halting="7416" stopped="119" meanWaitingTime="0.83" meanTravelTime="1045.81" meanSpeed="7.97" meanSpeedRelative="0.51" discarded="0" duration="874"/>
+    <step time="29196.00" loaded="111662" inserted="104476" running="18956" waiting="6" ended="85520" arrived="85520" collisions="54" teleports="0" halting="7401" stopped="122" meanWaitingTime="0.83" meanTravelTime="1045.76" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="1100"/>
+    <step time="29197.00" loaded="111662" inserted="104491" running="18962" waiting="7" ended="85529" arrived="85529" collisions="54" teleports="0" halting="7402" stopped="128" meanWaitingTime="0.83" meanTravelTi
 st_28800.00.xml.gz
-Warning: Vehicle 'h07_2345_d2024' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=29069.00.
-Warning: Vehicle 'h08_1260'; junction collis
+Warning: Vehicle 'bus_30300108.0' performs emergency stop at the end of lane '53259881#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=29194.00.
+Warning: Vehicle 'bus_30300108.0' performs emergency stop at the end of lane '53259881#0_0' because of a red traffic light (decel=0.00, offset=4.00), ti
