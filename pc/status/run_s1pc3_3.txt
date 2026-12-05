@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T10:20:22
+﻿updated 2026-12-05T10:22:26
 sumo running: True
-    <step time="67374.00" loaded="607344" inserted="603620" running="18923" waiting="20" ended="584697" arrived="584697" collisions="1118" teleports="4" halting="7321" stopped="142" meanWaitingTime="1.27" meanTravelTime="1172.32" meanSpeed="7.97" meanSpeedRelative="0.51" discarded="0" duration="897"/>
-    <step time="67375.00" loaded="607344" inserted="603636" running="18923" waiting="21" ended="584713" arrived="584713" collisions="1118" teleports="4" halting="7276" stopped="146" meanWaitingTime="1.27" meanTravelTime="1172.32" meanSpeed="7.96" meanSpeedRelative="0.51" discarded="0" duration="1075"/>
-    <step time="67376.00" loaded="607344" inserted="603655" running="18931" waiting="20" ended="584724" arrived="584724" collisions="1118" t
+    <step time="67495.00" loaded="607344" inserted="605396" running="18944" waiting="21" ended="586452" arrived="586452" collisions="1141" teleports="4" halting="7892" stopped="142" meanWaitingTime="1.27" meanTravelTime="1172.59" meanSpeed="7.51" meanSpeedRelative="0.48" discarded="0" duration="1471"/>
+    <step time="67496.00" loaded="607344" inserted="605416" running="18952" waiting="21" ended="586464" arrived="586464" collisions="1141" teleports="4" halting="7900" stopped="137" meanWaitingTime="1.27" meanTravelTime="1172.60" meanSpeed="7.50" meanSpeedRelative="0.48" discarded="0" duration="961"/>
+    <step time="67497.00" loaded="607344" inserted="605434" running="18955" waiting="20" ended="586479" arrived="586479" collisions="1141" teleports="4" halting="7913" stopped="137" meanWaitingTime="1.27" meanTravelTime="1172.59" meanSpeed="7.48" meanSpeedRelative="0.48" dis
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: No connection between edge '928793620#1' and edge 'sw_116_115' found.
-Warning: Vehicle 'h18_11982' performs emergency braking on lane '28263468_1' with decel
+Warning: No connection between edge '929117953#2' and edge '774886264#4' found.
+Warning: Invalid arrivalPos 60.69 given for person 'pb2492
