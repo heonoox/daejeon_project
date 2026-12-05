@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T21:22:04
+﻿updated 2026-12-05T21:24:09
 sumo running: True
-    <step time="41265.00" loaded="256341" inserted="251625" running="12102" waiting="6" ended="239523" arrived="239523" collisions="1422" teleports="0" halting="4448" stopped="165" meanWaitingTime="1.28" meanTravelTime="1175.78" meanSpeed="8.46" meanSpeedRelative="0.53" discarded="0" duration="251"/>
-    <step time="41266.00" loaded="256341" inserted="251636" running="12103" waiting="5" ended="239533" arrived="239533" collisions="1422" teleports="0" halting="4453" stopped="164" meanWaitingTime="1.28" meanTravelTime="1175.84" meanSpeed="8.45" meanSpeedRelative="0.53" discarded="0" duration="496"/>
-    <step time="41267.00" loaded="256341" inserted="251643" running="12106" waiting="5" ended="239537" arrived="239537" collisions="1422"
+    <step time="41509.00" loaded="258424" inserted="254199" running="12121" waiting="3" ended="242078" arrived="242078" collisions="1452" teleports="0" halting="4679" stopped="163" meanWaitingTime="1.29" meanTravelTime="1175.68" meanSpeed="8.25" meanSpeedRelative="0.52" discarded="0" duration="418"/>
+    <step time="41510.00" loaded="258424" inserted="254209" running="12120" waiting="3" ended="242089" arrived="242089" collisions="1452" teleports="0" halting="4665" stopped="162" meanWaitingTime="1.29" meanTravelTime="1175.67" meanSpeed="8.23" meanSpeedRelative="0.52" discarded="0" duration="522"/>
+    <step time="41511.00" loaded="260487" inserted="254218" running="12116" waiting="3" ended="242102" arrived="242102" collisions="1452" teleports="0" halting="4701" stopped
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -10,5 +10,6 @@ st_34200.00.xml.gz
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
-Warning: Vehicle 'bus_30300053.15' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=41273.00.
-Warning: Vehicle 'bus_30300108.9' performs emergency stop at the end of lane '53259881#1_0' be
+st_41400.00.xml.gz
+Warning: No connection between stop 'stop_8003069' and stop 'stop_8003003' found.
+Warning: Vehicle 'h11f_5450_d15427' performs emergency braking on lane '846852011#3_1' with decel=9.0
