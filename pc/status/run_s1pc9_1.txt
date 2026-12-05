@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T02:38:43
+﻿updated 2026-12-06T02:40:47
 sumo running: True
-    <step time="69648.00" loaded="631995" inserted="630005" running="13776" waiting="9" ended="616229" arrived="616229" collisions="4942" teleports="0" halting="5755" stopped="151" meanWaitingTime="1.23" meanTravelTime="1182.32" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="773"/>
-    <step time="69649.00" loaded="631995" inserted="630017" running="13781" waiting="10" ended="616236" arrived="616236" collisions="4942" teleports="0" halting="5794" stopped="154" meanWaitingTime="1.23" meanTravelTime="1182.32" meanSpeed="7.78" meanSpeedRelative="0.49" discarded="0" duration="586"/>
-    <step time="6965
+    <step time="69796.00" loaded="633645" inserted="631244" running="13321" waiting="10" ended="617923" arrived="617923" collisions="4955" teleports="0" halting="5321" stopped="162" meanWaitingTime="1.23" meanTravelTime="1183.01" meanSpeed="7.88" meanSpeedRelative="0.50" discarded="0" duration="617"/>
+    <step time="69797.00" loaded="633645" inserted="631248" running="13311" waiting="10" ended="617937" arrived="617937" collisions="4955" teleports="0" halting="5364" stopped="163" meanWaitingTime="1.23" meanTravelTime="1183.04" meanSpeed="7.88" meanSpeedRelative="0.50" discarded="0" duration="853"/>
+    <step time="69798.00" loaded="633645" inserted="631257" running="13315" waiting="10" ended="617942" arrived="617942" collisions="4955" teleports="0" halting="5361" stopped="158" meanWaitingTime="1.23" meanTravelTime=
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -26,5 +26,5 @@ st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: Vehicle 'bus_30300088.57' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=69652.00.
-Warning: No connection between edge '-79
+Warning: Vehicle 'h19_6223'; junction collision with vehicle 'h19_3149', lane=':4721933330_0_0', gap=-6.29, time=69770.00, stage=move.
+Warning: No connection betwe
