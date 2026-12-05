@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T12:20:15
+﻿updated 2026-12-05T12:22:18
 sumo running: True
-    <step time="79590.00" loaded="702105" inserted="701089" running="7802" waiting="3" ended="693287" arrived="693287" collisions="458" teleports="0" halting="2825" stopped="143" meanWaitingTime="1.42" meanTravelTime="1200.96" meanSpeed="8.65" meanSpeedRelative="0.53" discarded="0" duration="253"/>
-    <step time="79591.00" loaded="702105" inserted="701093" running="7800" waiting="3" ended="693293" arrived="693293" collisions="458" teleports="0" halting="2766" stopped="142" meanWaitingTime="1.42" meanTravelTime="1200.96" meanSpeed="8.69" meanSpeedRelative="0.53" discarded="0" duration="241"/>
-    <step time="79592.00" loaded="702105" inserted="701097" running="7799" waitin
+    <step time="80013.00" loaded="704007" inserted="703196" running="7452" waiting="4" ended="695744" arrived="695744" collisions="471" teleports="0" halting="2802" stopped="152" meanWaitingTime="1.42" meanTravelTime="1201.33" meanSpeed="8.58" meanSpeedRelative="0.53" discarded="0" duration="197"/>
+    <step time="80014.00" loaded="704007" inserted="703198" running="7445" waiting="4" ended="695753" arrived="695753" collisions="471" teleports="0" halting="2791" stopped="153" meanWaitingTime="1.42" meanTravelTime="1201.36" meanSpeed="8.58" meanSpeedRelative="0.53" discarded="0" duration="264"/>
+    <step time="80015.00" loaded="704007" inserted="703200" running="7437" waiting="4" ended="695763" arrived="695763" collisions="471" teleports="0" halting
 st_72000.00.xml.gz
 st_73800.00.xml.gz
 st_75600.00.xml.gz
 st_77400.00.xml.gz
 st_79200.00.xml.gz
-Warning: Vehicle 'bus_30300047.57' performs emergency stop at the end of lane '-38141837#21_0' because of a red traffic light (decel=0.00, offset=4.00), time=79577.00.
-Warning: Vehicle 'bus_30300047.57' per
+Warning: Vehicle 'bus_30300072.71' performs emergency stop at the end of lane '885012091_0' because of a red traffic light (decel=0.00, offset=4.00), time=80011.00.
+Warning: Vehicle 'bus_30300090.6
