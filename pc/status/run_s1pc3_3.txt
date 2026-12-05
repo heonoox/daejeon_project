@@ -1,13 +1,13 @@
-﻿updated 2026-12-05T10:53:19
+﻿updated 2026-12-05T10:55:23
 sumo running: True
-    <step time="69426.00" loaded="630219" inserted="628017" running="14210" waiting="17" ended="613807" arrived="613807" collisions="1405" teleports="4" halting="5964" stopped="162" meanWaitingTime="1.27" meanTravelTime="1179.07" meanSpeed="7.80" meanSpeedRelative="0.49" discarded="0" duration="1493"/>
-    <step time="69427.00" loaded="630219" inserted="628025" running="14208" waiting="17" ended="613817" arrived="613817" collisions="1405" teleports="4" halting="5976" stopped="161" meanWaitingTime="1.27" meanTravelTime="1179.07" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="1627"/>
-    <step time="69428.00" loaded="630219" inserted="628031" running="14201" waiting="17" ended="613830" arrived="613830" collisions="1405" teleports="4" halting="6007" stopped="163" meanWaitingTime="1.27" meanTravelTime="1179.06" me
+    <step time="69561.00" loaded="631995" inserted="629213" running="13890" waiting="17" ended="615323" arrived="615323" collisions="1416" teleports="4" halting="5622" stopped="161" meanWaitingTime="1.27" meanTravelTime="1179.82" meanSpeed="7.94" meanSpeedRelative="0.50" discarded="0" duration="624"/>
+    <step time="69562.00" loaded="631995" inserted="629222" running="13888" waiting="17" ended="615334" arrived="615334" collisions="1416" teleports="4" halting="5636" stopped="159" meanWaitingTime="1.27" meanTravelTime="1179.82" meanSpeed="7.93" meanSpeedRelative="0.50" discarded="0" duration="1315"/>
+    <step time="69563.00" loaded="631995" inserted="629231" running="13884" waiting="17" ended="615347" arrived="615347" collisions="1416" teleports="4" halting="5650" stopped="159" meanWaitingTime="1.27" meanTravelTime="1179.83" meanSpeed="7.90"
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: No connection between edge '66642155#3' and edge 'sw_115_116' found.
-Warning: No connection between edge '66642
+Warning: Vehicle 'bus_30300088.57' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=69528.00.
+Warning: Vehicle 
