@@ -1,0 +1,7 @@
+﻿updated 2026-12-05T13:44:56
+sumo running: False
+
+<summary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/summary_file.xsd">
+</summary>
+Error: Disconnected plan for person 'pb100092' (28021087#1 not connected to 888665392).
+Quitting (on error).
