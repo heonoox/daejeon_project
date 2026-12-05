@@ -107,6 +107,9 @@ const SUBWAY_LINE_SHAPE_URL = '/data/subway/daejeon_subway_line_shape.json'
 const TRAM_LINE_SHAPE_URL = '/data/tram/daejeon_tram_line_shape.json'
 
 const BUS_LINE_SHAPE_URL = '/data/bus/bus_route_line_shape.json'
+// 가상 시나리오(감차 14대 + 지선 2개) - build_virtual_scenario.py
+const VIRTUAL_SCENARIO_URL = '/data/scenario/virtual_scenario.json'
+const FEEDER_COLORS = { V0001: '#E8422E', V0002: '#2F6FE0' }
 
 // ==========================================
 // 레이어 목록
@@ -1794,6 +1797,7 @@ function TramRidershipLayer({ data, visible, zoom }) {
               <strong>{p.name}</strong> ({p.lineType})
               <br />
               예상 승차인원(성공사례 기준): 약 {p.realisticEstimate.toLocaleString()}명/일
+              {p.feederAdd ? <><br /><span style={{ color: '#E8422E' }}>가상: 지선에서 갈아타는 {p.feederAdd.toLocaleString()}명 포함</span></> : null}
               <br />
               낙관적 추정(현실화계수 적용 전): 약 {p.rawEstimate.toLocaleString()}명/일
               <br />
@@ -2351,6 +2355,42 @@ function AllBusSimulation({ zoom = 15, routeLines, routeList, lineShapeMap, day,
   )
 }
 
+// 가상 시나리오에서 바뀐 수치(정적 분석 결과) 요약
+function ScenarioSummary({ data }) {
+  const cuts = Object.values(data.cuts)
+  const [open, setOpen] = useState(true)
+  if (!open) return <button className="scenario-summary scenario-open" onClick={() => setOpen(true)}>가상 시나리오 수치 보기 ▾</button>
+  return (
+    <div className="scenario-summary">
+      <button className="scenario-close" onClick={() => setOpen(false)} aria-label="접기">▴ 접기</button>
+      <div className="sc-block">
+        <div className="sc-title">감차 {cuts.reduce((a, c) => a + c.busesCut, 0)}대 (버스가 덜 다님)</div>
+        {cuts.map((c) => (
+          <div className="sc-row" key={c.routeNo}>
+            {c.routeNo}번 <b>{c.intervalMin[0]}→{c.intervalMin[1]}분</b> · −{c.busesCut}대 · 최대 {c.maxOnboard[0]}→<b>{c.maxOnboard[1]}명</b>
+          </div>
+        ))}
+      </div>
+      {data.feeders.map((f) => (
+        <div className="sc-block" key={f.route.routeId}>
+          <div className="sc-title" style={{ color: FEEDER_COLORS[f.route.routeId] }}>{f.route.routeNo} (+6대 · 8분)</div>
+          <div className="sc-row">편도 {f.route.runDistKm} km · 약 {Math.round(f.effect.oneWayMin)}분 · 정류장 {Math.ceil(f.stops.length / 2)}곳</div>
+          <div className="sc-row">더 빨리 가는 노인 <b>{f.effect.faster.toLocaleString()}명</b> (1명당 {f.effect.minPer}분)</div>
+          <div className="sc-row">트램에 처음 닿는 노인 <b>{f.effect.newReach.toLocaleString()}명</b></div>
+          <div className="sc-row">하루 승차 {(f.effect.tramDaily + f.effect.lifeDaily).toLocaleString()}회 · 1대 최대 약 {f.effect.peakOnboard}명</div>
+        </div>
+      ))}
+      <div className="sc-block">
+        <div className="sc-title">트램역 승차 (+지선 환승)</div>
+        {Object.entries(data.tramAdd).map(([k, v]) => (
+          <div className="sc-row" key={k}>{k.replace(/\(.*\)/, '')} <b>+{v.toLocaleString()}명/일</b></div>
+        ))}
+        <div className="sc-row">예비차 2대 · 새 버스 0대</div>
+      </div>
+    </div>
+  )
+}
+
 // ==========================================
 // 현재 화면 신호등 개수
 // ==========================================
@@ -2624,6 +2664,7 @@ const DUPLICATE_ROUTE_IDS = new Set(['69690138'])
 const ROUTE_TYPE_PREFIX = { 1: '급행', 5: '마을', 6: '첨단' }
 function routeDisplayName(route) {
   if (!route) return ''
+  if (route.virtual) return `${route.routeNo}(가상)`
   return `${ROUTE_TYPE_PREFIX[route.routeType] || ''}${route.routeNo}번`
 }
 
@@ -2979,7 +3020,7 @@ export default function TransitMap() {
   const [mapData, setMapData] = useState(null)
   const [trafficLinkData, setTrafficLinkData] = useState(null)
   const [officialBusStops, setOfficialBusStops] = useState(null)
-  const [busRouteLines, setBusRouteLines] = useState(null)
+  const [busRouteLinesBase, setBusRouteLines] = useState(null)
   const [busRouteListRaw, setBusRouteListRaw] = useState(null)
   const [populationData, setPopulationData] = useState(null)
   const [elderlyArea, setElderlyArea] = useState(null)
@@ -3003,7 +3044,7 @@ export default function TransitMap() {
   const [businessData, setBusinessData] = useState(null)
   const [odFlows, setOdFlows] = useState(null)
   const [roadSegmentVolumeData, setRoadSegmentVolumeData] = useState(null)
-  const [tramRidershipData, setTramRidershipData] = useState(null)
+  const [tramRidershipBase, setTramRidershipData] = useState(null)
   const [governmentOffices, setGovernmentOffices] = useState(null)
   const [postpartumCenters, setPostpartumCenters] = useState(null)
   const [largeRetailStores, setLargeRetailStores] = useState(null)
@@ -3013,14 +3054,14 @@ export default function TransitMap() {
   const [subwayClockMin, setSubwayClockMin] = useState(8 * 60)
   const [subwayLineShape, setSubwayLineShape] = useState(null)
   const [tramLineShape, setTramLineShape] = useState(null)
-  const [busLineShape, setBusLineShape] = useState(null)
+  const [busLineShapeBase, setBusLineShape] = useState(null)
   const [subwaySpeed, setSubwaySpeed] = useState(60)
   const [subwayStartTime, setSubwayStartTime] = useState('08:00')
   const [subwayRunning, setSubwayRunning] = useState(false)
-  const [busRouteStops, setBusRouteStops] = useState({})
+  const [busRouteStopsBase, setBusRouteStops] = useState({})
   const [routeSegmentSpeed, setRouteSegmentSpeed] = useState(null)
   const [routeStopRidership, setRouteStopRidership] = useState(null)
-  const [routeStopOnboardReal, setRouteStopOnboardReal] = useState(null)
+  const [routeStopOnboardBase, setRouteStopOnboardReal] = useState(null)
   const [subwayRidership, setSubwayRidership] = useState(null)
   const [subwayRidershipByAge, setSubwayRidershipByAge] = useState(null)
   const [busPanelOpen, setBusPanelOpen] = useState(false)
@@ -3046,6 +3087,44 @@ export default function TransitMap() {
   const [mapBounds, setMapBounds] = useState(null)
 
   const [layers, setLayers] = useState(INITIAL_LAYER_STATE)
+
+  // 현재 / 가상: 가상은 201·106·605·706 배차를 늘려 14대를 빼고(버스가 덜 다님),
+  // 석교·산성 지선 2개(각 6대·8분)를 더한다. 나머지 화면 구조는 현재와 같다.
+  const [scenario, setScenario] = useState('현재')
+  const [virtualScenario, setVirtualScenario] = useState(null)
+  const V = scenario === '가상' ? virtualScenario : null
+  const busRouteLines = useMemo(
+    () => (V && busRouteLinesBase ? { ...busRouteLinesBase, features: [...busRouteLinesBase.features, ...V.feeders.map((f) => f.line)] } : busRouteLinesBase),
+    [V, busRouteLinesBase]
+  )
+  const busLineShape = useMemo(
+    () => (V && busLineShapeBase ? { ...busLineShapeBase, ...Object.fromEntries(V.feeders.map((f) => [f.route.routeId, f.shape])) } : busLineShapeBase),
+    [V, busLineShapeBase]
+  )
+  const busRouteStops = useMemo(
+    () => (V ? { ...busRouteStopsBase, ...Object.fromEntries(V.feeders.map((f) => [f.route.routeId, f.stops])) } : busRouteStopsBase),
+    [V, busRouteStopsBase]
+  )
+  // 감차 노선은 같은 승객이 더 적은 버스에 타므로 1대 차 안 인원 × (새 배차 ÷ 지금 배차)
+  const routeStopOnboardReal = useMemo(() => {
+    if (!V || !routeStopOnboardBase) return routeStopOnboardBase
+    const scale = (obj, k) => Object.fromEntries(Object.entries(obj).map(([key, v]) => [key, typeof v === 'number' ? Math.round(v * k) : v && typeof v === 'object' ? scale(v, k) : v]))
+    const routes = { ...routeStopOnboardBase.routes }
+    for (const [rid, c] of Object.entries(V.cuts)) if (routes[rid]) routes[rid] = scale(routes[rid], c.ratio)
+    for (const f of V.feeders) routes[f.route.routeId] = f.onboard
+    return { ...routeStopOnboardBase, routes }
+  }, [V, routeStopOnboardBase])
+  // 지선에서 트램으로 갈아타는 하루 승차를 그 트램역 예상 승차에 더한다
+  const tramRidershipData = useMemo(() => {
+    if (!V || !tramRidershipBase) return tramRidershipBase
+    return {
+      ...tramRidershipBase,
+      features: tramRidershipBase.features.map((f) => {
+        const add = V.tramAdd[f.properties.name]
+        return add ? { ...f, properties: { ...f.properties, realisticEstimate: f.properties.realisticEstimate + add, feederAdd: add } } : f
+      }),
+    }
+  }, [V, tramRidershipBase])
 
   // ========================================
   // 레이어 제어
@@ -3190,6 +3269,7 @@ export default function TransitMap() {
   useOptionalGeoJSON(SUBWAY_LINE_SHAPE_URL, '지하철 선형', setSubwayLineShape)
   useOptionalGeoJSON(TRAM_LINE_SHAPE_URL, '트램 선형', setTramLineShape)
   useOptionalGeoJSON(BUS_LINE_SHAPE_URL, '버스 노선 선형 인덱스', setBusLineShape)
+  useOptionalGeoJSON(VIRTUAL_SCENARIO_URL, '가상 시나리오(감차·지선)', setVirtualScenario)
 
   // 지하철/트램/버스 공용 시뮬레이션 시계 - speed=1이면 실제 시간과
   // 똑같이(1분/분), speed=240이면 240배 빠르게. 100ms마다 (speed/600)분씩 전진.
@@ -3252,10 +3332,18 @@ export default function TransitMap() {
   // 대전 BIS에 같은 노선이 코드만 다르게 두 번 들어 있는 경우(302번: 30300158 대전 등록 / 69690138 계룡 경유 등록,
   // 정류소 83개·시간표 모두 동일)는 화면과 시뮬레이션에서 한 번만 쓴다. 원본 데이터 파일은 그대로 둔다.
   const busRouteList = useMemo(
-    () => (busRouteListRaw?.routes || []).filter((r) => !DUPLICATE_ROUTE_IDS.has(r.routeId)),
-    [busRouteListRaw]
+    () => {
+      const list = (busRouteListRaw?.routes || []).filter((r) => !DUPLICATE_ROUTE_IDS.has(r.routeId))
+      if (!V) return list
+      const cut = list.map((r) => {
+        const c = V.cuts[r.routeId]
+        return c ? { ...r, intervalMin: c.intervalMin[1], intervalMinSat: c.intervalMinSat[1], intervalMinSun: c.intervalMinSun[1] } : r
+      })
+      return [...cut, ...V.feeders.map((f) => f.route)]
+    },
+    [busRouteListRaw, V]
   )
-  const routeIndex = useMemo(() => buildRouteIndex(busRouteList, busRouteStops), [busRouteListRaw, busRouteStops])
+  const routeIndex = useMemo(() => buildRouteIndex(busRouteList, busRouteStops), [busRouteList, busRouteStops])
   const routeIndexKey = `${routeIndex.ids.size}-${Object.keys(busRouteStops || {}).length}`
 
   // ========================================
@@ -3324,6 +3412,17 @@ export default function TransitMap() {
           letter-spacing: 0.01em;
         }
 
+        .scenario-tabs { display: flex; gap: 4px; margin-left: 14px; padding: 3px; border-radius: 9px; background: rgba(255,255,255,0.06); }
+        .scenario-tabs button { border: 0; border-radius: 7px; padding: 5px 16px; font: inherit; font-size: 13px; color: var(--text-secondary); background: transparent; cursor: pointer; }
+        .scenario-tabs button.active { background: var(--accent); color: #fff; }
+        .scenario-hint { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+        .scenario-summary { position: absolute; z-index: 1300; top: 62px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--panel-bg); border: 1px solid var(--panel-border); color: var(--text-primary); font-size: 12px; max-width: calc(100vw - 560px); flex-wrap: wrap; }
+        .scenario-summary .sc-block { min-width: 170px; }
+        .scenario-open { cursor: pointer; font: inherit; font-size: 12px; }
+        .scenario-close { position: absolute; right: 8px; bottom: 6px; border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-size: 11px; cursor: pointer; }
+        .scenario-summary .sc-title { font-weight: 700; margin-bottom: 4px; }
+        .scenario-summary .sc-row { color: var(--text-secondary); line-height: 1.55; }
+        .scenario-summary b { color: var(--text-primary); }
         .app-navbar-mark {
           width: 24px;
           height: 24px;
@@ -3965,7 +4064,16 @@ export default function TransitMap() {
           </svg>
         </div>
         대전 교통 시뮬레이션
+        <div className="scenario-tabs" role="tablist">
+          {['현재', '가상'].map((sc) => (
+            <button key={sc} role="tab" aria-selected={scenario === sc} className={scenario === sc ? 'active' : ''} onClick={() => setScenario(sc)}>
+              {sc}
+            </button>
+          ))}
+        </div>
+        {scenario === '가상' && <span className="scenario-hint">감차 14대(201·106·605·706) + 석교·산성 지선</span>}
       </div>
+      {V && <ScenarioSummary data={V} />}
 
       {loading && (
         <div className="map-status">
@@ -4250,13 +4358,28 @@ export default function TransitMap() {
             <SimpleLayerPane
               name="busRouteLinePane"
               zIndex={416}
-              layerKey={`bus-route-line-layer-${routeIndexKey}`}
+              layerKey={`bus-route-line-layer-${routeIndexKey}-${scenario}`}
               visible={layers.busRouteLines}
               data={busRouteLines}
               filter={(f) => routeIndex.ids.has(f.properties?.routeId)}
               style={getBusRouteLineStyle}
               onEachFeature={makeBindBusRouteLinePopup(routeIndex)}
             />
+
+            {V && (
+              <Pane name="virtualFeederPane" style={{ zIndex: 640 }}>
+                {V.feeders.map((f) => (
+                  <Polyline key={f.route.routeId} positions={f.line.geometry.coordinates.map(([x, y]) => [y, x])} color={FEEDER_COLORS[f.route.routeId]} weight={6} opacity={0.9}>
+                    <Tooltip sticky>{f.route.routeNo} · 6대 · 8분 · 편도 {f.route.runDistKm} km</Tooltip>
+                  </Polyline>
+                ))}
+                {V.feeders.flatMap((f) => f.stops.slice(0, Math.ceil(f.stops.length / 2)).map((st) => (
+                  <CircleMarker key={`${f.route.routeId}-${st.seq}`} center={[st.lat, st.lng]} radius={5} color={FEEDER_COLORS[f.route.routeId]} weight={2} fillColor="#fff" fillOpacity={1}>
+                    <Tooltip>{f.route.routeNo} · {st.name}</Tooltip>
+                  </CircleMarker>
+                )))}
+              </Pane>
+            )}
 
             <SimpleLayerPane
               name="waterPane"
