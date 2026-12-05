@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T14:59:24
+﻿updated 2026-12-05T15:01:29
 sumo running: True
-    <step time="27401.00" loaded="84862" inserted="77684" running="16748" waiting="5" ended="60936" arrived="60936" collisions="285" teleports="0" halting="6199" stopped="105" meanWaitingTime="0.81" meanTravelTime="1026.74" meanSpeed="8.43" meanSpeedRelative="0.54" discarded="0" duration="1142"/>
-    <step time="27402.00" loaded="84862" inserted="77697" running="16747" waiting="6" ended="60950" arrived="60950" collisions="286" teleports="0" halting="6231" stopped="111" meanWaitingTime="0.81" meanTravelTime="1026.67" meanSpeed="8.43" meanSpeedRelative="0.53" discarded="0" duration="927"/>
-    <step time="27403.00" loaded="84862" inserted="77717" running="16756" waiting="4" 
+    <step time="27525.00" loaded="87760" inserted="79502" running="16954" waiting="7" ended="62548" arrived="62548" collisions="291" teleports="0" halting="5914" stopped="119" meanWaitingTime="0.82" meanTravelTime="1026.28" meanSpeed="8.58" meanSpeedRelative="0.54" discarded="0" duration="789"/>
+    <step time="27526.00" loaded="87760" inserted="79523" running="16962" waiting="6" ended="62561" arrived="62561" collisions="291" teleports="0" halting="5930" stopped="121" meanWaitingTime="0.82" meanTravelTime="1026.25" meanSpeed="8.65" meanSpeedRelative="0.54" discarded="0" duration="934"/>
+    <step time="27527.00" loaded="87760" inserted="79536" running=
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Vehicle 'h07f_8186'; junction collision with vehicle 'h07_4196', lane=':5648718756_0_1', gap=-6.17, time=27402.00, stage=move.
-Warning: Vehicle 'h07_1948_d12485' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.5
+Warning: Vehicle 'bus_30300088.7' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=27523.00.
+Warning: Vehicle 'bus_30300088.7' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00,
