@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T12:47:06
+﻿updated 2026-12-05T12:49:10
 sumo running: True
-    <step time="83452.00" loaded="717256" inserted="717143" running="4189" waiting="2" ended="712954" arrived="712954" collisions="176" teleports="0" halting="1539" stopped="121" meanWaitingTime="1.41" meanTravelTime="1207.47" meanSpeed="9.22" meanSpeedRelative="0.54" discarded="0" duration="178"/>
-    <step time="83453.00" loaded="717256" inserted="717143" running="4188" waiting="2" ended="712955" arrived="712955" collisions="176" teleports="0" halting="1540" stopped="122" meanWaitingTime="1.41" meanTravelTime="1207.47" meanSpeed="9.20" meanSpeedRelative="0.54" discarded="0" duration="160"/>
-    <step time="83454.00" loaded="717256" inserted="717143" running="4186" waiting="2" ended="712957" arrived="712957" collisions="176" teleports="0" halting="1554" stopped="128" meanWaitingTime="1.41" 
+    <step time="84286.00" loaded="717721" inserted="717636" running="2688" waiting="2" ended="714948" arrived="714948" collisions="192" teleports="0" halting="940" stopped="121" meanWaitingTime="1.41" meanTravelTime="1210.64" meanSpeed="9.00" meanSpeedRelative="0.54" discarded="0" duration="178"/>
+    <step time="84287.00" loaded="717721" inserted="717637" running="2684" waiting="2" ended="714953" arrived="714953" collisions="192" teleports="0" halting="955" stopped="123" meanWaitingTime="1.41" meanTravelTime="1210.66" meanSpeed="9.03" meanSpeedRelative="0.54" discarded="0" duration="92"/>
+    <step time="84288.00" loaded="717721" inserted="717639" running="2683" waiting="2" ended="714956" arrived="714956" collisions="192" teleports="0" halting="96
 st_79200.00.xml.gz
 st_81000.00.xml.gz
 st_82800.00.xml.gz
-Warning: Vehicle 'bus_30300090.66' performs emergency stop at the end of lane '481846693#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=83200.00.
-Warning: Vehicle 'bus_30300090.66
+Warning: Vehicle 'h22f_4454' performs emergency braking on lane '972224190#1_2' with decel=9.00, wished=4.50, severity=1.00, time=83998.00.
+Warni
