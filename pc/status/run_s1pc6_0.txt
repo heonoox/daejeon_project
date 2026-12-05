@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T15:24:14
+﻿updated 2026-12-05T15:26:19
 sumo running: True
-    <step time="28762.00" loaded="105186" inserted="97517" running="18265" waiting="7" ended="79252" arrived="79252" collisions="410" teleports="0" halting="7250" stopped="144" meanWaitingTime="0.82" meanTravelTime="1038.12" meanSpeed="7.98" meanSpeedRelative="0.51" discarded="0" duration="776"/>
-    <step time="28763.00" loaded="105186" inserted="97531" running="18268" waiting="8" ended="79263" arrived="79263" collisions="410" teleports="0" halting="7279" stopped="141" meanWaitingTime="0.82" meanTravelTime="1038.20" meanSpeed="7.95" meanSpeedRelative="0.50" discarded="0" duration="895"/>
-    <step time="28764.00" loaded="105186" inserted="97545" running="18264" waiting="8" ended="79281" arrived="79281" collisions="410" teleports="0" halting="7306" stopped="140" meanWaitingTime="0.82" meanTravelTime="1038.21" meanSpeed="7.94" meanSpeedRelative="0.50" discarded="0" duration="905"/>
+    <step time="28872.00" loaded="105186" inserted="99225" running="18396" waiting="10" ended="80829" arrived="80829" collisions="423" teleports="0" halting="6908" stopped="129" meanWaitingTime="0.82" meanTravelTime="1040.09" meanSpeed="8.20" meanSpeedRelative="0.52" discarded="0" duration="1025"/>
+    <step time="28873.00" loaded="105186" inserted="99233" running="18389" waiting="10" ended="80844" arrived="80844" collisions="423" teleports="0" halting="6935" stopped="137" meanWaitingTime="0.82" meanTravelTime="1040.10" meanSpeed="8.20" meanSpeedRelative="0.52" discarded="0" duration="1229"/>
+    <step time="28874.00" loaded="105186" inserted="99246" running="18387" waiting="10" ended="80859" arrived="80859" collisions="423" teleports="0" halting="6940" 
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,6 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: No connection between edge '493050622-AddedOffRampEdge' and edge 'tr_233_234' found.
-War
+st_28800.00.xml.gz
+Warning: Vehicle 'h07_3203_d15814' performs emergency braking on lane '-28161128#4_1' with decel=9.00, wished=4.50, severity=1.00, time=28839.00.
+Warning: Vehicle 'h07_16736'; junction collision with vehicle 'h07_12071', lane
