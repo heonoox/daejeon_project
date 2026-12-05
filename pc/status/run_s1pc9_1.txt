@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T19:06:56
+﻿updated 2026-12-05T19:09:01
 sumo running: True
-    <step time="29865.00" loaded="121308" inserted="115273" running="19532" waiting="11" ended="95741" arrived="95741" collisions="132" teleports="0" halting="7651" stopped="145" meanWaitingTime="0.83" meanTravelTime="1055.01" meanSpeed="7.93" meanSpeedRelative="0.50" discarded="0" duration="1246"/>
-    <step time="29866.00" loaded="121308" inserted="115281" running="19523" waiting="12" ended="95758" arrived="95758" collisions="132" teleports="0" halting="7682" stopped="148" meanWaitingTime="0.83" meanTravelTime="1055.09" meanSpeed="7.91" meanSpeedRelative="0.50" discarded="0" duration="1376"/>
-    <step time="29867.00" loaded="121308" inserted="115294" running
+    <step time="29974.00" loaded="124472" inserted="116987" running="19665" waiting="9" ended="97322" arrived="97322" collisions="146" teleports="0" halting="7955" stopped="123" meanWaitingTime="0.86" meanTravelTime="1057.20" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="757"/>
+    <step time="29975.00" loaded="124472" inserted="116997" running="19664" waiting="8" ended="97333" arrived="97333" collisions="146" teleports="0" halting="7935" stopped="122" meanWaitingTime="0.86" meanTravelTime="1057.18" meanSpeed="7.84" meanSpeedRelative="0.50" discarded="0" duration="978"/>
+    <step time="29976.00" loaded="124472" inserted="117006" running="19659" waiting="8" ended="97347" arrived="97347" collisions="1
 st_28800.00.xml.gz
-Warning: Vehicle 'h08f_48_d21490'; junction collision with vehicle 'h07f_10717_d17515', lane=':cluster_13954750793_13954750797_2362619459_8578264051_0_0', gap=-6.49, time=29799.00, stage=move.
-Warning: Vehicle 'h07_12389' performs emergency braking on lane '28889900#0_1' with decel=9.00, wis
+Warning: Vehicle 'h08_17905_d7088'; junction collision with vehicle 'h08f_1165_d16339', lane=':663129921_5_2', gap=-6.36, time=29903.00, stage=move.
+Warning: No connection betwee
