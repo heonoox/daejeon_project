@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T23:39:25
+﻿updated 2026-12-05T23:41:29
 sumo running: True
-    <step time="56459.00" loaded="438857" inserted="435314" running="16294" waiting="7" ended="419020" arrived="419020" collisions="2970" teleports="0" halting="6395" stopped="161" meanWaitingTime="1.27" meanTravelTime="1171.94" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="695"/>
-    <step time="56460.00" loaded="438857" inserted="435330" running="16263" waiting="7" ended="419067" arrived="419067" collisions="2970" teleports="0" halting="6347" stopped="154" meanWaitingTime="1.27" meanTravelTime="1171.93" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="613"/>
-    <step time="56461.00" loaded="438857" inserted="435346" running="16265" waiting="7" ended="419081" arrived="419081" collisions="2970" teleports="0" halting="6367" stopped="152" meanWaitingTime="1.27" meanTrav
+    <step time="56676.00" loaded="441740" inserted="438507" running="16407" waiting="6" ended="422100" arrived="422100" collisions="2996" teleports="0" halting="6583" stopped="140" meanWaitingTime="1.27" meanTravelTime="1171.31" meanSpeed="7.86" meanSpeedRelative="0.50" discarded="0" duration="649"/>
+    <step time="56677.00" loaded="441740" inserted="438517" running="16405" waiting="6" ended="422112" arrived="422112" collisions="2996" teleports="0" halting="6632" stopped="142" meanWaitingTime="1.27" meanTravelTime="1171.30" meanSpeed="7.87" meanSpeedRelative="0.50" discarded="0" duration="596"/>
+    <step time="56678.00" loaded="441740" inserted="438534" running="16410" waiting="6" ended="422124" arrived="422124" collisions="2996" teleports="0" halting="6659" stopped="140" meanWaitingTime="1.27" meanTra
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -19,5 +19,5 @@ st_50400.00.xml.gz
 st_52200.00.xml.gz
 st_54000.00.xml.gz
 st_55800.00.xml.gz
-Warning: Vehicle 'bus_30300053.36' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=56473.00.
-Warning: Vehicle 'bus_30300053.36' performs em
+Warning: Vehicle 'h15f_8463_d9112'; junction collision with vehicle 'h15f_5751', lane=':cluster_4213322099_cluster_322725257_4213322096_19_1', gap=-6.25, time=56650.00, stage=move.
+Warning: Vehicle 'h15f_4266'; junction collision with vehicle 'h14_11484', lane=':5648718756_0_1', gap=-6.14, time=56650.00, stage
