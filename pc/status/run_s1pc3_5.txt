@@ -1,8 +1,9 @@
-﻿updated 2026-12-05T12:34:43
+﻿updated 2026-12-05T12:36:47
 sumo running: True
-    <step time="80869.00" loaded="707901" inserted="707419" running="6890" waiting="4" ended="700529" arrived="700529" collisions="70" teleports="0" halting="2638" stopped="148" meanWaitingTime="1.42" meanTravelTime="1202.84" meanSpeed="8.53" meanSpeedRelative="0.53" discarded="0" duration="328"/>
-    <step time="80870.00" loaded="707901" inserted="707422" running="6884" waiting="4" ended="700538" arrived="700538" collisions="70" teleports="0" halting="2627" stopped="147" meanWaitingTime="1.42" meanTravelTime="1202.85" meanSpeed="8.52" meanSpeedRelative="0.53" discarded="0" duration="132"/>
-    <step time="80871.00" loaded="707901" inserted="707431" running="6890" waiting="4" ended="700541" arrived="700541" collisions="70" teleports="0" halting="2633" stopped="143" 
+    <step time="81225.00" loaded="709749" inserted="709077" running="6617" waiting="3" ended="702460" arrived="702460" collisions="90" teleports="0" halting="2316" stopped="163" meanWaitingTime="1.42" meanTravelTime="1203.26" meanSpeed="8.72" meanSpeedRelative="0.54" discarded="0" duration="149"/>
+    <step time="81226.00" loaded="709749" inserted="709079" running="6616" waiting="3" ended="702463" arrived="702463" collisions="90" teleports="0" halting="2348" stopped="165" meanWaitingTime="1.42" meanTravelTime="1203.26" meanSpeed="8.70" meanSpeedRelative="0.54" discarded="0" duration="313"/>
+    <step time="81227.00" loaded="709749" inserted="709081" running="6609" waiting="3" ended="702472" arrived="702472" collisions="90" teleports="0" halting="2376" stopped="167" meanWaitingTi
 st_79200.00.xml.gz
-Warning: Vehicle 'bus_30300108.45'; side collision with vehicle 'bus_30300039.39', lane='1427332887#2_3', gap=-2.17, time=80700.00, stage=laneChange.
-Warning: Vehicle 'bus_30300037.103'; side collision with vehicle 'bus_30300108.45', lane='1427332887#2_3', gap=-12.33, time=80700.00, stage=lane
+st_81000.00.xml.gz
+Warning: Vehicle 'h22f_4372' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=81058.00.
+Warning: Vehicle 'bus_30300081.53'; side collision with vehicle 'bus_30300049.45', lane='291090300#0_0', gap=-9.45, time=81060.00, s
