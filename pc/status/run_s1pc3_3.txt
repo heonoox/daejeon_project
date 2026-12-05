@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T11:18:06
+﻿updated 2026-12-05T11:20:10
 sumo running: True
-    <step time="71399.00" loaded="647018" inserted="644760" running="11053" waiting="16" ended="633707" arrived="633707" collisions="1625" teleports="5" halting="4461" stopped="158" meanWaitingTime="1.35" meanTravelTime="1187.99" meanSpeed="7.74" meanSpeedRelative="0.50" discarded="0" duration="356"/>
-    <step time="71400.00" loaded="647018" inserted="644775" running="11041" waiting="20" ended="633734" arrived="633734" collisions="1625" teleports="5" halting="4256" stopped="154" meanWaitingTime="1.35" meanTravelTime="1187.99" meanSpeed="7.77" meanSpeedRelative="0.50" discarded="0" duration="753"/>
-    <step time="71401.00" loaded="647018" inserted="644780" running="11043" waiting="20" ended="633737" arrived="633737" collisions="1625" teleports="5" halting="4186" stopp
+    <step time="71575.00" loaded="648698" inserted="646284" running="11020" waiting="15" ended="635264" arrived="635264" collisions="1634" teleports="5" halting="4481" stopped="164" meanWaitingTime="1.35" meanTravelTime="1188.40" meanSpeed="7.95" meanSpeedRelative="0.51" discarded="0" duration="483"/>
+    <step time="71576.00" loaded="648698" inserted="646297" running="11027" waiting="15" ended="635270" arrived="635270" collisions="1634" teleports="5" halting="4487" stopped="159" meanWaitingTime="1.35" meanTravelTime="1188.40" meanSpeed="7.92" meanSpeedRelative="0.51" discarded="0" duration="580"/>
+    <step time="71577.00" loaded="648698" inserted="646307" running="11027" waitin
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
@@ -10,5 +10,5 @@ st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
 st_70200.00.xml.gz
-Warning: No connection between edge '774546692#0' and edge 'sw_108_109' found.
-Warning: No connection between edge '929117953#2' a
+Warning: Invalid departPos 32.40 given for person 'pb112293' walking from edge '-979815175#2'. Using edge end instead.
+Warning: Teleporting person 'pb79350'; wai
