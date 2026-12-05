@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T01:11:16
+﻿updated 2026-12-06T01:13:20
 sumo running: True
-    <step time="64786.00" loaded="568423" inserted="564576" running="19659" waiting="10" ended="544917" arrived="544917" collisions="4094" teleports="0" halting="8678" stopped="145" meanWaitingTime="1.22" meanTravelTime="1166.57" meanSpeed="7.35" meanSpeedRelative="0.47" discarded="0" duration="706"/>
-    <step time="64787.00" loaded="568423" inserted="564588" running="19656" waiting="12" ended="544932" arrived="544932" collisions="4095" teleports="0" halting="8711" stopped="144" meanWaitingTime="1.22" meanTravelTime="1166.56" meanSpeed="7.31" meanSpeedRelative="0.46" discarded="0" duration="696"/>
-    <step time="64788.00" loaded="568423" inserted="564601" running="19656" waiting="
+    <step time="64880.00" loaded="568423" inserted="565965" running="19563" waiting="10" ended="546402" arrived="546402" collisions="4115" teleports="0" halting="7884" stopped="134" meanWaitingTime="1.22" meanTravelTime="1166.71" meanSpeed="7.61" meanSpeedRelative="0.49" discarded="0" duration="1228"/>
+    <step time="64881.00" loaded="568423" inserted="565977" running="19557" waiting="11" ended="546420" arrived="546420" collisions="4115" teleports="0" halting="7808" stopped="136" meanWaitingTime="1.22" meanTravelTime="1166.72" meanSpeed="7.64" meanSpeedRelative="0.49" discarded="0" duration="1106"/>
+    <step time="64882.00" loaded="568423" inserted="565998" running="19561" waiting="11" ended="546437" arrived="546437" collisions="4115" teleports="0" halting="7786" stopped="136" meanWaitingTime="1.22" meanTravelTime="1166.72" meanSpeed="7.67" meanSp
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -24,5 +24,5 @@ st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
-Warning: Vehicle 'h17f_268_d5013'; junction collision with vehicle 'h17_15495_d13393', lane=':cluster_7170696752_951131760_cluster_312220611_4213322164_19_1', gap=-6.28, time=64798.00, stage=move.
-Warnin
+Warning: Vehicle 'bus_30300042.34' performs emergency stop at the end of lane '775652370_1' because of a red traffic light (decel=0.00, offset=4.00), time=64875.00.
+Warning: Vehic
