@@ -1,0 +1,64 @@
+﻿==== s1pc7_0 run.err
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Program Files (x86)\SUMO\tools\traci\_busstop.py", line 79, in getPersonIDs
+    return self._getUniversal(tc.VAR_BUS_STOP_WAITING_IDS, stopID)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files (x86)\SUMO\tools\traci\domain.py", line 152, in _getUniversal
+    return _parse(self._retValFunc, varID, self._getCmd(varID, objectID, format, *values))
+                                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files (x86)\SUMO\tools\traci\domain.py", line 157, in _getCmd
+    r = self._connection._sendCmd(self._cmdGetID, varID, objID, format, *values)
+  File "C:\Program Files (x86)\SUMO\tools\traci\connection.py", line 232, in _sendCmd
+    return self._sendExact()
+           ~~~~~~~~~~~~~~~^^
+  File "C:\Program Files (x86)\SUMO\tools\traci\connection.py", line 137, in _sendExact
+    raise FatalTraCIError("Connection closed by SUMO.")
+traci.exceptions.FatalTraCIError: Connection closed by SUMO.
+==== s1pc7_0 micro.log
+Warning: Teleporting person 'pb209414'; waited too long, from edge '-1193879982#4', time=21417.00.
+Warning: No connection between stop 'stop_8070011' and stop 'stop_8070018' found.
+Warning: Teleporting person 'pt452358'; waited too long, from edge '1193994402#1', time=21423.00.
+Warning: Teleporting person 'pt490942'; waited too long, from edge '1414112794#1', time=21423.00.
+Warning: No connection between stop 'stop_8002873' and stop 'ts_tr_220_219' found.
+Warning: Teleporting person 'pb173986'; waited too long, from edge '-792431460#0', time=21426.00.
+Warning: Teleporting person 'pb306040x'; waited too long, from edge '1412410360', time=21426.00.
+Warning: No connection between stop 'ts_tr_223_222' and stop 'stop_8002873' found.
+Warning: Teleporting person 'pt476369x'; waited too long, from edge '929117957#0', time=21446.00.
+Warning: Teleporting person 'pb85803'; waited too long, from edge '968818116#3', time=21451.00.
+Warning: Teleporting person 'pb344186'; waited too long, from edge '37867581#2', time=21461.00.
+Warning: Teleporting person 'pt499513'; waited too long, from edge '888665465#1', time=21470.00.
+Warning: Teleporting person 'pb147665'; waited too long, from edge '-126455279#5', time=21478.00.
+Error: bad allocation
+Quitting (on error).
+==== s1pc7_1 run.err
+Warning: busStop 'stop_kkjc_11088' on lane 'kkjc_ret_e8_0' is too short for vehicle 'bus_93000168.0'.
+Warning: busStop 'stop_kkjc_11081' on lane 'kkjc_ret_e9_0' is too short for vehicle 'bus_93000168.0'.
+Warning: busStop 'stop_kkjc_11048' on lane 'kkjc_ret_e11_0' is too short for vehicle 'bus_93000168.0'.
+Warning: Block after insertion lane 'tr_240_201_0' exceeds maximum length (stopped searching after edge ':tr_223_0' (length=20218.92m).
+Warning: Block after insertion lane 'tr_202_201_0' exceeds maximum length (stopped searching after edge ':tr_218_1' (length=20031.97m).
+Warning: busStop 'stop_8001688' on lane '807429509_0' is too short for vehicle 'bus_30300158.0'.
+Warning: busStop 'stop_8002868' on lane '-774893306#1_0' is too short for vehicle 'bus_30300088.0'.
+Warning: busStop 'stop_8001863' on lane '57637991#3_0' is too short for vehicle 'bus_30300063.0'.
+Warning: busStop 'stop_8002854' on lane '-620507243#4_0' is too short for vehicle 'bus_30300063.0'.
+Warning: busStop 'stop_8005043' on lane '-155381150#4_0' is too short for vehicle 'bus_93000039.0'.
+Warning: busStop 'stop_8005098' on lane '779120172#18_0' is too short for vehicle 'bus_93000210.0'.
+Warning: Duplicate schedule for 'bus_30300074' at time=20400.00.
+Warning: No connection between stop 'stop_8007273' and stop 'stop_8007370' found.
+Warning: No connection between stop 'ts_tr_225_224' and stop 'stop_8002720' found.
+Warning: No connection between stop 'ts_tr_225_224' and stop 'stop_8002721' found.
+==== s1pc7_1 micro.log
+Warning: busStop 'stop_8002868' on lane '-774893306#1_0' is too short for vehicle 'bus_30300088.0'.
+Warning: busStop 'stop_8001863' on lane '57637991#3_0' is too short for vehicle 'bus_30300063.0'.
+Warning: busStop 'stop_8002854' on lane '-620507243#4_0' is too short for vehicle 'bus_30300063.0'.
+Warning: busStop 'stop_8005043' on lane '-155381150#4_0' is too short for vehicle 'bus_93000039.0'.
+Warning: busStop 'stop_8005098' on lane '779120172#18_0' is too short for vehicle 'bus_93000210.0'.
+ done (4825ms).
+Loading route-files incrementally from 'schedule_weekday_day_norr_cap57.rou.xml'
+Loading route-files incrementally from 'cars_69low_24h.rou.xml.gz'
+Loading route-files incrementally from 'persons_s1_eldmodel_v5t.rou.xml.gz'
+Loading done.
+Simulation version 1.28.0 started with time: 19800.00.
+Warning: Duplicate schedule for 'bus_30300074' at time=20400.00.
+Warning: No connection between stop 'stop_8007273' and stop 'stop_8007370' found.
+Warning: No connection between stop 'ts_tr_225_224' and stop 'stop_8002720' found.
+Warning: No connection between stop 'ts_tr_225
