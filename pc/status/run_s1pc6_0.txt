@@ -1,13 +1,13 @@
-﻿updated 2026-12-05T14:24:16
+﻿updated 2026-12-05T14:26:20
 sumo running: True
-    <step time="24720.00" loaded="50019" inserted="42979" running="6944" waiting="2" ended="36035" arrived="36035" collisions="112" teleports="0" halting="2295" stopped="77" meanWaitingTime="0.81" meanTravelTime="1112.38" meanSpeed="9.24" meanSpeedRelative="0.57" discarded="0" duration="297"/>
-    <step time="24721.00" loaded="50019" inserted="42982" running="6939" waiting="2" ended="36043" arrived="36043" collisions="112" teleports="0" halting="2272" stopped="77" meanWaitingTime="0.81" meanTravelTime="1112.26" meanSpeed="9.25" meanSpeedRelative="0.57" discarded="0" duration="450"/>
-    <step time="24722.00" loaded="50019" inserted="42987" running="6938" waiting="2" ended="36049" arrived="36049" collisions="112" teleports="0" halting="2270" stopped="80" meanWaitingTime="0.81" meanTravelTime="1112.26" meanSpeed="9.26" meanSpeedRelative="0.57" discarded=
+    <step time="25123.00" loaded="53165" inserted="45287" running="6954" waiting="0" ended="38333" arrived="38333" collisions="129" teleports="0" halting="2343" stopped="104" meanWaitingTime="0.81" meanTravelTime="1108.80" meanSpeed="9.28" meanSpeedRelative="0.57" discarded="0" duration="420"/>
+    <step time="25124.00" loaded="53165" inserted="45293" running="6954" waiting="0" ended="38339" arrived="38339" collisions="129" teleports="0" halting="2351" stopped="106" meanWaitingTime="0.81" meanTravelTime="1108.70" meanSpeed="9.30" meanSpeedRelative="0.57" discarded="0" duration="306"/>
+    <step time="25125.00" loaded="53165" inserted="45299" running="6956" waiting="0" ended="38343" arrived="38343" collisions="129" teleports="0"
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
-Warning: Vehicle 'h06f_6898' performs emergency braking on lane '122211234#0_2' with decel=9.00, wished=4.50, severity=1.00, time=24686.00.
-Warning: Vehicle 'h06f_1081'; junction collision with vehicle 'h06f_6780', lane=':5648718756_0_1', gap=-6.48, time=24688.0
+Warning: No connection between stop 'stop_8007280' and stop 'stop_8002235' found.
+Warning: Vehicle 'h06_10368'; junction collision with vehicle 'h06_6981', lane=':12246886762_0_0', gap=-6.15, time
