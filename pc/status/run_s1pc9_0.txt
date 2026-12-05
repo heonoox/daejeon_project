@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T17:45:36
+﻿updated 2026-12-05T17:47:40
 sumo running: True
-    <step time="27234.00" loaded="82034" inserted="75341" running="16545" waiting="1" ended="58796" arrived="58796" collisions="269" teleports="0" halting="6100" stopped="129" meanWaitingTime="0.82" meanTravelTime="1027.93" meanSpeed="8.47" meanSpeedRelative="0.54" discarded="0" duration="1105"/>
-    <step time="27235.00" loaded="82034" inserted="75356" running="16541" waiting="1" ended="58815" arrived="58815" collisions="269" teleports="0" halting="6109" stopped="123" meanWaitingTime="0.82" meanTravelTime="1027.96" meanSpeed="8.46" meanSpeedRelative="0.54" discarded="0" duration="919"/>
-    <step time="27236.00" loaded="82034" inserted="75367" runni
+    <step time="27344.00" loaded="84862" inserted="76905" running="16591" waiting="3" ended="60314" arrived="60314" collisions="275" teleports="0" halting="6567" stopped="106" meanWaitingTime="0.82" meanTravelTime="1026.83" meanSpeed="8.16" meanSpeedRelative="0.51" discarded="0" duration="1237"/>
+    <step time="27345.00" loaded="84862" inserted="76914" running="16589" waiting="3" ended="60325" arrived="60325" collisions="275" teleports="0" halting="6589" stopped="110" meanWaitingTime="0.82" meanTravelTime="1026.78" meanSpeed="8.14" meanSpeedRelative="0.51" discarded="0" duration="1160"/>
+    <step time="27346.00" loaded="84862" inserted="76924" running="16585" waiting="3" ended="60339" arr
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Vehicle 'h07_5520'; junction collision with vehicle 'h07f_10040', lane=':cluster_5370429915_5370429917_2_1', gap=-6.32, time=27217.00, stage=move.
-Warning: No connection betw
+Warning: Invalid arrivalPos 169.20 given for person 'pb354145x' walking to edge '774882400#0'. Using edge end instead.
+Warning: Vehicle 'h07f_9062'; junction collision with vehicle 'h07_7164', lane=':cluster_5313632196_6261202623_1
