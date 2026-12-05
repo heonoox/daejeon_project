@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T09:22:33
+﻿updated 2026-12-05T09:24:37
 sumo running: True
-    <step time="63773.00" loaded="553324" inserted="549082" running="19400" waiting="14" ended="529682" arrived="529682" collisions="571" teleports="4" halting="7836" stopped="134" meanWaitingTime="1.29" meanTravelTime="1164.19" meanSpeed="7.68" meanSpeedRelative="0.49" discarded="0" duration="626"/>
-    <step time="63774.00" loaded="553324" inserted="549103" running="19406" waiting="12" ended="529697" arrived="529697" collisions="571" teleports="4" halting="7903" stopped="136" meanWaitingTime="1.29" meanTravelTime="1164.20" meanSpeed="7.67" meanSpeedRelative="0.49" discarded="0" duration="620"/>
-    <step time="63775.00" loaded="553324" inse
+    <step time="63963.00" loaded="556390" inserted="552070" running="19347" waiting="11" ended="532723" arrived="532723" collisions="601" teleports="4" halting="7714" stopped="136" meanWaitingTime="1.29" meanTravelTime="1164.58" meanSpeed="7.73" meanSpeedRelative="0.50" discarded="0" duration="618"/>
+    <step time="63964.00" loaded="556390" inserted="552079" running="19340" waiting="11" ended="532739" arrived="532739" collisions="601" teleports="4" halting="7723" stopped="131" meanWaitingTime="1.29" meanTravelTime="1164.58" meanSpeed="7.77" meanSpeedRelative="0.50" discarded="0" duration="761"/>
+    <step time="63965.00" loaded="556390" inserted="552100" runni
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
-Warning: Vehicle 'bus_30300004.23' performs emergency stop at the end of lane '774889151#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=63716.00.
-Warning: Vehicle 'h17f_10272_d15701
+Warning: Vehicle 'bus_30300108.27' performs emergency stop at the end of lane '53259881#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=63964.00.
+Warning: Vehicle 'bus_30300108.27
