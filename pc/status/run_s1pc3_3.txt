@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T10:18:18
+﻿updated 2026-12-05T10:20:22
 sumo running: True
-    <step time="67252.00" loaded="604421" inserted="601767" running="19035" waiting="19" ended="582732" arrived="582732" collisions="1096" teleports="4" halting="7660" stopped="145" meanWaitingTime="1.27" meanTravelTime="1171.91" meanSpeed="7.67" meanSpeedRelative="0.50" discarded="0" duration="1311"/>
-    <step time="67253.00" loaded="604421" inserted="601787" running="19040" waiting="19" ended="582747" arrived="582747" collisions="1096" teleports="4" halting="7666" stopped="144" meanWaitingTime="1.27" meanTravelTime="1171.91" meanSpeed="7.67" meanSpeedRelative="0.50" discarded="0" duration="813"/>
-    <step time="67254.00" loaded="604421" inserted="601805" running="19044" waiting="19" ended="582761" arrived="582761" collisions="1096" teleports="4" halting="7682" stopped="145" meanWaitingTime="1.27" meanTravelTime="1171.91" meanSpeed="7.66" meanSpeedRelative="0.49" discarded="0" durati
+    <step time="67374.00" loaded="607344" inserted="603620" running="18923" waiting="20" ended="584697" arrived="584697" collisions="1118" teleports="4" halting="7321" stopped="142" meanWaitingTime="1.27" meanTravelTime="1172.32" meanSpeed="7.97" meanSpeedRelative="0.51" discarded="0" duration="897"/>
+    <step time="67375.00" loaded="607344" inserted="603636" running="18923" waiting="21" ended="584713" arrived="584713" collisions="1118" teleports="4" halting="7276" stopped="146" meanWaitingTime="1.27" meanTravelTime="1172.32" meanSpeed="7.96" meanSpeedRelative="0.51" discarded="0" duration="1075"/>
+    <step time="67376.00" loaded="607344" inserted="603655" running="18931" waiting="20" ended="584724" arrived="584724" collisions="1118" t
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: No connection between edge '479419796' and edge 'tr_220_219' found.
-Warning: Invalid a
+Warning: No connection between edge '928793620#1' and edge 'sw_116_115' found.
+Warning: Vehicle 'h18_11982' performs emergency braking on lane '28263468_1' with decel
