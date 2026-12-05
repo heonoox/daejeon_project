@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T17:28:59
+﻿updated 2026-12-05T17:31:04
 sumo running: True
-    <step time="26214.00" loaded="67509" inserted="60420" running="13467" waiting="2" ended="46953" arrived="46953" collisions="188" teleports="0" halting="5115" stopped="114" meanWaitingTime="0.80" meanTravelTime="1064.99" meanSpeed="8.08" meanSpeedRelative="0.52" discarded="0" duration="840"/>
-    <step time="26215.00" loaded="67509" inserted="60437" running="13476" waiting="2" ended="46961" arrived="46961" collisions="188" teleports="0" halting="5101" stopped="116" meanWaitingTime="0.80" meanTravelTime="1065.00" meanSpeed="8.08" meanSpeedRelative="0.52" discarded="0" duration="688"/>
-    <step time="26216.00" loaded="67509" inserted="60447" running="13477" waiting="2" ended="46970" ar
+    <step time="26352.00" loaded="70491" inserted="62441" running="13991" waiting="3" ended="48450" arrived="48450" collisions="199" teleports="0" halting="5229" stopped="113" meanWaitingTime="0.80" meanTravelTime="1057.08" meanSpeed="8.24" meanSpeedRelative="0.53" discarded="0" duration="1163"/>
+    <step time="26353.00" loaded="70491" inserted="62460" running="13998" waiting="1" ended="48462" arrived="48462" collisions="199" teleports="0" halting="5275" stopped="110" meanWaitingTime="0.80" meanTravelTime="1057.05" meanSpeed="8.22" meanSpeedRelative="0.53" discarded="0" duration="1172"/>
+    <step time="26354.00" loaded="70491" inserted="62475" running="14008" w
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,5 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: Vehicle 'h07_452_d16408'; junction collision with vehicle 'h07_4347', lane=':cluster_13954729705_13954743384_13954743387_3399376536_3_0', gap=-6.32, time=26205.00, stage=move.
-Warning: No connection between stop 'stop_8001192' and stop 's
+Warning: Vehicle 'h06_10764' performs emergency braking on lane ':312218745_1_1' with decel=9.00, wished=4.50, severity=1.00, time=26306.00.
+Warning: Invalid arrivalPos 129.50 given for person 'pb113708' walking to edge '-34057252#
