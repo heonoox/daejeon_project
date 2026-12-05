@@ -80,6 +80,8 @@ for k, (es, ln) in FP.items():
     a, b = k.split('|')
     if a not in edge0 and b not in edge0: foot[a].append((b, ln))
 print('걸어서 갈아타기에서 뺀 정류장(시작 0m)', len(edge0), flush=True)
+NOWALK = bool(os.environ.get('NOWALK'))  # 1이면 재탐색 경로에 걷기를 넣지 않음(같은 정류장 환승만): 걷기를 붙인 재탐색 직후 SUMO 비정상 종료가 반복돼서
+if NOWALK: foot = {}
 # shortcut: 철도역(ts_)은 선로 위라 걸어서 갈아타기 목록에 없음(같은 역 안 환승만), 버스<->철도 도보 환승이 필요하면 역 접근로로 확장
 print('정류장', len(stops), flush=True)
 CAR = float(os.environ.get('CAR', 180)); nrm = 0
@@ -185,7 +187,7 @@ while t < END and traci.simulation.getMinExpectedNumber() > 0:
             if not legs or (len(legs) == 1 and legs[0][0] == 'ride' and legs[0][3] in old.split()):
                 nfail += 1; continue
             if sum(k == 'ride' for k, *_ in legs) > 3: nfail += 1; continue  # 환승 3번 넘는 경로는 안 씀(계속 기다림)
-            if any(stg[k].type != 2 or not stg[k].edges for k in range(last + 1, n)): nfail += 1; continue  # 마지막 탑승 뒤는 걷기만, 길이 정해진 것만
+            if any(stg[k].type != 2 or not stg[k].edges for k in range(last + 1, n)) or (NOWALK and n > last + 1): nfail += 1; continue  # NOWALK면 마지막 탑승 뒤 걷기가 있는 승객도 안 바꿈  # 마지막 탑승 뒤는 걷기만, 길이 정해진 것만
             for k in range(n - 1, 0, -1): traci.person.removeStage(p, k)
             traci.person.appendWaitingStage(p, 0, 'replan', s)
             for kind, a, b, L in legs:
