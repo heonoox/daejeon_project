@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T13:30:29
+﻿updated 2026-12-05T13:32:33
 sumo running: True
-    <step time="21821.00" loaded="32593" inserted="25834" running="2411" waiting="4" ended="23423" arrived="23423" collisions="34" teleports="0" halting="698" stopped="32" meanWaitingTime="0.64" meanTravelTime="1263.86" meanSpeed="9.16" meanSpeedRelative="0.62" discarded="0" duration="74"/>
-    <step time="21822.00" loaded="32593" inserted="25836" running="2413" waiting="4" ended="23423" arrived="23423" collisions="34" teleports="0" halting="713" stopped="33" meanWaitingTime="0.64" meanTravelTime="1263.86" meanSpeed="9.21" meanSpeedRelative="0.62" discarded="0" duration="138"/>
-    <step time="21823.00" loaded="32593" inserted="25847" running="2423" waiting="4" ended="23424" arrived="23424" collisions="34" teleports="0" halting="724" stopped="32" meanWaitingTime="0.64
+    <step time="22435.00" loaded="36090" inserted="29458" running="4376" waiting="5" ended="25082" arrived="25082" collisions="45" teleports="0" halting="1595" stopped="41" meanWaitingTime="0.71" meanTravelTime="1223.58" meanSpeed="8.68" meanSpeedRelative="0.56" discarded="0" duration="116"/>
+    <step time="22436.00" loaded="36090" inserted="29463" running="4377" waiting="5" ended="25086" arrived="25086" collisions="45" teleports="0" halting="1593" stopped="41" meanWaitingTime="0.71" meanTravelTime="1223.44" meanSpeed="8.67" meanSpeedRelative="0.56" discarded="0" duration="258"/>
+    <step time="22437.00" loaded="36090" inserted="29470" running="4381" waiting="5" ended
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
 st_21600.00.xml.gz
-Warning: Vehicle 'h05_981' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=21168.00.
-Warning: No connection between sto
+Warning: Teleporting person 'pt480608x'; waited too long, from edge '972224171#1', time=22203.00.
+Warning: Teleporting person 'pb227263'; waited too long, from edge '-25521607#2', time=2
