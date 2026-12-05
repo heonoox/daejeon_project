@@ -6,7 +6,7 @@
       정류장은 이름이 같은 정류장 중 그 방향 길이 가장 짧아지는 것을 고르고(Viterbi),
       그 정류장에 들르느라 300 m 넘게 돌아가면 '이 방향엔 정류장 없음'으로 보고 건너뛴다.
       실제로 서는 곳은 처음 모델처럼 길 30 m 안 기존 정류장 전부이되, 진행 방향 오른쪽에 있는 것만 센다.
-      끝 정류장은 트램역 이름 대신 역 앞 버스정류장(석교: 한화생명이글스파크, 산성: 유천동서대전농협)으로 한다.
+      끝 정류장은 트램역에서 가장 가까운 버스정류장(석교: 한화생명이글스파크, 산성: 갈 때 유천시장 · 올 때 유천동서대전농협)으로 한다.
 입력: ppt/feeder_final_77_result.json(석교), ppt/대화_분석/배분비교/산성동:6.json(산성) — 지선안 정류장 순서   출력: ppt/지선_방향별_경로.md, ppt/대화_분석/지선_방향별_경로.json
 """
 import heapq, json, math, os
@@ -81,7 +81,9 @@ stops_by_name = defaultdict(list); ALL_STOPS = []
 for f in J("public/data/bus/bus_stops.geojson")["features"]:
     stops_by_name[f["properties"]["name"]].append((f["properties"]["stopId"], tuple(f["geometry"]["coordinates"])))
     ALL_STOPS.append((f["properties"]["stopId"], tuple(f["geometry"]["coordinates"]), f["properties"]["name"]))
-TERMINAL = {"보문산공원(대전한화생명볼파크)": "한화생명이글스파크", "유천(유천시장)": "유천동서대전농협"}
+# 끝 = 트램역에서 가장 가까운 버스정류장, 방향별(SUMO에 한쪽 차로에만 있는 정류장이 있어서 갈 때·올 때 따로)
+TERMINAL_GO = {"보문산공원(대전한화생명볼파크)": "한화생명이글스파크", "유천(유천시장)": "유천시장"}            # 유천시장: 유천역 124 m, 동쪽 가는 차로
+TERMINAL_BACK = {"보문산공원(대전한화생명볼파크)": "한화생명이글스파크", "유천(유천시장)": "유천동서대전농협"}  # 유천동서대전농협: 유천역 53 m, 서쪽 가는 차로
 
 def viterbi(seq):
     """이름 순서 → 이름마다 후보 정류장 중 전체 길이가 가장 짧은 조합. (총길이, 고른 정류장들)"""
@@ -96,7 +98,7 @@ def viterbi(seq):
     pick = pick[::-1]
     return total, [(seq[i],) + cands[i][pick[i]] for i in range(len(seq))]
 
-def plan(names):
+def plan(names, TERMINAL):
     """정류장 이름 순서 → 방향 있는 길. 한쪽에만 있는 정류장에 들르느라 많이 돌면(그 이름을 빼고 다시 골랐을 때
     SKIP_M 넘게 짧아지면) 가장 많이 줄어드는 이름부터 하나씩 뺀다."""
     seq = []
@@ -130,7 +132,7 @@ def plan(names):
             end.update({"stopId": k[1], "lat": k[2][1], "lng": k[2][0]})
         elif not any(x["stopId"] == k[1] for x in st):
             st.insert(0 if k is keep[0] else len(st), {"이름": k[0], "stopId": k[1], "lat": k[2][1], "lng": k[2][0], "위치_m": 0 if k is keep[0] else round(total)})
-    return {"정류장": st, "경유": [k[0] for k in keep], "건너뜀": skipped,
+    return {"_ends": (keep[0][3], keep[-1][3]), "정류장": st, "경유": [k[0] for k in keep], "건너뜀": skipped,
             "길이_km": round(total / 1000, 2), "구간_m": legs, "경로": [[round(x, 6), round(y, 6)] for x, y in pts]}
 
 def side_of(p, line):
@@ -155,17 +157,20 @@ md = ["# 지선 2개, 방향 있는 도로로 다시 잇기 (SUMO 노선 맞추�
 for name, f in SRC.items():
     names = [s for i, s in enumerate(f["정류장"]) if s not in f["정류장"][i + 1:]]   # 지선안 정류장(중복 처리는 지도와 같음)
     k = len(names)
-    go, back = plan(names), plan(names[::-1])
-    cyc = (go["길이_km"] + back["길이_km"]) / SPEED * 60 + LAYOVER
+    go, back = plan(names, TERMINAL_GO), plan(names[::-1], TERMINAL_BACK)
+    # 회차(승객 없이): 갈 때 끝 → 올 때 처음, 올 때 끝 → 갈 때 처음
+    turn = [round(route(go.pop("_ends")[1], back["_ends"][0])[0]), round(route(back.pop("_ends")[1], plan(names, TERMINAL_GO)["_ends"][0])[0])]
+    cyc = (go["길이_km"] + back["길이_km"] + sum(turn) / 1000) / SPEED * 60 + LAYOVER
     old = round(sum(d(a, b) for a, b in zip(f["경로"], f["경로"][1:])) / 1000, 2)
-    r = {"갈때": go, "올때": back, "한바퀴_분": round(cyc, 1), "8분배차_필요대수": math.ceil(cyc / HEADWAY), "6대일때_배차_분": round(cyc / 6, 1), "예전_편도_km": old}
+    r = {"갈때": go, "올때": back, "회차_m": {"트램역쪽": turn[0], "동쪽": turn[1]}, "한바퀴_분": round(cyc, 1), "8분배차_필요대수": math.ceil(cyc / HEADWAY), "6대일때_배차_분": round(cyc / 6, 1), "예전_편도_km": old}
     out["노선"][name] = r
     md += [f"## {name}", "",
            "| | 길이 | 시간(14.4 km/h) | 정류장 | 이 방향에 없어 뺀 정류장 |", "|---|---|---|---|---|",
            f"| 예전(양방향 가정) | 편도 {old} km × 2 | 편도 {old / SPEED * 60:.1f}분 | {k}곳 | — |"]
     for lab, x in (("갈 때 (동 → 트램역)", go), ("올 때 (트램역 → 동)", back)):
         md.append(f"| {lab} | {x['길이_km']} km | {x['길이_km'] / SPEED * 60:.1f}분 | {len(x['정류장'])}곳 | {', '.join(f'{n}(+{m} m)' for n, m in x['건너뜀']) or '없음'} |")
-    md += ["", f"- 한 바퀴(왕복 + 회차 {LAYOVER}분): **{cyc:.1f}분** → 8분 배차에 **{math.ceil(cyc / HEADWAY)}대** 필요. 6대면 배차 {cyc / 6:.1f}분.",
+    md += ["", f"- 끝 정류장끼리 잇는 회차 길(승객 없음): 트램역 쪽 {turn[0]} m, 동 쪽 {turn[1]} m.",
+           f"- 한 바퀴(왕복 + 회차 길 + 쉬는 시간 {LAYOVER}분): **{cyc:.1f}분** → 8분 배차에 **{math.ceil(cyc / HEADWAY)}대** 필요. 6대면 배차 {cyc / 6:.1f}분.",
            f"- 갈 때 정류장: {' → '.join(s['이름'] + '(' + s['stopId'] + ')' for s in go['정류장'])}",
            f"- 올 때 정류장: {' → '.join(s['이름'] + '(' + s['stopId'] + ')' for s in back['정류장'])}", ""]
 json.dump(out, open(os.path.join(ROOT, "ppt/대화_분석/지선_방향별_경로.json"), "w"), ensure_ascii=False, indent=1)
