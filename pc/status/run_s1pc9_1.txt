@@ -1,13 +1,13 @@
-﻿updated 2026-12-05T21:01:16
+﻿updated 2026-12-05T21:03:21
 sumo running: True
-    <step time="38636.00" loaded="229929" inserted="224710" running="11863" waiting="3" ended="212847" arrived="212847" collisions="1186" teleports="0" halting="4605" stopped="147" meanWaitingTime="1.29" meanTravelTime="1175.22" meanSpeed="8.13" meanSpeedRelative="0.52" discarded="0" duration="506"/>
-    <step time="38637.00" loaded="229929" inserted="224716" running="11858" waiting="3" ended="212858" arrived="212858" collisions="1186" teleports="0" halting="4634" stopped="150" meanWaitingTime="1.29" meanTravelTime="1175.21" meanSpeed="8.12" meanSpeedRelative="0.52" discarded="0" duration="363"/>
-    <step time="38638.00" loaded="229929" inserted="224722" running="11855" waiting="
+    <step time="38893.00" loaded="231937" inserted="227313" running="11888" waiting="1" ended="215425" arrived="215425" collisions="1221" teleports="0" halting="4390" stopped="170" meanWaitingTime="1.28" meanTravelTime="1175.29" meanSpeed="8.31" meanSpeedRelative="0.53" discarded="0" duration="421"/>
+    <step time="38894.00" loaded="231937" inserted="227323" running="11891" waiting="1" ended="215432" arrived="215432" collisions="1221" teleports="0" halting="4438" stopped="172" meanWaitingTime="1.28" meanTravelTime="1175.28" meanSpeed="8.30" meanSpeedRelative="0.53" discarded="0" duration="584"/>
+    <step time="38895.00" loaded="231937" inserted="227331" running="11892" waiting="1" ended="215439" arrived="215439" collisions="1221" teleports="0" halting="4432" stopped="168" meanWaitingTime="1.28" meanTravelTime="1175.26" meanSpeed="8.28" meanSpeedRelative="0.52" discarded="0" duration="
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
 st_36000.00.xml.gz
 st_37800.00.xml.gz
-Warning: Vehicle 'bus_30300088.20' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=38641.00.
-Warning: Vehicle 'bus_30300088.20' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (
+Warning: No connection between stop 'stop_8007280' and stop 'stop_8007279' found.
+Warnin
