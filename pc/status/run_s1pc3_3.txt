@@ -1,13 +1,13 @@
-﻿updated 2026-12-05T10:51:15
+﻿updated 2026-12-05T10:53:19
 sumo running: True
-    <step time="69264.00" loaded="628507" inserted="626617" running="14696" waiting="16" ended="611921" arrived="611921" collisions="1391" teleports="4" halting="6336" stopped="158" meanWaitingTime="1.27" meanTravelTime="1178.20" meanSpeed="7.68" meanSpeedRelative="0.47" discarded="0" duration="921"/>
-    <step time="69265.00" loaded="628507" inserted="626622" running="14693" waiting="16" ended="611929" arrived="611929" collisions="1391" teleports="4" halting="6321" stopped="160" meanWaitingTime="1.27" meanTravelTime="1178.21" meanSpeed="7.69" meanSpeedRelative="0.48" discarded="0" duration="985"/>
-    <step time="69266.00" loaded="628507" inserted="626626" running="14692" waiting="16" ended="611934" arrived="611934" collisions="1391" teleports="4" halting="6320" stopped="156" meanWaitingTime
+    <step time="69426.00" loaded="630219" inserted="628017" running="14210" waiting="17" ended="613807" arrived="613807" collisions="1405" teleports="4" halting="5964" stopped="162" meanWaitingTime="1.27" meanTravelTime="1179.07" meanSpeed="7.80" meanSpeedRelative="0.49" discarded="0" duration="1493"/>
+    <step time="69427.00" loaded="630219" inserted="628025" running="14208" waiting="17" ended="613817" arrived="613817" collisions="1405" teleports="4" halting="5976" stopped="161" meanWaitingTime="1.27" meanTravelTime="1179.07" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="1627"/>
+    <step time="69428.00" loaded="630219" inserted="628031" running="14201" waiting="17" ended="613830" arrived="613830" collisions="1405" teleports="4" halting="6007" stopped="163" meanWaitingTime="1.27" meanTravelTime="1179.06" me
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: Vehicle 'bus_30300063.49' performs emergency stop at the end of lane '-754812536#4_0' because of a red traffic light (decel=0.00, offset=4.00), time=69272.00.
-Warning: Vehicle 'h19_3210'; junction collision with vehicle 'h18_18357_d11110', lane=':cluster_13647471800_8946214763_6_0', gap=-6.49, time=
+Warning: No connection between edge '66642155#3' and edge 'sw_115_116' found.
+Warning: No connection between edge '66642
