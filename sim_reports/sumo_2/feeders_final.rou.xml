@@ -1,49 +1,596 @@
 <routes>
-    <vType id="feeder_bus" vClass="bus" length="11" personCapacity="57"/>
-    <route id="feeder_seokgyo" edges="972224187-AddedOnRampEdge 972224187 968818112#1 968818112#2 968818112#3 968818112#4 58413480#0 58413480#1 58413480#2 58413480#3 58413480#4 58413480#5 58413480#6 58413490#0 58413490#1 58413490#2 58413490#3 58413490#4 58413490#5 58413482#0 58413482#1 58413482#2 -30158899#7 -30158899#6 -30158899#5 -30158899#4 -30158899#3 -30158899#2 -30158899#1 -30158899#0 -1193879982#5 -1193879982#4 -1193879982#3 -1193879982#2 -1193879982#1 -1193879982#0 504651617#0 504651617#1 564399366#0 504651619#0 -1193879979#3 -1193879979#2 1193879979#2 1193879979#3 -504651619#0 -564399366#0 -504651617#1 -504651617#0 1193879982#0 1193879982#1 1193879982#2 1193879982#3 1193879982#4 1193879982#5 30158899#0 30158899#1 30158899#2 30158899#3 30158899#4 30158899#5 30158899#6 30158899#7 515162136#1 58413476#0 58413476#1 58413476#2 58413476#3 58413476#4 58413476#5 58413476#6 58413476#7 58413477#0 58413477#1 58413489#0 58413489#1 58413489#2 58413489#3 58413489#4 968818110#0 968818110#1 968818110#2 968818111 972224188#1">
-        <stop busStop="stop_8001364" duration="20"/>  <!-- 갈때 대성삼거리 -->
-        <stop busStop="stop_8002254" duration="20"/>  <!-- 갈때 옥계동 -->
-        <stop busStop="stop_8002456" duration="20"/>  <!-- 갈때 은혜아파트 -->
-        <stop busStop="stop_8002980" duration="20"/>  <!-- 갈때 호동 -->
-        <stop busStop="stop_8001243" duration="20"/>  <!-- 갈때 석교치안센터 -->
-        <stop busStop="stop_8001963" duration="20"/>  <!-- 갈때 석교동행정복지센터 -->
-        <stop busStop="stop_8001248" duration="20"/>  <!-- 갈때 동명중학교 -->
-        <stop busStop="stop_8001792" duration="20"/>  <!-- 갈때 부사오거리 -->
-        <stop busStop="stop_8002744" duration="20"/>  <!-- 갈때 한밭종합운동장 -->
-        <stop busStop="stop_8002932" duration="20"/>  <!-- 갈때 한화생명이글스파크 -->
-        <stop busStop="stop_8007001" duration="20"/>  <!-- 올때 한화생명이글스파크 -->
-        <stop busStop="stop_8002743" duration="20"/>  <!-- 올때 한밭종합운동장 -->
-        <stop busStop="stop_8001789" duration="20"/>  <!-- 올때 부사오거리 -->
-        <stop busStop="stop_8001247" duration="20"/>  <!-- 올때 동명중학교 -->
-        <stop busStop="stop_8001964" duration="20"/>  <!-- 올때 석교동행정복지센터 -->
-        <stop busStop="stop_8001244" duration="20"/>  <!-- 올때 석교치안센터 -->
-        <stop busStop="stop_8002981" duration="20"/>  <!-- 올때 호동 -->
-        <stop busStop="stop_8002457" duration="20"/>  <!-- 올때 은혜아파트 -->
-        <stop busStop="stop_8002255" duration="20"/>  <!-- 올때 옥계동 -->
-        <stop busStop="stop_8002253" duration="20"/>  <!-- 올때 옥계교 -->
-        <stop busStop="stop_8001363" duration="20"/>  <!-- 올때 대성삼거리 -->
+    <route id="feeder_seokgyo_go" edges="972224187-AddedOnRampEdge 972224187 968818112#1 968818112#2 968818112#3 968818112#4 58413480#0 58413480#1 58413480#2 58413480#3 58413480#4 58413480#5 58413480#6 58413490#0 58413490#1 58413490#2 58413490#3 58413490#4 58413490#5 58413482#0 58413482#1 58413482#2 -30158899#7 -30158899#6 -30158899#5 -30158899#4 -30158899#3 -30158899#2 -30158899#1 -30158899#0 -1193879982#5 -1193879982#4 -1193879982#3 -1193879982#2 -1193879982#1 -1193879982#0 504651617#0 504651617#1 564399366#0 504651619#0 -1193879979#3 -1193879979#2">
+        <stop busStop="stop_8001364" duration="20"/>  <!-- 대성삼거리 -->
+        <stop busStop="stop_8002254" duration="20"/>  <!-- 옥계동 -->
+        <stop busStop="stop_8002456" duration="20"/>  <!-- 은혜아파트 -->
+        <stop busStop="stop_8002980" duration="20"/>  <!-- 호동 -->
+        <stop busStop="stop_8001243" duration="20"/>  <!-- 석교치안센터 -->
+        <stop busStop="stop_8001963" duration="20"/>  <!-- 석교동행정복지센터 -->
+        <stop busStop="stop_8001248" duration="20"/>  <!-- 동명중학교 -->
+        <stop busStop="stop_8001792" duration="20"/>  <!-- 부사오거리 -->
+        <stop busStop="stop_8002744" duration="20"/>  <!-- 한밭종합운동장 -->
+        <stop busStop="stop_8002932" duration="20"/>  <!-- 한화생명이글스파크 -->
     </route>
-    <route id="feeder_sanseong" edges="1385247249#7 1385247249#8 1385247249#9 1385247249#10 360683517#0 360683517#1 856255352 792431465#0 792431465#1 360683569#0 360683569#1 792431463 -774603108#11 -774603108#10 -774603108#9 89673792#0 89673792#1 89673602#3 89673679#0 89673679#1 -774603108#7 -774603108#6 -774603108#5 -774603108#4 -774603108#3 -727192851#0 -35682500#3 -35682500#2 -35682500#1 774603107#3 774603107#4 774603107#5 774603107#6 774603107#7 774603107#9 774603107#10 774603107#11 774603107#12 774603107#13 774603105#0 774603105#1 774603105#3 27840551#1 792904078 1379145690 1379145689#0 1379145689#1 1379145688 1379145686 1379145685 1296645921#1 1194163145#0 1194163145#1 1194163145#2 -28579286#3 -28579286#1 -28579286#0 28579286#0 28579286#1 28579286#3 1271744875#1 1271744875#2 1271744875#3 1271744875#4 979815167 -1379145685 -1379145686 -1379145688 -1379145689#1 -1379145689#0 -1379145690 -792904078 -27840551#1 -27840551#0 -774603105#1 -774603105#0 -774603107#13 -774603107#12 -774603107#11 -774603107#10 -774603107#9 -774603107#7 -774603107#6 -774603107#5 -774603107#4 -774603107#3 35682500#1 35682500#2 35682500#3 727192851#0 774603108#3 774603108#4 774603108#5 774603108#6 774603108#7 774603108#8 774603108#9 774603108#10 774603108#11 360683516 360683558#0 360683558#1 360683525#0 360683573#0 360683573#1 856255351 -1385247249#10 97823183#1 1229692770 97823189#2 -1385247249#5">
-        <stop busStop="stop_8070034" duration="20"/>  <!-- 갈때 보문산교통광장 -->
-        <stop busStop="stop_8001895" duration="20"/>  <!-- 갈때 상당 -->
-        <stop busStop="stop_8001437" duration="20"/>  <!-- 갈때 산성어린이도서관 -->
-        <stop busStop="stop_8001827" duration="20"/>  <!-- 갈때 사정동 -->
-        <stop busStop="stop_8001857" duration="20"/>  <!-- 갈때 산성초등학교 -->
-        <stop busStop="stop_8001846" duration="20"/>  <!-- 갈때 산성네거리 -->
-        <stop busStop="stop_8001852" duration="20"/>  <!-- 갈때 산성시장 -->
-        <stop busStop="stop_8001486" duration="20"/>  <!-- 갈때 머티네거리 -->
-        <stop busStop="stop_8001954" duration="20"/>  <!-- 갈때 서부종합시장 -->
-        <stop busStop="stop_8001948" duration="20"/>  <!-- 갈때 버드내네거리 -->
-        <stop busStop="stop_8002434" duration="20"/>  <!-- 갈때 유천시장 -->
-        <stop busStop="stop_8002432" duration="20"/>  <!-- 올때 유천동서대전농협 -->
-        <stop busStop="stop_8001953" duration="20"/>  <!-- 올때 서부종합시장 -->
-        <stop busStop="stop_8001955" duration="20"/>  <!-- 올때 서남부터미널 -->
-        <stop busStop="stop_8001484" duration="20"/>  <!-- 올때 머티네거리 -->
-        <stop busStop="stop_8001851" duration="20"/>  <!-- 올때 산성동행정복지센터 -->
-        <stop busStop="stop_8001847" duration="20"/>  <!-- 올때 산성네거리 -->
-        <stop busStop="stop_8001856" duration="20"/>  <!-- 올때 산성초등학교 -->
-        <stop busStop="stop_8001828" duration="20"/>  <!-- 올때 사정동 -->
-        <stop busStop="stop_8001894" duration="20"/>  <!-- 올때 상당 -->
-        <stop busStop="stop_8070033" duration="20"/>  <!-- 올때 보문산교통광장 -->
+    <route id="feeder_seokgyo_back" edges="1193879979#2 1193879979#3 -504651619#0 -564399366#0 -504651617#1 -504651617#0 1193879982#0 1193879982#1 1193879982#2 1193879982#3 1193879982#4 1193879982#5 30158899#0 30158899#1 30158899#2 30158899#3 30158899#4 30158899#5 30158899#6 30158899#7 515162136#1 58413476#0 58413476#1 58413476#2 58413476#3 58413476#4 58413476#5 58413476#6 58413476#7 58413477#0 58413477#1 58413489#0 58413489#1 58413489#2 58413489#3 58413489#4 968818110#0 968818110#1 968818110#2 968818111 972224188#1">
+        <stop busStop="stop_8007001" duration="20"/>  <!-- 한화생명이글스파크 -->
+        <stop busStop="stop_8002743" duration="20"/>  <!-- 한밭종합운동장 -->
+        <stop busStop="stop_8001789" duration="20"/>  <!-- 부사오거리 -->
+        <stop busStop="stop_8001247" duration="20"/>  <!-- 동명중학교 -->
+        <stop busStop="stop_8001964" duration="20"/>  <!-- 석교동행정복지센터 -->
+        <stop busStop="stop_8001244" duration="20"/>  <!-- 석교치안센터 -->
+        <stop busStop="stop_8002981" duration="20"/>  <!-- 호동 -->
+        <stop busStop="stop_8002457" duration="20"/>  <!-- 은혜아파트 -->
+        <stop busStop="stop_8002255" duration="20"/>  <!-- 옥계동 -->
+        <stop busStop="stop_8002253" duration="20"/>  <!-- 옥계교 -->
+        <stop busStop="stop_8001363" duration="20"/>  <!-- 대성삼거리 -->
     </route>
+    <route id="feeder_sanseong_go" edges="1385247249#7 1385247249#8 1385247249#9 1385247249#10 360683517#0 360683517#1 856255352 792431465#0 792431465#1 360683569#0 360683569#1 792431463 -774603108#11 -774603108#10 -774603108#9 89673792#0 89673792#1 89673602#3 89673679#0 89673679#1 -774603108#7 -774603108#6 -774603108#5 -774603108#4 -774603108#3 -727192851#0 -35682500#3 -35682500#2 -35682500#1 774603107#3 774603107#4 774603107#5 774603107#6 774603107#7 774603107#9 774603107#10 774603107#11 774603107#12 774603107#13 774603105#0 774603105#1 774603105#3 27840551#1 792904078 1379145690 1379145689#0 1379145689#1 1379145688 1379145686 1379145685 1296645921#1 1194163145#0 1194163145#1 1194163145#2 -28579286#3 -28579286#1">
+        <stop busStop="stop_8070034" duration="20"/>  <!-- 보문산교통광장 -->
+        <stop busStop="stop_8001895" duration="20"/>  <!-- 상당 -->
+        <stop busStop="stop_8001437" duration="20"/>  <!-- 산성어린이도서관 -->
+        <stop busStop="stop_8001827" duration="20"/>  <!-- 사정동 -->
+        <stop busStop="stop_8001857" duration="20"/>  <!-- 산성초등학교 -->
+        <stop busStop="stop_8001846" duration="20"/>  <!-- 산성네거리 -->
+        <stop busStop="stop_8001852" duration="20"/>  <!-- 산성시장 -->
+        <stop busStop="stop_8001486" duration="20"/>  <!-- 머티네거리 -->
+        <stop busStop="stop_8001954" duration="20"/>  <!-- 서부종합시장 -->
+        <stop busStop="stop_8001948" duration="20"/>  <!-- 버드내네거리 -->
+        <stop busStop="stop_8002434" duration="20"/>  <!-- 유천시장 -->
+    </route>
+    <route id="feeder_sanseong_back" edges="28579286#3 1271744875#1 1271744875#2 1271744875#3 1271744875#4 979815167 -1379145685 -1379145686 -1379145688 -1379145689#1 -1379145689#0 -1379145690 -792904078 -27840551#1 -27840551#0 -774603105#1 -774603105#0 -774603107#13 -774603107#12 -774603107#11 -774603107#10 -774603107#9 -774603107#7 -774603107#6 -774603107#5 -774603107#4 -774603107#3 35682500#1 35682500#2 35682500#3 727192851#0 774603108#3 774603108#4 774603108#5 774603108#6 774603108#7 774603108#8 774603108#9 774603108#10 774603108#11 360683516 360683558#0 360683558#1 360683525#0 360683573#0 360683573#1 856255351 -1385247249#10 97823183#1 1229692770 97823189#2 -1385247249#5">
+        <stop busStop="stop_8002432" duration="20"/>  <!-- 유천동서대전농협 -->
+        <stop busStop="stop_8001953" duration="20"/>  <!-- 서부종합시장 -->
+        <stop busStop="stop_8001955" duration="20"/>  <!-- 서남부터미널 -->
+        <stop busStop="stop_8001484" duration="20"/>  <!-- 머티네거리 -->
+        <stop busStop="stop_8001851" duration="20"/>  <!-- 산성동행정복지센터 -->
+        <stop busStop="stop_8001847" duration="20"/>  <!-- 산성네거리 -->
+        <stop busStop="stop_8001856" duration="20"/>  <!-- 산성초등학교 -->
+        <stop busStop="stop_8001828" duration="20"/>  <!-- 사정동 -->
+        <stop busStop="stop_8001894" duration="20"/>  <!-- 상당 -->
+        <stop busStop="stop_8070033" duration="20"/>  <!-- 보문산교통광장 -->
+    </route>
+    <vehicle id="feeder_seokgyo_go.0" type="bus" route="feeder_seokgyo_go" depart="19800" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.0" type="bus" route="feeder_seokgyo_back" depart="19800" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.0" type="bus" route="feeder_sanseong_go" depart="19800" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.0" type="bus" route="feeder_sanseong_back" depart="19800" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.1" type="bus" route="feeder_seokgyo_go" depart="20280" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.1" type="bus" route="feeder_seokgyo_back" depart="20280" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.1" type="bus" route="feeder_sanseong_go" depart="20280" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.1" type="bus" route="feeder_sanseong_back" depart="20280" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.2" type="bus" route="feeder_seokgyo_go" depart="20760" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.2" type="bus" route="feeder_seokgyo_back" depart="20760" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.2" type="bus" route="feeder_sanseong_go" depart="20760" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.2" type="bus" route="feeder_sanseong_back" depart="20760" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.3" type="bus" route="feeder_seokgyo_go" depart="21240" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.3" type="bus" route="feeder_seokgyo_back" depart="21240" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.3" type="bus" route="feeder_sanseong_go" depart="21240" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.3" type="bus" route="feeder_sanseong_back" depart="21240" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.4" type="bus" route="feeder_seokgyo_go" depart="21720" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.4" type="bus" route="feeder_seokgyo_back" depart="21720" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.4" type="bus" route="feeder_sanseong_go" depart="21720" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.4" type="bus" route="feeder_sanseong_back" depart="21720" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.5" type="bus" route="feeder_seokgyo_go" depart="22200" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.5" type="bus" route="feeder_seokgyo_back" depart="22200" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.5" type="bus" route="feeder_sanseong_go" depart="22200" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.5" type="bus" route="feeder_sanseong_back" depart="22200" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.6" type="bus" route="feeder_seokgyo_go" depart="22680" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.6" type="bus" route="feeder_seokgyo_back" depart="22680" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.6" type="bus" route="feeder_sanseong_go" depart="22680" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.6" type="bus" route="feeder_sanseong_back" depart="22680" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.7" type="bus" route="feeder_seokgyo_go" depart="23160" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.7" type="bus" route="feeder_seokgyo_back" depart="23160" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.7" type="bus" route="feeder_sanseong_go" depart="23160" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.7" type="bus" route="feeder_sanseong_back" depart="23160" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.8" type="bus" route="feeder_seokgyo_go" depart="23640" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.8" type="bus" route="feeder_seokgyo_back" depart="23640" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.8" type="bus" route="feeder_sanseong_go" depart="23640" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.8" type="bus" route="feeder_sanseong_back" depart="23640" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.9" type="bus" route="feeder_seokgyo_go" depart="24120" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.9" type="bus" route="feeder_seokgyo_back" depart="24120" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.9" type="bus" route="feeder_sanseong_go" depart="24120" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.9" type="bus" route="feeder_sanseong_back" depart="24120" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.10" type="bus" route="feeder_seokgyo_go" depart="24600" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.10" type="bus" route="feeder_seokgyo_back" depart="24600" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.10" type="bus" route="feeder_sanseong_go" depart="24600" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.10" type="bus" route="feeder_sanseong_back" depart="24600" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.11" type="bus" route="feeder_seokgyo_go" depart="25080" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.11" type="bus" route="feeder_seokgyo_back" depart="25080" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.11" type="bus" route="feeder_sanseong_go" depart="25080" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.11" type="bus" route="feeder_sanseong_back" depart="25080" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.12" type="bus" route="feeder_seokgyo_go" depart="25560" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.12" type="bus" route="feeder_seokgyo_back" depart="25560" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.12" type="bus" route="feeder_sanseong_go" depart="25560" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.12" type="bus" route="feeder_sanseong_back" depart="25560" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.13" type="bus" route="feeder_seokgyo_go" depart="26040" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.13" type="bus" route="feeder_seokgyo_back" depart="26040" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.13" type="bus" route="feeder_sanseong_go" depart="26040" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.13" type="bus" route="feeder_sanseong_back" depart="26040" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.14" type="bus" route="feeder_seokgyo_go" depart="26520" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.14" type="bus" route="feeder_seokgyo_back" depart="26520" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.14" type="bus" route="feeder_sanseong_go" depart="26520" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.14" type="bus" route="feeder_sanseong_back" depart="26520" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.15" type="bus" route="feeder_seokgyo_go" depart="27000" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.15" type="bus" route="feeder_seokgyo_back" depart="27000" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.15" type="bus" route="feeder_sanseong_go" depart="27000" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.15" type="bus" route="feeder_sanseong_back" depart="27000" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.16" type="bus" route="feeder_seokgyo_go" depart="27480" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.16" type="bus" route="feeder_seokgyo_back" depart="27480" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.16" type="bus" route="feeder_sanseong_go" depart="27480" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.16" type="bus" route="feeder_sanseong_back" depart="27480" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.17" type="bus" route="feeder_seokgyo_go" depart="27960" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.17" type="bus" route="feeder_seokgyo_back" depart="27960" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.17" type="bus" route="feeder_sanseong_go" depart="27960" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.17" type="bus" route="feeder_sanseong_back" depart="27960" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.18" type="bus" route="feeder_seokgyo_go" depart="28440" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.18" type="bus" route="feeder_seokgyo_back" depart="28440" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.18" type="bus" route="feeder_sanseong_go" depart="28440" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.18" type="bus" route="feeder_sanseong_back" depart="28440" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.19" type="bus" route="feeder_seokgyo_go" depart="28920" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.19" type="bus" route="feeder_seokgyo_back" depart="28920" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.19" type="bus" route="feeder_sanseong_go" depart="28920" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.19" type="bus" route="feeder_sanseong_back" depart="28920" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.20" type="bus" route="feeder_seokgyo_go" depart="29400" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.20" type="bus" route="feeder_seokgyo_back" depart="29400" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.20" type="bus" route="feeder_sanseong_go" depart="29400" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.20" type="bus" route="feeder_sanseong_back" depart="29400" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.21" type="bus" route="feeder_seokgyo_go" depart="29880" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.21" type="bus" route="feeder_seokgyo_back" depart="29880" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.21" type="bus" route="feeder_sanseong_go" depart="29880" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.21" type="bus" route="feeder_sanseong_back" depart="29880" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.22" type="bus" route="feeder_seokgyo_go" depart="30360" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.22" type="bus" route="feeder_seokgyo_back" depart="30360" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.22" type="bus" route="feeder_sanseong_go" depart="30360" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.22" type="bus" route="feeder_sanseong_back" depart="30360" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.23" type="bus" route="feeder_seokgyo_go" depart="30840" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.23" type="bus" route="feeder_seokgyo_back" depart="30840" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.23" type="bus" route="feeder_sanseong_go" depart="30840" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.23" type="bus" route="feeder_sanseong_back" depart="30840" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.24" type="bus" route="feeder_seokgyo_go" depart="31320" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.24" type="bus" route="feeder_seokgyo_back" depart="31320" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.24" type="bus" route="feeder_sanseong_go" depart="31320" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.24" type="bus" route="feeder_sanseong_back" depart="31320" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.25" type="bus" route="feeder_seokgyo_go" depart="31800" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.25" type="bus" route="feeder_seokgyo_back" depart="31800" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.25" type="bus" route="feeder_sanseong_go" depart="31800" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.25" type="bus" route="feeder_sanseong_back" depart="31800" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.26" type="bus" route="feeder_seokgyo_go" depart="32280" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.26" type="bus" route="feeder_seokgyo_back" depart="32280" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.26" type="bus" route="feeder_sanseong_go" depart="32280" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.26" type="bus" route="feeder_sanseong_back" depart="32280" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.27" type="bus" route="feeder_seokgyo_go" depart="32760" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.27" type="bus" route="feeder_seokgyo_back" depart="32760" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.27" type="bus" route="feeder_sanseong_go" depart="32760" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.27" type="bus" route="feeder_sanseong_back" depart="32760" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.28" type="bus" route="feeder_seokgyo_go" depart="33240" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.28" type="bus" route="feeder_seokgyo_back" depart="33240" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.28" type="bus" route="feeder_sanseong_go" depart="33240" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.28" type="bus" route="feeder_sanseong_back" depart="33240" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.29" type="bus" route="feeder_seokgyo_go" depart="33720" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.29" type="bus" route="feeder_seokgyo_back" depart="33720" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.29" type="bus" route="feeder_sanseong_go" depart="33720" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.29" type="bus" route="feeder_sanseong_back" depart="33720" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.30" type="bus" route="feeder_seokgyo_go" depart="34200" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.30" type="bus" route="feeder_seokgyo_back" depart="34200" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.30" type="bus" route="feeder_sanseong_go" depart="34200" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.30" type="bus" route="feeder_sanseong_back" depart="34200" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.31" type="bus" route="feeder_seokgyo_go" depart="34680" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.31" type="bus" route="feeder_seokgyo_back" depart="34680" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.31" type="bus" route="feeder_sanseong_go" depart="34680" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.31" type="bus" route="feeder_sanseong_back" depart="34680" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.32" type="bus" route="feeder_seokgyo_go" depart="35160" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.32" type="bus" route="feeder_seokgyo_back" depart="35160" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.32" type="bus" route="feeder_sanseong_go" depart="35160" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.32" type="bus" route="feeder_sanseong_back" depart="35160" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.33" type="bus" route="feeder_seokgyo_go" depart="35640" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.33" type="bus" route="feeder_seokgyo_back" depart="35640" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.33" type="bus" route="feeder_sanseong_go" depart="35640" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.33" type="bus" route="feeder_sanseong_back" depart="35640" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.34" type="bus" route="feeder_seokgyo_go" depart="36120" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.34" type="bus" route="feeder_seokgyo_back" depart="36120" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.34" type="bus" route="feeder_sanseong_go" depart="36120" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.34" type="bus" route="feeder_sanseong_back" depart="36120" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.35" type="bus" route="feeder_seokgyo_go" depart="36600" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.35" type="bus" route="feeder_seokgyo_back" depart="36600" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.35" type="bus" route="feeder_sanseong_go" depart="36600" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.35" type="bus" route="feeder_sanseong_back" depart="36600" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.36" type="bus" route="feeder_seokgyo_go" depart="37080" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.36" type="bus" route="feeder_seokgyo_back" depart="37080" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.36" type="bus" route="feeder_sanseong_go" depart="37080" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.36" type="bus" route="feeder_sanseong_back" depart="37080" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.37" type="bus" route="feeder_seokgyo_go" depart="37560" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.37" type="bus" route="feeder_seokgyo_back" depart="37560" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.37" type="bus" route="feeder_sanseong_go" depart="37560" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.37" type="bus" route="feeder_sanseong_back" depart="37560" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.38" type="bus" route="feeder_seokgyo_go" depart="38040" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.38" type="bus" route="feeder_seokgyo_back" depart="38040" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.38" type="bus" route="feeder_sanseong_go" depart="38040" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.38" type="bus" route="feeder_sanseong_back" depart="38040" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.39" type="bus" route="feeder_seokgyo_go" depart="38520" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.39" type="bus" route="feeder_seokgyo_back" depart="38520" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.39" type="bus" route="feeder_sanseong_go" depart="38520" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.39" type="bus" route="feeder_sanseong_back" depart="38520" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.40" type="bus" route="feeder_seokgyo_go" depart="39000" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.40" type="bus" route="feeder_seokgyo_back" depart="39000" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.40" type="bus" route="feeder_sanseong_go" depart="39000" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.40" type="bus" route="feeder_sanseong_back" depart="39000" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.41" type="bus" route="feeder_seokgyo_go" depart="39480" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.41" type="bus" route="feeder_seokgyo_back" depart="39480" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.41" type="bus" route="feeder_sanseong_go" depart="39480" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.41" type="bus" route="feeder_sanseong_back" depart="39480" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.42" type="bus" route="feeder_seokgyo_go" depart="39960" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.42" type="bus" route="feeder_seokgyo_back" depart="39960" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.42" type="bus" route="feeder_sanseong_go" depart="39960" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.42" type="bus" route="feeder_sanseong_back" depart="39960" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.43" type="bus" route="feeder_seokgyo_go" depart="40440" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.43" type="bus" route="feeder_seokgyo_back" depart="40440" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.43" type="bus" route="feeder_sanseong_go" depart="40440" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.43" type="bus" route="feeder_sanseong_back" depart="40440" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.44" type="bus" route="feeder_seokgyo_go" depart="40920" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.44" type="bus" route="feeder_seokgyo_back" depart="40920" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.44" type="bus" route="feeder_sanseong_go" depart="40920" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.44" type="bus" route="feeder_sanseong_back" depart="40920" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.45" type="bus" route="feeder_seokgyo_go" depart="41400" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.45" type="bus" route="feeder_seokgyo_back" depart="41400" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.45" type="bus" route="feeder_sanseong_go" depart="41400" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.45" type="bus" route="feeder_sanseong_back" depart="41400" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.46" type="bus" route="feeder_seokgyo_go" depart="41880" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.46" type="bus" route="feeder_seokgyo_back" depart="41880" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.46" type="bus" route="feeder_sanseong_go" depart="41880" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.46" type="bus" route="feeder_sanseong_back" depart="41880" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.47" type="bus" route="feeder_seokgyo_go" depart="42360" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.47" type="bus" route="feeder_seokgyo_back" depart="42360" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.47" type="bus" route="feeder_sanseong_go" depart="42360" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.47" type="bus" route="feeder_sanseong_back" depart="42360" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.48" type="bus" route="feeder_seokgyo_go" depart="42840" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.48" type="bus" route="feeder_seokgyo_back" depart="42840" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.48" type="bus" route="feeder_sanseong_go" depart="42840" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.48" type="bus" route="feeder_sanseong_back" depart="42840" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.49" type="bus" route="feeder_seokgyo_go" depart="43320" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.49" type="bus" route="feeder_seokgyo_back" depart="43320" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.49" type="bus" route="feeder_sanseong_go" depart="43320" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.49" type="bus" route="feeder_sanseong_back" depart="43320" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.50" type="bus" route="feeder_seokgyo_go" depart="43800" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.50" type="bus" route="feeder_seokgyo_back" depart="43800" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.50" type="bus" route="feeder_sanseong_go" depart="43800" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.50" type="bus" route="feeder_sanseong_back" depart="43800" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.51" type="bus" route="feeder_seokgyo_go" depart="44280" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.51" type="bus" route="feeder_seokgyo_back" depart="44280" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.51" type="bus" route="feeder_sanseong_go" depart="44280" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.51" type="bus" route="feeder_sanseong_back" depart="44280" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.52" type="bus" route="feeder_seokgyo_go" depart="44760" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.52" type="bus" route="feeder_seokgyo_back" depart="44760" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.52" type="bus" route="feeder_sanseong_go" depart="44760" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.52" type="bus" route="feeder_sanseong_back" depart="44760" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.53" type="bus" route="feeder_seokgyo_go" depart="45240" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.53" type="bus" route="feeder_seokgyo_back" depart="45240" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.53" type="bus" route="feeder_sanseong_go" depart="45240" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.53" type="bus" route="feeder_sanseong_back" depart="45240" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.54" type="bus" route="feeder_seokgyo_go" depart="45720" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.54" type="bus" route="feeder_seokgyo_back" depart="45720" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.54" type="bus" route="feeder_sanseong_go" depart="45720" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.54" type="bus" route="feeder_sanseong_back" depart="45720" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.55" type="bus" route="feeder_seokgyo_go" depart="46200" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.55" type="bus" route="feeder_seokgyo_back" depart="46200" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.55" type="bus" route="feeder_sanseong_go" depart="46200" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.55" type="bus" route="feeder_sanseong_back" depart="46200" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.56" type="bus" route="feeder_seokgyo_go" depart="46680" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.56" type="bus" route="feeder_seokgyo_back" depart="46680" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.56" type="bus" route="feeder_sanseong_go" depart="46680" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.56" type="bus" route="feeder_sanseong_back" depart="46680" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.57" type="bus" route="feeder_seokgyo_go" depart="47160" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.57" type="bus" route="feeder_seokgyo_back" depart="47160" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.57" type="bus" route="feeder_sanseong_go" depart="47160" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.57" type="bus" route="feeder_sanseong_back" depart="47160" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.58" type="bus" route="feeder_seokgyo_go" depart="47640" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.58" type="bus" route="feeder_seokgyo_back" depart="47640" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.58" type="bus" route="feeder_sanseong_go" depart="47640" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.58" type="bus" route="feeder_sanseong_back" depart="47640" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.59" type="bus" route="feeder_seokgyo_go" depart="48120" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.59" type="bus" route="feeder_seokgyo_back" depart="48120" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.59" type="bus" route="feeder_sanseong_go" depart="48120" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.59" type="bus" route="feeder_sanseong_back" depart="48120" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.60" type="bus" route="feeder_seokgyo_go" depart="48600" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.60" type="bus" route="feeder_seokgyo_back" depart="48600" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.60" type="bus" route="feeder_sanseong_go" depart="48600" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.60" type="bus" route="feeder_sanseong_back" depart="48600" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.61" type="bus" route="feeder_seokgyo_go" depart="49080" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.61" type="bus" route="feeder_seokgyo_back" depart="49080" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.61" type="bus" route="feeder_sanseong_go" depart="49080" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.61" type="bus" route="feeder_sanseong_back" depart="49080" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.62" type="bus" route="feeder_seokgyo_go" depart="49560" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.62" type="bus" route="feeder_seokgyo_back" depart="49560" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.62" type="bus" route="feeder_sanseong_go" depart="49560" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.62" type="bus" route="feeder_sanseong_back" depart="49560" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.63" type="bus" route="feeder_seokgyo_go" depart="50040" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.63" type="bus" route="feeder_seokgyo_back" depart="50040" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.63" type="bus" route="feeder_sanseong_go" depart="50040" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.63" type="bus" route="feeder_sanseong_back" depart="50040" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.64" type="bus" route="feeder_seokgyo_go" depart="50520" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.64" type="bus" route="feeder_seokgyo_back" depart="50520" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.64" type="bus" route="feeder_sanseong_go" depart="50520" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.64" type="bus" route="feeder_sanseong_back" depart="50520" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.65" type="bus" route="feeder_seokgyo_go" depart="51000" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.65" type="bus" route="feeder_seokgyo_back" depart="51000" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.65" type="bus" route="feeder_sanseong_go" depart="51000" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.65" type="bus" route="feeder_sanseong_back" depart="51000" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.66" type="bus" route="feeder_seokgyo_go" depart="51480" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.66" type="bus" route="feeder_seokgyo_back" depart="51480" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.66" type="bus" route="feeder_sanseong_go" depart="51480" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.66" type="bus" route="feeder_sanseong_back" depart="51480" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.67" type="bus" route="feeder_seokgyo_go" depart="51960" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.67" type="bus" route="feeder_seokgyo_back" depart="51960" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.67" type="bus" route="feeder_sanseong_go" depart="51960" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.67" type="bus" route="feeder_sanseong_back" depart="51960" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.68" type="bus" route="feeder_seokgyo_go" depart="52440" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.68" type="bus" route="feeder_seokgyo_back" depart="52440" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.68" type="bus" route="feeder_sanseong_go" depart="52440" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.68" type="bus" route="feeder_sanseong_back" depart="52440" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.69" type="bus" route="feeder_seokgyo_go" depart="52920" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.69" type="bus" route="feeder_seokgyo_back" depart="52920" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.69" type="bus" route="feeder_sanseong_go" depart="52920" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.69" type="bus" route="feeder_sanseong_back" depart="52920" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.70" type="bus" route="feeder_seokgyo_go" depart="53400" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.70" type="bus" route="feeder_seokgyo_back" depart="53400" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.70" type="bus" route="feeder_sanseong_go" depart="53400" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.70" type="bus" route="feeder_sanseong_back" depart="53400" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.71" type="bus" route="feeder_seokgyo_go" depart="53880" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.71" type="bus" route="feeder_seokgyo_back" depart="53880" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.71" type="bus" route="feeder_sanseong_go" depart="53880" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.71" type="bus" route="feeder_sanseong_back" depart="53880" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.72" type="bus" route="feeder_seokgyo_go" depart="54360" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.72" type="bus" route="feeder_seokgyo_back" depart="54360" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.72" type="bus" route="feeder_sanseong_go" depart="54360" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.72" type="bus" route="feeder_sanseong_back" depart="54360" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.73" type="bus" route="feeder_seokgyo_go" depart="54840" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.73" type="bus" route="feeder_seokgyo_back" depart="54840" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.73" type="bus" route="feeder_sanseong_go" depart="54840" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.73" type="bus" route="feeder_sanseong_back" depart="54840" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.74" type="bus" route="feeder_seokgyo_go" depart="55320" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.74" type="bus" route="feeder_seokgyo_back" depart="55320" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.74" type="bus" route="feeder_sanseong_go" depart="55320" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.74" type="bus" route="feeder_sanseong_back" depart="55320" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.75" type="bus" route="feeder_seokgyo_go" depart="55800" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.75" type="bus" route="feeder_seokgyo_back" depart="55800" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.75" type="bus" route="feeder_sanseong_go" depart="55800" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.75" type="bus" route="feeder_sanseong_back" depart="55800" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.76" type="bus" route="feeder_seokgyo_go" depart="56280" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.76" type="bus" route="feeder_seokgyo_back" depart="56280" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.76" type="bus" route="feeder_sanseong_go" depart="56280" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.76" type="bus" route="feeder_sanseong_back" depart="56280" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.77" type="bus" route="feeder_seokgyo_go" depart="56760" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.77" type="bus" route="feeder_seokgyo_back" depart="56760" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.77" type="bus" route="feeder_sanseong_go" depart="56760" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.77" type="bus" route="feeder_sanseong_back" depart="56760" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.78" type="bus" route="feeder_seokgyo_go" depart="57240" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.78" type="bus" route="feeder_seokgyo_back" depart="57240" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.78" type="bus" route="feeder_sanseong_go" depart="57240" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.78" type="bus" route="feeder_sanseong_back" depart="57240" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.79" type="bus" route="feeder_seokgyo_go" depart="57720" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.79" type="bus" route="feeder_seokgyo_back" depart="57720" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.79" type="bus" route="feeder_sanseong_go" depart="57720" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.79" type="bus" route="feeder_sanseong_back" depart="57720" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.80" type="bus" route="feeder_seokgyo_go" depart="58200" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.80" type="bus" route="feeder_seokgyo_back" depart="58200" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.80" type="bus" route="feeder_sanseong_go" depart="58200" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.80" type="bus" route="feeder_sanseong_back" depart="58200" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.81" type="bus" route="feeder_seokgyo_go" depart="58680" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.81" type="bus" route="feeder_seokgyo_back" depart="58680" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.81" type="bus" route="feeder_sanseong_go" depart="58680" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.81" type="bus" route="feeder_sanseong_back" depart="58680" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.82" type="bus" route="feeder_seokgyo_go" depart="59160" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.82" type="bus" route="feeder_seokgyo_back" depart="59160" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.82" type="bus" route="feeder_sanseong_go" depart="59160" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.82" type="bus" route="feeder_sanseong_back" depart="59160" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.83" type="bus" route="feeder_seokgyo_go" depart="59640" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.83" type="bus" route="feeder_seokgyo_back" depart="59640" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.83" type="bus" route="feeder_sanseong_go" depart="59640" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.83" type="bus" route="feeder_sanseong_back" depart="59640" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.84" type="bus" route="feeder_seokgyo_go" depart="60120" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.84" type="bus" route="feeder_seokgyo_back" depart="60120" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.84" type="bus" route="feeder_sanseong_go" depart="60120" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.84" type="bus" route="feeder_sanseong_back" depart="60120" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.85" type="bus" route="feeder_seokgyo_go" depart="60600" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.85" type="bus" route="feeder_seokgyo_back" depart="60600" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.85" type="bus" route="feeder_sanseong_go" depart="60600" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.85" type="bus" route="feeder_sanseong_back" depart="60600" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.86" type="bus" route="feeder_seokgyo_go" depart="61080" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.86" type="bus" route="feeder_seokgyo_back" depart="61080" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.86" type="bus" route="feeder_sanseong_go" depart="61080" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.86" type="bus" route="feeder_sanseong_back" depart="61080" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.87" type="bus" route="feeder_seokgyo_go" depart="61560" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.87" type="bus" route="feeder_seokgyo_back" depart="61560" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.87" type="bus" route="feeder_sanseong_go" depart="61560" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.87" type="bus" route="feeder_sanseong_back" depart="61560" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.88" type="bus" route="feeder_seokgyo_go" depart="62040" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.88" type="bus" route="feeder_seokgyo_back" depart="62040" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.88" type="bus" route="feeder_sanseong_go" depart="62040" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.88" type="bus" route="feeder_sanseong_back" depart="62040" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.89" type="bus" route="feeder_seokgyo_go" depart="62520" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.89" type="bus" route="feeder_seokgyo_back" depart="62520" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.89" type="bus" route="feeder_sanseong_go" depart="62520" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.89" type="bus" route="feeder_sanseong_back" depart="62520" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.90" type="bus" route="feeder_seokgyo_go" depart="63000" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.90" type="bus" route="feeder_seokgyo_back" depart="63000" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.90" type="bus" route="feeder_sanseong_go" depart="63000" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.90" type="bus" route="feeder_sanseong_back" depart="63000" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.91" type="bus" route="feeder_seokgyo_go" depart="63480" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.91" type="bus" route="feeder_seokgyo_back" depart="63480" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.91" type="bus" route="feeder_sanseong_go" depart="63480" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.91" type="bus" route="feeder_sanseong_back" depart="63480" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.92" type="bus" route="feeder_seokgyo_go" depart="63960" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.92" type="bus" route="feeder_seokgyo_back" depart="63960" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.92" type="bus" route="feeder_sanseong_go" depart="63960" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.92" type="bus" route="feeder_sanseong_back" depart="63960" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.93" type="bus" route="feeder_seokgyo_go" depart="64440" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.93" type="bus" route="feeder_seokgyo_back" depart="64440" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.93" type="bus" route="feeder_sanseong_go" depart="64440" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.93" type="bus" route="feeder_sanseong_back" depart="64440" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.94" type="bus" route="feeder_seokgyo_go" depart="64920" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.94" type="bus" route="feeder_seokgyo_back" depart="64920" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.94" type="bus" route="feeder_sanseong_go" depart="64920" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.94" type="bus" route="feeder_sanseong_back" depart="64920" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.95" type="bus" route="feeder_seokgyo_go" depart="65400" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.95" type="bus" route="feeder_seokgyo_back" depart="65400" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.95" type="bus" route="feeder_sanseong_go" depart="65400" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.95" type="bus" route="feeder_sanseong_back" depart="65400" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.96" type="bus" route="feeder_seokgyo_go" depart="65880" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.96" type="bus" route="feeder_seokgyo_back" depart="65880" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.96" type="bus" route="feeder_sanseong_go" depart="65880" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.96" type="bus" route="feeder_sanseong_back" depart="65880" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.97" type="bus" route="feeder_seokgyo_go" depart="66360" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.97" type="bus" route="feeder_seokgyo_back" depart="66360" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.97" type="bus" route="feeder_sanseong_go" depart="66360" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.97" type="bus" route="feeder_sanseong_back" depart="66360" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.98" type="bus" route="feeder_seokgyo_go" depart="66840" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.98" type="bus" route="feeder_seokgyo_back" depart="66840" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.98" type="bus" route="feeder_sanseong_go" depart="66840" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.98" type="bus" route="feeder_sanseong_back" depart="66840" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.99" type="bus" route="feeder_seokgyo_go" depart="67320" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.99" type="bus" route="feeder_seokgyo_back" depart="67320" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.99" type="bus" route="feeder_sanseong_go" depart="67320" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.99" type="bus" route="feeder_sanseong_back" depart="67320" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.100" type="bus" route="feeder_seokgyo_go" depart="67800" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.100" type="bus" route="feeder_seokgyo_back" depart="67800" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.100" type="bus" route="feeder_sanseong_go" depart="67800" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.100" type="bus" route="feeder_sanseong_back" depart="67800" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.101" type="bus" route="feeder_seokgyo_go" depart="68280" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.101" type="bus" route="feeder_seokgyo_back" depart="68280" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.101" type="bus" route="feeder_sanseong_go" depart="68280" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.101" type="bus" route="feeder_sanseong_back" depart="68280" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.102" type="bus" route="feeder_seokgyo_go" depart="68760" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.102" type="bus" route="feeder_seokgyo_back" depart="68760" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.102" type="bus" route="feeder_sanseong_go" depart="68760" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.102" type="bus" route="feeder_sanseong_back" depart="68760" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.103" type="bus" route="feeder_seokgyo_go" depart="69240" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.103" type="bus" route="feeder_seokgyo_back" depart="69240" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.103" type="bus" route="feeder_sanseong_go" depart="69240" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.103" type="bus" route="feeder_sanseong_back" depart="69240" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.104" type="bus" route="feeder_seokgyo_go" depart="69720" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.104" type="bus" route="feeder_seokgyo_back" depart="69720" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.104" type="bus" route="feeder_sanseong_go" depart="69720" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.104" type="bus" route="feeder_sanseong_back" depart="69720" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.105" type="bus" route="feeder_seokgyo_go" depart="70200" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.105" type="bus" route="feeder_seokgyo_back" depart="70200" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.105" type="bus" route="feeder_sanseong_go" depart="70200" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.105" type="bus" route="feeder_sanseong_back" depart="70200" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.106" type="bus" route="feeder_seokgyo_go" depart="70680" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.106" type="bus" route="feeder_seokgyo_back" depart="70680" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.106" type="bus" route="feeder_sanseong_go" depart="70680" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.106" type="bus" route="feeder_sanseong_back" depart="70680" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.107" type="bus" route="feeder_seokgyo_go" depart="71160" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.107" type="bus" route="feeder_seokgyo_back" depart="71160" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.107" type="bus" route="feeder_sanseong_go" depart="71160" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.107" type="bus" route="feeder_sanseong_back" depart="71160" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.108" type="bus" route="feeder_seokgyo_go" depart="71640" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.108" type="bus" route="feeder_seokgyo_back" depart="71640" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.108" type="bus" route="feeder_sanseong_go" depart="71640" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.108" type="bus" route="feeder_sanseong_back" depart="71640" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.109" type="bus" route="feeder_seokgyo_go" depart="72120" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.109" type="bus" route="feeder_seokgyo_back" depart="72120" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.109" type="bus" route="feeder_sanseong_go" depart="72120" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.109" type="bus" route="feeder_sanseong_back" depart="72120" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.110" type="bus" route="feeder_seokgyo_go" depart="72600" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.110" type="bus" route="feeder_seokgyo_back" depart="72600" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.110" type="bus" route="feeder_sanseong_go" depart="72600" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.110" type="bus" route="feeder_sanseong_back" depart="72600" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.111" type="bus" route="feeder_seokgyo_go" depart="73080" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.111" type="bus" route="feeder_seokgyo_back" depart="73080" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.111" type="bus" route="feeder_sanseong_go" depart="73080" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.111" type="bus" route="feeder_sanseong_back" depart="73080" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.112" type="bus" route="feeder_seokgyo_go" depart="73560" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.112" type="bus" route="feeder_seokgyo_back" depart="73560" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.112" type="bus" route="feeder_sanseong_go" depart="73560" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.112" type="bus" route="feeder_sanseong_back" depart="73560" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.113" type="bus" route="feeder_seokgyo_go" depart="74040" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.113" type="bus" route="feeder_seokgyo_back" depart="74040" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.113" type="bus" route="feeder_sanseong_go" depart="74040" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.113" type="bus" route="feeder_sanseong_back" depart="74040" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.114" type="bus" route="feeder_seokgyo_go" depart="74520" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.114" type="bus" route="feeder_seokgyo_back" depart="74520" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.114" type="bus" route="feeder_sanseong_go" depart="74520" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.114" type="bus" route="feeder_sanseong_back" depart="74520" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.115" type="bus" route="feeder_seokgyo_go" depart="75000" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.115" type="bus" route="feeder_seokgyo_back" depart="75000" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.115" type="bus" route="feeder_sanseong_go" depart="75000" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.115" type="bus" route="feeder_sanseong_back" depart="75000" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.116" type="bus" route="feeder_seokgyo_go" depart="75480" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.116" type="bus" route="feeder_seokgyo_back" depart="75480" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.116" type="bus" route="feeder_sanseong_go" depart="75480" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.116" type="bus" route="feeder_sanseong_back" depart="75480" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.117" type="bus" route="feeder_seokgyo_go" depart="75960" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.117" type="bus" route="feeder_seokgyo_back" depart="75960" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.117" type="bus" route="feeder_sanseong_go" depart="75960" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.117" type="bus" route="feeder_sanseong_back" depart="75960" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.118" type="bus" route="feeder_seokgyo_go" depart="76440" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.118" type="bus" route="feeder_seokgyo_back" depart="76440" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.118" type="bus" route="feeder_sanseong_go" depart="76440" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.118" type="bus" route="feeder_sanseong_back" depart="76440" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.119" type="bus" route="feeder_seokgyo_go" depart="76920" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.119" type="bus" route="feeder_seokgyo_back" depart="76920" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.119" type="bus" route="feeder_sanseong_go" depart="76920" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.119" type="bus" route="feeder_sanseong_back" depart="76920" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.120" type="bus" route="feeder_seokgyo_go" depart="77400" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.120" type="bus" route="feeder_seokgyo_back" depart="77400" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.120" type="bus" route="feeder_sanseong_go" depart="77400" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.120" type="bus" route="feeder_sanseong_back" depart="77400" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.121" type="bus" route="feeder_seokgyo_go" depart="77880" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.121" type="bus" route="feeder_seokgyo_back" depart="77880" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.121" type="bus" route="feeder_sanseong_go" depart="77880" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.121" type="bus" route="feeder_sanseong_back" depart="77880" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.122" type="bus" route="feeder_seokgyo_go" depart="78360" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.122" type="bus" route="feeder_seokgyo_back" depart="78360" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.122" type="bus" route="feeder_sanseong_go" depart="78360" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.122" type="bus" route="feeder_sanseong_back" depart="78360" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.123" type="bus" route="feeder_seokgyo_go" depart="78840" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.123" type="bus" route="feeder_seokgyo_back" depart="78840" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.123" type="bus" route="feeder_sanseong_go" depart="78840" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.123" type="bus" route="feeder_sanseong_back" depart="78840" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.124" type="bus" route="feeder_seokgyo_go" depart="79320" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.124" type="bus" route="feeder_seokgyo_back" depart="79320" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.124" type="bus" route="feeder_sanseong_go" depart="79320" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.124" type="bus" route="feeder_sanseong_back" depart="79320" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.125" type="bus" route="feeder_seokgyo_go" depart="79800" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.125" type="bus" route="feeder_seokgyo_back" depart="79800" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.125" type="bus" route="feeder_sanseong_go" depart="79800" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.125" type="bus" route="feeder_sanseong_back" depart="79800" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.126" type="bus" route="feeder_seokgyo_go" depart="80280" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.126" type="bus" route="feeder_seokgyo_back" depart="80280" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.126" type="bus" route="feeder_sanseong_go" depart="80280" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.126" type="bus" route="feeder_sanseong_back" depart="80280" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.127" type="bus" route="feeder_seokgyo_go" depart="80760" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.127" type="bus" route="feeder_seokgyo_back" depart="80760" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.127" type="bus" route="feeder_sanseong_go" depart="80760" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.127" type="bus" route="feeder_sanseong_back" depart="80760" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.128" type="bus" route="feeder_seokgyo_go" depart="81240" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.128" type="bus" route="feeder_seokgyo_back" depart="81240" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.128" type="bus" route="feeder_sanseong_go" depart="81240" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.128" type="bus" route="feeder_sanseong_back" depart="81240" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.129" type="bus" route="feeder_seokgyo_go" depart="81720" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.129" type="bus" route="feeder_seokgyo_back" depart="81720" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.129" type="bus" route="feeder_sanseong_go" depart="81720" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.129" type="bus" route="feeder_sanseong_back" depart="81720" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.130" type="bus" route="feeder_seokgyo_go" depart="82200" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.130" type="bus" route="feeder_seokgyo_back" depart="82200" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.130" type="bus" route="feeder_sanseong_go" depart="82200" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.130" type="bus" route="feeder_sanseong_back" depart="82200" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.131" type="bus" route="feeder_seokgyo_go" depart="82680" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.131" type="bus" route="feeder_seokgyo_back" depart="82680" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.131" type="bus" route="feeder_sanseong_go" depart="82680" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.131" type="bus" route="feeder_sanseong_back" depart="82680" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.132" type="bus" route="feeder_seokgyo_go" depart="83160" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.132" type="bus" route="feeder_seokgyo_back" depart="83160" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.132" type="bus" route="feeder_sanseong_go" depart="83160" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.132" type="bus" route="feeder_sanseong_back" depart="83160" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.133" type="bus" route="feeder_seokgyo_go" depart="83640" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.133" type="bus" route="feeder_seokgyo_back" depart="83640" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.133" type="bus" route="feeder_sanseong_go" depart="83640" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.133" type="bus" route="feeder_sanseong_back" depart="83640" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.134" type="bus" route="feeder_seokgyo_go" depart="84120" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.134" type="bus" route="feeder_seokgyo_back" depart="84120" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.134" type="bus" route="feeder_sanseong_go" depart="84120" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.134" type="bus" route="feeder_sanseong_back" depart="84120" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
+    <vehicle id="feeder_seokgyo_go.135" type="bus" route="feeder_seokgyo_go" depart="84600" departPos="5.6" arrivalPos="31.7" line="feeder_seokgyo_go"/>
+    <vehicle id="feeder_seokgyo_back.135" type="bus" route="feeder_seokgyo_back" depart="84600" departPos="52.0" arrivalPos="13.7" line="feeder_seokgyo_back"/>
+    <vehicle id="feeder_sanseong_go.135" type="bus" route="feeder_sanseong_go" depart="84600" departPos="0.0" arrivalPos="67.9" line="feeder_sanseong_go"/>
+    <vehicle id="feeder_sanseong_back.135" type="bus" route="feeder_sanseong_back" depart="84600" departPos="76.8" arrivalPos="19.6" line="feeder_sanseong_back"/>
 </routes>
