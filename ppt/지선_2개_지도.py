@@ -44,10 +44,10 @@ fig.savefig(os.path.join(ROOT, "ppt/지선_2개_대전지도.png"), bbox_inches=
 
 # 2) 두 동 확대: 노선마다 한 칸, 노선 둘레만
 d = lambda a, b: math.hypot((a[0] - b[0]) * 89900, (a[1] - b[1]) * 110540)
-fig, axs = plt.subplots(1, 2, figsize=(18, 9.5), dpi=200)
 OFF = [((8, 0), "left"), ((-8, 0), "right")]
+FIX = {"산성어린이도서관": ((-8, -12), "right"), "사정교": ((10, 6), "left"), "유천동서대전농협": ((14, -40), "left"), "유천(유천시장)": ((14, 10), "left"), "버드내네거리": ((14, -16), "left")}   # 겹치는 이름표만 옮김
 INFO = {"석교동": "대성삼거리 → 보문산공원역\n4.3 km · 정류장 12곳 · 6대 · 8분", "산성동": "보문산교통광장 → 사정교 → 유천역\n4.6 km · 정류장 15곳 · 6대 · 8분"}
-for ax, (n, r) in zip(axs, R.items()):
+def panel(ax, n, r):
     base(ax, 0.8); c = COL[n]
     xs, ys = zip(*r["경로"]); cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
     half = max((max(ys) - min(ys)) / 2 + 0.006, (max(xs) - min(xs)) / 2 / ASP * 1.0 + 0.004)   # 정사각형 칸
@@ -57,7 +57,7 @@ for ax, (n, r) in zip(axs, R.items()):
     for j, s in enumerate(seq):
         if s in STOP:
             ax.scatter(*STOP[s], s=60, color="white", ec=c, lw=2, zorder=5)
-            ax.annotate(f"{j + 1} {s.split('(')[0]}", STOP[s], xytext=OFF[j % 2][0], ha=OFF[j % 2][1], va="center", textcoords="offset points", fontsize=11, color="#333", zorder=8,
+            ax.annotate(f"{j + 1} {s.split('(')[0]}", STOP[s], xytext=FIX.get(s, OFF[j % 2])[0], ha=FIX.get(s, OFF[j % 2])[1], va="center", textcoords="offset points", fontsize=11, color="#333", zorder=8,
                         bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
     for p, nm in TRAM:
         if x0 < p[0] < x1 and y0 < p[1] < y1:
@@ -68,6 +68,13 @@ for ax, (n, r) in zip(axs, R.items()):
     ax.text(0.03, 0.15, f"{n} 지선", transform=ax.transAxes, fontsize=22, fontweight="bold", color=c, va="bottom", zorder=10, bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.9))
     ax.text(0.03, 0.03, INFO[n], transform=ax.transAxes, fontsize=13, color="#333", va="bottom", zorder=10, bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="none", alpha=0.9))
     ax.set_xlim(x0, x1); ax.set_ylim(y0, y1)
+fig, axs = plt.subplots(1, 2, figsize=(18, 9.5), dpi=200)
+for ax, (n, r) in zip(axs, R.items()): panel(ax, n, r)
 fig.text(0.5, 0.06, "검은 선·■ = 트램 2호선과 역(노선 400 m 안 역만 이름)  ·  분홍 = 대상 동  ·  숫자 = 지선 정류장 순서", ha="center", fontsize=12, color="#666")
 fig.savefig(os.path.join(ROOT, "ppt/지선_2개_확대.png"), bbox_inches="tight", facecolor="white"); plt.close(fig)
+NOTE = "검은 선·■ = 트램 2호선과 역(노선 400 m 안 역만 이름)  ·  분홍 = 대상 동  ·  숫자 = 지선 정류장 순서"
+for n, r in R.items():   # 노선마다 한 장
+    fig, ax = plt.subplots(figsize=(10, 10), dpi=200); panel(ax, n, r)
+    fig.text(0.5, 0.06, NOTE, ha="center", fontsize=11, color="#666")
+    fig.savefig(os.path.join(ROOT, f"ppt/지선_{n[:2]}_확대.png"), bbox_inches="tight", facecolor="white"); plt.close(fig)
 print("ok")
