@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T13:20:10
+﻿updated 2026-12-05T13:22:13
 sumo running: True
-    <step time="16199.00" loaded="24800" inserted="18162" running="1541" waiting="0" ended="16621" arrived="16621" collisions="11" teleports="0" halting="562" stopped="0" meanWaitingTime="0.60" meanTravelTime="1276.60" meanSpeed="9.18" meanSpeedRelative="0.56" discarded="0" duration="35"/>
-    <step time="16200.00" loaded="24800" inserted="18162" running="1539" waiting="0" ended="16623" arrived="16623" collisions="11" teleports="0" halting="481" stopped="0" meanWaitingTime="0.60" meanTravelTime="1276.58" meanSpeed="9.25" meanSpeedRelative="0.56" discarded="0" duration="2743"/>
-    <step time="16201.00" loaded="24800" inserted="18163" running="1538" waiting="0" ended="16625" arrived="16625" collisions="11" teleports="0" halting="475" stopped="0" meanWaitingTime="0.60" meanTravelTime="1276.50" meanSpeed="9.37" meanSpeedRelative="0.57" discarded="0" du
+    <step time="17252.00" loaded="25922" inserted="19363" running="1468" waiting="0" ended="17895" arrived="17895" collisions="21" teleports="0" halting="483" stopped="0" meanWaitingTime="0.60" meanTravelTime="1277.63" meanSpeed="9.95" meanSpeedRelative="0.59" discarded="0" duration="176"/>
+    <step time="17253.00" loaded="25922" inserted="19366" running="1469" waiting="0" ended="17897" arrived="17897" collisions="21" teleports="0" halting="493" stopped="0" meanWaitingTime="0.60" meanTravelTime="1277.58" meanSpeed="9.98" meanSpeedRelative="0.59" discarded="0" duration="126"/>
+    <step time="17254.00" loaded="25922" inserted="19367" running="1469" waiting="0" ended="17898" arrived="17898" collisions="21" teleports="0" halting="
 st_14400.00.xml.gz
 st_16200.00.xml.gz
-Warning: Vehicle 'h04f_70' performs emergency braking on lane ':cluster_11998756405_414675693_33_0' with decel=9.00, wished=4.50, severity=1.00, time=14586.00.
-Warning: Vehicle 'h03_382' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, se
+Warning: Vehicle 'h04_711'; junction collision with vehicle 'h04f_761', lane=':5648718756_0_1', gap=-6.21, time=16685.00, stage=move.
+Warning: Vehicle 'h03_1516' performs emergency braking on lane '846852011#3_
