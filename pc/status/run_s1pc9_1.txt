@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T19:33:57
+﻿updated 2026-12-05T19:36:02
 sumo running: True
-    <step time="31220.00" loaded="143532" inserted="136940" running="20045" waiting="16" ended="116895" arrived="116895" collisions="294" teleports="0" halting="7323" stopped="149" meanWaitingTime="0.89" meanTravelTime="1078.07" meanSpeed="8.28" meanSpeedRelative="0.53" discarded="0" duration="1169"/>
-    <step time="31221.00" loaded="143532" inserted="136960" running="20053" waiting="15" ended="116907" arrived="116907" collisions="294" teleports="0" halting="7331" stopped="158" meanWaitingTime="0.89" meanTravelTime="1078.07" meanSpeed="8.29" meanSpeedRelative="0.53" discarded="0" duration="861"/>
-    <step time="31222.00" loaded="143532" inserted="136973" running="20050" waiting="15" ended="116923" arr
+    <step time="31301.00" loaded="143532" inserted="138202" running="20139" waiting="14" ended="118063" arrived="118063" collisions="310" teleports="0" halting="8266" stopped="151" meanWaitingTime="0.89" meanTravelTime="1078.85" meanSpeed="7.64" meanSpeedRelative="0.49" discarded="0" duration="1108"/>
+    <step time="31302.00" loaded="143532" inserted="138217" running="20149" waiting="14" ended="118068" arrived="118068" collisions="310" teleports="0" halting="8243" stopped="149" meanWaitingTime="0.89" meanTravelTime="1078.84" meanSpeed="7.62" meanSpeedRelative="0.49" discarded="0" duration="1214"/>
+    <step time="31303.00" loaded="143532" inserted="138237" running="20156" waiting="13" ended="118081" arrived="118081" collisions="310" teleports="
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 Warning: No connection between edge '774546693#2' and edge 'tr_232_233' found.
-Warning: Vehic
+Warning: Vehicle 'bus_30300088.12' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00,
