@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T17:16:32
+﻿updated 2026-12-05T17:18:36
 sumo running: True
-    <step time="25274.00" loaded="53165" inserted="46841" running="7727" waiting="0" ended="39114" arrived="39114" collisions="135" teleports="0" halting="3083" stopped="77" meanWaitingTime="0.80" meanTravelTime="1109.70" meanSpeed="8.05" meanSpeedRelative="0.52" discarded="0" duration="497"/>
-    <step time="25275.00" loaded="53165" inserted="46862" running="7743" waiting="0" ended="39119" arrived="39119" collisions="135" teleports="0" halting="3065" stopped="76" meanWaitingTime="0.80" meanTravelTime="1109.64" meanSpeed="8.07" meanSpeedRelative="0.52" discarded="0" duration="486"/>
-    <step time="25276.00" loaded="53165" inserted="46876" running="7750"
+    <step time="25468.00" loaded="56041" inserted="49627" running="9261" waiting="0" ended="40366" arrived="40366" collisions="140" teleports="0" halting="3081" stopped="90" meanWaitingTime="0.80" meanTravelTime="1106.24" meanSpeed="8.78" meanSpeedRelative="0.58" discarded="0" duration="1091"/>
+    <step time="25469.00" loaded="56041" inserted="49646" running="9268" waiting="0" ended="40378" arrived="40378" collisions="140" teleports="0" halting="3115" stopped="93" meanWaitingTime="0.80" meanTravelTime="1106.21" meanSpeed="8.76" meanSpeedRelative="0.58" discarded="0" duration="885"/>
+    <step time="25470.00" loaded="56041" inserted="49653" running="9270" waiting="0" ended="40383" arrived="40383" collisions="140" teleports="0" halting="3111" s
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,5 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: Vehicle 'h06_9931' performs emergency stop at the end of lane '1416038545_5' because of a red traffic light (decel=-17.75, offset=3.23), time=25200.00.
-Warning: Vehicle 'h06_10726' performs emergency braking on lane '487342107#2_1' with decel=9.00, wished=4.50, severit
+Warning: Invalid arrivalPos 80.50 given for person 'pb51749' walking to edge '138114515#8'. Using edge end instead.
+Warning: Invali
