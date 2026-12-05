@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T12:18:11
+﻿updated 2026-12-05T12:20:15
 sumo running: True
-    <step time="79194.00" loaded="700168" inserted="699128" running="8352" waiting="2" ended="690776" arrived="690776" collisions="435" teleports="0" halting="3464" stopped="140" meanWaitingTime="1.42" meanTravelTime="1200.54" meanSpeed="8.20" meanSpeedRelative="0.50" discarded="0" duration="403"/>
-    <step time="79195.00" loaded="700168" inserted="699134" running="8346" waiting="2" ended="690788" arrived="690788" collisions="435" teleports="0" halting="3447" stopped="140" meanWaitingTime="1.42" meanTravelTime="1200.55" meanSpeed="8.18" meanSpeedRelative="0.50" discarded="0" duration="235"/>
-    <step time="79196.00" loaded="700168" inserted="699136" running="8342" waiting="2" ended="69079
+    <step time="79590.00" loaded="702105" inserted="701089" running="7802" waiting="3" ended="693287" arrived="693287" collisions="458" teleports="0" halting="2825" stopped="143" meanWaitingTime="1.42" meanTravelTime="1200.96" meanSpeed="8.65" meanSpeedRelative="0.53" discarded="0" duration="253"/>
+    <step time="79591.00" loaded="702105" inserted="701093" running="7800" waiting="3" ended="693293" arrived="693293" collisions="458" teleports="0" halting="2766" stopped="142" meanWaitingTime="1.42" meanTravelTime="1200.96" meanSpeed="8.69" meanSpeedRelative="0.53" discarded="0" duration="241"/>
+    <step time="79592.00" loaded="702105" inserted="701097" running="7799" waitin
 st_72000.00.xml.gz
 st_73800.00.xml.gz
 st_75600.00.xml.gz
 st_77400.00.xml.gz
 st_79200.00.xml.gz
-Warning: Teleporting person 'pb1116'; waited too long, from edge '-25381954#4', time=79140.00.
-Warning: Teleport
+Warning: Vehicle 'bus_30300047.57' performs emergency stop at the end of lane '-38141837#21_0' because of a red traffic light (decel=0.00, offset=4.00), time=79577.00.
+Warning: Vehicle 'bus_30300047.57' per
