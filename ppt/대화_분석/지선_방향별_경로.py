@@ -7,7 +7,7 @@
       그 정류장에 들르느라 300 m 넘게 돌아가면 '이 방향엔 정류장 없음'으로 보고 건너뛴다.
       실제로 서는 곳은 처음 모델처럼 길 30 m 안 기존 정류장 전부이되, 진행 방향 오른쪽에 있는 것만 센다.
       끝 정류장은 트램역 이름 대신 역 앞 버스정류장(석교: 한화생명이글스파크, 산성: 유천동서대전농협)으로 한다.
-입력: public/data/scenario/virtual_scenario.json(지선 정류장 순서)   출력: ppt/지선_방향별_경로.md, ppt/대화_분석/지선_방향별_경로.json
+입력: ppt/feeder_final_77_result.json(석교), ppt/대화_분석/배분비교/산성동:6.json(산성) — 지선안 정류장 순서   출력: ppt/지선_방향별_경로.md, ppt/대화_분석/지선_방향별_경로.json
 """
 import heapq, json, math, os
 from collections import defaultdict
@@ -125,7 +125,10 @@ def plan(names):
         if not st or st[-1]["이름"] != nm:
             st.append({"이름": nm, "stopId": sid, "lat": c[1], "lng": c[0], "위치_m": round(at)})
     for k in (keep[0], keep[-1]):   # 처음·끝 정류장은 꼭 넣음
-        if not any(x["stopId"] == k[1] for x in st):
+        end = st[0] if k is keep[0] else st[-1]
+        if end["이름"] == k[0]:   # 길 위 같은 이름 정류장이 이미 끝에 있으면 고른 정류장으로 바꿔 씀(중복 방지)
+            end.update({"stopId": k[1], "lat": k[2][1], "lng": k[2][0]})
+        elif not any(x["stopId"] == k[1] for x in st):
             st.insert(0 if k is keep[0] else len(st), {"이름": k[0], "stopId": k[1], "lat": k[2][1], "lng": k[2][0], "위치_m": 0 if k is keep[0] else round(total)})
     return {"정류장": st, "경유": [k[0] for k in keep], "건너뜀": skipped,
             "길이_km": round(total / 1000, 2), "구간_m": legs, "경로": [[round(x, 6), round(y, 6)] for x, y in pts]}
@@ -145,17 +148,16 @@ def side_of(p, line):
         run += L
     return best
 
-V = J("public/data/scenario/virtual_scenario.json")
+SRC = {"석교 지선": J("ppt/feeder_final_77_result.json")["석교동"]["방사형"], "산성 지선": J("ppt/대화_분석/배분비교/산성동:6.json")["산성동"]["방사형"]}
 out = {"설명": __doc__.split("\n")[0], "짝있는_링크": n_twin, "전체_링크": len(links), "노선": {}}
 md = ["# 지선 2개, 방향 있는 도로로 다시 잇기 (SUMO 노선 맞추기)", "",
       f"계산: `python3 ppt/대화_분석/지선_방향별_경로.py`. 노드링크 {len(links):,}개 중 {n_twin:,}개는 반대 방향 짝 링크가 따로 있어(중앙분리·상하행 분리) 그 방향으로만 다니게 했다. 정류장은 그 방향 길에 있는 같은 이름 정류장을 고르고, {SKIP_M} m 넘게 돌아가야 들를 수 있으면 그 방향에선 뺐다. 속도 {SPEED} km/h, 회차 {LAYOVER}분.", ""]
-for f in V["feeders"]:
-    name = f["route"]["routeNo"]
-    k = (len(f["stops"]) + 1) // 2
-    names = [s["name"] for s in f["stops"][:k]]
+for name, f in SRC.items():
+    names = [s for i, s in enumerate(f["정류장"]) if s not in f["정류장"][i + 1:]]   # 지선안 정류장(중복 처리는 지도와 같음)
+    k = len(names)
     go, back = plan(names), plan(names[::-1])
     cyc = (go["길이_km"] + back["길이_km"]) / SPEED * 60 + LAYOVER
-    old = f["route"]["runDistKm"]
+    old = round(sum(d(a, b) for a, b in zip(f["경로"], f["경로"][1:])) / 1000, 2)
     r = {"갈때": go, "올때": back, "한바퀴_분": round(cyc, 1), "8분배차_필요대수": math.ceil(cyc / HEADWAY), "6대일때_배차_분": round(cyc / 6, 1), "예전_편도_km": old}
     out["노선"][name] = r
     md += [f"## {name}", "",
