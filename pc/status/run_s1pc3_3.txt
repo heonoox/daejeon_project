@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T11:32:32
-sumo running: True
-    <step time="73188.00" loaded="660403" inserted="658443" running="9584" waiting="7" ended="648859" arrived="648859" collisions="1760" teleports="5" halting="3896" stopped="169" meanWaitingTime="1.40" meanTravelTime="1192.00" meanSpeed="8.03" meanSpeedRelative="0.50" discarded="0" duration="356"/>
-    <step time="73189.00" loaded="660403" inserted="658453" running="9584" waiting="6" ended="648869" arrived="648869" collisions="1760" teleports="5" halting="3920" stopped="165" meanWaitingTime="1.40" meanTravelTime="1191.99" meanSpeed="8.02" meanSpeedRelative="0.50" discarded="0" duration="231"/>
-    <step time="73190.00" loaded="660403" inserted="658461" running="9585" waiting="7" ended="648876" arrived="648876" collisions="1760" teleports="5" halting="3819" stopped="161" meanWaitingTime="1.40" meanTr
+﻿updated 2026-12-05T11:34:36
+sumo running: False
+    <step time="73487.00" loaded="661799" inserted="660559" running="9481" waiting="10" ended="651078" arrived="651078" collisions="1781" teleports="5" halting="3754" stopped="167" meanWaitingTime="1.40" meanTravelTime="1192.63" meanSpeed="8.23" meanSpeedRelative="0.52" discarded="0" duration="267"/>
+    <step time="73488.00" loaded="661799" inserted="660565" running="9478" waiting="9" ended="651087" arrived="651087" collisions="1781" teleports="5" halting="3758" stopped="172" meanWaitingTime="1.40" meanTravelTime="1192.63" meanSpeed="8.21" meanSpeedRelative="0.52" discarded="0" duration="433"/>
+    <step time="73489.00" loaded="661799" inserted="660573" running="9477" waiting="9" ended="651096" arrived="651096" collisions="1781" teleports="5" halting="3786" stopped="176" meanWaitingTime="1.40" meanTravelT
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
@@ -11,5 +11,5 @@ st_66600.00.xml.gz
 st_68400.00.xml.gz
 st_70200.00.xml.gz
 st_72000.00.xml.gz
-Warning: Teleporting person 'pb112920'; waited too long, from edge '1427332892', time=73155.00.
-Warning: Vehicle 'h19_10755' performs
+Warning: Teleporting person 'pb75569'; waited too long, from edge '112551501#5', time=73440.00.
+Warning: Tel
