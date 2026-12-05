@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T02:22:04
+﻿updated 2026-12-06T02:24:09
 sumo running: True
-    <step time="68539.00" loaded="623393" inserted="620396" running="18404" waiting="11" ended="601992" arrived="601992" collisions="4806" teleports="0" halting="7763" stopped="133" meanWaitingTime="1.22" meanTravelTime="1176.18" meanSpeed="7.51" meanSpeedRelative="0.48" discarded="0" duration="1139"/>
-    <step time="68540.00" loaded="623393" inserted="620403" running="18395" waiting="12" ended="602008" arrived="602008" collisions="4806" teleports="0" halting="7706" stopped="134" meanWaitingTime="1.22" meanTravelTime="1176.20" meanSpeed="7.52" meanSpeedRelative="0.48" discarded="0" duration="946"/>
-    <step time="68541.00" loaded="623393" inserted="620413" running="18391" waiting="11" ended="602022" arrived="602022" collisions="4806" teleports="0" halting="7714" stopped="137" meanWaitingTim
+    <step time="68661.00" loaded="623393" inserted="621416" running="17672" waiting="11" ended="603744" arrived="603744" collisions="4830" teleports="0" halting="6958" stopped="162" meanWaitingTime="1.22" meanTravelTime="1176.45" meanSpeed="8.06" meanSpeedRelative="0.51" discarded="0" duration="799"/>
+    <step time="68662.00" loaded="623393" inserted="621424" running="17666" waiting="11" ended="603758" arrived="603758" collisions="4830" teleports="0" halting="6976" stopped="156" meanWaitingTime="1.22" meanTravelTime="1176.46" meanSpeed="8.04" meanSpeedRelative="0.51" discarded="0" duration="1128"/>
+    <step time="68663.00" loaded="623393" i
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -26,5 +26,5 @@ st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: Vehicle 'bus_30300071.63' performs emergency stop at the end of lane '775652370_1' because of a red traffic light (decel=0.00, offset=4.00), time=68544.00.
-Warning: Vehicle 'b
+Warning: Vehicle 'bus_30300066.30' performs emergency stop at the end of lane '28724147#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=68666.00.
+Warning: No connection between edge '-792431457#1' and e
