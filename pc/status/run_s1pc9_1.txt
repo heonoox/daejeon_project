@@ -1,11 +1,12 @@
-﻿updated 2026-12-05T20:38:22
+﻿updated 2026-12-05T20:40:26
 sumo running: True
-    <step time="35827.00" loaded="202116" inserted="196375" running="14556" waiting="14" ended="181819" arrived="181819" collisions="920" teleports="0" halting="5922" stopped="152" meanWaitingTime="1.02" meanTravelTime="1155.21" meanSpeed="7.85" meanSpeedRelative="0.50" discarded="0" duration="672"/>
-    <step time="35828.00" loaded="202116" inserted="196389" running="14554" waiting="14" ended="181835" arrived="181835" collisions="921" teleports="0" halting="5913" stopped="151" meanWaitingTime="1.02" meanTravelTime="1155.17" meanSpeed="7.85" meanSpeedRelative="0.50" discarded="0" duration="513"/>
-    <step time="35829.00" loaded="202116" inserted="196397" running="14553" waiting="13" ended="181844" arrived="181844" collisions="921" teleports="0" halting="5907" stopped="150" meanWaitingTime="1.02" meanTravelTime="1155.19" meanSpeed="7.86" meanSpeedR
+    <step time="36058.00" loaded="204329" inserted="199068" running="14259" waiting="12" ended="184809" arrived="184809" collisions="951" teleports="0" halting="5783" stopped="178" meanWaitingTime="1.03" meanTravelTime="1158.00" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="447"/>
+    <step time="36059.00" loaded="204329" inserted="199079" running="14256" waiting="12" ended="184823" arrived="184823" collisions="951" teleports="0" halting="5749" stopped="172" meanWaitingTime="1.03" meanTravelTime="1158.03" meanSpeed="7.84" meanSpeedRelative="0.50" discarded="0" duration="450"/>
+    <step time="36060.00" loaded="204329" inserted="199091" running="14228" waiting="12" ended="184863" arrived="184863" col
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
-Warning: Vehicle 'bus_30300060.8' performs emergency stop at the end of lane '-1382781794#0_0' because of a red traffic light (decel=0.00, offset=3.90), time=35820.00.
-Warning: Vehicle 'bus_30300060.8' performs
+st_36000.00.xml.gz
+Warning: Vehicle 'bus_30300154.9'; collision with vehicle 'h09f_7644_d12183', lane='550122120#2-AddedOffRampEdge_7', gap=-3.99, time=36060.00, stage=move.
+Warning: Vehicle 'bus_30300055.19' performs emerge
