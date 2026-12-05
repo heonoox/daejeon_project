@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T11:39:00
+﻿updated 2026-12-05T11:41:04
 sumo running: True
-    <step time="72434.00" loaded="654829" inserted="653151" running="10244" waiting="3" ended="642907" arrived="642907" collisions="41" teleports="0" halting="4117" stopped="156" meanWaitingTime="1.43" meanTravelTime="1190.16" meanSpeed="7.97" meanSpeedRelative="0.51" discarded="0" duration="269"/>
-    <step time="72435.00" loaded="654829" inserted="653160" running="10245" waiting="3" ended="642915" arrived="642915" collisions="41" teleports="0" halting="4130" stopped="162" meanWaitingTime="1.43" meanTravelTime="1190.16" meanSpeed="7.96" meanSpeedRelative="0.51" discarded="0" duration="354"/>
-    <step time="72436.00" loaded="654829" inserted=
+    <step time="72775.00" loaded="657556" inserted="655514" running="9934" waiting="5" ended="645580" arrived="645580" collisions="73" teleports="0" halting="4009" stopped="192" meanWaitingTime="1.43" meanTravelTime="1190.82" meanSpeed="8.04" meanSpeedRelative="0.51" discarded="0" duration="251"/>
+    <step time="72776.00" loaded="657556" inserted="655521" running="9933" waiting="5" ended="645588" arrived="645588" collisions="73" teleports="0" halting="4046" stopped="196" meanWaitingTime="1.43" meanTravelTime="1190.82" meanSpeed="8.03" meanSpeedRelative="0.51" discarded="0" duration="366"/>
+    <step time="72777.00" loaded="657556" inserted="655531" running="9933" waiting="5" ended="645598" arrived="645598" collisions="73" teleports="0" halting="4069" stopped="194" meanWaitingTime="1.43" meanTravelTime="1190.83" meanSpeed="8.01" m
 st_72000.00.xml.gz
-Warning: Vehicle 'bus_30300050.35' performs emergency stop at the end of lane '774632158#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=72398.00.
-Warning: Vehicle 'h18_7769'; junction collision with vehicle 'h20f_2541_d2243', l
+Warning: Vehicle 'bus_30300053.55' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=72765.00.
+Warning: Vehicle 'h20_1657'; junction collision 
