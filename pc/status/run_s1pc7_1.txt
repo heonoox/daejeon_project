@@ -1,8 +1,9 @@
-﻿updated 2026-12-05T16:34:50
+﻿updated 2026-12-05T16:36:54
 sumo running: True
-    <step time="20724.00" loaded="30123" inserted="23494" running="1394" waiting="4" ended="22100" arrived="22100" collisions="3" teleports="0" halting="407" stopped="23" meanWaitingTime="0.62" meanTravelTime="1272.70" meanSpeed="10.50" meanSpeedRelative="0.64" discarded="0" duration="87"/>
-    <step time="20725.00" loaded="30123" inserted="23494" running="1392" waiting="4" ended="22102" arrived="22102" collisions="3" teleports="0" halting="419" stopped="24" meanWaitingTime="0.62" meanTravelTime="1272.85" meanSpeed="10.48" meanSpeedRelative="0.63" discarded="0" duration="117"/>
-    <step time="20726.00" loaded="30123" inserted="23497" running="1393" waiting="4" ended="22104" arrived="22104" collisions="3" teleports="0" halting="424" stopped="25" meanWaitingTime="0.62" meanTravelTime="1272.91" meanSpeed="10.47" meanSpeedRelative="0.63" discarded
+    <step time="21833.00" loaded="32593" inserted="25894" running="2462" waiting="4" ended="23432" arrived="23432" collisions="5" teleports="0" halting="814" stopped="24" meanWaitingTime="0.64" meanTravelTime="1264.28" meanSpeed="8.79" meanSpeedRelative="0.61" discarded="0" duration="233"/>
+    <step time="21834.00" loaded="32593" inserted="25899" running="2465" waiting="5" ended="23434" arrived="23434" collisions="5" teleports="0" halting="825" stopped="27" meanWaitingTime="0.64" meanTravelTime="1264.24" meanSpeed="8.73" meanSpeedRelative="0.60" discarded="0" duration="281"/>
+    <step time="21835.00" loaded="32593" inserted="25908" running="2472" waiting="5" ended="23436" arrived="23436" collisions="5" teleports="0" halting="813" stopped="23" meanWaitingTime="0.64" meanTravelTime="1264.
 st_19800.00.xml.gz
+st_21600.00.xml.gz
 Warning: No connection between stop 'ts_tr_225_224' and stop 'stop_8002720' found.
 Warning: No connection between stop 'ts_tr_225
