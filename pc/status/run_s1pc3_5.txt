@@ -1,11 +1,12 @@
-﻿updated 2026-12-05T12:51:14
+﻿updated 2026-12-05T12:53:17
 sumo running: True
-    <step time="85275.00" loaded="718288" inserted="718216" running="1784" waiting="2" ended="716432" arrived="716432" collisions="194" teleports="0" halting="672" stopped="120" meanWaitingTime="1.41" meanTravelTime="1213.99" meanSpeed="8.68" meanSpeedRelative="0.54" discarded="0" duration="55"/>
-    <step time="85276.00" loaded="718288" inserted="718218" running="1785" waiting="2" ended="716433" arrived="716433" collisions="194" teleports="0" halting="678" stopped="119" meanWaitingTime="1.41" meanTravelTime="1213.99" meanSpeed="8.66" meanSpeedRelative="0.54" discarded="0" duration="62"/>
-    <step time="85277.0
+    <step time="86444.00" loaded="718890" inserted="718874" running="1230" waiting="2" ended="717644" arrived="717644" collisions="194" teleports="0" halting="501" stopped="96" meanWaitingTime="1.41" meanTravelTime="1217.12" meanSpeed="8.39" meanSpeedRelative="0.52" discarded="0" duration="48"/>
+    <step time="86445.00" loaded="718890" inserted="718874" running="1230" waiting="2" ended="717644" arrived="717644" collisions="194" teleports="0" halting="503" stopped="96" meanWaitingTime="1.41" meanTravelTime="1217.12" meanSpeed="8.35" meanSpeedRelative="0.52" discarded="0" duration="50"/>
+    <step time="86446.00" loaded="718890" inserted="718874" running="1230" waiting="2" ended="717644" arri
 st_79200.00.xml.gz
 st_81000.00.xml.gz
 st_82800.00.xml.gz
 st_84600.00.xml.gz
-Warning: Vehicle 'h22f_4454' performs emergency braking on lane '972224190#1_2' with decel=9.00, wished=4.50, severity=1.00, time=83998.00.
-Warni
+st_86400.00.xml.gz
+Warning: Invalid departPos 50.40 given for person 'pb176613x' walking from edge '-138114515#8'. Using edge end instead.
+Warning: Teleporting person 'pb15475'; waited too long, from edge '1321844112#0', time
