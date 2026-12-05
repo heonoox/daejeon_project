@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T09:18:26
+﻿updated 2026-12-05T09:20:29
 sumo running: True
-    <step time="63406.00" loaded="547044" inserted="543238" running="19022" waiting="9" ended="524216" arrived="524216" collisions="524" teleports="4" halting="7532" stopped="142" meanWaitingTime="1.30" meanTravelTime="1164.11" meanSpeed="7.92" meanSpeedRelative="0.51" discarded="0" duration="460"/>
-    <step time="63407.00" loaded="547044" inserted="543257" running="19026" waiting="9" ended="524231" arrived="524231" collisions="524" teleports="4" halting="7540" stopped="144" meanWaitingTime="1.30" meanTravelTime="1164.11" meanSpeed="7.91" meanSpeedRelative="0.51" discarded="0" duration="533"/>
-    <step time="63408.00" loaded="547044" insert
+    <step time="63596.00" loaded="550250" inserted="546310" running="19186" waiting="10" ended="527124" arrived="527124" collisions="545" teleports="4" halting="7880" stopped="140" meanWaitingTime="1.30" meanTravelTime="1164.04" meanSpeed="7.64" meanSpeedRelative="0.49" discarded="0" duration="661"/>
+    <step time="63597.00" loaded="550250" inserted="546335" running="19197" waiting="10" ended="527138" arrived="527138" collisions="545" teleports="4" halting="7896" stopped="137" meanWaitingTime="1.30" meanTravelTime="1164.03" meanSpeed="7.62" meanSpeedRelative="0.49" discarded="0" duration="613"/>
+    <step time="63598.00" loaded="550250" inserted="546351" running="19197" waiting="10" ended="527154" arrived="527154" collisions="545" teleports="4" halting
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
-Warning: Vehicle 'bus_30300053.47' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=63393.00.
-Warning: Vehicle 'h17f_3296_d16700'; junction collision with vehicle 'h16_9573'
+Warning: Vehicle 'h17f_10687_d678' performs emergency braking on lane ':5314334992_1_1' with decel=9.00, wished=4.50, severity=1.00, time=63586.00.
+Warning: Vehicle 'h17f_6922_d22802'; junction collision with vehicle '
