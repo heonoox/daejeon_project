@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T13:24:17
+﻿updated 2026-12-05T13:26:21
 sumo running: True
-    <step time="18318.00" loaded="27376" inserted="20639" running="1504" waiting="0" ended="19135" arrived="19135" collisions="25" teleports="0" halting="549" stopped="0" meanWaitingTime="0.60" meanTravelTime="1280.29" meanSpeed="9.31" meanSpeedRelative="0.56" discarded="0" duration="39"/>
-    <step time="18319.00" loaded="27376" inserted="20642" running="1506" waiting="0" ended="19136" arrived="19136" collisions="25" teleports="0" halting="555" stopped="0" meanWaitingTime="0.60" meanTravelTime="1280.29" meanSpeed="9.27" meanSpeedRelative="0.56" discarded="0" duration="92"/>
-    <step time="18320.00" loaded="27376" inserted="20643" running="1505" waiting="0" ended="19138" arrived="19138" collisions="25" teleports="0" halting="544" stopped="0" meanWaiti
+    <step time="19496.00" loaded="28748" inserted="22011" running="1406" waiting="0" ended="20605" arrived="20605" collisions="29" teleports="0" halting="489" stopped="0" meanWaitingTime="0.60" meanTravelTime="1275.81" meanSpeed="9.50" meanSpeedRelative="0.58" discarded="0" duration="98"/>
+    <step time="19497.00" loaded="28748" inserted="22014" running="1407" waiting="0" ended="20607" arrived="20607" collisions="29" teleports="0" halting="492" stopped="0" meanWaitingTime="0.60" meanTravelTime="1275.97" meanSpeed="9.45" meanSpeedRelative="0.58" discarded="0" duration="179"/>
+    <step time="19498.00" loaded="28748" inserted="22016" running="1408" waiting="0" ended="20608" arrived="20608" collisions="29" teleports="0" halting="488" stopped="0" meanWaitingTime="0.60" meanTravelTime="1275.91" meanSpeed="9.40" meanSpeedRelative="0.57" discarded="0" duration="162"/
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
-Warning: Vehicle 'h04_711'; junction collision with vehicle 'h04f_761', lane=':5648718756_0_1', gap=-6.21, time=16685.00, stage=move.
-Warning: Vehicle 'h03_1516' performs emergency braking on lane '846852011#3_
+Warning: Vehicle 'h04_1712'; junction collision with vehicle 'h04_2431', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.36, time=18975.00, stage=move.
+Warning: No connection between stop 'stop_8002997' and stop 'stop_800
