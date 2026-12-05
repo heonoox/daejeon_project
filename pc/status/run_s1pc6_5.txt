@@ -1,0 +1,7 @@
+﻿updated 2026-12-05T16:09:53
+sumo running: True
+    </random_number>
+
+</sumoConfiguration>
+Warning: At actuated tlLogic 'cluster_cluster_11230559462_13630137242_13630137243_13630137265_#10more_cluster_11230559537_13645241523', actuated phase 7 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_cluster_11230559462_13630137242_13630137243_13630137265_#10more_cluster_11230559537_13645241523', linkIndex 12,13,14,15,16,19,20,
