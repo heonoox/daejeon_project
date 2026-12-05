@@ -1,8 +1,9 @@
-﻿updated 2026-12-05T13:05:42
+﻿updated 2026-12-05T13:07:46
 sumo running: True
-    <step time="15214.00" loaded="23588" inserted="16980" running="1438" waiting="0" ended="15542" arrived="15542" collisions="2" teleports="0" halting="433" stopped="0" meanWaitingTime="0.60" meanTravelTime="1274.63" meanSpeed="10.16" meanSpeedRelative="0.60" discarded="0" duration="131"/>
-    <step time="15215.00" loaded="23588" inserted="16982" running="1440" waiting="0" ended="15542" arrived="15542" collisions="2" teleports="0" halting="419" stopped="0" meanWaitingTime="0.60" meanTravelTime="1274.63" meanSpeed="10.24" meanSpeedRelative="0.61" discarded="0" duration="110"/>
-    <step time="15216.00" loaded="23588" inserted="16983" running="1439" waiting="0" ended="15544" arrived="1554
+    <step time="16284.00" loaded="25011" inserted="18277" running="1560" waiting="0" ended="16717" arrived="16717" collisions="11" teleports="0" halting="488" stopped="0" meanWaitingTime="0.60" meanTravelTime="1275.89" meanSpeed="9.77" meanSpeedRelative="0.59" discarded="0" duration="139"/>
+    <step time="16285.00" loaded="25011" inserted="18277" running="1558" waiting="0" ended="16719" arrived="16719" collisions="11" teleports="0" halting="491" stopped="0" meanWaitingTime="0.60" meanTravelTime="1275.87" meanSpeed="9.73" meanSpeedRelative="0.59" discarded="0" duration="81"/>
+    <step time="16286.00" loaded="25011" inserted="18278" running="1558" waiting="0" ended="16720" 
 st_14400.00.xml.gz
+st_16200.00.xml.gz
 Warning: Vehicle 'h03_1442' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=14563.00.
 Warning: Vehicle 'h04_73' performs emergency braking on lane ':cluster_11998756405_414675693_33_0' with decel=9.00, wished=4.50, se
