@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T02:17:55
+﻿updated 2026-12-06T02:20:00
 sumo running: True
-    <step time="68310.00" loaded="619385" inserted="617703" running="19188" waiting="13" ended="598515" arrived="598515" collisions="4771" teleports="0" halting="8171" stopped="150" meanWaitingTime="1.22" meanTravelTime="1175.81" meanSpeed="7.27" meanSpeedRelative="0.47" discarded="0" duration="847"/>
-    <step time="68311.00" loaded="619385" inserted="617711" running="19182" waiting="13" ended="598529" arrived="598529" collisions="4771" teleports="0" halting="8112" stopped="149" meanWaitingTime="1.22" meanTravelTime="1175.84" meanSpeed="7.27" meanSpeedRelative="0.47" discarded="0" duration="930"/>
-    <step time="68312.00" loaded="619385" inserted="617731" running="1919
+    <step time="68418.00" loaded="621695" inserted="619333" running="19122" waiting="11" ended="600211" arrived="600211" collisions="4781" teleports="0" halting="8108" stopped="152" meanWaitingTime="1.22" meanTravelTime="1176.09" meanSpeed="7.39" meanSpeedRelative="0.48" discarded="0" duration="1253"/>
+    <step time="68419.00" loaded="621695" inserted="619339" running="19115" waiting="11" ended="600224" arrived="600224" collisions="4781" teleports="0" halting="8175" stopped="154" meanWaitingTime="1.22" meanTravelTime="1176.09" meanSpeed="7.37" meanSpeedRelative="0.48" discarded="0" duration="1325"/>
+    <step time="68420.00" loaded="621695" inserted="619352" runnin
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -25,5 +25,6 @@ st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: Vehicle 'bus_30300074.41' performs emergency stop at the end of lane '-28420492_0' because of a red traffic light (decel=0.00, offset=4.00), time=68295.00.
-Warning: Vehicle 'bus_30300071.52'; c
+st_68400.00.xml.gz
+Warning: No connection between edge '-792431457#1' and edge '888665389#0' found.
+Warning: Vehicle 'bus_30300108.36' performs emergency braking on lane ':cluster_13626316133_13626316136_cluster_11664847796_13952283035_764841594_11_0' with decel=7.00, wished=4.00, severity
