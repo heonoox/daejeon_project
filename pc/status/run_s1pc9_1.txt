@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T03:05:46
+﻿updated 2026-12-06T03:07:50
 sumo running: True
-    <step time="71769.00" loaded="650430" inserted="647950" running="10827" waiting="15" ended="637123" arrived="637123" collisions="5113" teleports="0" halting="4155" stopped="134" meanWaitingTime="1.21" meanTravelTime="1192.10" meanSpeed="8.09" meanSpeedRelative="0.51" discarded="0" duration="703"/>
-    <step time="71770.00" loaded="650430" inserted="647961" running="10829" waiting="14" ended="637132" arrived="637132" collisions="5114" teleports="0" halting="4154" stopped="133" meanWaitingTime="1.21" meanTravelTime="1192.10" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="427"/>
-    <step time="71771.00" loaded="650430" inserted="647967" running="10827" waiting="14" ended="637140" arrived="637140" collisions="5114" teleports="0" halting="4175" s
+    <step time="71932.00" loaded="651966" inserted="649363" running="10841" waiting="9" ended="638522" arrived="638522" collisions="5124" teleports="0" halting="4226" stopped="164" meanWaitingTime="1.24" meanTravelTime="1192.43" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="598"/>
+    <step time="71933.00" loaded="651966" inserted="649369" running="10836" waiting="9" ended="638533" arrived="638533" collisions="5124" teleports="0" halting="4265" stopped="168" meanWaitingTime="1.24" meanTravelTime="1192.43" meanSpeed="8.00" meanSpeedRelative="0.51" discarded="0" duration="547"/>
+    <step time="7
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -27,5 +27,5 @@ st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
 st_70200.00.xml.gz
-Warning: Vehicle 'bus_30300153.54' performs emergency stop at the end of lane '-754812536#6_0' because of a red traffic light (decel=0.00, offset=4.00), time=71752.00.
-Warning: Vehicle 'bus_303001
+Warning: Vehicle 'bus_30300153.54' performs emergency stop at the end of lane '-754812536#4_0' because of a red traffic light (decel=0.00, offset=4.00), time=71832.00.
+Warning: Vehicle 'h18_4663
