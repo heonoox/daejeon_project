@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T22:07:50
+﻿updated 2026-12-05T22:09:54
 sumo running: True
-    <step time="46491.00" loaded="315527" inserted="311541" running="14735" waiting="0" ended="296806" arrived="296806" collisions="1897" teleports="0" halting="5687" stopped="156" meanWaitingTime="1.37" meanTravelTime="1170.83" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" duration="602"/>
-    <step time="46492.00" loaded="315527" inserted="311550" running="14728" waiting="0" ended="296822" arrived="296822" collisions="1897" teleports="0" halting="5721" stopped="155" meanWaitingTime="1.37" meanTravelTime="1170.83" meanSpeed="8.08" meanSpeedRelative="0.51" discarded="0" duration="574"/>
-    <step time="46493.00" loaded="315527" inserted="311564" running="14734" waiting="0" ended="296830" arrived="296830" collisions="1897" telep
+    <step time="46708.00" loaded="317831" inserted="314086" running="14693" waiting="2" ended="299393" arrived="299393" collisions="1922" teleports="0" halting="5718" stopped="148" meanWaitingTime="1.37" meanTravelTime="1171.38" meanSpeed="8.14" meanSpeedRelative="0.52" discarded="0" duration="496"/>
+    <step time="46709.00" loaded="317831" inserted="314101" running="14696" waiting="2" ended="299405" arrived="299405" collisions="1922" teleports="0" halting="5774" stopped="152" meanWaitingTime="1.37" meanTravelTime="1171.41" meanSpeed="8.12" meanSpeedRelative="0.52" discarded="0" duration="814"/>
+    <step time="46710.00" loaded="317831" inserted="314118" running="14706" waiting="3" ended="299412" arrived="299412" collisions="1922" telepor
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -13,5 +13,5 @@ st_39600.00.xml.gz
 st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
-Warning: Vehicle 'bus_30300043.29' performs emergency stop at the end of lane '481846693#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=46459.00.
-Warning: Vehicle 'bus_30300043.29' performs emergency stop
+Warning: Vehicle 'h12_10367'; junction collision with vehicle 'h12_8065', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.11, time=46692.00, stage=move.
+Warning: 
