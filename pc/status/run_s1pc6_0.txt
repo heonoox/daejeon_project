@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T14:36:40
+﻿updated 2026-12-05T14:38:44
 sumo running: True
-    <step time="25981.00" loaded="64590" inserted="57018" running="12402" waiting="3" ended="44616" arrived="44616" collisions="180" teleports="0" halting="4424" stopped="105" meanWaitingTime="0.80" meanTravelTime="1077.84" meanSpeed="8.37" meanSpeedRelative="0.55" discarded="0" duration="869"/>
-    <step time="25982.00" loaded="64590" inserted="57040" running="12418" waiting="2" ended="44622" arrived="44622" collisions="180" teleports="0" halting="4433" stopped="106" meanWaitingTime="0.80" meanTravelTime="1077.76" meanSpeed="8.37" meanSpeedRelative="0.55" discarded="0" duration="1625"/>
-    <step time="25983.00" loaded="64590" inserted="57051" running="12420" waiting="1" ended="44631" arrived="44631" collisions="180" teleports="0" halting="4419" stopped="109" meanWaitingT
+    <step time="26119.00" loaded="67509" inserted="58985" running="13027" waiting="2" ended="45958" arrived="45958" collisions="186" teleports="0" halting="4542" stopped="109" meanWaitingTime="0.80" meanTravelTime="1068.41" meanSpeed="8.45" meanSpeedRelative="0.55" discarded="0" duration="826"/>
+    <step time="26120.00" loaded="67509" inserted="58999" running="13035" waiting="2" ended="45964" arrived="45964" collisions="186" teleports="0" halting="4531" stopped="108" meanWaitingTime="0.80" meanTravelTime="1068.34" meanSpeed="8.44" meanSpeedRelative="0.55" discarded="0" duration="711"/>
+    <step time="26121.00" loaded="67509" inserted="59016" running="13043" waiting="3" ended="45973" arrived="45973" collisions="186" teleports="0" halting="4521" stopped="106" meanWaitingTime="0.80" mean
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,5 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: Vehicle 'h07f_9738_d9482' performs emergency braking on lane '550127058#2_3' with decel=9.00, wished=4.50, severity=1.00, time=25952.00.
-Warning: Vehicle 'h06_7955' performs emergency
+Warning: No connection between edge '-792431457#1' and edge 'sw_117_118' found.
+Warning: No connection between stop 'stop_8002920' and stop 'sto
