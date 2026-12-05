@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T19:54:44
+﻿updated 2026-12-05T19:56:48
 sumo running: True
-    <step time="32031.00" loaded="156217" inserted="149888" running="20361" waiting="13" ended="129527" arrived="129527" collisions="402" teleports="0" halting="8080" stopped="170" meanWaitingTime="0.91" meanTravelTime="1090.17" meanSpeed="7.92" meanSpeedRelative="0.50" discarded="0" duration="1381"/>
-    <step time="32032.00" loaded="156217" inserted="149904" running="20364" waiting="15" ended="129540" arrived="129540" collisions="402" teleports="0" halting="8109" stopped="176" meanWaitingTime="0.91" meanTravelTime="1090.12" meanSpeed="7.91" meanSpeedRelative="0.50" discarded="0" duration="1641"/>
-    <step time="32033.00" loaded="156217" inserted="149916" running="20365" waiting="14" ended="129551" arrived="129551" collisions="402" teleports
+    <step time="32112.00" loaded="159509" inserted="151170" running="20323" waiting="18" ended="130847" arrived="130847" collisions="413" teleports="0" halting="7958" stopped="159" meanWaitingTime="0.94" meanTravelTime="1092.02" meanSpeed="7.92" meanSpeedRelative="0.50" discarded="0" duration="1776"/>
+    <step time="32113.00" loaded="159509" inserted="151184" running="20323" waiting="17" ended="130861" arrived="130861" collisions="413" teleports="0" halting="7974" stopped="154" meanWaitingTime="0.94" meanTravelTime="1092.06" meanSpeed="7.92" meanSpeedRelative="0.50" discarded="0" duration="2103"/>
+    <step time="32114.00" loaded="159509" inserted="151203" running="20331" waiting="17" ended="130872" arrived="130872" collisions="413" teleports="0" halting="8000" stopped="151" 
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: Vehicle 'bus_30300108.2' performs emergency stop at the end of lane '53259881#1_1' because of a red traffic light (decel=0.00, offset=4.00), time=32041.00.
-Warning: Vehicle 'bus_30300053.0' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (d
+Warning: Vehicle 'bus_30300108.2' performs emergency stop at the end of lane '53259881#2_1' because of a red traffic light (decel=0.00, offset=4.00), time=32121.00.
+W
