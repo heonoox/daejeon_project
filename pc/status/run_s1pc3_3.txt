@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T10:12:07
+﻿updated 2026-12-05T10:14:11
 sumo running: True
-    <step time="66888.00" loaded="598527" inserted="596408" running="19059" waiting="18" ended="577349" arrived="577349" collisions="1048" teleports="4" halting="7440" stopped="144" meanWaitingTime="1.27" meanTravelTime="1170.82" meanSpeed="7.79" meanSpeedRelative="0.50" discarded="0" duration="918"/>
-    <step time="66889.00" loaded="598527" inserted="596428" running="19069" waiting="20" ended="577359" arrived="577359" collisions="1048" teleports="4" halting="7488" stopped="144" meanWaitingTime="1.27" meanTravelTime="1170.84" meanSpeed="7.80" meanSpeedRelative="0.50" discarded="0" duration="1205"/>
-    <step time="66890.00" loaded="598527" inserted="596448" running="19076" waiting="17" ended="577372" arrived="577372" collisions="1049" teleports="4" haltin
+    <step time="67009.00" loaded="601429" inserted="598136" running="19007" waiting="19" ended="579129" arrived="579129" collisions="1063" teleports="4" halting="7915" stopped="159" meanWaitingTime="1.27" meanTravelTime="1171.23" meanSpeed="7.61" meanSpeedRelative="0.49" discarded="0" duration="933"/>
+    <step time="67010.00" loaded="601429" inserted="598156" running="19012" waiting="20" ended="579144" arrived="579144" collisions="1064" teleports="4" halting="7913" stopped="156" meanWaitingTime="1.27" meanTravelTime="1171.25" meanSpeed="7.59" meanSpeedRelative="0.49" discarded="0" duration="1468"/>
+    <step time="67011.00" loaded="601429" inserted="598172" running="19014" waiting="20" ended="579158" arrived="579158" collisions="1066" teleports="4" halting="7900" stopped="158" meanWaitingTime="1.27" meanTravelTime="1171.25" meanSpeed="7.59" meanSpeedRelative="0.49" discarded="0" duration="
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: Vehicle 'bus_30300060.33'; side collision with vehicle 'bus_30300071.50', lane='479417087_7', gap=-13.66, time=66840.00, stage=laneChange.
-Warning: Vehicle 'bus_30300087.59'; side collision with vehicle 'bus_30300060.33', lane='479417087_7', gap=-0.84, time=66840.00, s
+Warning: No connection between edge '1239558222#1' and edge 'sw_107_106' found.
+Warning: No connection between edge '1239
