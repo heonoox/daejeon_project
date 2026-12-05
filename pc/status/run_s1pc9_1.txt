@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T03:43:10
+﻿updated 2026-12-06T03:45:14
 sumo running: True
-    <step time="77713.00" loaded="689974" inserted="689364" running="8299" waiting="1" ended="681065" arrived="681065" collisions="5475" teleports="0" halting="2817" stopped="153" meanWaitingTime="1.27" meanTravelTime="1201.83" meanSpeed="9.05" meanSpeedRelative="0.56" discarded="0" duration="351"/>
-    <step time="77714.00" loaded="689974" inserted="689370" running="8301" waiting="1" ended="681069" arrived="681069" collisions="5475" teleports="0" halting="2820" stopped="154" meanWaitingTime="1.27" meanTravelTime="1201.83" meanSpeed="9.03" meanSpeedRelative="0.56" discarded="0" duration="304"/>
-    <
+    <step time="78094.00" loaded="692605" inserted="691906" running="8272" waiting="0" ended="683634" arrived="683634" collisions="5500" teleports="0" halting="3344" stopped="169" meanWaitingTime="1.26" meanTravelTime="1202.14" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="167"/>
+    <step time="78095.00" loaded="692605" inserted="691910" running="8269" waiting="1" ended="683641" arrived="683641" collisions="5500" teleports="0" halting="3308" stopped="167" meanWaitingTime="1.26" meanTravelTime="1202.14" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="396"/>
+    <step ti
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -31,5 +31,5 @@ st_72000.00.xml.gz
 st_73800.00.xml.gz
 st_75600.00.xml.gz
 st_77400.00.xml.gz
-Warning: Vehicle 'bus_30300154.56'; collision with vehicle 'h20f_8316', lane='550122120#2-AddedOffRampEdge_7', gap=-24.55, time=77580.00, stage=move.
-Warning: Vehicle 'bus_30300074.50' performs emergency stop at the end of lane '-28420492_0' because of a red traffic light (decel=-4.00, of
+Warning: Vehicle 'bus_30300108.36' performs emergency stop at the end of lane '-38141837#21_0' because of a red traffic light (decel=0.00, offset=4.00), time=78060.00.
+Warning: Vehicle 'bus_30300108.36' performs emergency stop at the end of lane '-38141837#21_0' because of a red traffic light (decel=0.00,
