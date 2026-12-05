@@ -83,6 +83,8 @@ print('걸어서 갈아타기에서 뺀 정류장(시작 0m)', len(edge0), flush
 # shortcut: 철도역(ts_)은 선로 위라 걸어서 갈아타기 목록에 없음(같은 역 안 환승만), 버스<->철도 도보 환승이 필요하면 역 접근로로 확장
 print('정류장', len(stops), flush=True)
 CAR = float(os.environ.get('CAR', 180)); nrm = 0
+PWAIT = float(os.environ.get('PWAIT', 2400)); npw = 0
+pwlog = open(OUT + '/person_removed.csv', 'a', encoding='utf-8'); pwlog.write('time,person,stop,waited\n')
 BUSW = float(os.environ.get('BUSW', 120)); nbs = 0; rescued = set()
 bslog = open(OUT + '/bus_rescue.csv', 'a', encoding='utf-8'); bslog.write('time,bus,lane,waiting,kind,cars_removed\n')
 rmlog = open(OUT + '/removed.csv', 'a', encoding='utf-8'); rmlog.write('time,vehicle,lane,waiting\n')
@@ -166,6 +168,10 @@ while t < END and traci.simulation.getMinExpectedNumber() > 0:
     for s in stops:
         for p in traci.busstop.getPersonIDs(s): now[p] = s
     seen = {p: (s, seen[p][1] if p in seen and seen[p][0] == s else t) for p, s in now.items()}
+    for p, (s, t1) in list(seen.items()):  # PWAIT초 넘게 한 정류장에서 기다린 승객은 뺌(SUMO 승객 순간이동은 경로 계산기를 새로 만들다 메모리 오류를 내서 끔)
+        if t - t1 >= PWAIT:
+            try: traci.person.remove(p); pwlog.write(f'{t:.0f},{p},{s},{t - t1:.0f}\n'); npw += 1; del seen[p]
+            except traci.TraCIException: pass
     for p, (s, t1) in seen.items():
         if t - t1 < WAIT or tries[p] >= 2 or p in SKIP: continue
         tries[p] += 1
@@ -193,5 +199,5 @@ while t < END and traci.simulation.getMinExpectedNumber() > 0:
             log.write(f'{t:.0f},{p},{s},{old},{"|".join((L or "walk") + ":" + b for _, a, b, L in legs)},{eta:.0f}\n')
         except traci.TraCIException as e:
             nfail += 1; print('재탐색 실패', p, e, flush=True)
-    if int(t) % 3600 == 0: print(f'{t/3600:.0f}시 재탐색 {nre} 못찾음 {nfail} 승용차 제거 {nrm} 버스 구함 {nbs}', flush=True); log.flush(); rmlog.flush(); bslog.flush()
+    if int(t) % 3600 == 0: print(f'{t/3600:.0f}시 재탐색 {nre} 못찾음 {nfail} 승용차 제거 {nrm} 버스 구함 {nbs} 오래 기다려 뺀 승객 {npw}', flush=True); log.flush(); rmlog.flush(); bslog.flush(); pwlog.flush()
 traci.close(); log.close(); rmlog.close(); print('끝 재탐색', nre, '못찾음', nfail, '승용차 제거', nrm)
