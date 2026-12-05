@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T16:53:31
+﻿updated 2026-12-05T16:55:47
 sumo running: True
-    <step time="18291.00" loaded="27376" inserted="20606" running="1525" waiting="0" ended="19081" arrived="19081" collisions="26" teleports="0" halting="481" stopped="0" meanWaitingTime="0.60" meanTravelTime="1279.71" meanSpeed="9.80" meanSpeedRelative="0.60" discarded="0" duration="110"/>
-    <step time="18292.00" loaded="27376" inserted="20607" running="1526" waiting="0" ended="19081" arrived="19081" collisions="26" teleports="0" halting="493" stopped="0" meanWaitingTime="0.60" meanTravelTime="1279.71" meanSpeed="9.74" meanSpeedRelative="0.59" discarded="0" duration="59"/>
-    <step time="18293.00" loaded="27376" inserted="20607" running="1525" waiting="0" ended="19082" arrived="19082" collisions="26" teleports="0" halting="507" stopped=
+    <step time="19554.00" loaded="28748" inserted="22077" running="1390" waiting="0" ended="20687" arrived="20687" collisions="33" teleports="0" halting="479" stopped="1" meanWaitingTime="0.60" meanTravelTime="1276.48" meanSpeed="9.88" meanSpeedRelative="0.58" discarded="0" duration="283"/>
+    <step time="19555.00" loaded="28748" inserted="22078" running="1390" waiting="0" ended="20688" arrived="20688" collisions="33" teleports="0" halting="478" stopped="1" meanWaitingTime="0.60" meanTravelTime="1276.43" meanSpeed="9.86" meanSpeedRelative="0.58" discarded="0" duration="53"/>
+    <step time="19556.00" loaded="28748" inserted="22078" running="1388" waiting="0" ended="2069
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
-Warning: Vehicle 'h04_711'; junction collision with vehicle 'h04_1610', lane=':5648718756_0_1', gap=-6.11, time=16835.00, stage=move.
-Warning: Vehicle 'h04f_463'; junction collision with vehicle 'h04_1558', lane=':5648718756_0_1', gap=-6.
+Warning: No connection between stop 'stop_8007273' and stop 'stop_8007370' found.
+Warning: Vehicle 'h04f_1107'; junction collision with vehicle 
