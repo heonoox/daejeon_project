@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T00:42:05
+﻿updated 2026-12-06T00:44:09
 sumo running: True
-    <step time="62277.00" loaded="528442" inserted="525692" running="18707" waiting="1" ended="506985" arrived="506985" collisions="3718" teleports="0" halting="7519" stopped="141" meanWaitingTime="1.24" meanTravelTime="1162.99" meanSpeed="7.77" meanSpeedRelative="0.50" discarded="0" duration="689"/>
-    <step time="62278.00" loaded="528442" inserted="525707" running="18710" waiting="1" ended="506997" arrived="506997" collisions="3718" teleports="0" halting="7535" stopped="146" meanWaitingTime="1.24" meanTravelTime="1162.99" meanSpeed="7.77" meanSpeedRelative="0.50" discarded="0" duration="657"/>
-    <step time="62279.00" loaded="528442" inserted="525723" running="18711" waiting="1" ended="507012" arrived="507012" collisions="3718" teleports="0" halting="7567" stopped="145" meanWaitingTime="1.24" meanTravelTime="1162.99" meanSpeed="7.76" meanSpeedRelative="0.50" discarded="0" duration="751"/>
+    <step time="62467.00" loaded="531556" inserted="528665" running="18681" waiting="1" ended="509984" arrived="509984" collisions="3750" teleports="0" halting="7920" stopped="125" meanWaitingTime="1.24" meanTravelTime="1163.44" meanSpeed="7.51" meanSpeedRelative="0.48" discarded="0" duration="697"/>
+    <step time="62468.00" loaded="531556" inserted="528681" running="18685" waiting="2" ended="509996" arrived="509996" collisions="3751" teleports="0" halting="7940" stopped="126" meanWaitingTime="1.24" meanTravelTime="1163.45" meanSpeed="7.51" meanSpeedRelative="0.48" discarded="0" duration="557"/>
+    <step time="62469.00" loaded="531556" inserted="528700" running="18688" waiting="2" ended="510012" arrived="510012" collisions="3752" teleports="0" halting="7930" stopped="131" meanWaitingTime="1.24" meanTravelTime="1163.45" meanSpeed="7.51" meanSpeedRelative=
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -22,5 +22,5 @@ st_55800.00.xml.gz
 st_57600.00.xml.gz
 st_59400.00.xml.gz
 st_61200.00.xml.gz
-Warning: No connection between stop 'ts_tr_223_224' and stop 'stop_8002721' found.
-Warning: Vehicle 'bus_30300088.48' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light
+Warning: Vehicle 'bus_30300154.35' performs emergency stop at the end of lane '668460554#2_4' because of a red traffic light (decel=0.00, offset=4.00), time=62468.00.
+Warning: Vehicle 'bus_30300037.64'; junction collision with vehicle 'h17f_9828_d19972', lane=':cluster_12160165924_323136244_0_0', gap=-2.65, ti
