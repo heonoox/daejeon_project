@@ -1,10 +1,11 @@
-﻿updated 2026-12-05T16:55:47
+﻿updated 2026-12-05T16:57:51
 sumo running: True
-    <step time="19554.00" loaded="28748" inserted="22077" running="1390" waiting="0" ended="20687" arrived="20687" collisions="33" teleports="0" halting="479" stopped="1" meanWaitingTime="0.60" meanTravelTime="1276.48" meanSpeed="9.88" meanSpeedRelative="0.58" discarded="0" duration="283"/>
-    <step time="19555.00" loaded="28748" inserted="22078" running="1390" waiting="0" ended="20688" arrived="20688" collisions="33" teleports="0" halting="478" stopped="1" meanWaitingTime="0.60" meanTravelTime="1276.43" meanSpeed="9.86" meanSpeedRelative="0.58" discarded="0" duration="53"/>
-    <step time="19556.00" loaded="28748" inserted="22078" running="1388" waiting="0" ended="2069
+    <step time="20745.00" loaded="30123" inserted="23520" running="1404" waiting="2" ended="22116" arrived="22116" collisions="37" teleports="0" halting="453" stopped="19" meanWaitingTime="0.62" meanTravelTime="1271.39" meanSpeed="9.98" meanSpeedRelative="0.60" discarded="0" duration="103"/>
+    <step time="20746.00" loaded="30123" inserted="23521" running="1403" waiting="2" ended="22118" arrived="22118" collisions="37" teleports="0" halting="455" stopped="21" meanWaitingTime="0.62" meanTravelTime="1271.35" meanSpeed="9.99" meanSpeedRelative="0.60" discarded="0" duration="150"/>
+    <step time="20747.
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
+st_19800.00.xml.gz
 Warning: No connection between stop 'stop_8007273' and stop 'stop_8007370' found.
 Warning: Vehicle 'h04f_1107'; junction collision with vehicle 
