@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T22:55:44
+﻿updated 2026-12-05T22:57:49
 sumo running: True
-    <step time="51699.00" loaded="375880" inserted="372536" running="14167" waiting="5" ended="358369" arrived="358369" collisions="2470" teleports="0" halting="5867" stopped="137" meanWaitingTime="1.30" meanTravelTime="1180.13" meanSpeed="7.77" meanSpeedRelative="0.49" discarded="0" duration="368"/>
-    <step time="51700.00" loaded="375880" inserted="372551" running="14169" waiting="4" ended="358382" arrived="358382" collisions="2470" teleports="0" halting="5727" stopped="136" meanWaitingTime="1.30" meanTravelTime="1180.13" meanSpeed="7.77" meanSpeedRelative="0.49" discarded="0" duration="317"/>
-    <step time="51701.00" loaded="375880" inserted="372561" running="14163" waiting="4" ended="358398" arrived="358398" collisions="2470" teleports="0" halting="5669" stopped="134" me
+    <step time="51930.00" loaded="380525" inserted="375259" running="14050" waiting="3" ended="361209" arrived="361209" collisions="2484" teleports="0" halting="5211" stopped="166" meanWaitingTime="1.29" meanTravelTime="1180.21" meanSpeed="8.35" meanSpeedRelative="0.53" discarded="0" duration="353"/>
+    <step time="51931.00" loaded="380525" inserted="375272" running="14048" waiting="3" ended="361224" arrived="361224" collisions="2484" teleports="0" halting="5226" stopped="171" meanWaitingTime="1.29" meanTravelTime="1180.22" meanSpeed="8.37" meanSpeedRelative="0.53" discarded="0" duration="437"/>
+    <step time="51932.00" loaded="380525" inserted="3
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -16,5 +16,5 @@ st_45000.00.xml.gz
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
-Warning: Vehicle 'bus_30300045.17' performs emergency stop at the end of lane '493026838#1_1' because of a red traffic light (decel=0.00, offset=4.00), time=51651.00.
-Warning: Vehicle 'bus_30300045.17' performs emergency stop at the end of lane '493026838#1_1' because of a red traffic 
+Warning: Vehicle 'bus_30300043.37'; collision with vehicle 'h13_3590_d3104', lane='490630821#1_0', gap=-7.40, time=51918.00, stage=move.
+Warning: Vehicle 'bus_303001
