@@ -1,13 +1,13 @@
-﻿updated 2026-12-05T10:40:56
+﻿updated 2026-12-05T10:43:00
 sumo running: True
-    <step time="68575.00" loaded="623393" inserted="620712" running="17947" waiting="14" ended="602765" arrived="602765" collisions="1311" teleports="4" halting="7717" stopped="126" meanWaitingTime="1.28" meanTravelTime="1175.23" meanSpeed="7.49" meanSpeedRelative="0.47" discarded="0" duration="908"/>
-    <step time="68576.00" loaded="623393" inserted="620715" running="17936" waiting="14" ended="602779" arrived="602779" collisions="1311" teleports="4" halting="7734" stopped="132" meanWaitingTime="1.28" meanTravelTime="1175.23" meanSpeed="7.48" meanSpeedRelative="0.47" discarded="0" duration="1035"/>
-    <step time="68577.00" loaded="623393" inserted="620724" running="17934" waiting="14" ended="602790" arrived="602790" collisions="1312" teleports="4" halting="7764" stopped="134" meanWaitingTime="1.28" meanTravelTime="1175.23" meanSpee
+    <step time="68697.00" loaded="623393" inserted="621730" running="17182" waiting="14" ended="604548" arrived="604548" collisions="1324" teleports="4" halting="7306" stopped="134" meanWaitingTime="1.27" meanTravelTime="1175.56" meanSpeed="7.55" meanSpeedRelative="0.48" discarded="0" duration="1113"/>
+    <step time="68698.00" loaded="623393" inserted="621741" running="17184" waiting="14" ended="604557" arrived="604557" collisions="1324" teleports="4" halting="7310" stopped="128" meanWaitingTime="1.27" meanTravelTime="1175.57" meanSpeed="7.54" meanSpeedRelative="0.48" discarded="0" duration="1050"/>
+    <step time="68699.00" loaded="623393" inserted="621748" running="17171" waiting="1
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: Vehicle 'h18f_7126' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=68544.00.
-Warning: Vehicle 'h18_20252'; collision with vehicle 'h18f_8218', lane='1117613942_
+Warning: No connection between edge '-792431457#1' and edge 'sw_112_113' found.
+Warning: Vehicle
