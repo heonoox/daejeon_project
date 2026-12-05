@@ -1,5 +1,5 @@
-﻿updated 2026-12-05T16:16:08
-sumo running: True
+﻿updated 2026-12-05T16:18:13
+sumo running: False
 
 <summary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/summary_file.xsd">
 </summary>

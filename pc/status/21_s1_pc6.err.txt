@@ -1,0 +1,70 @@
+Import-Csv : Could not find file 'C:\tram\pcrun\runs\s1pc6_1\replan.csv'.
+At C:\tram\pcrun\pc\jobs\21_s1_pc6.ps1:57 char:11
++   $rows = Import-Csv "$O\replan.csv" -ErrorAction SilentlyContinue |  ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Import-Csv], FileNotFoundException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.ImportCsvCommand
+ 
+Import-Csv : Could not find file 'C:\tram\pcrun\runs\s1pc6_2\replan.csv'.
+At C:\tram\pcrun\pc\jobs\21_s1_pc6.ps1:57 char:11
++   $rows = Import-Csv "$O\replan.csv" -ErrorAction SilentlyContinue |  ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Import-Csv], FileNotFoundException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.ImportCsvCommand
+ 
+Import-Csv : Could not find file 'C:\tram\pcrun\runs\s1pc6_3\replan.csv'.
+At C:\tram\pcrun\pc\jobs\21_s1_pc6.ps1:57 char:11
++   $rows = Import-Csv "$O\replan.csv" -ErrorAction SilentlyContinue |  ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Import-Csv], FileNotFoundException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.ImportCsvCommand
+ 
+Import-Csv : Could not find file 'C:\tram\pcrun\runs\s1pc6_4\replan.csv'.
+At C:\tram\pcrun\pc\jobs\21_s1_pc6.ps1:57 char:11
++   $rows = Import-Csv "$O\replan.csv" -ErrorAction SilentlyContinue |  ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Import-Csv], FileNotFoundException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.ImportCsvCommand
+ 
+Import-Csv : Could not find file 'C:\tram\pcrun\runs\s1pc6_5\replan.csv'.
+At C:\tram\pcrun\pc\jobs\21_s1_pc6.ps1:57 char:11
++   $rows = Import-Csv "$O\replan.csv" -ErrorAction SilentlyContinue |  ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Import-Csv], FileNotFoundException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.ImportCsvCommand
+ 
+Import-Csv : Could not find file 'C:\tram\pcrun\runs\s1pc6_6\replan.csv'.
+At C:\tram\pcrun\pc\jobs\21_s1_pc6.ps1:57 char:11
++   $rows = Import-Csv "$O\replan.csv" -ErrorAction SilentlyContinue |  ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Import-Csv], FileNotFoundException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.ImportCsvCommand
+ 
+Import-Csv : Could not find file 'C:\tram\pcrun\runs\s1pc6_7\replan.csv'.
+At C:\tram\pcrun\pc\jobs\21_s1_pc6.ps1:57 char:11
++   $rows = Import-Csv "$O\replan.csv" -ErrorAction SilentlyContinue |  ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Import-Csv], FileNotFoundException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.ImportCsvCommand
+ 
+Import-Csv : Could not find file 'C:\tram\pcrun\runs\s1pc6_8\replan.csv'.
+At C:\tram\pcrun\pc\jobs\21_s1_pc6.ps1:57 char:11
++   $rows = Import-Csv "$O\replan.csv" -ErrorAction SilentlyContinue |  ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Import-Csv], FileNotFoundException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.ImportCsvCommand
+ 
+Import-Csv : Could not find file 'C:\tram\pcrun\runs\s1pc6_9\replan.csv'.
+At C:\tram\pcrun\pc\jobs\21_s1_pc6.ps1:57 char:11
++   $rows = Import-Csv "$O\replan.csv" -ErrorAction SilentlyContinue |  ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Import-Csv], FileNotFoundException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.ImportCsvCommand
+ 
+Import-Csv : Could not find file 'C:\tram\pcrun\runs\s1pc6_10\replan.csv'.
+At C:\tram\pcrun\pc\jobs\21_s1_pc6.ps1:57 char:11
++   $rows = Import-Csv "$O\replan.csv" -ErrorAction SilentlyContinue |  ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Import-Csv], FileNotFoundException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.ImportCsvCommand
+ 
