@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T02:40:47
+﻿updated 2026-12-06T02:42:51
 sumo running: True
-    <step time="69796.00" loaded="633645" inserted="631244" running="13321" waiting="10" ended="617923" arrived="617923" collisions="4955" teleports="0" halting="5321" stopped="162" meanWaitingTime="1.23" meanTravelTime="1183.01" meanSpeed="7.88" meanSpeedRelative="0.50" discarded="0" duration="617"/>
-    <step time="69797.00" loaded="633645" inserted="631248" running="13311" waiting="10" ended="617937" arrived="617937" collisions="4955" teleports="0" halting="5364" stopped="163" meanWaitingTime="1.23" meanTravelTime="1183.04" meanSpeed="7.88" meanSpeedRelative="0.50" discarded="0" duration="853"/>
-    <step time="69798.00" loaded="633645" inserted="631257" running="13315" waiting="10" ended="617942" arrived="617942" collisions="4955" teleports="0" halting="5361" stopped="158" meanWaitingTime="1.23" meanTravelTime=
+    <step time="69931.00" loaded="635260" inserted="632394" running="13013" waiting="11" ended="619381" arrived="619381" collisions="4966" teleports="0" halting="4913" stopped="172" meanWaitingTime="1.22" meanTravelTime="1183.73" meanSpeed="8.26" meanSpeedRelative="0.52" discarded="0" duration="1001"/>
+    <step time="69932.00" loaded="635260" inserted="632408" running="13020" waiting="10" ended="619388" arrived="619388" collisions="4967" teleports="0" halting="4944" stopped="176" meanWaitingTime="1.22" meanTravelTime="1183.73" meanSpeed="8.27" meanSpeedRelative="0.52" discarded="0" duration="961"/>
+    <step time="69933.00" loaded="635260" inserted="632415" running="13014" waiting="10" ended="619401" arrived="619401" collisions="4967" teleports="0" halting="4993" stopped="174" meanWaitingTime="1.22" meanTravelTime="1183.73" meanSpeed="8.
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -26,5 +26,5 @@ st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: Vehicle 'h19_6223'; junction collision with vehicle 'h19_3149', lane=':4721933330_0_0', gap=-6.29, time=69770.00, stage=move.
-Warning: No connection betwe
+Warning: No connection between stop 'stop_8002725' and stop 'stop_8005516' found.
+Warning: No connection between edge '28161122#3' and
