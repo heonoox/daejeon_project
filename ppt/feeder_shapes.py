@@ -30,6 +30,7 @@ GYE_D = json.load(open(os.path.join(ROOT, "ppt/대화_분석/진잠_계룡수요
 GYE_ST = set(GYE_D.get("정류장_좌표", {}))   # 계룡시 정류장(대전 경계 밖)
 GYE_USE = GYE_D.get("정류장별_낮_승하차", {})   # 평일 낮 10~16시 대전 버스 승하차
 if GYE: BUSES = {"진잠동": 5}
+if os.environ.get("ONLY"): BUSES = {k: int(v) for k, v in (x.split(":") for x in os.environ["ONLY"].split(","))}   # 예: ONLY=석교동:6 (결과는 화면에만)
 V, LAY = 14.4, 10
 
 # 트램 선로 격자(지선이 트램과 나란히 달리는지 판정), 같은 길 되돌아가기 판정
@@ -211,7 +212,7 @@ for n, rows in res.items():
     assert rows, n
     for r in rows.values(): assert r["배차"] <= 32 and r["지나는_트램역"] >= 1
 if OBJ != "시간":
-    json.dump(res, open(os.path.join(ROOT, "ppt/feeder_access_result.json" if OBJ == "경유" else "ppt/feeder_final_gye_result.json" if GYE else "ppt/feeder_final_result.json"), "w"), ensure_ascii=False, indent=1)
+    if not os.environ.get("ONLY"): json.dump(res, open(os.path.join(ROOT, "ppt/feeder_access_result.json" if OBJ == "경유" else "ppt/feeder_final_gye_result.json" if GYE else "ppt/feeder_final_result.json"), "w"), ensure_ascii=False, indent=1)
     for n, rows in res.items():
         for s_, r in rows.items(): print(n, s_, r["경유"], r["도로길이_km"], r["배차"], r["정류장수"], "트램", r["지나는_트램역"], "탈수있는", r["걸어서_탈수있는_노인"], "점수", r["경유점수"], "빨라짐", r["더빨라진_노인"], r["줄어든_노인분_합"], "겹침", r["기존지선_최대겹침"], {k: len(v) for k, v in r["경유시설"].items()}, r["목적지별_빨라지는_노인"], "새로닿음", r["꼭필요노인_덮음"], "점수", r["점수"], "계룡", r["계룡_낮_승하차"], r["계룡_정류장"])
     raise SystemExit
