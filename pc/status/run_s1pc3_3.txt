@@ -1,13 +1,13 @@
-﻿updated 2026-12-05T10:57:26
+﻿updated 2026-12-05T10:59:30
 sumo running: True
-    <step time="69710.00" loaded="631995" inserted="630533" running="13525" waiting="16" ended="617008" arrived="617008" collisions="1430" teleports="4" halting="5615" stopped="169" meanWaitingTime="1.27" meanTravelTime="1180.60" meanSpeed="7.77" meanSpeedRelative="0.49" discarded="0" duration="818"/>
-    <step time="69711.00" loaded="631995" inserted="630542" running="13517" waiting="16" ended="617025" arrived="617025" collisions="1430" teleports="4" halting="5615" stopped="162" meanWaitingTime="1.27" meanTravelTime="1180.61" meanSpeed="7.74" meanSpeedRelative="0.49" discarded="0" duration="890"/>
-    <step time="69712.00" loaded="631995" inserted="630553" running="13517" waiting="16" ended="617036" arrived="617036" collision
+    <step time="69872.00" loaded="633645" inserted="631860" running="13041" waiting="18" ended="618819" arrived="618819" collisions="1443" teleports="4" halting="5289" stopped="157" meanWaitingTime="1.27" meanTravelTime="1181.45" meanSpeed="7.91" meanSpeedRelative="0.50" discarded="0" duration="944"/>
+    <step time="69873.00" loaded="633645" inserted="631867" running="13037" waiting="18" ended="618830" arrived="618830" collisions="1443" teleports="4" halting="5309" stopped="156" meanWaitingTime="1.27" meanTravelTime="1181.45" meanSpeed="7.90" meanSpeedRelative="0.50" discarded="0" duration="533"/>
+    <step time="69874.00" loaded="633645" inserted="631875" running="13034" waiting="18" ended="618841" arrived="618841" collisions="1443" teleports="4" halting="5321" s
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: Teleporting person 'pb249257'; waited too long, from edge '41014467#0', time=69720.00.
-Warning: Teleporting person 'pb1120
+Warning: No connection between edge '28161122#3' and edge 'sw_103_102' found.
+Warning: No connection betwe
