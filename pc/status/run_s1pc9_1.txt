@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T23:58:19
+﻿updated 2026-12-06T00:00:24
 sumo running: True
-    <step time="58331.00" loaded="468949" inserted="463534" running="17159" waiting="5" ended="446375" arrived="446375" collisions="3180" teleports="0" halting="6291" stopped="139" meanWaitingTime="1.27" meanTravelTime="1167.57" meanSpeed="8.21" meanSpeedRelative="0.53" discarded="0" duration="754"/>
-    <step time="58332.00" loaded="468949" inserted="463549" running="17161" waiting="4" ended="446388" arrived="446388" collisions="3180" teleports="0" halting="6320" stopped="142" meanWaitingTime="1.27" meanTravelTime="1167.57" meanSpeed="8.21" meanSpeedRelative="0.53" discarded="0" duration="578"/>
-    <step time="58333.00" loaded="468949" inserted="463564" running="17166" waiting="4" ended="446
+    <step time="58521.00" loaded="472121" inserted="466524" running="17339" waiting="2" ended="449185" arrived="449185" collisions="3202" teleports="0" halting="6278" stopped="158" meanWaitingTime="1.27" meanTravelTime="1167.27" meanSpeed="8.08" meanSpeedRelative="0.52" discarded="0" duration="518"/>
+    <step time="58522.00" loaded="472121" inserted="466536" running="17339" waiting="2" ended="449197" arrived="449197" collisions="3202" teleports="0" halting="6269" stopped="160" meanWaitingTime="1.27" meanTravelTime="1167.26" meanSpeed="8.08" meanSpeedRelative="0.53" discarded="0" duration="729"/>
+    <step time="58523.00" loaded="472121" inserted="466555" 
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -20,5 +20,5 @@ st_52200.00.xml.gz
 st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
-Warning: Vehicle 'h15_9775_d19634' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=58281.00.
-Warning: Vehicle 'h15f_748'; junc
+Warning: Vehicle 'h15f_6378_d13305'; junction collision with vehicle 'h16f_10034_d636', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.49, time=58462.00, stage=move.
+Warning: Vehicle 'h16_1988' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, sev
