@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T10:34:45
+﻿updated 2026-12-05T10:36:49
 sumo running: True
-    <step time="68211.00" loaded="619385" inserted="616143" running="18831" waiting="17" ended="597312" arrived="597312" collisions="1258" teleports="4" halting="7620" stopped="137" meanWaitingTime="1.27" meanTravelTime="1174.53" meanSpeed="7.70" meanSpeedRelative="0.50" discarded="0" duration="875"/>
-    <step time="68212.00" loaded="619385" inserted="616159" running="18839" waiting="17" ended="597320" arrived="597320" collisions="1258" teleports="4" halting="7626" stopped="138" meanWaitingTime="1.27" meanTravelTime="1174.54" meanSpeed="7.70" meanSpeedRelative="0.50" discarded="0" duration="864"/>
-    <step time="68213.00" loaded="619385" inserted="616171" running="18841" wait
+    <step time="68332.00" loaded="621695" inserted="618041" running="18939" waiting="20" ended="599102" arrived="599102" collisions="1282" teleports="4" halting="7348" stopped="148" meanWaitingTime="1.27" meanTravelTime="1174.72" meanSpeed="7.87" meanSpeedRelative="0.51" discarded="0" duration="1181"/>
+    <step time="68333.00" loaded="621695" inserted="618056" running="18935" waiting="19" ended="599121" arrived="599121" collisions="1282" teleports="4" halting="7390" stopped="149" meanWaitingTime="1.27" meanTravelTime="1174.73" meanSpeed="7.85" meanSpeedRelative="0.51" discarded="0" duration="825"/>
+    <step time="68334.00" loaded="621695" inserted="618073" running="18945" waiting="19" ended="599128" arrived="599128" collisions="1282" teleports="4" halting="7429" stopped="146" meanWaitingTime="1.27" meanTravelTime="1
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: Invalid arrivalPos 184.60 given for person 'pb321703x' walking to edge '37402036#7'. Using edge end instead.
-Warning: No connection between edge '50
+Warning: No connection between edge '28161122#3' and edge 'sw_104_103' found.
+Warning: No connection between edge '28161122#3' and edge 'sw_104_103' 
