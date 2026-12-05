@@ -141,8 +141,9 @@ def run(name, B):
             if not loop: return abs(x)
             return Lm / 2 if shape == "원형" else min(x % Lm, (-x) % Lm)   # 한 방향 원형: 갈 때 + 올 때 = 한 바퀴 → 왕복 평균은 반 바퀴
         nk = need_ok = 0.0; kf = defaultdict(float)
+        who = {}   # 집계구 번호 → 빨라지는 목적지 (두 노선 합칠 때 겹치는 사람 빼려고)
         gain = 0.0; per = defaultdict(lambda: dict(노인=0, 꼭필요=0, 트램인구=0, 생활노인=0))
-        for o in oas:
+        for oi, o in enumerate(oas):
             ss = [(d(o["c"], p) * WMIN, i) for i, (_, n, p) in enumerate(stops) if not n.startswith("★") and d(o["c"], p) <= (NEED_M if o["need"] else WALK_M)]
             if not ss: continue
             best = {}
@@ -157,6 +158,7 @@ def run(name, B):
             if set(dlt) - {"트램역"}: q["생활노인"] += o["e"]
             gain += o["e"] * sum(dlt.values()); nk += o["e"] * len(dlt); need_ok += o["e"] * (o["need"] and "트램역" in dlt)
             for k in dlt: kf[k] += o["e"]
+            who[oi] = sorted(dlt)
         acc = 0.0   # 경유 점수: 걸어서 탈 수 있는 노인 × 이 노선이 데려다주는 목적지 종류 수 (지금보다 빠른지는 안 봄)
         for o in oas:
             ss = {i for i, (_, n, p) in enumerate(stops) if not n.startswith("★") and d(o["c"], p) <= (NEED_M if o["need"] else WALK_M)}
@@ -167,7 +169,7 @@ def run(name, B):
         gye = sum(GYE_USE.get(n, 0) for _, n, _ in stops if n in GYE_ST)   # 계룡 정류장 평일 낮 승하차(트램 갈아타기 잠재 이용자)
         if OBJ == "최종": gain = nk + 0.1 * mins + need_ok + gye   # 빨라지는 (노인 × 목적지 종류) + 줄어든 분 조금 + 트램에 새로 닿는 노인 한 번 더
         ntram = len({n for n, p in W if n.startswith("★") and any(d(p, s[2]) <= NEAR for s in stops)})
-        return dict(seq=seq, shape=shape, km=km, h=h, stops=stops, pts=pts, per=per, gain=gain, acc=acc, fac=fac, ntram=ntram, mins=mins, nk=nk, kf=dict(kf), need_ok=need_ok, gye=gye)
+        return dict(seq=seq, shape=shape, km=km, h=h, stops=stops, pts=pts, per=per, gain=gain, acc=acc, fac=fac, ntram=ntram, mins=mins, nk=nk, kf=dict(kf), need_ok=need_ok, gye=gye, who=who)
     trams = [n for n, _ in W if n.startswith("★")]; others = [n for n, _ in W]
     out = {}
     for shape in ("방사형", "트램2곳", "원형", "원형양방향"):
@@ -204,7 +206,7 @@ def run(name, B):
                            지나는_트램역=e["ntram"], 더빨라진_노인=round(ben), 노인1명당_줄어든_분=round(e["mins"] / ben, 1) if ben else 0, 줄어든_노인분_합=round(e["mins"]), 목적지별_빨라지는_노인={k: round(v) for k, v in e["kf"].items()}, 점수=round(e["gain"]), 계룡_정류장=[n for _, n, _ in e["stops"] if n in GYE_ST], 계룡_낮_승하차=round(e["gye"]), 정류장별_빨라지는_노인={n.lstrip("★"): round(q["노인"]) for n, q in per.items()}, 경유점_종류={n.lstrip("★"): ("트램역" if n.startswith("★") else "") for n in e["seq"]},
                            꼭필요노인_덮음=round(sum(q["꼭필요"] for q in per.values())), 꼭필요노인_전체=round(needy), 걸어서_탈수있는_노인=round(walkable),
                            트램_하루승차=round(sum(2 * q["트램인구"] * RAIL for q in per.values())), 생활_하루승차=round(sum(q["생활노인"] * LIFE for q in per.values())),
-                           기존지선_최대겹침=round(100 * fe), 경유점수=round(e["acc"]), 경유시설=e["fac"], 정류장=[n.lstrip("★") for _, n, _ in e["stops"]], 경로=e["pts"])
+                           기존지선_최대겹침=round(100 * fe), 경유점수=round(e["acc"]), 집계구별_빨라짐={str(i): v for i, v in e["who"].items()}, 집계구_노인={str(i): o["e"] for i, o in enumerate(oas) if i in e["who"]}, 경유시설=e["fac"], 정류장=[n.lstrip("★") for _, n, _ in e["stops"]], 경로=e["pts"])
     return rows
 
 res = {n: run(n, b) for n, b in BUSES.items()}
