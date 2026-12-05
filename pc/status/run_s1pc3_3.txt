@@ -1,13 +1,13 @@
-﻿updated 2026-12-05T10:38:53
+﻿updated 2026-12-05T10:40:56
 sumo running: True
-    <step time="68454.00" loaded="621695" inserted="619633" running="18720" waiting="14" ended="600913" arrived="600913" collisions="1298" teleports="4" halting="8105" stopped="152" meanWaitingTime="1.28" meanTravelTime="1174.90" meanSpeed="7.41" meanSpeedRelative="0.47" discarded="0" duration="1034"/>
-    <step time="68455.00" loaded="621695" inserted="619642" running="18718" waiting="14" ended="600924" arrived="600924" collisions="1298" teleports="4" halting="8113" stopped="149" meanWaitingTime="1.28" meanTravelTime="1174.91" meanSpeed="7.40" meanSpeedRelative="0.47" discarded="0" duration="1205"/>
-    <step time="68456.00" loaded="621695" inserted="619654" running="18712" waiting="14" 
+    <step time="68575.00" loaded="623393" inserted="620712" running="17947" waiting="14" ended="602765" arrived="602765" collisions="1311" teleports="4" halting="7717" stopped="126" meanWaitingTime="1.28" meanTravelTime="1175.23" meanSpeed="7.49" meanSpeedRelative="0.47" discarded="0" duration="908"/>
+    <step time="68576.00" loaded="623393" inserted="620715" running="17936" waiting="14" ended="602779" arrived="602779" collisions="1311" teleports="4" halting="7734" stopped="132" meanWaitingTime="1.28" meanTravelTime="1175.23" meanSpeed="7.48" meanSpeedRelative="0.47" discarded="0" duration="1035"/>
+    <step time="68577.00" loaded="623393" inserted="620724" running="17934" waiting="14" ended="602790" arrived="602790" collisions="1312" teleports="4" halting="7764" stopped="134" meanWaitingTime="1.28" meanTravelTime="1175.23" meanSpee
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: Vehicle 'bus_30300064.52' performs emergency stop at the end of lane '-754812536#4_0' because of a red traffic light (decel=0.00, offset=4.00), time=68454.00.
-Warning: Vehicle 'bus_30300064.52' performs emergency stop at the end of lane '-754812536#
+Warning: Vehicle 'h18f_7126' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=68544.00.
+Warning: Vehicle 'h18_20252'; collision with vehicle 'h18f_8218', lane='1117613942_
