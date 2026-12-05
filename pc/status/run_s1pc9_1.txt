@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T01:32:07
+﻿updated 2026-12-06T01:34:12
 sumo running: True
-    <step time="65854.00" loaded="583440" inserted="580712" running="19471" waiting="9" ended="561241" arrived="561241" collisions="4290" teleports="0" halting="8057" stopped="125" meanWaitingTime="1.22" meanTravelTime="1169.19" meanSpeed="7.41" meanSpeedRelative="0.48" discarded="0" duration="1034"/>
-    <step time="65855.00" loaded="583440" inserted="580727" running="19476" waiting="9" ended="561251" arrived="561251" collisions="4290" teleports="0" halting="8086" stopped="128" meanWaitingTime="1.22" meanTravelTime="1169.20" meanSpeed="7.41" meanSpeedRelative="0.48" discarded="0" duration="867"/>
-    <step time="65856.00" loaded="583440" inserted="580734" running="19466
+    <step time="65962.00" loaded="586480" inserted="582317" running="19469" waiting="10" ended="562848" arrived="562848" collisions="4302" teleports="0" halting="7871" stopped="142" meanWaitingTime="1.22" meanTravelTime="1169.45" meanSpeed="7.50" meanSpeedRelative="0.48" discarded="0" duration="1043"/>
+    <step time="65963.00" loaded="586480" inserted="582327" running="19460" waiting="10" ended="562867" arrived="562867" collisions="4303" teleports="0" halting="7904" stopped="138" meanWaitingTime="1.22" meanTravelTime="1169.44" meanSpeed="7.48" meanSpeedRelative="0.48" discarded="0" duration="814"/>
+    <step time="65964.00" loaded="586480" inserted="582341" running="19462" waiting="10" ended="562879" arrived="562879"
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -24,5 +24,5 @@ st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
-Warning: Vehicle 'bus_30300066.32' performs emergency stop at the end of lane '1379318811_1' because of a red traffic light (decel=0.00, offset=4.00), time=65850.00.
-Warning: Vehicle 'h17_13153_d25552'; collision with vehicle 'h18f_10493', lane='-1288018378#1_0', gap=-6.50, time=6
+Warning: No connection between edge '66642155#3' and edge 'sw_104_105' found.
+Warning: Vehicle 'bus_30300145.39' performs emergency stop at the end of lane '
