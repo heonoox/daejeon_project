@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T04:05:58
+﻿updated 2026-12-06T04:08:02
 sumo running: True
-    <step time="82108.00" loaded="713650" inserted="713446" running="6544" waiting="0" ended="706902" arrived="706902" collisions="5644" teleports="0" halting="2421" stopped="142" meanWaitingTime="1.25" meanTravelTime="1206.87" meanSpeed="8.81" meanSpeedRelative="0.54" discarded="0" duration="390"/>
-    <step time="82109.00" loaded="713650" inserted="713453" running="6547" waiting="0" ended="706906" arrived="706906" collisions="5644" teleports="0" halting="2435" stopped="143" meanWaitingTime="1.25" meanTravelTime="1206.87" meanSpeed="8.79" meanSpeedRelative="0.54" discarded="0" duration="207"/>
-    <step time="82110.00" loaded="713650" inserted="713457" running="6546" waiting="0" ended="706911" arri
+    <step time="82543.00" loaded="716527" inserted="715521" running="6477" waiting="1" ended="709044" arrived="709044" collisions="5661" teleports="0" halting="2413" stopped="148" meanWaitingTime="1.25" meanTravelTime="1207.35" meanSpeed="8.60" meanSpeedRelative="0.54" discarded="0" duration="356"/>
+    <step time="82544.00" loaded="716527" inserted="715526" running="6479" waiting="1" ended="709047" arrived="709047" collisions="5661" teleports="0" halting="2407" stopped="150" meanWaitingTime="1.25" meanTravelTime="1207.35" meanSpeed="8.60" meanSpeedRelative="0.54" discarded="0" duration="214"/>
+    <step time="82545.00" loaded="716527" inserted="715532" running="6481" waiting="0" ended="709051" arrived="709051" collisions="5661" teleports="0" halting="2388" stopped="148" meanWaitingTime="1.25" meanTravelTime="1207.34" meanSpeed="8.59
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -33,5 +33,5 @@ st_75600.00.xml.gz
 st_77400.00.xml.gz
 st_79200.00.xml.gz
 st_81000.00.xml.gz
-Warning: Vehicle 'bus_30300063.65'; collision with vehicle 'bus_30300043.72', lane='-754812536#8_0', gap=-2.58, time=82022.00, stage=move.
-Warning: Vehicle 'h22_5993' performs emergency braking on lane ':cluster_12255475975_13614746020_13614746021_8946186901_#1more_37_0' with decel=9.00, wished=4
+Warning: Vehicle 'bus_30300041.90'; collision with vehicle 'bus_30300040.91', lane='888665465#1_0', gap=-10.07, time=82330.00, stage=move.
+Warning: Vehicle 'h22f_127'; junction collision with vehicle 'h22_4177', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.33, time=82349.00, stage
