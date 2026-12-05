@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T10:22:26
+﻿updated 2026-12-05T10:24:30
 sumo running: True
-    <step time="67495.00" loaded="607344" inserted="605396" running="18944" waiting="21" ended="586452" arrived="586452" collisions="1141" teleports="4" halting="7892" stopped="142" meanWaitingTime="1.27" meanTravelTime="1172.59" meanSpeed="7.51" meanSpeedRelative="0.48" discarded="0" duration="1471"/>
-    <step time="67496.00" loaded="607344" inserted="605416" running="18952" waiting="21" ended="586464" arrived="586464" collisions="1141" teleports="4" halting="7900" stopped="137" meanWaitingTime="1.27" meanTravelTime="1172.60" meanSpeed="7.50" meanSpeedRelative="0.48" discarded="0" duration="961"/>
-    <step time="67497.00" loaded="607344" inserted="605434" running="18955" waiting="20" ended="586479" arrived="586479" collisions="1141" teleports="4" halting="7913" stopped="137" meanWaitingTime="1.27" meanTravelTime="1172.59" meanSpeed="7.48" meanSpeedRelative="0.48" dis
+    <step time="67603.00" loaded="610311" inserted="606985" running="18904" waiting="19" ended="588081" arrived="588081" collisions="1157" teleports="4" halting="7433" stopped="157" meanWaitingTime="1.27" meanTravelTime="1172.81" meanSpeed="7.66" meanSpeedRelative="0.50" discarded="0" duration="1057"/>
+    <step time="67604.00" loaded="610311" inserted="606995" running="18902" waiting="19" ended="588093" arrived="588093" collisions="1157" teleports="4" halting="7444" stopped="157" meanWaitingTime="1.27" meanTravelTime="1172.81" meanSpeed="7.69" meanSpeedRelative="0.50" discarded="0" duration="747"/>
+    <step time="67605.00" loaded="610311" inserted="607010" running="18904" waiting="19" ended="588106" arrived="588106" collisions="1158" teleports="4" halting="7444" stopped="153" meanWaitingTime="1.27" meanTravelTime="1172.81" meanSpeed="7.71" meanSpeedRelative="0.
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: No connection between edge '929117953#2' and edge '774886264#4' found.
-Warning: Invalid arrivalPos 60.69 given for person 'pb2492
+Warning: Vehicle 'bus_30300046.36' performs emergency stop at the end of lane '774898351#2_2' because of a red traffic light (decel=0.00, offset=4.00), time=67571.00.
+Warning: Vehicle 'bus_30300046.36' performs emergency stop at the end of lan
