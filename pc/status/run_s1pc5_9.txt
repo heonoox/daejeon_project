@@ -1,0 +1,5 @@
+﻿updated 2026-12-05T13:53:16
+sumo running: True
+    </random_number>
+
+</sumoConfiguration>
