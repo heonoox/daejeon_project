@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T17:26:55
+﻿updated 2026-12-05T17:28:59
 sumo running: True
-    <step time="26090.00" loaded="64590" inserted="58566" running="12831" waiting="0" ended="45735" arrived="45735" collisions="183" teleports="0" halting="4250" stopped="92" meanWaitingTime="0.80" meanTravelTime="1071.96" meanSpeed="8.70" meanSpeedRelative="0.56" discarded="0" duration="937"/>
-    <step time="26091.00" loaded="64590" inserted="58582" running="12838" waiting="1" ended="45744" arrived="45744" collisions="183" teleports="0" halting="4248" stopped="94" meanWaitingTime="0.80" meanTravelTime="1071.89" meanSpeed="8.71" meanSpeedRelative="0.56" discarded="0" duration="869"/>
-    <step time="26092.00" loaded="64590" inserted="58601" running="12849" waiting="0" end
+    <step time="26214.00" loaded="67509" inserted="60420" running="13467" waiting="2" ended="46953" arrived="46953" collisions="188" teleports="0" halting="5115" stopped="114" meanWaitingTime="0.80" meanTravelTime="1064.99" meanSpeed="8.08" meanSpeedRelative="0.52" discarded="0" duration="840"/>
+    <step time="26215.00" loaded="67509" inserted="60437" running="13476" waiting="2" ended="46961" arrived="46961" collisions="188" teleports="0" halting="5101" stopped="116" meanWaitingTime="0.80" meanTravelTime="1065.00" meanSpeed="8.08" meanSpeedRelative="0.52" discarded="0" duration="688"/>
+    <step time="26216.00" loaded="67509" inserted="60447" running="13477" waiting="2" ended="46970" ar
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,5 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: Vehicle 'bus_30300088.5' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=26074.00.
-Warning: Vehicle 'bus_303000
+Warning: Vehicle 'h07_452_d16408'; junction collision with vehicle 'h07_4347', lane=':cluster_13954729705_13954743384_13954743387_3399376536_3_0', gap=-6.32, time=26205.00, stage=move.
+Warning: No connection between stop 'stop_8001192' and stop 's
