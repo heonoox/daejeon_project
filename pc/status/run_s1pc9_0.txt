@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T17:18:36
+﻿updated 2026-12-05T17:20:41
 sumo running: True
-    <step time="25468.00" loaded="56041" inserted="49627" running="9261" waiting="0" ended="40366" arrived="40366" collisions="140" teleports="0" halting="3081" stopped="90" meanWaitingTime="0.80" meanTravelTime="1106.24" meanSpeed="8.78" meanSpeedRelative="0.58" discarded="0" duration="1091"/>
-    <step time="25469.00" loaded="56041" inserted="49646" running="9268" waiting="0" ended="40378" arrived="40378" collisions="140" teleports="0" halting="3115" stopped="93" meanWaitingTime="0.80" meanTravelTime="1106.21" meanSpeed="8.76" meanSpeedRelative="0.58" discarded="0" duration="885"/>
-    <step time="25470.00" loaded="56041" inserted="49653" running="9270" waiting="0" ended="40383" arrived="40383" collisions="140" teleports="0" halting="3111" s
+    <step time="25634.00" loaded="58908" inserted="52082" running="10512" waiting="2" ended="41570" arrived="41570" collisions="152" teleports="0" halting="3657" stopped="108" meanWaitingTime="0.80" meanTravelTime="1098.73" meanSpeed="8.47" meanSpeedRelative="0.56" discarded="0" duration="1360"/>
+    <step time="25635.00" loaded="58908" inserted="52105" running="10525" waiting="0" ended="41580" arrived="41580" collisions="152" teleports="0" halting="3673" stopped="106" meanWaitingTime="0.80" meanTravelTime="1098.67" meanSpeed="8.45" meanSpeedRelative="0.56" discarded="0" duration="1027"/>
+    <step time="25636.00" loaded="58908" inserted="52122" running="10533" waiting="0" ended="41589" arrived="41589" collisions="152" teleports="0" halting="3701" stopped="107" meanWaitingTime="0.80" me
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,5 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: Invalid arrivalPos 80.50 given for person 'pb51749' walking to edge '138114515#8'. Using edge end instead.
-Warning: Invali
+Warning: No connection between edge '929117953#2' and edge 'sw_107_106' found.
+Warning: No connection between stop 'stop_8005110' and stop 's
