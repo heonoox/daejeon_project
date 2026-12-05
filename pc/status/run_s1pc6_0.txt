@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T15:15:56
+﻿updated 2026-12-05T15:18:01
 sumo running: True
-    <step time="28351.00" loaded="99264" inserted="91554" running="18071" waiting="7" ended="73483" arrived="73483" collisions="359" teleports="0" halting="6514" stopped="147" meanWaitingTime="0.82" meanTravelTime="1030.00" meanSpeed="8.56" meanSpeedRelative="0.54" discarded="0" duration="1188"/>
-    <step time="28352.00" loaded="99264" inserted="91566" running="18072" waiting="8" ended="73494" arrived="73494" collisions="359" teleports="0" halting="6556" stopped="147" meanWaitingTime="0.82" meanTravelTime="1030.01" meanSpeed="8.55" meanSpeedRelative="0.54" discarded="0" duration="1627"/>
-    <step time="28353.00" loaded="99264" inserted="91578" running="180
+    <step time="28447.00" loaded="99264" inserted="92912" running="18039" waiting="7" ended="74873" arrived="74873" collisions="379" teleports="0" halting="7099" stopped="127" meanWaitingTime="0.82" meanTravelTime="1032.32" meanSpeed="8.05" meanSpeedRelative="0.51" discarded="0" duration="1057"/>
+    <step time="28448.00" loaded="99264" inserted="92926" running="18034" waiting="6" ended="74892" arrived="74892" collisions="379" teleports="0" halting="7113" stopped="130" meanWaitingTime="0.82" meanTravelTime="1032.36" meanSpeed="8.06" meanSpeedRelative="0.51" discarded="0" duration="1274"/>
+    <step time="28449.00" loaded="99264" inserted="92946" running="18046" waiting="6" ended="74900" arrived="74900" collisions="379" teleports="0" halting
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Vehicle 'bus_30300003.0' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=28355.00.
-Warning: Vehicle 'bus_30300061.3' performs emergency stop at the end of lane '-979
+Warning: No connection between edge '-792431457#1' and edge 'sw_119_120' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found
