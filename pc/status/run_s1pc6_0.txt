@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T14:44:56
+﻿updated 2026-12-05T14:46:59
 sumo running: True
-    <step time="26519.00" loaded="73366" inserted="64953" running="14697" waiting="1" ended="50256" arrived="50256" collisions="215" teleports="0" halting="5650" stopped="105" meanWaitingTime="0.80" meanTravelTime="1049.41" meanSpeed="8.16" meanSpeedRelative="0.52" discarded="0" duration="834"/>
-    <step time="26520.00" loaded="73366" inserted="64977" running="14697" waiting="3" ended="50280" arrived="50280" collisions="216" teleports="0" halting="5516" stopped="106" meanWaitingTime="0.80" meanTravelTime="1049.32" meanSpeed="8.16" meanSpeedRelative="0.52" discarded="0" duration="859"/>
-    <step time="26521.00" loaded="73366" inserted="64994" running="14704" waiting="3" ended="50290" arrived="50290" collisions="216" teleports="0" halting="5464" stopped="119" meanWaiting
+    <step time="26643.00" loaded="73366" inserted="66748" running="15020" waiting="2" ended="51728" arrived="51728" collisions="220" teleports="0" halting="5264" stopped="108" meanWaitingTime="0.80" meanTravelTime="1044.68" meanSpeed="8.51" meanSpeedRelative="0.54" discarded="0" duration="1404"/>
+    <step time="26644.00" loaded="73366" inserted="66761" running="15026" waiting="1" ended="51735" arrived="51735" collisions="220" teleports="0" halting="5271" stopped="111" meanWaitingTime="0.80" meanTravelTime="1044.66" meanSpeed="8.56" meanSpeedRelative="0.54" discarded="0" duration="838"/>
+    <step time="26645.00" loaded="73366" inserted="66774" running="15026" waiting="1" ended="51748" arrived="51748" collisions="220" teleports="0" halting="5301" stopped="114" meanWaitingTime="0.80" meanTravel
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,5 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: Vehicle 'h07_5310'; junction collision with vehicle 'h07f_9862', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.27, time=26452.00, stage=move.
-Warning: Vehicle '
+Warning: No connection between edge '774546692#0' and edge 'sw_110_111' found.
+Warning: No connection between edg
