@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T20:27:59
+﻿updated 2026-12-05T20:30:04
 sumo running: True
-    <step time="34675.00" loaded="188119" inserted="182802" running="15434" waiting="14" ended="167368" arrived="167368" collisions="798" teleports="0" halting="5949" stopped="161" meanWaitingTime="1.01" meanTravelTime="1138.73" meanSpeed="8.22" meanSpeedRelative="0.51" discarded="0" duration="529"/>
-    <step time="34676.00" loaded="188119" inserted="182818" running="15439" waiting="14" ended="167379" arrived="167379" collisions="798" teleports="0" halting="5984" stopped="163" meanWaitingTime="1.01" meanTravelTime="1138.73" meanSpeed="8.19" meanSpeedRelative="0.51" discarded="0" duration="529"/>
- 
+    <step time="34905.00" loaded="190416" inserted="185516" running="15303" waiting="13" ended="170213" arrived="170213" collisions="814" teleports="0" halting="6176" stopped="140" meanWaitingTime="1.01" meanTravelTime="1143.47" meanSpeed="7.88" meanSpeedRelative="0.50" discarded="0" duration="635"/>
+    <step time="34906.00" loaded="192672" inserted="185527" running="15306" waiting="13" ended="170221" arrived="170221" collisions="814" teleports="0" halting="6192" stopped="135" meanWaitingTime="1.01" meanTravelTime="1143.47" meanSpeed="7.88" meanSpeedRelative="0.50" discarded="0" duration="488"/>
+    <step time="34907.00" loaded="192672" inserted="185535" running="15302" waiting="14" ended="170233" arrived="170233" collisions="814" teleports="0" halting="6206" stoppe
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
-Warning: Vehicle 'bus_30300060.10' performs emergency stop at the end of lane '676764927#0_2' because of a red traffic light (decel=0.00, offset=4.00), time=34674.00.
-Warning: Vehicle 'bus_30300060.10' performs emergency stop at the end of lane '676764927#0_2' beca
+Warning: Vehicle 'bus_30300108.0' performs emergency stop at the end of lane '-38141837#21_0' because of a red traffic light (decel=0.00, offset=4.00), time=34904.00.
+Warning: Vehicle 'bus_30300108.0' performs emergency stop at the end of lane '-38141837#21_0' because 
