@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T14:30:27
+﻿updated 2026-12-05T14:32:31
 sumo running: True
-    <step time="25511.00" loaded="58908" inserted="50262" running="9580" waiting="0" ended="40682" arrived="40682" collisions="144" teleports="0" halting="3398" stopped="91" meanWaitingTime="0.80" meanTravelTime="1103.75" meanSpeed="8.43" meanSpeedRelative="0.56" discarded="0" duration="574"/>
-    <step time="25512.00" loaded="58908" inserted="50281" running="9593" waiting="0" ended="40688" arrived="40688" collisions="144" teleports="0" halting="3425" stopped="91" meanWaitingTime="0.80" meanTravelTime="1103.74" meanSpeed="8.41" meanSpeedRelative="0.56" discarded="0" duration="778"/>
-    <step time="25513.00" loaded="58908" inserted="50290" running="9594" waiting="1" ended="40696" arrived="40696" collisions="144" teleports="0" halting="3454" stopped="94" meanWaitingTime="0.80" meanTravelTime="1103.64" meanSpeed="8.40" meanSpeedRelative="0.56" discarded="0
+    <step time="25677.00" loaded="58908" inserted="52669" running="10754" waiting="1" ended="41915" arrived="41915" collisions="156" teleports="0" halting="3980" stopped="95" meanWaitingTime="0.80" meanTravelTime="1095.81" meanSpeed="8.10" meanSpeedRelative="0.54" discarded="0" duration="782"/>
+    <step time="25678.00" loaded="58908" inserted="52682" running="10761" waiting="1" ended="41921" arrived="41921" collisions="156" teleports="0" halting="4002" stopped="94" meanWaitingTime="0.80" meanTravelTime="1095.78" meanSpeed="8.09" meanSpeedRelative="0.54" discarded="0" duration="903"/>
+    <step time="25679.00" loaded="58908" inserted="52694" running="10762" waiting="0" ended="41932" arrived="41932" collisions="156" teleports="0" halting="4035" stopped="91" meanWaitingTime="0.80" meanTravelTime="1095.64" meanSpeed="8.07" meanSpeedRelative="0.53" disca
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,5 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: No connection between stop 'stop_8002412' and stop 'stop_8002960' found.
-Warning: No connecti
+Warning: Vehicle 'h07f_10780'; junction collision with vehicle 'h07f_3231', lane=':8408623738_6_0', gap=-6.38, time=25641.00, stage=move.
+Warning: Vehicle 'h07_2890_d6900' performs emergency braking on lane '774536564_2' with decel=9.00, wished=4.5
