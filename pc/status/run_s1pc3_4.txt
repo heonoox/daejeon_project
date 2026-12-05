@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T11:53:27
+﻿updated 2026-12-05T11:55:30
 sumo running: True
-    <step time="74866.00" loaded="671451" inserted="670205" running="8694" waiting="5" ended="661511" arrived="661511" collisions="221" teleports="0" halting="3120" stopped="151" meanWaitingTime="1.45" meanTravelTime="1196.07" meanSpeed="8.74" meanSpeedRelative="0.54" discarded="0" duration="205"/>
-    <step time="74867.00" loaded="671451" inserted="670211" running="8696" waiting="5" ended="661515" arrived="661515" collisions="221" teleports="0" halting="3152" stopped="153" meanWaitingTime="1.45" meanTravelTime="1196.07" meanSpeed="8.72" meanSpeedRelative="0.54" discarded="0" duration="411"/>
-    <step time="74868.00" loaded="671451" inserted="670221" running="87
+    <step time="75234.00" loaded="674145" inserted="672760" running="8683" waiting="2" ended="664077" arrived="664077" collisions="241" teleports="0" halting="3622" stopped="150" meanWaitingTime="1.45" meanTravelTime="1196.71" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="296"/>
+    <step time="75235.00" loaded="674145" inserted="672768" running="8685" waiting="2" ended="664083" arrived="664083" collisions="243" teleports="0" halting="3628" stopped="151" meanWaitingTime="1.45" meanTravelTime="1196.70" meanSpeed="8.08" meanSpeedRelative="0.50" discarded="0" duration="335"/>
+    <step time="75236.00" loaded="674145" inserted="672774" running="8686" waiting="2" ended="664088" arrived="664088" collisions="243" teleports="0" halting="3656" stopped="156" meanWaitingTime="1.45" meanTravelTime="1196.71" meanSpeed="8.06" meanSpeedRelative="
 st_72000.00.xml.gz
 st_73800.00.xml.gz
-Warning: Vehicle 'h20f_2616_d919' performs emergency braking on lane '774898352#1_3' with decel=9.00, wished=4.50, severity=1.00, time=74779.00.
-Warning: Vehicle 'bus_30300090.56' performs emergency stop at the end o
+Warning: Vehicle 'bus_30300108.37' performs emergency stop at the end of lane '53259881#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=75228.00.
+Warning: Vehicle 'h20_9985'; junction collision 
