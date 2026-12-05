@@ -36,3 +36,23 @@
 12-05 13:46:27 결과 복사 summary.xml 0MB
 12-05 13:46:27 결과 복사 run.out 0MB
 12-05 13:46:27 실행 3 state=C:\tram\pcrun\runs\s1pc5_0\st_23400.00.xml.gz seed=404 SKIP=pb314221
+12-05 13:47:32 실행 3 끝 t=0 멈춤=False
+12-05 13:47:32 결과 복사 stops.xml.gz 0MB
+12-05 13:47:32 결과 복사 tripinfo.xml.gz 0MB
+12-05 13:47:32 결과 복사 person_summary.xml.gz 0MB
+12-05 13:47:32 결과 복사 edgedata.xml 0MB
+12-05 13:47:32 결과 복사 edgedata_vdslink.xml 0MB
+12-05 13:47:32 결과 복사 stats.xml 0MB
+12-05 13:47:32 결과 복사 summary.xml 0MB
+12-05 13:47:32 결과 복사 run.out 0MB
+12-05 13:47:32 실행 4 state=C:\tram\pcrun\runs\s1pc5_0\st_23400.00.xml.gz seed=405 SKIP=pb314221
+12-05 13:48:37 실행 4 끝 t=0 멈춤=False
+12-05 13:48:37 결과 복사 stops.xml.gz 0MB
+12-05 13:48:37 결과 복사 tripinfo.xml.gz 0MB
+12-05 13:48:37 결과 복사 person_summary.xml.gz 0MB
+12-05 13:48:37 결과 복사 edgedata.xml 0MB
+12-05 13:48:37 결과 복사 edgedata_vdslink.xml 0MB
+12-05 13:48:37 결과 복사 stats.xml 0MB
+12-05 13:48:37 결과 복사 summary.xml 0MB
+12-05 13:48:37 결과 복사 run.out 0MB
+12-05 13:48:37 실행 5 state=C:\tram\pcrun\runs\s1pc5_0\st_23400.00.xml.gz seed=406 SKIP=pb314221
