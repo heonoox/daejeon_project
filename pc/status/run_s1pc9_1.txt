@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T22:24:29
+﻿updated 2026-12-05T22:26:34
 sumo running: True
-    <step time="48227.00" loaded="336336" inserted="331831" running="14369" waiting="0" ended="317462" arrived="317462" collisions="2083" teleports="0" halting="5392" stopped="156" meanWaitingTime="1.35" meanTravelTime="1173.64" meanSpeed="8.29" meanSpeedRelative="0.52" discarded="0" duration="686"/>
-    <step time="48228.00" loaded="336336" inserted="331840" running="14370" waiting="0" ended="317470" arrived="317470" collisions="2084" teleports="0" halting="5409" stopped="157" meanWaitingTime="1.35" meanTravelTime="1173.63" meanSpeed="8.29" meanSpeedRelative="0.52" discarded="0" duration="683"/>
-    <step time="48229.00" loaded="336336" inserted="331853" running="14375" waiting="0" ended="317478" arrived="317478" collisions="2084" teleports="0" halt
+    <step time="48458.00" loaded="338696" inserted="334569" running="14432" waiting="0" ended="320137" arrived="320137" collisions="2116" teleports="0" halting="5255" stopped="151" meanWaitingTime="1.34" meanTravelTime="1174.34" meanSpeed="8.42" meanSpeedRelative="0.54" discarded="0" duration="529"/>
+    <step time="48459.00" loaded="338696" inserted="334587" running="14432" waiting="1" ended="320155" arrived="320155" collisions="2116" teleports="0" halting="5268" stopped="147" meanWaitingTime="1.34" meanTravelTime="1174.35" meanSpeed="8.40" meanSpeedRelative="0.54" discarded="0" duration="678"/>
+    <step time="48460.00" 
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -14,5 +14,5 @@ st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
-Warning: Vehicle 'bus_30300037.52' performs emergency stop at the end of lane '885012091_0' because of a red traffic light (decel=-4.00, offset=1.21), time=48202.00.
-Warning: No connection between stop 'ts_s
+Warning: No connection between stop 'stop_8070011' and stop 'stop_8070018' found.
+Warning: Vehicle 'bus_30300037.42' performs emergency stop at
