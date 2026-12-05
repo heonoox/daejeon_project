@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T16:59:56
+﻿updated 2026-12-05T17:02:00
 sumo running: True
-    <step time="21808.00" loaded="32593" inserted="25758" running="2368" waiting="5" ended="23390" arrived="23390" collisions="38" teleports="0" halting="745" stopped="37" meanWaitingTime="0.64" meanTravelTime="1264.57" meanSpeed="8.85" meanSpeedRelative="0.61" discarded="0" duration="155"/>
-    <step time="21809.00" loaded="32593" inserted="25760" running="2369" waiting="5" ended="23391" arrived="23391" collisions="38" teleports="0" halting="748" stopped="36" meanWaitingTime="0.64" meanTravelTime="1264.55" meanSpeed="8.83" meanSpeedRelative="0.61" discarded="0" duration="113"/>
-    <step time="21810.00" loaded="32593" inserted="25765" running="2370" waiting="4" ended="23395" arrived="23395" collisions="38" teleports="0" halt
+    <step time="22422.00" loaded="36090" inserted="29386" running="4353" waiting="6" ended="25033" arrived="25033" collisions="46" teleports="0" halting="1449" stopped="41" meanWaitingTime="0.71" meanTravelTime="1225.25" meanSpeed="9.13" meanSpeedRelative="0.58" discarded="0" duration="112"/>
+    <step time="22423.00" loaded="36090" inserted="29390" running="4355" waiting="5" ended="25035" arrived="25035" collisions="46" teleports="0" halting="1447" stopped="45" meanWaitingTime="0.71" meanTravelTime="1225.20" meanSpeed="9.11" meanSpeedRelative="0.58" discarded="0" duration="342"/>
+    <step time="22424.00" loaded="36090" inserted="29398" runnin
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
 st_21600.00.xml.gz
-Warning: No connection between stop 'stop_8002405' and stop 'stop_8007540' found.
-Warning: Vehicle 'h05_2396' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severi
+Warning: No connection between stop 'stop_8002412' and stop 'stop_8002960' found.
+Warning: No connectio
