@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T11:20:10
+﻿updated 2026-12-05T11:22:13
 sumo running: True
-    <step time="71575.00" loaded="648698" inserted="646284" running="11020" waiting="15" ended="635264" arrived="635264" collisions="1634" teleports="5" halting="4481" stopped="164" meanWaitingTime="1.35" meanTravelTime="1188.40" meanSpeed="7.95" meanSpeedRelative="0.51" discarded="0" duration="483"/>
-    <step time="71576.00" loaded="648698" inserted="646297" running="11027" waiting="15" ended="635270" arrived="635270" collisions="1634" teleports="5" halting="4487" stopped="159" meanWaitingTime="1.35" meanTravelTime="1188.40" meanSpeed="7.92" meanSpeedRelative="0.51" discarded="0" duration="580"/>
-    <step time="71577.00" loaded="648698" inserted="646307" running="11027" waitin
+    <step time="71750.00" loaded="650430" inserted="647770" running="10954" waiting="15" ended="636816" arrived="636816" collisions="1657" teleports="5" halting="4680" stopped="164" meanWaitingTime="1.34" meanTravelTime="1188.66" meanSpeed="7.50" meanSpeedRelative="0.48" discarded="0" duration="529"/>
+    <step time="71751.00" loaded="650430" inserted="647777" running="10951" waiting="15" ended="636826" arrived="636826" collisions="1658" teleports="5" halting="4696" stopped="162" meanWaitingTime="1.34" meanTravelTime="1188.66" meanSpeed="7.48" meanSpeedRelative="0.48" discarded="0" duration="1425"/>
+    <step time="71752.00" loaded="650430" inserted="647787" running="10957" waiting="14" ended="636830" arrived="636830" collisions="1658" teleports="5" halting="4705" stopped="160" meanWaitingTime="1.34" meanTravelTime="1188.68" meanSpeed="7.47" meanSpeedRelative="0.48" discarded="0" d
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
@@ -10,5 +10,5 @@ st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
 st_70200.00.xml.gz
-Warning: Invalid departPos 32.40 given for person 'pb112293' walking from edge '-979815175#2'. Using edge end instead.
-Warning: Teleporting person 'pb79350'; wai
+Warning: Vehicle 'bus_30300155.26' performs emergency stop at the end of lane '487342106#3_0' because of a red traffic light (decel=0.00, offset=4.00), time=71732.00.
+Warning: Vehicle 'bus_30300159.32' performs emergency stop at the end of lane '487342106#3_0' because of 
