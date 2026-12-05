@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T13:34:37
+﻿updated 2026-12-05T13:36:40
 sumo running: True
-    <step time="22909.00" loaded="39609" inserted="32255" running="5319" waiting="4" ended="26936" arrived="26936" collisions="54" teleports="0" halting="1777" stopped="46" meanWaitingTime="0.74" meanTravelTime="1187.74" meanSpeed="9.32" meanSpeedRelative="0.59" discarded="0" duration="358"/>
-    <step time="22910.00" loaded="39609" inserted="32257" running="5318" waiting="4" ended="26939" arrived="26939" collisions="54" teleports="0" halting="1793" stopped="46" meanWaitingTime="0.74" meanTravelTime="1187.69" meanSpeed="9.28" meanSpeedRelative="0.58" discarded="0" duration="165"/>
-    <ste
+    <step time="23354.00" loaded="41913" inserted="34914" running="5868" waiting="2" ended="29046" arrived="29046" collisions="67" teleports="0" halting="1939" stopped="61" meanWaitingTime="0.79" meanTravelTime="1157.18" meanSpeed="9.55" meanSpeedRelative="0.59" discarded="0" duration="341"/>
+    <step time="23355.00" loaded="41913" inserted="34917" running="5868" waiting="2" ended="29049" arrived="29049" collisions="67" teleports="0" halting="1950" stopped="63" meanWaitingTime="0.79" meanTravelTime="1157.15" meanSpeed="9.54" meanSpeedRelative="0.59" discarded="0" duration="241"/>
+    <step time="23356.00" loaded="41913" inserted="34924" running="5872" waiting="2" ended="29052" arrived="29052" collisions="67" teleports="0" halting="1942" stopped="60" meanWaitingTime="0.79" meanTravelTime="1157.12" meanSpeed="9.51" meanSp
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
 st_21600.00.xml.gz
-Warning: Teleporting person 'pb206353'; waited too long, from edge '888676299#1', time=22882.00.
-Warning: Teleporting person 'pb313896x'; 
+Warning: No connection between stop 'stop_8007540' and stop 'stop_8007541' found.
+Warning: No connection between stop 'stop_8007540' and stop 'stop_8
