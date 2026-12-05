@@ -113,7 +113,7 @@ def reattach():  # 저장본을 불러오면 정류장에서 차를 기다리던
         except traci.TraCIException as e:
             skipped += 1; print('다시 세우기 실패', p, e, flush=True)
     print(f'저장본 불러온 뒤 정류장에 다시 세운 승객 {fixed}, 못 한 승객 {skipped}, 원래 명단에 있던 승객 {len(onlist)}', flush=True)
-if '--load-state' in SARGS: reattach()
+if '--load-state' in SARGS and os.environ.get('REATTACH'): reattach()  # 승객 저장판(--save-state.transportables)에선 필요 없음
 t = traci.simulation.getTime(); END = float(SARGS[SARGS.index('--end') + 1])
 while t < END and traci.simulation.getMinExpectedNumber() > 0:
     t += 60; traci.simulationStep(t); dead = set()  # 이번 분에 뺀 차(같은 목록에서 다시 묻지 않게)
