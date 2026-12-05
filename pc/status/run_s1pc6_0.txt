@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T15:30:28
+﻿updated 2026-12-05T15:32:32
 sumo running: True
-    <step time="29077.00" loaded="108464" inserted="102497" running="18763" waiting="9" ended="83734" arrived="83734" collisions="442" teleports="0" halting="7337" stopped="137" meanWaitingTime="0.82" meanTravelTime="1043.56" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="1421"/>
-    <step time="29078.00" loaded="108464" inserted="102519" running="18773" waiting="9" ended="83746" arrived="83746" collisions="442" teleports="0" halting="7424" stopped="132" meanWaitingTime="0.82" meanTravelTime="1043.58" meanSpeed="7.97" meanSpeedRelative="0.51" discarded="0" duration="1418"/>
-    <step time="29079.00" loaded="108464" inserted="102540" running="18783" waiting="9" ended="83757" arrived="83757" collisions="442" teleports="0" halting="7475" stopped="133" me
+    <step time="29186.00" loaded="111662" inserted="104312" running="18987" waiting="9" ended="85325" arrived="85325" collisions="451" teleports="0" halting="7359" stopped="125" meanWaitingTime="0.82" meanTravelTime="1044.63" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="1560"/>
+    <step time="29187.00" loaded="111662" inserted="104324" running="18985" waiting="9" ended="85339" arrived="85339" collisions="451" teleports="0" halting="7376" stopped="129" meanWaitingTime="0.82" meanTravelTime="1044.59" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="1261"/>
+    <step time="29188.00" loaded="111662" inserted="104341" running="18988" waiting="8" ended="85353" arrived="85353" collisions="451" teleports="0" halting="7391" stopped="134" meanWaitingTime="0.82" meanTravelTime="1044.67" meanSpeed="8.01" meanSpe
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -12,5 +12,5 @@ st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
 st_28800.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warning: No connection betw
+Warning: Vehicle 'h07_13418' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=29172.00.
+Warning: No connection between edge '774546693#2' and edge 'tr_228_229' foun
