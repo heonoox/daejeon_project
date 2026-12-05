@@ -1,8 +1,9 @@
-﻿updated 2026-12-05T16:38:59
+﻿updated 2026-12-05T16:41:03
 sumo running: True
-    <step time="15186.00" loaded="23588" inserted="16945" running="1427" waiting="0" ended="15518" arrived="15518" collisions="2" teleports="0" halting="532" stopped="0" meanWaitingTime="0.60" meanTravelTime="1274.08" meanSpeed="9.21" meanSpeedRelative="0.55" discarded="0" duration="32"/>
-    <step time="15187.00" loaded="23588" inserted="16945" running="1427" waiting="0" ended="15518" arrived="15518" collisions="2" teleports="0" halting="534" stopped="0" meanWaitingTime="0.60" meanTravelTime="1274.08" meanSpeed="9.18" meanSpeedRelative="0.54" discarded="0" duration="31"/>
-    <step time="15188.00" loaded="23588" inserted="16945" runn
+    <step time="16354.00" loaded="25011" inserted="18353" running="1560" waiting="0" ended="16793" arrived="16793" collisions="15" teleports="0" halting="528" stopped="0" meanWaitingTime="0.60" meanTravelTime="1276.45" meanSpeed="9.69" meanSpeedRelative="0.58" discarded="0" duration="122"/>
+    <step time="16355.00" loaded="25011" inserted="18355" running="1561" waiting="0" ended="16794" arrived="16794" collisions="15" teleports="0" halting="529" stopped="0" meanWaitingTime="0.60" meanTravelTime="1276.42" meanSpeed="9.70" meanSpeedRelative="0.58" discarded="0" duration="77"/>
+    <step time="16356.00" loaded="25011" inserted="18355" running="1560" waiting="0" ended="16795" arrived="16795" collisions="15" teleports="0" halting="535" stopped="0" meanWaitingTime="0.60" meanTravelTime="1276.50" meanSpeed="9.70"
 st_14400.00.xml.gz
-Warning: Vehicle 'h03_1442' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=14563.00.
-Warning: Vehicle 'h03_1449' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=1457
+st_16200.00.xml.gz
+Warning: Vehicle 'h03_1698'; junction collision with vehicle 'h04_690', lane=':7045321265_1_0', gap=-6.41, time=16299.00, stage=move.
+Warning: Vehicle 'h04_292'; junction collision with vehicle 'h04_349', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.50, time=16313.00,
