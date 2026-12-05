@@ -1,13 +1,14 @@
-﻿updated 2026-12-05T14:26:20
+﻿updated 2026-12-05T14:28:23
 sumo running: True
-    <step time="25123.00" loaded="53165" inserted="45287" running="6954" waiting="0" ended="38333" arrived="38333" collisions="129" teleports="0" halting="2343" stopped="104" meanWaitingTime="0.81" meanTravelTime="1108.80" meanSpeed="9.28" meanSpeedRelative="0.57" discarded="0" duration="420"/>
-    <step time="25124.00" loaded="53165" inserted="45293" running="6954" waiting="0" ended="38339" arrived="38339" collisions="129" teleports="0" halting="2351" stopped="106" meanWaitingTime="0.81" meanTravelTime="1108.70" meanSpeed="9.30" meanSpeedRelative="0.57" discarded="0" duration="306"/>
-    <step time="25125.00" loaded="53165" inserted="45299" running="6956" waiting="0" ended="38343" arrived="38343" collisions="129" teleports="0"
+    <step time="25331.00" loaded="56041" inserted="47644" running="8144" waiting="2" ended="39500" arrived="39500" collisions="139" teleports="0" halting="2746" stopped="106" meanWaitingTime="0.80" meanTravelTime="1108.09" meanSpeed="8.83" meanSpeedRelative="0.57" discarded="0" duration="715"/>
+    <step time="25332.00" loaded="56041" inserted="47654" running="8152" waiting="2" ended="39502" arrived="39502" collisions="139" teleports="0" halting="2761" stopped="105" meanWaitingTime="0.80" meanTravelTime="1108.11" meanSpeed="8.83" meanSpeedRelative="0.57" discarded="0" duration="524"/>
+    <step time="25333.00" loaded="56041" inserted="47672" running="8166" waiting="2" ended="39506" arrived="39506" collisions="139" teleports="0" halting="2798" stopped="104" meanWa
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
-Warning: No connection between stop 'stop_8007280' and stop 'stop_8002235' found.
-Warning: Vehicle 'h06_10368'; junction collision with vehicle 'h06_6981', lane=':12246886762_0_0', gap=-6.15, time
+st_25200.00.xml.gz
+Warning: Vehicle 'h06f_1040_d1129' performs emergency stop at the end of lane '968945771#2_1' because of a red traffic light (decel=-17.33, offset=0.27), time=25200.00.
+Warning: Vehicle 'h06f_2372' performs emergency braking on lane '13
