@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T15:01:29
+﻿updated 2026-12-05T15:03:32
 sumo running: True
-    <step time="27525.00" loaded="87760" inserted="79502" running="16954" waiting="7" ended="62548" arrived="62548" collisions="291" teleports="0" halting="5914" stopped="119" meanWaitingTime="0.82" meanTravelTime="1026.28" meanSpeed="8.58" meanSpeedRelative="0.54" discarded="0" duration="789"/>
-    <step time="27526.00" loaded="87760" inserted="79523" running="16962" waiting="6" ended="62561" arrived="62561" collisions="291" teleports="0" halting="5930" stopped="121" meanWaitingTime="0.82" meanTravelTime="1026.25" meanSpeed="8.65" meanSpeedRelative="0.54" discarded="0" duration="934"/>
-    <step time="27527.00" loaded="87760" inserted="79536" running=
+    <step time="27635.00" loaded="87760" inserted="81082" running="17067" waiting="6" ended="64015" arrived="64015" collisions="297" teleports="0" halting="6316" stopped="121" meanWaitingTime="0.82" meanTravelTime="1026.63" meanSpeed="8.42" meanSpeedRelative="0.53" discarded="0" duration="820"/>
+    <step time="27636.00" loaded="87760" inserted="81095" running="17064" waiting="6" ended="64031" arrived="64031" collisions="297" teleports="0" halting="6314" stopped="122" meanWaitingTime="0.82" meanTravelTime="1026.69" meanSpeed="8.40" meanSpeedRelative="0.53" discarded="0" duration="1047"/>
+    <step time="27637.00" loaded="87760" inserted="81107" running="17063" waiting="6" ended="64044" arrive
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Vehicle 'bus_30300088.7' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=27523.00.
-Warning: Vehicle 'bus_30300088.7' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00,
+Warning: No connection between edge '493050622-AddedOffRampEdge' and edge 'sw_112_111' found.
+Warning: No connection between edge '493050622-AddedOffRampEdge' and edge 'sw_112_111
