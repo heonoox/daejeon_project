@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T14:53:12
+﻿updated 2026-12-05T14:55:16
 sumo running: True
-    <step time="27029.00" loaded="79095" inserted="72384" running="16106" waiting="3" ended="56278" arrived="56278" collisions="255" teleports="0" halting="6333" stopped="123" meanWaitingTime="0.80" meanTravelTime="1032.17" meanSpeed="8.17" meanSpeedRelative="0.51" discarded="0" duration="687"/>
-    <step time="27030.00" loaded="79095" inserted="72400" running="16115" waiting="3" ended="56285" arrived="56285" collisions="255" teleports="0" halting="6271" stopped="122" meanWaitingTime="0.80" meanTravelTime="1032.15" meanSpeed="8.17" meanSpeedRelative="0.51" discarded="0" duration="795"/>
-    <step time="27031.00" loaded="79095" inserted="72419" running="16125" waiting="2" ended="56294" arrived="56294" collisions="255" teleports=
+    <step time="27153.00" loaded="82034" inserted="74138" running="16311" waiting="1" ended="57827" arrived="57827" collisions="268" teleports="0" halting="6121" stopped="119" meanWaitingTime="0.81" meanTravelTime="1029.52" meanSpeed="8.42" meanSpeedRelative="0.53" discarded="0" duration="1234"/>
+    <step time="27154.00" loaded="82034" inserted="74154" running="16317" waiting="1" ended="57837" arrived="57837" collisions="268" teleports="0" halting="6177" stopped="117" meanWaitingTime="0.81" meanTravelTime="1029.53" meanSpeed="8.40" meanSpeedRelative="0.53" discarded="0" duration="763"/>
+    <step time="27155.00" loaded="82034" inserted="74167" running="16319" waiting="2" ended="57848" arrived="57848" collisions="268"
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Vehicle 'h07_4097'; junction collision with vehicle 'h07f_10171', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.37, time=27002.00, stage=move.
-Warning: Vehicle 'h07_13512_d6531' performs emergency braking on lane ':312216945_9_
+Warning: No connection between edge '-792431457#1' and edge 'sw_121_122' found.
+Warning: Vehicle 'h07_8478'; collision with vehicle 'h0
