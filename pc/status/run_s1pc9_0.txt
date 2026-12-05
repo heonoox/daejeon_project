@@ -1,8 +1,9 @@
-﻿updated 2026-12-05T16:49:22
+﻿updated 2026-12-05T16:51:26
 sumo running: True
-    <step time="16129.00" loaded="24800" inserted="18065" running="1515" waiting="0" ended="16550" arrived="16550" collisions="9" teleports="0" halting="485" stopped="0" meanWaitingTime="0.60" meanTravelTime="1275.98" meanSpeed="10.04" meanSpeedRelative="0.59" discarded="0" duration="35"/>
-    <step time="16130.00" loaded="24800" inserted="18065" running="1513" waiting="0" ended="16552" arrived="16552" collisions="9" teleports="0" halting="484" stopped="0" meanWaitingTime="0.60" meanTravelTime="1276.08" meanSpeed="10.03" meanSpeedRelative="0.59" discarded="0" duration="122"/>
-    <step time="16131.00" loaded="24800" inserted="18065" running="1513" waiting="0" ended="16552" arrived="16552" collisions="9" teleports="0" halting="482" stopped="0" meanWaitingTime="0.60" meanTravelTime="1276.08" meanSpeed="9.99" meanSp
+    <step time="17225.00" loaded="25922" inserted="19339" running="1491" waiting="0" ended="17848" arrived="17848" collisions="18" teleports="0" halting="481" stopped="0" meanWaitingTime="0.60" meanTravelTime="1277.14" meanSpeed="10.04" meanSpeedRelative="0.59" discarded="0" duration="52"/>
+    <step time="17226.00" loaded="25922" inserted="19339" running="1484" waiting="0" ended="17855" arrived="17855" collisions="18" teleports="0" halting="458" stopped="0" meanWaitingTime="0.60" meanTravelTime="1277.60" meanSpeed="10.07" meanSpeedRelative="0.59" discarded="0" duration="56"/>
+    <step time="17227.00" loaded="25922" inserted="19341" running="1485" waiting="0" ended="17856" arrived="17856"
 st_14400.00.xml.gz
-Warning: Vehicle 'h03_1442' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=14563.00.
-Warning: Vehicle 'h04f_876' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=1
+st_16200.00.xml.gz
+Warning: Vehicle 'h04_711'; junction collision with vehicle 'h04_1610', lane=':5648718756_0_1', gap=-6.11, time=16835.00, stage=move.
+Warning: Vehicle 'h04f_463'; junction collision with vehicle 'h04_1558', lane=':5648718756_0_1', gap=-6.
