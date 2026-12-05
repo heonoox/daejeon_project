@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T22:14:04
+﻿updated 2026-12-05T22:16:09
 sumo running: True
-    <step time="47128.00" loaded="324818" inserted="319036" running="14568" waiting="1" ended="304468" arrived="304468" collisions="1961" teleports="0" halting="5270" stopped="169" meanWaitingTime="1.36" meanTravelTime="1171.72" meanSpeed="8.56" meanSpeedRelative="0.54" discarded="0" duration="332"/>
-    <step time="47129.00" loaded="324818" inserted="319053" running="14571" waiting="2" ended="304482" arrived="304482" collisions="1961" teleports="0" halting="5309" stopped="170" meanWaitingTime="1.36" meanTravelTime="1171.70" meanSpeed="8.55" meanSpeedRelative="0.54" discarded="0" duration="449"/>
-    <step time="47130.00" loaded="324818" inserted="319063" running="14571" waiting="1" ended="304492" arrived="304492" collisions="1962" teleports="0" halting="5316" stopped="171" meanWaitingTime="1.36" meanTravelTime="1171.69" meanSpeed="8.53" meanSpeedRelative="0.54" discarde
+    <step time="47345.00" loaded="327137" inserted="321609" running="14589" waiting="4" ended="307020" arrived="307020" collisions="1983" teleports="0" halting="5533" stopped="148" meanWaitingTime="1.36" meanTravelTime="1171.89" meanSpeed="8.28" meanSpeedRelative="0.52" discarded="0" duration="522"/>
+    <step time="47346.00" loaded="327137" inserted="321622" running="14594" waiting="3" ended="307028" arrived="307028" collisions="1983" teleports="0" halting="5558" stopped="148" meanWaitingTime="1.36" meanTravelTime="1171.89" meanSpeed="8.27" meanSpeedRelative="0.52" discarded="0" duration="710"/>
+    <step time="47347.00" loaded="327137" inserted="321635" running="14589" waiting="4" ended="307046" arrived="307046" collisions="1983" teleports="0" halting="5585" stopped="151" meanWaitingTime="1.36" meanTravelTime="1171.89" meanSpeed="8.27" meanSpeedRelative="0.52" discarded=
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -14,5 +14,5 @@ st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
-Warning: Vehicle 'h12f_7555'; collision with vehicle 'h12_4537', lane='53259881#0_0', gap=-13.50, time=47140.00, stage=move.
-Warning: Vehicle 'bus_3
+Warning: Vehicle 'bus_30300048.15'; junction collision with vehicle 'bus_30300050.12', lane=':cluster_12160161015_323136079_1_2', gap=-3.48, time=47357.00, stage=move.
+Warning: Vehicle 'bus_30300108.13' performs emerg
