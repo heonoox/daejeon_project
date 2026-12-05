@@ -1,10 +1,10 @@
-﻿updated 2026-12-05T20:11:21
+﻿updated 2026-12-05T20:13:26
 sumo running: True
-    <step time="33020.00" loaded="169347" inserted="163245" running="18315" waiting="13" ended="144930" arrived="144930" collisions="562" teleports="0" halting="7200" stopped="151" meanWaitingTime="0.94" meanTravelTime="1105.83" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="501"/>
-    <step time="33021.00" loaded="169347" inserted="163259" running="18314" waiting="13" ended="144945" arrived="144945" collisions="562" teleports="0" halting="7188" stopped="153" meanWaitingTime="0.94" meanTravelTime="1105.84" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="413"/>
-    <step time="33022.00" loaded="169347" inserted="163269" running="18312" waiting="12" ended="14495
+    <step time="33210.00" loaded="171663" inserted="165493" running="17818" waiting="12" ended="147675" arrived="147675" collisions="590" teleports="0" halting="7254" stopped="145" meanWaitingTime="0.94" meanTravelTime="1109.75" meanSpeed="7.78" meanSpeedRelative="0.49" discarded="0" duration="512"/>
+    <step time="33211.00" loaded="171663" inserted="165504" running="17808" waiting="13" ended="147696" arrived="147696" collisions="590" teleports="0" halting="7252" stopped="149" meanWaitingTime="0.94" meanTravelTime="1109.70" meanSpeed="7.78" meanSpeedRelative="0.49" discarded="0" duration="648"/>
+    <step time="33212.00" loaded="171663" inserted="165514" runni
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
-Warning: Vehicle 'h08_16356'; junction collision with vehicle 'h08f_3567_d21224', lane=':cluster_13626316133_13626316136_cluster_11664847796_13952283035_764841594_18_0', gap=-6.41, time=33022.00, stage=move.
-Warning: Vehicle 'bus_30300047.7' performs emergency stop at the end of lane '468281987#
+Warning: Vehicle 'bus_30300040.23' performs emergency stop at the end of lane '38141837#19_0' because of a red traffic light (decel=0.00, offset=4.00), time=33217.00.
+Warning: Vehicle 'bus_30300041.7' performs emergency 
