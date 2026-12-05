@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T04:12:14
+﻿updated 2026-12-06T04:14:18
 sumo running: True
-    <step time="83700.00" loaded="717377" inserted="717302" running="3597" waiting="0" ended="713705" arrived="713705" collisions="5690" teleports="0" halting="1395" stopped="117" meanWaitingTime="1.25" meanTravelTime="1210.31" meanSpeed="8.88" meanSpeedRelative="0.52" discarded="0" duration="171"/>
-    <step time="83701.00" loaded="717377" inserted="717302" running="3597" waiting="0" ended="713705" arrived="713705" collisions="5690" teleports="0" halting="1369" stopped="121" meanWaitingTime="1.25" meanTravelTime="1210.31" meanSpeed="8.94" meanSpeedRelative="0.52" discarded="0" duration="187"/>
-    <step time="83702.00" loaded="717377" inserted="717302" running="3594" waiting="0" ended="713708" arrived="713708" collisions="5690" teleports="0" halting="1374" stopped="121" meanWaitingTime="1.25" meanTravelTime="1210.31" meanSp
+    <step time="84669.00" loaded="717942" inserted="717861" running="2144" waiting="0" ended="715717" arrived="715717" collisions="5704" teleports="0" halting="837" stopped="113" meanWaitingTime="1.25" meanTravelTime="1213.81" meanSpeed="8.49" meanSpeedRelative="0.52" discarded="0" duration="55"/>
+    <step time="84670.00" loaded="717942" inserted="717861" running="2144" waiting="0" ended="715717" arrived="715717" collisions="5704" teleports="0" halting="812" stopped="106" meanWaitingTime="1.25" meanTravelTime="1213.81" meanSpeed="8.51" meanSpeedRelative="0.52" discarded="0" duration="66"/>
+    <step time="84671.00" loaded="717942" inserted="717862" running="2143" waiting="0" ended="715719" arrived="715719" collisions="5704" teleports="0" halting="816" stopped="107" meanWaitingTime="1.25" meanTravelTime="1213.81" meanSpeed
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -34,5 +34,6 @@ st_77400.00.xml.gz
 st_79200.00.xml.gz
 st_81000.00.xml.gz
 st_82800.00.xml.gz
-Warning: Vehicle 'h22_5629' performs emergency braking on lane '60794417#2_1' with decel=9.00, wished=4.50, severity=1.00, time=83359.00.
-Warning: Vehicle 'h22_4864_d1989' p
+st_84600.00.xml.gz
+Warning: Vehicle 'bus_30300094.35' performs emergency stop at the end of lane '468281987#2_1' because of a red traffic light (decel=0.00, offset=4.00), time=84673.00.
+Warning: Vehicle 'bus_30300094.35' performs emergency stop at the end of lane '468281987#2_1' because of a red traffic light (decel=0.00, offset=4.00), 
