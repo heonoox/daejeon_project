@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T19:15:15
+﻿updated 2026-12-05T19:17:20
 sumo running: True
-    <step time="30286.00" loaded="127621" inserted="121958" running="19837" waiting="14" ended="102121" arrived="102121" collisions="179" teleports="0" halting="8003" stopped="138" meanWaitingTime="0.87" meanTravelTime="1062.96" meanSpeed="7.79" meanSpeedRelative="0.50" discarded="0" duration="1025"/>
-    <step time="30287.00" loaded="127621" inserted="121975" running="19840" waiting="14" ended="102135" arrived="102135" collisions="179" teleports="0" halting="8032" stopped="138" meanWaitingTime="0.87" meanTravelTime="1062.95" meanSpeed="7.79" meanSpeedRelative="0.50" discarded="0" duration="1258"/>
-    <step time="30288.00" loaded="127621" inserted="121991" running="19836" waiting="13" ended="102155" arrived="102155" collisions="179" teleports="0" halting="8070" stopped="136" meanWaitingTime="0.87" meanTravelTime="1063.02" meanSpeed="7.78" meanSpeedR
+    <step time="30395.00" loaded="130850" inserted="123716" running="19973" waiting="15" ended="103743" arrived="103743" collisions="185" teleports="0" halting="8212" stopped="142" meanWaitingTime="0.87" meanTravelTime="1064.92" meanSpeed="7.76" meanSpeedRelative="0.49" discarded="0" duration="1236"/>
+    <step time="30396.00" loaded="130850" inserted="123726" running="19966" waiting="15" ended="103760" arrived="103760" collisions="185" teleports="0" halting="8268" stopped="142" meanWaitingTime="0.87" meanTravelTime="1064.90" meanSpeed="7.75" meanSpeedRelative="0.49" discarded="0" duration="1257"/>
+    <step time="30397.00" loa
 st_28800.00.xml.gz
-Warning: Vehicle 'h08_8287' performs emergency braking on lane ':12046289576_0_2' with decel=9.00, wished=4.50, severity=1.00, time=30245.00.
-Warni
+Warning: Vehicle 'h08f_3562_d16543' performs emergency braking on lane '550127058#2_3' with decel=9.00, wished=4.50, severity=1.00, time=30373.00.
+Warning: Vehicle 'h08f_4610_d6651' performs emergency braking on 
