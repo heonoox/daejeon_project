@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T02:28:18
+﻿updated 2026-12-06T02:30:22
 sumo running: True
-    <step time="68917.00" loaded="625074" inserted="623606" running="16165" waiting="11" ended="607441" arrived="607441" collisions="4871" teleports="0" halting="6596" stopped="153" meanWaitingTime="1.22" meanTravelTime="1177.79" meanSpeed="7.99" meanSpeedRelative="0.50" discarded="0" duration="935"/>
-    <step time="68918.00" loaded="625074" inserted="623616" running="16166" waiting="11" ended="607450" arrived="607450" collisions="4871" teleports="0" halting="6616" stopped="152" meanWaitingTime="1.22" meanTravelTime="1177.80" meanSpeed="7.97" meanSpeedRelative="0.49" discarded="0" duration="824"/>
-    <step time="68919.00" loaded="625074" inserted="623626" running="16158" waiting="11" ended="607468" arrived="607468" collisions="4871" teleports="0" halting="6635" stopped="153" meanWaitingTime="1.22" me
+    <step time="69052.00" loaded="626769" inserted="624810" running="15674" waiting="11" ended="609136" arrived="609136" collisions="4882" teleports="0" halting="6555" stopped="128" meanWaitingTime="1.22" meanTravelTime="1178.59" meanSpeed="7.89" meanSpeedRelative="0.49" discarded="0" duration="829"/>
+    <step time="69053.00" loaded="626769" inserted="624817" running="15673" waiting="11" ended="609144" arrived="609144" collisions="4882" teleports="0" halting="6586" stopped="129" meanWaitingTime="1.22" meanTravelTime="1178.58" meanSpeed="7.88" meanSpeedRelative="0.49" discarded="0" duration="781"/>
+    <step time="69054.00" loaded="626769" inserted="624824" running="15671" waiting="11" ended="609153" arrived="609153" collisions="4882" teleports="0" halting="6614" stopped="127" meanWaitingTime="1.22" mean
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -26,5 +26,5 @@ st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: No connection between edge '774546692#0' and edge 'sw_107_108' found.
-Warning: Vehicle '
+Warning: Vehicle 'h18f_6821'; collision with vehicle 'h19f_8629', lane='1117613942_1', gap=-6.28, time=69049.00, stage=move.
+W
