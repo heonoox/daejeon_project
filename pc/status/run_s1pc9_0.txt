@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T18:02:12
+﻿updated 2026-12-05T18:04:17
 sumo running: True
-    <step time="28198.00" loaded="96453" inserted="89333" running="17940" waiting="6" ended="71393" arrived="71393" collisions="357" teleports="0" halting="6964" stopped="123" meanWaitingTime="0.82" meanTravelTime="1029.42" meanSpeed="8.19" meanSpeedRelative="0.52" discarded="0" duration="929"/>
-    <step time="28199.00" loaded="96453" inserted="89345" running="17937" waiting="5" ended="71408" arrived="71408" collisions="357" teleports="0" halting="6953" stopped="121" meanWaitingTime="0.82" meanTravelTime="1029.32" meanSpeed="8.17" meanSpeedRelative="0.51" discarded="0" duration="1320"/>
-    <step time="28200.00" loa
+    <step time="28321.00" loaded="99264" inserted="91118" running="18042" waiting="9" ended="73076" arrived="73076" collisions="374" teleports="0" halting="6590" stopped="128" meanWaitingTime="0.82" meanTravelTime="1030.45" meanSpeed="8.08" meanSpeedRelative="0.51" discarded="0" duration="1679"/>
+    <step time="28322.00" loaded="99264" inserted="91138" running="18054" waiting="8" ended="73084" arrived="73084" collisions="375" teleports="0" halting="6478" stopped="126" meanWaitingTime="0.82" meanTravelTime="1030.46" meanSpeed="8.17" meanSpeedRelative="0.51" discarded="0" duration="1263"/>
+    <step time="28323.00" loaded="99264" inserted="91153" running="18051" waiting="8" ended="73102" arrived="73102" collisions="375" teleports="0" halting="6391" stopped="126" meanWaitingTime="0.82" meanTravelTime="1030.53" meanSpeed="8.26" meanSpeedRelative="0.52" discarded="0" duration
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Vehicle 'h07f_4128_d14486' performs emergency braking on lane '26179257_1' with decel=9.00, wished=4.50, severity=1.00, time=28163.00.
-Warning: Vehicle 'h07_4674' performs emergency braking on lane '846852011#3_1' with de
+Warning: No connection between edge '-792431457#1' and edge 'sw_102_101' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_107_108' found
