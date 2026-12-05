@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T22:47:23
+﻿updated 2026-12-05T22:49:29
 sumo running: True
-    <step time="50750.00" loaded="366479" inserted="361236" running="14359" waiting="1" ended="346877" arrived="346877" collisions="2359" teleports="0" halting="5818" stopped="156" meanWaitingTime="1.31" meanTravelTime="1178.92" meanSpeed="8.00" meanSpeedRelative="0.50" discarded="0" duration="495"/>
-    <step time="50751.00" loaded="366479" inserted="361248" running="14366" waiting="0" ended="346882" arrived="346882" collisions="2359" teleports="0" halting="5811" stopped="160" meanWaitingTime="1.31" meanTravelTime="1178.92" meanSpeed="7.99" meanSpeedRelative="0.50" discarded="0" duration="457"/>
-    <step time="50752.00" loaded="366479" inserted="361259" ru
+    <step time="50994.00" loaded="368840" inserted="364182" running="14317" waiting="3" ended="349865" arrived="349865" collisions="2391" teleports="0" halting="5843" stopped="148" meanWaitingTime="1.31" meanTravelTime="1179.59" meanSpeed="7.88" meanSpeedRelative="0.50" discarded="0" duration="521"/>
+    <step time="50995.00" loaded="368840" inserted="364189" running="14312" waiting="2" ended="349877" arrived="349877" collisions="2391" teleports="0" halting="5870" stopped="150" meanWaitingTime="1.31" meanTravelTime="1179.59" meanSpeed="7.86" meanSpeedRelative="0.49" discarded="0" duration="473"/>
+    <step time="50996.00" loaded="368840" inserted="364195" running="14313" waiting="2" ended="349882"
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -16,5 +16,5 @@ st_45000.00.xml.gz
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
-Warning: Vehicle 'bus_30300155.13' performs emergency stop at the end of lane '774632158#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=50761.00.
-Warning: Vehicle 'bus_30300047.29' performs emergency stop at the end of lane '924392587#0_0
+Warning: No connection between stop 'stop_8007566' and stop 'stop_8007565' found.
+Warning: Vehicle 'h13f_13_d8754' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00
