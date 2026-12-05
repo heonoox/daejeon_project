@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T23:06:08
+﻿updated 2026-12-05T23:08:13
 sumo running: True
-    <step time="52879.00" loaded="389933" inserted="386471" running="13541" waiting="6" ended="372930" arrived="372930" collisions="2583" teleports="0" halting="5274" stopped="156" meanWaitingTime="1.29" meanTravelTime="1180.66" meanSpeed="8.12" meanSpeedRelative="0.52" discarded="0" duration="392"/>
-    <step time="52880.00" loaded="389933" inserted="386482" running="13541" waiting="6" ended="372941" arrived="372941" collisions="2583" teleports="0" halting="5203" stopped="155" meanWaitingTime="1.29" meanTravelTime="1180.66" meanSpeed="8.13" meanSpeedRelative="0.52" discarded="0" duration="461"/>
-    <step time="52881.00" loaded="389933" inserted="386493" running="13541" waiting="6" ended="372952" arrived="372952" collisions="2583" teleports="0" halting="5196" stopped
+    <step time="53110.00" loaded="392310" inserted="389233" running="13458" waiting="8" ended="375775" arrived="375775" collisions="2605" teleports="0" halting="4945" stopped="136" meanWaitingTime="1.29" meanTravelTime="1180.48" meanSpeed="8.28" meanSpeedRelative="0.53" discarded="0" duration="604"/>
+    <step time="53111.00" loaded="392310" inserted="389246" running="13451" waiting="8" ended="375795" arrived="375795" collisions="2605" teleports="0" halting="4985" stopped="139" meanWaitingTime="1.29" meanTravelTime="1180.47" meanSpeed="8.27" meanSpeedRelative="0.53" discarded="0" duration="632"/>
+    <step time="53112.00" loaded="
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -17,5 +17,5 @@ st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
-Warning: Vehicle 'bus_30300046.27' performs emergency stop at the end of lane '924392587#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=52840.00.
-Warning: Vehicle 'bus
+Warning: Vehicle 'bus_30300127.22' performs emergency stop at the end of lane '43011574#2_2' because of a red traffic light (decel=0.00, offset=4.00), time=53104.00.
+Warning: Vehicle 'bus_30300127.22' performs emergency stop at the end of lane '43011574#2_
