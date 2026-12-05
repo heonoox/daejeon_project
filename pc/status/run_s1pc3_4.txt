@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T11:43:08
+﻿updated 2026-12-05T11:45:12
 sumo running: True
-    <step time="73118.00" loaded="658973" inserted="657911" running="9621" waiting="7" ended="648290" arrived="648290" collisions="93" teleports="0" halting="3815" stopped="170" meanWaitingTime="1.46" meanTravelTime="1191.64" meanSpeed="8.13" meanSpeedRelative="0.51" discarded="0" duration="415"/>
-    <step time="73119.00" loaded="658973" inserted="657923" running="9627" waiting="7" ended="648296" arrived="648296" collisions="93" teleports="0" halting="3818" stopped="171" meanWaitingTime="1.46" meanTravelTime="1191.64" meanSpeed="8.12" meanSpeedRelative="0.51" discarded="0" duration="322"/>
-    <step time="73120.00" loaded="658973" inserted="657931" running="9625" waiting="6"
+    <step time="73459.00" loaded="661799" inserted="660370" running="9559" waiting="7" ended="650811" arrived="650811" collisions="120" teleports="0" halting="3726" stopped="177" meanWaitingTime="1.45" meanTravelTime="1192.47" meanSpeed="8.11" meanSpeedRelative="0.51" discarded="0" duration="377"/>
+    <step time="73460.00" loaded="661799" inserted="660379" running="9565" waiting="7" ended="650814" arrived="650814" collisions="120" teleports="0" halting="3703" stopped="182" meanWaitingTime="1.45" meanTravelTime="1192.47" meanSpeed="8.16" meanSpeedRelative="0.52" discarded="0" duration="450"/>
+    <step time="73461.00" loaded="661799" inserted="660388" running="9563" waiting="7" ended="650825" arrived="650825" collisions="120" teleports="0" halting="3675" stopped="174" meanWaitingTime="1.45" meanTravelTime="1192.47" meanSpeed="8.20" meanSpeedRelative="0.52" discarded="0" du
 st_72000.00.xml.gz
-Warning: Vehicle 'bus_30300108.31' performs emergency stop at the end of lane '468281987#1_1' because of a red traffic light (decel=0.00, offset=4.00), time=73117.00.
-Warning: Vehicle 'bus_3030
+Warning: Vehicle 'bus_30300127.28' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=73398.00.
+Warning: Vehicl
