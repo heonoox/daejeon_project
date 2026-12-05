@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T14:55:16
+﻿updated 2026-12-05T14:57:20
 sumo running: True
-    <step time="27153.00" loaded="82034" inserted="74138" running="16311" waiting="1" ended="57827" arrived="57827" collisions="268" teleports="0" halting="6121" stopped="119" meanWaitingTime="0.81" meanTravelTime="1029.52" meanSpeed="8.42" meanSpeedRelative="0.53" discarded="0" duration="1234"/>
-    <step time="27154.00" loaded="82034" inserted="74154" running="16317" waiting="1" ended="57837" arrived="57837" collisions="268" teleports="0" halting="6177" stopped="117" meanWaitingTime="0.81" meanTravelTime="1029.53" meanSpeed="8.40" meanSpeedRelative="0.53" discarded="0" duration="763"/>
-    <step time="27155.00" loaded="82034" inserted="74167" running="16319" waiting="2" ended="57848" arrived="57848" collisions="268"
+    <step time="27277.00" loaded="82034" inserted="75946" running="16559" waiting="5" ended="59387" arrived="59387" collisions="279" teleports="0" halting="6413" stopped="115" meanWaitingTime="0.81" meanTravelTime="1027.48" meanSpeed="8.23" meanSpeedRelative="0.52" discarded="0" duration="850"/>
+    <step time="27278.00" loaded="82034" inserted="75960" running="16562" waiting="5" ended="59398" arrived="59398" collisions="279" teleports="0" halting="6444" stopped="118" meanWaitingTime="0.81" meanTravelTime="1027.41" meanSpeed="8.23" meanSpeedRelative="0.52" discarded="0" duration="812"/>
+    <step time="27279.00" loaded="82034" inserted="75976" running="16572" waiting="5" ended="59404" arrived="59404" 
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: No connection between edge '-792431457#1' and edge 'sw_121_122' found.
-Warning: Vehicle 'h07_8478'; collision with vehicle 'h0
+Warning: Vehicle 'h07f_5379' performs emergency braking on lane ':cluster_13901983714_13901983716_13901983719_13901983720_#4more_13_0' with decel=9.00, wished=4.50, severity=1.00, time=27279.00.
+Warning: Vehicle 'h07_9017'; junction collision with vehicle 'h07_13143_d2292', lane='
