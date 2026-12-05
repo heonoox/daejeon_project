@@ -1,0 +1,63 @@
+﻿==== s1pc5_1 run.err
+    traci.start([SUMO_BIN] + SARGS)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files (x86)\SUMO\tools\traci\main.py", line 147, in start
+    result = init(sumoPort, numRetries, "localhost", label, sumoProcess, doSwitch, traceFile, traceGetters)
+  File "C:\Program Files (x86)\SUMO\tools\traci\main.py", line 119, in init
+    return con.getVersion()
+           ~~~~~~~~~~~~~~^^
+  File "C:\Program Files (x86)\SUMO\tools\traci\connection.py", line 383, in getVersion
+    result = self._sendCmd(command, None, None)
+  File "C:\Program Files (x86)\SUMO\tools\traci\connection.py", line 232, in _sendCmd
+    return self._sendExact()
+           ~~~~~~~~~~~~~~~^^
+  File "C:\Program Files (x86)\SUMO\tools\traci\connection.py", line 137, in _sendExact
+    raise FatalTraCIError("Connection closed by SUMO.")
+traci.exceptions.FatalTraCIError: Connection closed by SUMO.
+==== s1pc5_1 micro.log
+Warning: busStop 'stop_kkjc_11082' on lane 'kkjc_out_e6_0' is too short for vehicle 'bus_93000168.0'.
+Warning: busStop 'stop_kkjc_11002' on lane 'kkjc_ret_e2_0' is too short for vehicle 'bus_93000168.0'.
+Warning: busStop 'stop_kkjc_11088' on lane 'kkjc_ret_e8_0' is too short for vehicle 'bus_93000168.0'.
+Warning: busStop 'stop_kkjc_11081' on lane 'kkjc_ret_e9_0' is too short for vehicle 'bus_93000168.0'.
+Warning: busStop 'stop_kkjc_11048' on lane 'kkjc_ret_e11_0' is too short for vehicle 'bus_93000168.0'.
+Warning: Block after insertion lane 'tr_240_201_0' exceeds maximum length (stopped searching after edge ':tr_223_0' (length=20218.92m).
+Warning: Block after insertion lane 'tr_202_201_0' exceeds maximum length (stopped searching after edge ':tr_218_1' (length=20031.97m).
+Warning: busStop 'stop_8001688' on lane '807429509_0' is too short for vehicle 'bus_30300158.0'.
+Warning: busStop 'stop_8002868' on lane '-774893306#1_0' is too short for vehicle 'bus_30300088.0'.
+Warning: busStop 'stop_8001863' on lane '57637991#3_0' is too short for vehicle 'bus_30300063.0'.
+Warning: busStop 'stop_8002854' on lane '-620507243#4_0' is too short for vehicle 'bus_30300063.0'.
+Warning: busStop 'stop_8005043' on lane '-155381150#4_0' is too short for vehicle 'bus_93000039.0'.
+Warning: busStop 'stop_8005098' on lane '779120172#18_0' is too short for vehicle 'bus_93000210.0'.
+Error: Disconnected plan for person 'pb100092' (28021087#1 not connected to 888665392).
+Quitting (on error).
+==== s1pc5_0 run.err
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Program Files (x86)\SUMO\tools\traci\_busstop.py", line 79, in getPersonIDs
+    return self._getUniversal(tc.VAR_BUS_STOP_WAITING_IDS, stopID)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files (x86)\SUMO\tools\traci\domain.py", line 152, in _getUniversal
+    return _parse(self._retValFunc, varID, self._getCmd(varID, objectID, format, *values))
+                                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files (x86)\SUMO\tools\traci\domain.py", line 157, in _getCmd
+    r = self._connection._sendCmd(self._cmdGetID, varID, objID, format, *values)
+  File "C:\Program Files (x86)\SUMO\tools\traci\connection.py", line 232, in _sendCmd
+    return self._sendExact()
+           ~~~~~~~~~~~~~~~^^
+  File "C:\Program Files (x86)\SUMO\tools\traci\connection.py", line 137, in _sendExact
+    raise FatalTraCIError("Connection closed by SUMO.")
+traci.exceptions.FatalTraCIError: Connection closed by SUMO.
+==== s1pc5_0 micro.log
+Warning: No connection between stop 'stop_8070013' and stop 'stop_8007244' found.
+Warning: No connection between stop 'stop_8070012' and stop 'stop_8070017' found.
+Warning: No connection between stop 'stop_8002403' and stop 'stop_8002401' found.
+Warning: Teleporting person 'pb336472'; waited too long, from edge '885921966#1', time=24592.00.
+Warning: Teleporting person 'pb335669'; waited too long, from edge '1287101642#3', time=24592.00.
+Warning: No connection between stop 'ts_tr_225_224' and stop 'stop_8002721' found.
+Warning: No connection between stop 'stop_8002722' and stop 'stop_8002721' found.
+Warning: No connection between stop 'stop_8002722' and stop 'stop_8002721' found.
+Warning: No connection between stop 'stop_8002997' and stop 'stop_8005516' found.
+Warning: Teleporting person 'pb335923'; waited too long, from edge '39201450#1', time=24652.00.
+Warning: Teleporting person 'ps440194x'; waited too long, from edge '1298941719#8', time=24653.00.
+Warning: No connection between stop 'ts_tr_221_222' and stop 'stop_8002873' found.
+Error: bad allocation
+Quitting (on error).
