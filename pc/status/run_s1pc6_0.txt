@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T15:05:36
+﻿updated 2026-12-05T15:07:40
 sumo running: True
-    <step time="27759.00" loaded="90672" inserted="82903" running="17294" waiting="8" ended="65609" arrived="65609" collisions="304" teleports="0" halting="6426" stopped="109" meanWaitingTime="0.82" meanTravelTime="1027.34" meanSpeed="8.46" meanSpeedRelative="0.53" discarded="0" duration="628"/>
-    <step time="27760.00" loaded="90672" inserted="82913" running="17292" waiting="8" ended="65621" arrived="65621" collisions="304" teleports="0" halting="6302" stopped="109" meanWaitingTime="0.82" meanTravelTime="1027.29" meanSpeed="8.46" meanSpeedRelative="0.53" discarded="0" duration="668"/>
-    <step time="27761.00" loaded="90672" inserted="82929" running="17292" wai
+    <step time="27883.00" loaded="90672" inserted="84733" running="17524" waiting="6" ended="67209" arrived="67209" collisions="317" teleports="0" halting="6481" stopped="119" meanWaitingTime="0.82" meanTravelTime="1028.78" meanSpeed="8.51" meanSpeedRelative="0.53" discarded="0" duration="1204"/>
+    <step time="27884.00" loaded="90672" inserted="84746" running="17524" waiting="6" ended="67222" arrived="67222" collisions="317" teleports="0" halting="6520" stopped="118" meanWaitingTime="0.82" meanTravelTime="1028.69" meanSpeed="8.50" meanSpeedRelative="0.53" discarded="0" duration="1277"/>
+    <step time="27885.00" loaded="90672" inserted="84756" running="175
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Vehicle 'bus_30300155.4'; junction collision with vehicle 'h07_6904_d8141', lane=':5648718756_0_1', gap=-6.11, time=27762.00, stage=move.
-Warning: Vehicle 'h07f_11840' perfor
+Warning: Vehicle 'h07f_5191'; junction collision with vehicle 'h07_4141', lane=':8971251518_0_2', gap=-6.46, time=27830.00, stage=move.
+Warning: 
