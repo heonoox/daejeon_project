@@ -1,4 +1,4 @@
-// 정적 분석 흐름 7장 (ppt/정적분석_흐름.md).  실행: NODE_PATH=<pptxgenjs> node ppt/build_static.cjs
+// 정적 분석 흐름 8장 (ppt/정적분석_흐름.md).  실행: NODE_PATH=<pptxgenjs> node ppt/build_static.cjs
 const pptxgen = require("pptxgenjs");
 const { applyTheme } = require("/root/.claude/skills/synced/e93c29a1-ce0d-4b8c-a47c-a07f8457ffd8_8930bb7a-4f1a-4d3e-9921-e978842a9bf0/pptx/scripts/apply_theme.js");
 
@@ -209,9 +209,35 @@ pres.addSection({ title: "정적 분석" });
     T(s, "목적지별 빨라지는 노인: " + dest, { x: x + 0.3, y: 5.15, w: 5.6, h: 0.35, fontSize: 12, color: C.accent3 });
   });
   s.addShape(pres.ShapeType.roundRect, { x: 0.5, y: 5.85, w: 12.3, h: 0.95, rectRadius: 0.1, fill: { color: C.text2 }, line: { type: "none" } });
-  T(s, [{ text: "한계  ", options: { bold: true, color: C.accent2 } }, { text: "정적 분석은 버스가 시간표대로 온다고 본다 (도로 정체 없음)  →  같은 데이터·정원으로 SUMO 동적 분석", options: { color: C.background1 } }],
+  T(s, [{ text: "한계  ", options: { bold: true, color: C.accent2 } }, { text: "숫자는 버스 14.4 km/h로 잡은 보수적인 값  ·  정적 분석이 못 보는 것은 다음 장", options: { color: C.background1 } }],
     { x: 0.8, y: 5.85, w: 11.7, h: 0.95, fontSize: 16, valign: "middle" });
-  s.addNotes("효과를 노선마다 보겠습니다. 석교동 지선으로는 노인 4,114명, 동 노인의 91%가 지금보다 빨리 갑니다. 1명당 21.6분이 줄고, 지금 걸어서도 버스 한 번으로도 트램에 못 가던 630명 전원이 트램에 닿습니다. 지금 석교동에는 트램역으로 바로 가는 버스가 없어서, 트램역과 시장, 복지관이 한 노선으로 함께 빨라집니다. 산성동 지선으로는 노인 3,604명, 동 노인의 절반이 빨라집니다. 동 북쪽은 이미 버스로 트램에 가서 1명당 줄어드는 시간은 7.9분으로 석교보다 작고, 효과는 버드내네거리역과 유천역으로 가는 트램 연계에 몰려 있습니다. 트램에 못 가던 노인 594명 중 248명이 새로 닿습니다. 다만 정적 분석은 버스가 시간표대로 온다고 보기 때문에 도로 정체가 없습니다. 그래서 같은 데이터와 같은 정원으로 SUMO 동적 분석을 했습니다.");
+  s.addNotes("효과를 노선마다 보겠습니다. 석교동 지선으로는 노인 4,114명, 동 노인의 91%가 지금보다 빨리 갑니다. 1명당 21.6분이 줄고, 지금 걸어서도 버스 한 번으로도 트램에 못 가던 630명 전원이 트램에 닿습니다. 지금 석교동에는 트램역으로 바로 가는 버스가 없어서, 트램역과 시장, 복지관이 한 노선으로 함께 빨라집니다. 산성동 지선으로는 노인 3,604명, 동 노인의 절반이 빨라집니다. 동 북쪽은 이미 버스로 트램에 가서 1명당 줄어드는 시간은 7.9분으로 석교보다 작고, 효과는 버드내네거리역과 유천역으로 가는 트램 연계에 몰려 있습니다. 트램에 못 가던 노인 594명 중 248명이 새로 닿습니다. 이 숫자는 버스 속도를 14.4 km/h로 잡은 보수적인 값입니다. 정적 분석이 보지 못하는 부분은 다음 장에서 정리하겠습니다.");
+}
+
+// 8. 한계 (ppt/정적분석_질문답변_1204.md 42~51)
+{
+  const s = slide("정적 분석이 못 보는 것", "가정마다 결과가 어느 쪽으로 틀릴 수 있는지, 어떻게 보완했는지");
+  const UP = { text: "효과가 더 클 수 있음", options: { bold: true, color: H.accent5 } };
+  const DN = { text: "효과가 더 작을 수 있음", options: { bold: true, color: H.accent4 } };
+  const CK = { text: "실행 전 확인", options: { bold: true, color: H.accent2 } };
+  const hd = (t) => ({ text: t, options: { bold: true, color: H.lt1, fill: { color: H.dk2 } } });
+  const rows = [
+    ["버스가 시간표대로 온다 (정체·몰림 없음)", DN, "같은 데이터·정원으로 SUMO 동적 분석"],
+    ["버스 속도를 14.4 km/h 하나로 계산 (102번 평균)", UP, "실측 길 속도로는 편도 12~14분 (발표 18·19분)"],
+    ["노인은 평지에서 0.7 m/s로 걷는다 (경사·계단 없음)", UP, "보문산 기슭 오르막이면 걷기가 더 느려짐"],
+    ["노인은 집계구 중심에 산다고 봄", { text: "양쪽 다 가능", options: { bold: true, color: H.accent3 } }, "집계구(수십~수백 명) 단위로 평균"],
+    ["지선 승객은 지금 버스 승차 실측으로 추정", DN, "다 옮겨 타고 한쪽에 몰려도 1대 49명 < 정원 57"],
+    ["정류장·회차 지점은 지도 위 위치", CK, "도로 폭·회차 공간은 대전시·운수사와 협의"],
+  ];
+  const cell = (v) => (typeof v === "string" ? { text: v } : v);
+  s.addTable([[hd("가정"), hd("틀리면"), hd("보완")], ...rows.map((r) => r.map(cell))], {
+    x: 0.5, y: 1.6, w: 12.3, colW: [4.9, 2.6, 4.8], rowH: [0.5, 0.66, 0.66, 0.66, 0.66, 0.66, 0.66], fontSize: 14, fontFace: "Malgun Gothic", color: H.dk1, valign: "middle",
+    border: { type: "solid", pt: 0.5, color: "DDE3E8" }, fill: { color: H.lt1 }, margin: [0, 0.12, 0, 0.12], autoPage: false,
+  });
+  s.addShape(pres.ShapeType.roundRect, { x: 0.5, y: 6.25, w: 12.3, h: 0.6, rectRadius: 0.1, fill: { color: C.text2 }, line: { type: "none" } });
+  T(s, [{ text: "정리  ", options: { bold: true, color: C.accent2 } }, { text: "속도·경사는 효과를 작게 잡은 쪽, 정체는 크게 잡은 쪽  →  정체는 SUMO로 확인", options: { color: C.background1 } }],
+    { x: 0.8, y: 6.25, w: 11.7, h: 0.6, fontSize: 16, valign: "middle" });
+  s.addNotes("정적 분석의 한계를 정리하겠습니다. 첫째, 버스가 시간표대로 온다고 봐서 도로 정체와 버스 몰림이 없습니다. 이 부분은 효과를 크게 잡았을 수 있어서 같은 데이터와 정원으로 SUMO 동적 분석을 했습니다. 둘째, 버스 속도를 102번 평균인 시속 14.4 km 하나로 계산했습니다. 지선이 지나는 길의 실측 속도로 다시 재면 편도가 12분에서 14분이라, 발표한 18분, 19분보다 빠릅니다. 그래서 효과 숫자는 보수적입니다. 셋째, 노인은 평지에서 초속 0.7 m로 걷는다고 봤고 경사와 계단은 넣지 않았습니다. 석교동과 산성동은 보문산 기슭이라 실제로는 더 느리게 걷고, 그만큼 지선의 가치는 더 큽니다. 넷째, 노인은 집계구 중심에 산다고 봤습니다. 다섯째, 지선 승객은 지금 버스 승차 실측으로 추정했는데, 모두 지선으로 옮겨 타고 한 방향에 70%가 몰려도 한 대에 최대 49명으로 정원 57명 안입니다. 마지막으로 정류장과 회차 지점은 지도 위 위치라서, 도로 폭과 회차 공간은 대전시, 운수사와 협의해야 합니다.");
 }
 
 (async () => {
