@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T15:22:10
+﻿updated 2026-12-05T15:24:14
 sumo running: True
-    <step time="28667.00" loaded="102185" inserted="96034" running="18121" waiting="7" ended="77913" arrived="77913" collisions="403" teleports="0" halting="6679" stopped="124" meanWaitingTime="0.82" meanTravelTime="1036.16" meanSpeed="8.26" meanSpeedRelative="0.53" discarded="0" duration="1198"/>
-    <step time="28668.00" loaded="102185" inserted="96051" running="18120" waiting="7" ended="77931" arrived="77931" collisions="403" teleports="0" halting="6773" stopped="129" meanWaitingTime="0.82" meanTravelTime="1036.17" meanSpeed="8.25" meanSpeedRelative="0.53" discarded="0" duration="977"/>
-    <step 
+    <step time="28762.00" loaded="105186" inserted="97517" running="18265" waiting="7" ended="79252" arrived="79252" collisions="410" teleports="0" halting="7250" stopped="144" meanWaitingTime="0.82" meanTravelTime="1038.12" meanSpeed="7.98" meanSpeedRelative="0.51" discarded="0" duration="776"/>
+    <step time="28763.00" loaded="105186" inserted="97531" running="18268" waiting="8" ended="79263" arrived="79263" collisions="410" teleports="0" halting="7279" stopped="141" meanWaitingTime="0.82" meanTravelTime="1038.20" meanSpeed="7.95" meanSpeedRelative="0.50" discarded="0" duration="895"/>
+    <step time="28764.00" loaded="105186" inserted="97545" running="18264" waiting="8" ended="79281" arrived="79281" collisions="410" teleports="0" halting="7306" stopped="140" meanWaitingTime="0.82" meanTravelTime="1038.21" meanSpeed="7.94" meanSpeedRelative="0.50" discarded="0" duration="905"/>
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warning: Vehicle 'h07_14650' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, ti
+Warning: No connection between edge '493050622-AddedOffRampEdge' and edge 'tr_233_234' found.
+War
