@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T18:23:15
+﻿updated 2026-12-05T18:25:19
 sumo running: True
-    <step time="29280.00" loaded="111662" inserted="105818" running="19040" waiting="9" ended="86778" arrived="86778" collisions="481" teleports="0" halting="7536" stopped="129" meanWaitingTime="0.83" meanTravelTime="1047.21" meanSpeed="7.63" meanSpeedRelative="0.49" discarded="0" duration="1129"/>
-    <step time="29281.00" loaded="111662" inserted="105842" running="19051" waiting="8" ended="86791" arrived="86791" collisions="481" teleports="0" halting="7229" stopped="128" meanWaitingTime="0.83" meanTravelTime="1047.18" meanSpeed="7.72" meanSpeedRelative="0.49" discarded="0" duration="878"/>
-    <step time="29282.00" loaded="111662" inserted="105857" running="19056" waiting="9" ended="86801" arrived="86801" collisions="481" teleports="0" halting="7109" stopped="128" meanWaitingTime="0.83" meanTravelTime="1047.21" me
+    <step time="29376.00" loaded="114896" inserted="107351" running="19192" waiting="7" ended="88159" arrived="88159" collisions="487" teleports="0" halting="7334" stopped="136" meanWaitingTime="0.83" meanTravelTime="1047.72" meanSpeed="8.06" meanSpeedRelative="0.51" discarded="0" duration="1137"/>
+    <step time="29377.00" loaded="114896" inserted="107362" running="19191" waiting="7" ended="88171" arrived="88171" collisions="487" teleports="0" halting="7338" stopped="136" meanWaitingTime="0.83" meanTravelTime="1047.75" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" duration="1423"/>
+    <step time="29378.00" loaded="114896" inserted="107378" running="19190" waiting="6" ended="88188" arrived="88188" collisions=
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -12,5 +12,5 @@ st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
 st_28800.00.xml.gz
-Warning: Vehicle 'bus_30300071.2'; junction collision with vehicle 'h07_6988', lane=':13854788608_0_2', gap=-6.03, time=29258.00, stage=move.
-Warning: N
+Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
+Warn
