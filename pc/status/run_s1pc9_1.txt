@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T03:41:06
+﻿updated 2026-12-06T03:43:10
 sumo running: True
-    <step time="77359.00" loaded="688619" inserted="686943" running="8256" waiting="0" ended="678687" arrived="678687" collisions="5454" teleports="0" halting="3082" stopped="160" meanWaitingTime="1.27" meanTravelTime="1201.49" meanSpeed="8.67" meanSpeedRelative="0.54" discarded="0" duration="289"/>
-    <step time="77360.00" loaded="688619" inserted="686952" running="8259" waiting="0" ended="678693" arrived="678693" collisions="5454" teleports="0" halting="3047" stopped="154" meanWaitingTime="1.27" meanTravelTime="1201.49" meanSpeed="8.68" meanSpeedRelative="0.54" discarded="0" duration="383"/>
-    <step time="77361.00" loaded="688619" inserted="686958" runn
+    <step time="77713.00" loaded="689974" inserted="689364" running="8299" waiting="1" ended="681065" arrived="681065" collisions="5475" teleports="0" halting="2817" stopped="153" meanWaitingTime="1.27" meanTravelTime="1201.83" meanSpeed="9.05" meanSpeedRelative="0.56" discarded="0" duration="351"/>
+    <step time="77714.00" loaded="689974" inserted="689370" running="8301" waiting="1" ended="681069" arrived="681069" collisions="5475" teleports="0" halting="2820" stopped="154" meanWaitingTime="1.27" meanTravelTime="1201.83" meanSpeed="9.03" meanSpeedRelative="0.56" discarded="0" duration="304"/>
+    <
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -30,5 +30,6 @@ st_70200.00.xml.gz
 st_72000.00.xml.gz
 st_73800.00.xml.gz
 st_75600.00.xml.gz
-Warning: Vehicle 'bus_30300037.99' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=77326.00.
-Warning: Vehicle 'bus_30300037.99' performs emergency
+st_77400.00.xml.gz
+Warning: Vehicle 'bus_30300154.56'; collision with vehicle 'h20f_8316', lane='550122120#2-AddedOffRampEdge_7', gap=-24.55, time=77580.00, stage=move.
+Warning: Vehicle 'bus_30300074.50' performs emergency stop at the end of lane '-28420492_0' because of a red traffic light (decel=-4.00, of
