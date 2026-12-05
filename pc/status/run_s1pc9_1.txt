@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T20:25:54
+﻿updated 2026-12-05T20:27:59
 sumo running: True
-    <step time="34444.00" loaded="185841" inserted="180230" running="15879" waiting="15" ended="164351" arrived="164351" collisions="763" teleports="0" halting="6268" stopped="152" meanWaitingTime="0.95" meanTravelTime="1134.65" meanSpeed="7.86" meanSpeedRelative="0.50" discarded="0" duration="377"/>
-    <step time="34445.00" loaded="185841" inserted="180243" running="15877" waiting="14" ended="164366" arrived="164366" collisions="764" teleports="0" halting="6266" stopped="151" meanWaitingTime="0.95" meanTravelTime="1134.66" meanSpeed="7.86" meanSpeedRelative="0.50" discarded="0" duration="595"/>
-    <step time="34446.00" loaded="185841" inserted="180256" running="15876" waiting="15" ended="164380" arrived="164380" collisions=
+    <step time="34675.00" loaded="188119" inserted="182802" running="15434" waiting="14" ended="167368" arrived="167368" collisions="798" teleports="0" halting="5949" stopped="161" meanWaitingTime="1.01" meanTravelTime="1138.73" meanSpeed="8.22" meanSpeedRelative="0.51" discarded="0" duration="529"/>
+    <step time="34676.00" loaded="188119" inserted="182818" running="15439" waiting="14" ended="167379" arrived="167379" collisions="798" teleports="0" halting="5984" stopped="163" meanWaitingTime="1.01" meanTravelTime="1138.73" meanSpeed="8.19" meanSpeedRelative="0.51" discarded="0" duration="529"/>
+ 
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
-Warning: Vehicle 'bus_30300108.10' performs emergency stop at the end of lane '774632158#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=34443.00.
-Warning: Vehicle 'bus_30300037.5' performs emergency stop at the end of lane '774889140#1_0' because of a red traffic light (decel=0
+Warning: Vehicle 'bus_30300060.10' performs emergency stop at the end of lane '676764927#0_2' because of a red traffic light (decel=0.00, offset=4.00), time=34674.00.
+Warning: Vehicle 'bus_30300060.10' performs emergency stop at the end of lane '676764927#0_2' beca
