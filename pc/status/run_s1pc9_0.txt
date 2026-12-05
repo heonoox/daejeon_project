@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T17:39:23
+﻿updated 2026-12-05T17:41:27
 sumo running: True
-    <step time="26862.00" loaded="76246" inserted="69937" running="15746" waiting="5" ended="54191" arrived="54191" collisions="238" teleports="0" halting="6108" stopped="88" meanWaitingTime="0.80" meanTravelTime="1037.24" meanSpeed="8.21" meanSpeedRelative="0.52" discarded="0" duration="768"/>
-    <step time="26863.00" loaded="76246" inserted="69954" running="15754" waiting="3" ended="54200" arrived="54200" collisions="238" teleports="0" halting="6149" stopped="93" meanWaitingTime="0.80" meanTravelTime="1037.24" meanSpeed="8.19" meanSpeedRelative="0.52" discarded="0" duration="655"/>
-    <step time="26864.00" loaded="76246" inserted="69965" running="15754" waiting="3" ende
+    <step time="26986.00" loaded="79095" inserted="71706" running="15942" waiting="1" ended="55764" arrived="55764" collisions="247" teleports="0" halting="5948" stopped="102" meanWaitingTime="0.81" meanTravelTime="1033.32" meanSpeed="8.40" meanSpeedRelative="0.53" discarded="0" duration="1190"/>
+    <step time="26987.00" loaded="79095" inserted="71723" running="15947" waiting="1" ended="55776" arrived="55776" collisions="247" teleports="0" halting="5968" stopped="102" meanWaitingTime="0.81" meanTravelTime="1033.23" meanSpeed="8.39" meanSpeedRelative="0.53" discarded="0" duration="932"/>
+    <step time="26988.00" loaded="79095" inserted="71737" running="15943" waiting="1" ended=
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,6 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: No connection between edge '66642155#2' and edge 'tr_221_222' found.
-Warning: Vehicle 'h07_7085' performs emergency braking on lane ':936174880_1_0' with decel=9.00, wished=4.50, severity=1
+st_27000.00.xml.gz
+Warning: Vehicle 'bus_30300127.4' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=26997.00.
+Warning: Vehicle 'bus_30300127.4' performs emergency stop at the end of lane '972224212_2' be
