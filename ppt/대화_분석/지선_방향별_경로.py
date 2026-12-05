@@ -158,19 +158,24 @@ for name, f in SRC.items():
     names = [s for i, s in enumerate(f["정류장"]) if s not in f["정류장"][i + 1:]]   # 지선안 정류장(중복 처리는 지도와 같음)
     k = len(names)
     go, back = plan(names, TERMINAL_GO), plan(names[::-1], TERMINAL_BACK)
-    # 회차(승객 없이): 갈 때 끝 → 올 때 처음, 올 때 끝 → 갈 때 처음
-    turn = [round(route(go.pop("_ends")[1], back["_ends"][0])[0]), round(route(back.pop("_ends")[1], plan(names, TERMINAL_GO)["_ends"][0])[0])]
-    cyc = (go["길이_km"] + back["길이_km"] + sum(turn) / 1000) / SPEED * 60 + LAYOVER
+    for x in (go, back):   # 검사: 한 방향 안에서 유턴(진행 방향이 거의 반대로 꺾임)·같은 곳 되돌아오기 없음
+        P = [tuple(p) for p in x["경로"]]
+        for a, b, c in zip(P, P[1:], P[2:]):
+            v1, v2 = ((b[0] - a[0]) * 89900, (b[1] - a[1]) * 110540), ((c[0] - b[0]) * 89900, (c[1] - b[1]) * 110540)
+            n1, n2 = math.hypot(*v1), math.hypot(*v2)
+            assert not (n1 > 1 and n2 > 1 and (v1[0] * v2[0] + v1[1] * v2[1]) / n1 / n2 < -0.9), (name, "유턴", b)
+    go.pop("_ends"); back.pop("_ends")   # 갈 때·올 때는 각각 따로 한 줄로 가는 운행(끝에서 유턴·회차 길 없음)
+    cyc = (go["길이_km"] + back["길이_km"]) / SPEED * 60 + LAYOVER
     old = round(sum(d(a, b) for a, b in zip(f["경로"], f["경로"][1:])) / 1000, 2)
-    r = {"갈때": go, "올때": back, "회차_m": {"트램역쪽": turn[0], "동쪽": turn[1]}, "한바퀴_분": round(cyc, 1), "8분배차_필요대수": math.ceil(cyc / HEADWAY), "6대일때_배차_분": round(cyc / 6, 1), "예전_편도_km": old}
+    r = {"갈때": go, "올때": back, "한바퀴_분": round(cyc, 1), "8분배차_필요대수": math.ceil(cyc / HEADWAY), "6대일때_배차_분": round(cyc / 6, 1), "예전_편도_km": old}
     out["노선"][name] = r
     md += [f"## {name}", "",
            "| | 길이 | 시간(14.4 km/h) | 정류장 | 이 방향에 없어 뺀 정류장 |", "|---|---|---|---|---|",
            f"| 예전(양방향 가정) | 편도 {old} km × 2 | 편도 {old / SPEED * 60:.1f}분 | {k}곳 | — |"]
     for lab, x in (("갈 때 (동 → 트램역)", go), ("올 때 (트램역 → 동)", back)):
         md.append(f"| {lab} | {x['길이_km']} km | {x['길이_km'] / SPEED * 60:.1f}분 | {len(x['정류장'])}곳 | {', '.join(f'{n}(+{m} m)' for n, m in x['건너뜀']) or '없음'} |")
-    md += ["", f"- 끝 정류장끼리 잇는 회차 길(승객 없음): 트램역 쪽 {turn[0]} m, 동 쪽 {turn[1]} m.",
-           f"- 한 바퀴(왕복 + 회차 길 + 쉬는 시간 {LAYOVER}분): **{cyc:.1f}분** → 8분 배차에 **{math.ceil(cyc / HEADWAY)}대** 필요. 6대면 배차 {cyc / 6:.1f}분.",
+    md += ["", "- 갈 때·올 때 모두 한쪽 차로를 따라 한 줄로 간다(유턴·되돌아오기 0곳, 스크립트가 검사함). 끝에서는 운행이 끝나고 반대 방향 첫 정류장에서 새 운행이 시작된다.",
+           f"- 한 바퀴(갈 때 + 올 때 + 끝에서 쉬는 시간 {LAYOVER}분): **{cyc:.1f}분** → 8분 배차에 **{math.ceil(cyc / HEADWAY)}대** 필요. 6대면 배차 {cyc / 6:.1f}분.",
            f"- 갈 때 정류장: {' → '.join(s['이름'] + '(' + s['stopId'] + ')' for s in go['정류장'])}",
            f"- 올 때 정류장: {' → '.join(s['이름'] + '(' + s['stopId'] + ')' for s in back['정류장'])}", ""]
 json.dump(out, open(os.path.join(ROOT, "ppt/대화_분석/지선_방향별_경로.json"), "w"), ensure_ascii=False, indent=1)
