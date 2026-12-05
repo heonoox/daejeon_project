@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T17:43:31
+﻿updated 2026-12-05T17:45:36
 sumo running: True
-    <step time="27110.00" loaded="82034" inserted="73493" running="16274" waiting="4" ended="57219" arrived="57219" collisions="256" teleports="0" halting="6264" stopped="109" meanWaitingTime="0.81" meanTravelTime="1030.76" meanSpeed="8.33" meanSpeedRelative="0.52" discarded="0" duration="895"/>
-    <step time="27111.00" loaded="82034" inserted="73511" running="16278" waiting="3" ended="57233" arrived="57233" collisions="256" teleports="0" halting="6263" stopped="112" meanWaitingTime="0.81" meanTravelTime="1030.71" meanSpeed="8.34" meanSpeedRelative="0.52" discarded="0" duration="1211"/>
-    <step time="27112.00" loaded="82034" inserted="73524" running="16285" waiting="
+    <step time="27234.00" loaded="82034" inserted="75341" running="16545" waiting="1" ended="58796" arrived="58796" collisions="269" teleports="0" halting="6100" stopped="129" meanWaitingTime="0.82" meanTravelTime="1027.93" meanSpeed="8.47" meanSpeedRelative="0.54" discarded="0" duration="1105"/>
+    <step time="27235.00" loaded="82034" inserted="75356" running="16541" waiting="1" ended="58815" arrived="58815" collisions="269" teleports="0" halting="6109" stopped="123" meanWaitingTime="0.82" meanTravelTime="1027.96" meanSpeed="8.46" meanSpeedRelative="0.54" discarded="0" duration="919"/>
+    <step time="27236.00" loaded="82034" inserted="75367" runni
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Vehicle 'bus_30300127.4' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27036.00.
-Warning: Vehicle 'bus_30300127.4' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00)
+Warning: Vehicle 'h07_5520'; junction collision with vehicle 'h07f_10040', lane=':cluster_5370429915_5370429917_2_1', gap=-6.32, time=27217.00, stage=move.
+Warning: No connection betw
