@@ -1,9 +1,10 @@
-﻿updated 2026-12-05T16:24:26
+﻿updated 2026-12-05T16:26:30
 sumo running: True
-    <step time="17211.00" loaded="25922" inserted="19326" running="1508" waiting="0" ended="17818" arrived="17818" collisions="17" teleports="0" halting="504" stopped="0" meanWaitingTime="0.60" meanTravelTime="1277.14" meanSpeed="9.81" meanSpeedRelative="0.59" discarded="0" duration="45"/>
-    <step time="17212.00" loaded="25922" inserted="19326" running="1507" waiting="0" ended="17819" arrived="17819" collisions="17" teleports="0" halting="511" stopped="0" meanWaitingTime="0.60" meanTravelTime="1277.13" meanSpeed="9.83" meanSpeedRelative="0.59" discarded="0" duration="37"/>
-    <step time="
+    <step time="18277.00" loaded="27126" inserted="20586" running="1528" waiting="0" ended="19058" arrived="19058" collisions="23" teleports="0" halting="451" stopped="0" meanWaitingTime="0.60" meanTravelTime="1280.28" meanSpeed="10.42" meanSpeedRelative="0.62" discarded="0" duration="152"/>
+    <step time="18278.00" loaded="27126" inserted="20586" running="1528" waiting="0" ended="19058" arrived="19058" collisions="23" teleports="0" halting="463" stopped="0" meanWaitingTime="0.60" meanTravelTime="1280.28" meanSpeed="10.36" meanSpeedRelative="0.62" discarded="0" duration="57"/>
+    <step time="18279.00" loaded="27126" inserted="20589" running="1531" waiting="0" ended="19058" a
 st_14400.00.xml.gz
 st_16200.00.xml.gz
+st_18000.00.xml.gz
 Warning: Vehicle 'h04_1223' performs emergency braking on lane '94501221#13_1' with decel=9.00, wished=4.50, severity=1.00, time=16635.00.
 Warning: Vehicle 'h04f_761'; junction collision with vehicle 'h
