@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T09:47:21
+﻿updated 2026-12-05T09:49:25
 sumo running: True
-    <step time="65481.00" loaded="577386" inserted="574993" running="19105" waiting="14" ended="555888" arrived="555888" collisions="845" teleports="4" halting="7672" stopped="142" meanWaitingTime="1.28" meanTravelTime="1167.81" meanSpeed="7.76" meanSpeedRelative="0.49" discarded="0" duration="1042"/>
-    <step time="65482.00" loaded="577386" inserted="575006" running="19107" waiting="13" ended="555899" arrived="555899" collisions="846" teleports="4" halting="7717" stopped="139" meanWaitingTime="1.28" meanTravelTime="1167.80" meanSpeed="7.76" meanSpeedRelative="0.49" discarded="0" duration="731"/>
-    <step time="65483.00" loaded="577386" inserted="575019" running="19111" waiting="13" ended="555908" arrived="555908" 
+    <step time="65603.00" loaded="580382" inserted="576853" running="19188" waiting="14" ended="557665" arrived="557665" collisions="870" teleports="4" halting="7227" stopped="128" meanWaitingTime="1.28" meanTravelTime="1168.08" meanSpeed="7.75" meanSpeedRelative="0.50" discarded="0" duration="837"/>
+    <step time="65604.00" loaded="580382" inserted="576866" running="19194" waiting="15" ended="557672" arrived="557672" collisions="870" teleports="4" halting="7198" stopped="129" meanWaitingTime="1.28" meanTravelTime="1168.08" meanSpeed="7.84" meanSpeedRelative="0.50" discarded="0" duration="646"/>
+    <step time="65605.00" loaded="580382" inserted="576884" running="19197" waitin
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
-Warning: Vehicle 'bus_30300108.30' performs emergency stop at the end of lane '53259881#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=65482.00.
-Warning: Vehicle 'bus_30300066.29'; colli
+Warning: Vehicle 'bus_30300127.23' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=65602.00.
+Warning: Vehicle 'h17_11963_d21746'; collision with vehicle 'h18_278', lane='776768207#5_0', gap=-6.38, time=65602.00, 
