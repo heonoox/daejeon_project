@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T15:03:32
+﻿updated 2026-12-05T15:05:36
 sumo running: True
-    <step time="27635.00" loaded="87760" inserted="81082" running="17067" waiting="6" ended="64015" arrived="64015" collisions="297" teleports="0" halting="6316" stopped="121" meanWaitingTime="0.82" meanTravelTime="1026.63" meanSpeed="8.42" meanSpeedRelative="0.53" discarded="0" duration="820"/>
-    <step time="27636.00" loaded="87760" inserted="81095" running="17064" waiting="6" ended="64031" arrived="64031" collisions="297" teleports="0" halting="6314" stopped="122" meanWaitingTime="0.82" meanTravelTime="1026.69" meanSpeed="8.40" meanSpeedRelative="0.53" discarded="0" duration="1047"/>
-    <step time="27637.00" loaded="87760" inserted="81107" running="17063" waiting="6" ended="64044" arrive
+    <step time="27759.00" loaded="90672" inserted="82903" running="17294" waiting="8" ended="65609" arrived="65609" collisions="304" teleports="0" halting="6426" stopped="109" meanWaitingTime="0.82" meanTravelTime="1027.34" meanSpeed="8.46" meanSpeedRelative="0.53" discarded="0" duration="628"/>
+    <step time="27760.00" loaded="90672" inserted="82913" running="17292" waiting="8" ended="65621" arrived="65621" collisions="304" teleports="0" halting="6302" stopped="109" meanWaitingTime="0.82" meanTravelTime="1027.29" meanSpeed="8.46" meanSpeedRelative="0.53" discarded="0" duration="668"/>
+    <step time="27761.00" loaded="90672" inserted="82929" running="17292" wai
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: No connection between edge '493050622-AddedOffRampEdge' and edge 'sw_112_111' found.
-Warning: No connection between edge '493050622-AddedOffRampEdge' and edge 'sw_112_111
+Warning: Vehicle 'bus_30300155.4'; junction collision with vehicle 'h07_6904_d8141', lane=':5648718756_0_1', gap=-6.11, time=27762.00, stage=move.
+Warning: Vehicle 'h07f_11840' perfor
