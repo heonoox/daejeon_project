@@ -89,6 +89,31 @@ rmlog = open(OUT + '/removed.csv', 'a', encoding='utf-8'); rmlog.write('time,veh
 log = open(OUT + '/replan.csv', 'a', encoding='utf-8'); log.write('time,person,stop,old_lines,new_legs,est_arrival\n')
 seen, tries = {}, collections.Counter(); nre = nfail = 0
 SKIP = set(filter(None, os.environ.get('SKIP', '').split(',')))  # 재탐색 뒤 SUMO가 죽은 승객(12/4 pb314221: 06:09 두 번 같은 자리에서 SUMO 비정상 종료)
+def reattach():  # 저장본을 불러오면 정류장에서 차를 기다리던 승객이 정류장 대기 명단에서 빠져 버스를 못 탐(12/5 확인: 재시작 직후 탑승 1/3~1/4).
+    # 그런 승객의 남은 계획을 같은 내용으로 다시 붙여(정류장 대기 -> 같은 노선 탑승 -> 나머지) 정류장에 다시 세움
+    at = collections.defaultdict(list)
+    for s in stops: at[traci.busstop.getLaneID(s)].append((traci.busstop.getStartPos(s), traci.busstop.getEndPos(s), s))
+    onlist = {p for s in stops for p in traci.busstop.getPersonIDs(s)}
+    fixed = skipped = 0
+    for p in traci.person.getIDList():
+        if p in onlist or traci.person.getVehicle(p): continue
+        try:
+            n = traci.person.getRemainingStages(p); stg = [traci.person.getStage(p, k) for k in range(n)]
+            if stg[0].type != 3: continue
+            ln, x = traci.person.getLaneID(p), traci.person.getLanePosition(p)
+            cand = [s for a, b, s in at.get(ln, []) if a - 10 <= x <= b + 10]
+            if not cand or any((g.type == 2 and not g.edges) or g.type not in (1, 2, 3) for g in stg[1:]): skipped += 1; continue
+            for k in range(n - 1, 0, -1): traci.person.removeStage(p, k)
+            traci.person.appendWaitingStage(p, 0, 'reattach', cand[0])
+            for g in stg:
+                if g.type == 3: traci.person.appendDrivingStage(p, edge.get(g.destStop, g.edges[-1] if g.edges else ''), g.line, g.destStop)
+                elif g.type == 1: traci.person.appendWaitingStage(p, max(g.travelTime, 0), g.description or 'waiting', g.destStop)
+                else: traci.person.appendWalkingStage(p, list(g.edges), min(max(g.arrivalPos, 0), traci.lane.getLength(g.edges[-1] + '_0')), stopID=g.destStop)
+            traci.person.removeStage(p, 0); fixed += 1
+        except traci.TraCIException as e:
+            skipped += 1; print('다시 세우기 실패', p, e, flush=True)
+    print(f'저장본 불러온 뒤 정류장에 다시 세운 승객 {fixed}, 못 한 승객 {skipped}, 원래 명단에 있던 승객 {len(onlist)}', flush=True)
+if '--load-state' in SARGS: reattach()
 t = traci.simulation.getTime(); END = float(SARGS[SARGS.index('--end') + 1])
 while t < END and traci.simulation.getMinExpectedNumber() > 0:
     t += 60; traci.simulationStep(t); dead = set()  # 이번 분에 뺀 차(같은 목록에서 다시 묻지 않게)
