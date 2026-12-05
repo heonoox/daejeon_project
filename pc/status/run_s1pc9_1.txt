@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T21:34:33
+﻿updated 2026-12-05T21:36:38
 sumo running: True
-    <step time="42809.00" loaded="272853" inserted="267728" running="12002" waiting="16" ended="255726" arrived="255726" collisions="1565" teleports="0" halting="4432" stopped="158" meanWaitingTime="1.28" meanTravelTime="1174.71" meanSpeed="8.59" meanSpeedRelative="0.54" discarded="0" duration="380"/>
-    <step time="42810.00" loaded="272853" inserted="267737" running="11999" waiting="16" ended="255738" arrived="255738" collisions="1565" teleports="0" halting="4449" stopped="163" meanWaitingTime="1.28" meanTravelTime="1174.67" meanSpeed="8.59" meanSpeedRelative="0.54" discarded="0" duration="475"/>
-    <step time="42811.00" loaded="272853" inserted="267747" running="11995" waiting="16
+    <step time="43066.00" loaded="274982" inserted="270460" running="12075" waiting="21" ended="258385" arrived="258385" collisions="1595" teleports="0" halting="4104" stopped="162" meanWaitingTime="1.28" meanTravelTime="1174.74" meanSpeed="8.72" meanSpeedRelative="0.55" discarded="0" duration="560"/>
+    <step time="43067.00" loaded="274982" inserted="270472" running="12078" waiting="21" ended="258394" arrived="258394" collisions="1595" teleports="0" halting="4121" stopped="158" meanWaitingTime="1.28" meanTravelTime="1174.74" meanSpeed="8.71" meanSpeedRelative="0.55" discarded="0" duration="484"/>
+    <step time="43068.00" loaded="274982
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -11,5 +11,5 @@ st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
 st_41400.00.xml.gz
-Warning: Vehicle 'h11_1697_d2918'; junction collision with vehicle 'h11_4659_d549', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.09, time=42699.00, stage=move.
-Warning: No c
+Warning: Vehicle 'bus_30300094.10' performs emergency stop at the end of lane '481846693#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=43062.00.
+Warning: Vehicle 'h11_9232'; junction collision with vehicle 'h11_8003_d14503', lane=':cluster_12599742068_12599742072_cluster_11952286235_894757
