@@ -5,6 +5,7 @@
       역방향도 허용한다(shortcut: 짝 없는 진짜 일방통행도 양방향으로 잡힘 — SUMO 결과와 비교해 남는 차이는 그 탓일 수 있음).
       정류장은 이름이 같은 정류장 중 그 방향 길이 가장 짧아지는 것을 고르고(Viterbi),
       그 정류장에 들르느라 300 m 넘게 돌아가면 '이 방향엔 정류장 없음'으로 보고 건너뛴다.
+      실제로 서는 곳은 처음 모델처럼 길 30 m 안 기존 정류장 전부이되, 진행 방향 오른쪽에 있는 것만 센다.
       끝 정류장은 트램역 이름 대신 역 앞 버스정류장(석교: 한화생명이글스파크, 산성: 유천동서대전농협)으로 한다.
 입력: public/data/scenario/virtual_scenario.json(지선 정류장 순서)   출력: ppt/지선_방향별_경로.md, ppt/대화_분석/지선_방향별_경로.json
 """
@@ -76,46 +77,73 @@ def route(s, t):
     _cache[(s, t)] = (dist[t], pts)
     return _cache[(s, t)]
 
-stops_by_name = defaultdict(list)
+stops_by_name = defaultdict(list); ALL_STOPS = []
 for f in J("public/data/bus/bus_stops.geojson")["features"]:
     stops_by_name[f["properties"]["name"]].append((f["properties"]["stopId"], tuple(f["geometry"]["coordinates"])))
+    ALL_STOPS.append((f["properties"]["stopId"], tuple(f["geometry"]["coordinates"]), f["properties"]["name"]))
 TERMINAL = {"보문산공원(대전한화생명볼파크)": "한화생명이글스파크", "유천(유천시장)": "유천동서대전농협"}
 
+def viterbi(seq):
+    """이름 순서 → 이름마다 후보 정류장 중 전체 길이가 가장 짧은 조합. (총길이, 고른 정류장들)"""
+    cands = [[(sid, c, snap(c)) for sid, c in stops_by_name[nm]] for nm in seq]
+    best = [{k: (0.0, None) for k in range(len(cands[0]))}]
+    for i in range(1, len(seq)):
+        best.append({k: min(((best[-1][j][0] + route(cands[i - 1][j][2], nb)[0], j) for j in best[-1]), key=lambda x: x[0])
+                     for k, (_, _, nb) in enumerate(cands[i])})
+    k = min(best[-1], key=lambda k: best[-1][k][0]); total = best[-1][k][0]; pick = []
+    for i in range(len(seq) - 1, -1, -1):
+        pick.append(k); k = best[i][k][1]
+    pick = pick[::-1]
+    return total, [(seq[i],) + cands[i][pick[i]] for i in range(len(seq))]
+
 def plan(names):
-    """정류장 이름 순서 → 방향 있는 길. 이름마다 후보 정류장 중 전체 길이가 가장 짧은 조합(Viterbi)."""
+    """정류장 이름 순서 → 방향 있는 길. 한쪽에만 있는 정류장에 들르느라 많이 돌면(그 이름을 빼고 다시 골랐을 때
+    SKIP_M 넘게 짧아지면) 가장 많이 줄어드는 이름부터 하나씩 뺀다."""
     seq = []
     for nm in names:
         nm = TERMINAL.get(nm, nm)
         if not seq or seq[-1] != nm:
             seq.append(nm)
-    cands = [[(sid, c, snap(c)) for sid, c in stops_by_name[nm]] for nm in seq]
-    best = [{k: (0.0, None) for k in range(len(cands[0]))}]
-    for i in range(1, len(seq)):
-        layer = {}
-        for k, (_, _, nb) in enumerate(cands[i]):
-            layer[k] = min(((best[-1][j][0] + route(cands[i - 1][j][2], nb)[0], j) for j in best[-1]), key=lambda x: x[0])
-        best.append(layer)
-    k = min(best[-1], key=lambda k: best[-1][k][0]); pick = []
-    for i in range(len(seq) - 1, -1, -1):
-        pick.append(k); k = best[i][k][1]
-    pick = pick[::-1]
-    chosen = [(seq[i],) + cands[i][pick[i]] for i in range(len(seq))]
-    # 그 정류장에 들르느라 많이 돌아가면 이 방향엔 정류장이 없는 것으로 보고 뺀다
-    keep, skipped = [chosen[0]], []
-    for i in range(1, len(chosen) - 1):
-        a, b, c = keep[-1][3], chosen[i][3], chosen[i + 1][3]
-        via = route(a, b)[0] + route(b, c)[0]
-        direct = route(a, c)[0]
-        if via - direct > SKIP_M:
-            skipped.append((chosen[i][0], round(via - direct)))
-        else:
-            keep.append(chosen[i])
-    keep.append(chosen[-1])
+    total, keep = viterbi(seq); skipped = []
+    while len(seq) > 2:
+        sv, i = max((total - viterbi(seq[:i] + seq[i + 1:])[0], i) for i in range(1, len(seq) - 1))
+        if sv <= SKIP_M:
+            break
+        skipped.append((seq[i], round(sv))); seq = seq[:i] + seq[i + 1:]; total, keep = viterbi(seq)
     total, pts, legs = 0.0, [], []
     for a, b in zip(keep, keep[1:]):
         L, p = route(a[3], b[3]); total += L; pts += p; legs.append(round(L))
-    return {"정류장": [{"이름": k[0], "stopId": k[1], "lat": k[2][1], "lng": k[2][0]} for k in keep], "건너뜀": skipped,
+    # 실제로 서는 곳 = 이 방향 길에서 30 m 안, 진행 방향 오른쪽에 있는 기존 정류장 전부(처음 모델과 같은 30 m 규칙 + 방향)
+    on = []
+    for sid, c, nm in ALL_STOPS:
+        dd, at, side = side_of(c, pts)
+        if dd <= 30 and side < 0:
+            on.append((at, nm, sid, c))
+    on.sort()
+    st = []
+    for at, nm, sid, c in on:
+        if not st or st[-1]["이름"] != nm:
+            st.append({"이름": nm, "stopId": sid, "lat": c[1], "lng": c[0], "위치_m": round(at)})
+    for k in (keep[0], keep[-1]):   # 처음·끝 정류장은 꼭 넣음
+        if not any(x["stopId"] == k[1] for x in st):
+            st.insert(0 if k is keep[0] else len(st), {"이름": k[0], "stopId": k[1], "lat": k[2][1], "lng": k[2][0], "위치_m": 0 if k is keep[0] else round(total)})
+    return {"정류장": st, "경유": [k[0] for k in keep], "건너뜀": skipped,
             "길이_km": round(total / 1000, 2), "구간_m": legs, "경로": [[round(x, 6), round(y, 6)] for x, y in pts]}
+
+def side_of(p, line):
+    """점 p에서 선까지 거리(m), 선 위 위치(m), 부호(음수 = 진행 방향 오른쪽)."""
+    best, run = (1e18, 0.0, 0.0), 0.0
+    for a, b in zip(line, line[1:]):
+        L = d(a, b)
+        if L:
+            ax, ay, bx, by = (a[0] - p[0]) * 89900, (a[1] - p[1]) * 110540, (b[0] - p[0]) * 89900, (b[1] - p[1]) * 110540
+            t = max(0, min(1, -(ax * (bx - ax) + ay * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)))
+            dist = math.hypot(ax + t * (bx - ax), ay + t * (by - ay))
+            if dist < best[0]:
+                cross = (bx - ax) * (-ay) - (by - ay) * (-ax)   # (b-a) × (p-a)
+                best = (dist, run + t * L, cross)
+        run += L
+    return best
 
 V = J("public/data/scenario/virtual_scenario.json")
 out = {"설명": __doc__.split("\n")[0], "짝있는_링크": n_twin, "전체_링크": len(links), "노선": {}}

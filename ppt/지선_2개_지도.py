@@ -1,5 +1,5 @@
 """발표용 지도: 대전 전체(동 경계 · 트램 2호선 · 석교·산성 강조 · 지선 2개)와 두 동 확대(정류장 번호).
-입력: ppt/feeder_final_77_result.json(석교 6대), ppt/대화_분석/배분비교/산성동:6.json(산성 6대)
+입력: ppt/대화_분석/지선_방향별_경로.json(방향별 길 · 끝 = 트램역 앞 버스정류장, 석교 6대 · 산성 7대)
 출력: ppt/지선_2개_대전지도.png, ppt/지선_2개_확대.png   실행: python3 ppt/지선_2개_지도.py"""
 import json, math, os
 import matplotlib; matplotlib.use("Agg")
@@ -16,7 +16,13 @@ TRAM = [(f["geometry"]["coordinates"], f["properties"]["name"]) for f in J("publ
 TLINE = [v["line"] for v in J("public/data/tram/daejeon_tram_line_shape.json").values()]
 STOP = {}
 for f in J("public/data/bus/bus_stops.geojson")["features"]: STOP.setdefault(f["properties"]["name"], f["geometry"]["coordinates"])
-R = {"석교동": J("ppt/feeder_final_77_result.json")["석교동"]["방사형"], "산성동": J("ppt/대화_분석/배분비교/산성동:6.json")["산성동"]["방사형"]}
+DIRR = J("ppt/대화_분석/지선_방향별_경로.json")["노선"]
+R = {}
+for n in ("석교동", "산성동"):
+    x = DIRR[n[:2] + " 지선"]; st = x["갈때"]["정류장"] + x["올때"]["정류장"]
+    R[n] = {"경로": x["갈때"]["경로"] + x["올때"]["경로"], "정류장": [s["이름"] for s in st], "점": [(s["lng"], s["lat"]) for s in st]}
+    STOP.update({s["이름"]: (s["lng"], s["lat"]) for s in reversed(st)})   # 이름표는 갈 때 정류장 위치에
+BUS = {"석교동": 6, "산성동": 7}
 COL = {"석교동": "#E8422E", "산성동": "#2F6FE0"}
 ASP = 1 / math.cos(math.radians(36.3))
 polys = lambda g: [p[0] for p in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"])]
@@ -38,15 +44,15 @@ for n in R:
     xs, ys = zip(*R[n]["경로"])
     ax.annotate(f"{n} 지선", (sum(xs) / len(xs), sum(ys) / len(ys)), xytext=(60, -30) if n == "석교동" else (-95, -40), textcoords="offset points",
                 fontsize=13, fontweight="bold", color=COL[n], arrowprops=dict(arrowstyle="-", color=COL[n], lw=1))
-ax.plot([], [], color="#1D1D1F", lw=3, label="트램 2호선"); [ax.plot([], [], color=COL[n], lw=3.2, label=f"{n} 지선 (6대 · 8분)") for n in R]
+ax.plot([], [], color="#1D1D1F", lw=3, label="트램 2호선"); [ax.plot([], [], color=COL[n], lw=3.2, label=f"{n} 지선 ({BUS[n]}대 · 8분)") for n in R]
 ax.legend(loc="lower left", frameon=False, fontsize=11)
 fig.savefig(os.path.join(ROOT, "ppt/지선_2개_대전지도.png"), bbox_inches="tight", transparent=True); plt.close(fig)
 
 # 2) 두 동 확대: 노선마다 한 칸, 노선 둘레만
 d = lambda a, b: math.hypot((a[0] - b[0]) * 89900, (a[1] - b[1]) * 110540)
 OFF = [((8, 0), "left"), ((-8, 0), "right")]
-FIX = {"산성어린이도서관": ((-8, -12), "right"), "사정교": ((10, 6), "left"), "유천동서대전농협": ((14, -40), "left"), "유천(유천시장)": ((14, 10), "left"), "버드내네거리": ((14, -16), "left")}   # 겹치는 이름표만 옮김
-INFO = {"석교동": "대성삼거리 → 보문산공원역\n4.3 km · 정류장 12곳 · 6대 · 8분", "산성동": "보문산교통광장 → 사정교 → 유천역\n4.6 km · 정류장 15곳 · 6대 · 8분"}
+FIX = {"산성어린이도서관": ((-8, -12), "right"), "한화생명이글스파크": ((10, -14), "left"), "한밭종합운동장": ((10, -16), "left"), "서부종합시장": ((-10, 0), "right"), "상당": ((10, 0), "left"), "사정교": ((10, 6), "left"), "유천동서대전농협": ((14, -40), "left"), "유천(유천시장)": ((14, 10), "left"), "버드내네거리": ((14, -16), "left")}   # 겹치는 이름표만 옮김
+INFO = {"석교동": "대성삼거리 → 한화생명이글스파크(보문산공원역 앞)\n갈 때 4.1 · 올 때 4.2 km · 6대 · 8분", "산성동": "보문산교통광장 → 유천동서대전농협(유천역 앞)\n갈 때 · 올 때 4.2 km · 7대 · 8분"}
 RATIO = 1.0
 def panel(ax, n, r):
     base(ax, 0.8); c = COL[n]
@@ -54,7 +60,8 @@ def panel(ax, n, r):
     hy = max((max(ys) - min(ys)) / 2 + 0.004, ((max(xs) - min(xs)) / 2 + 0.004) / (ASP * RATIO))   # 칸 비율 RATIO(가로/세로)에 맞춤
     x0, x1, y0, y1 = cx - hy * ASP * RATIO, cx + hy * ASP * RATIO, cy - hy, cy + hy
     ax.plot(*zip(*r["경로"]), color=c, lw=5, zorder=4, solid_capstyle="round")
-    seq = [s for i, s in enumerate(r["정류장"]) if s not in r["정류장"][i + 1:]]
+    for p in r["점"]: ax.scatter(*p, s=22, color=c, zorder=5)   # 양쪽 방향 정류장 전부
+    seq = [s for i, s in enumerate(r["정류장"]) if s not in r["정류장"][:i]]   # 이름표는 한 번만(갈 때 순서, 올 때에만 있는 곳은 뒤에)
     for j, s in enumerate(seq):
         if s in STOP:
             ax.scatter(*STOP[s], s=60, color="white", ec=c, lw=2, zorder=5)

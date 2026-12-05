@@ -2374,8 +2374,8 @@ function ScenarioSummary({ data }) {
       </div>
       {data.feeders.map((f) => (
         <div className="sc-block" key={f.route.routeId}>
-          <div className="sc-title" style={{ color: FEEDER_COLORS[f.route.routeId] }}>{f.route.routeNo} (+6대 · 8분)</div>
-          <div className="sc-row">편도 {f.route.runDistKm} km · 약 {Math.round(f.effect.oneWayMin)}분 · 정류장 {Math.ceil(f.stops.length / 2)}곳</div>
+          <div className="sc-title" style={{ color: FEEDER_COLORS[f.route.routeId] }}>{f.route.routeNo} (+{f.route.buses}대 · 8분)</div>
+          <div className="sc-row">갈 때 {f.route.runDistKm} km · 올 때 {f.route.backDistKm} km · 정류장 {f.route.stopsGo}·{f.route.stopsBack}곳</div>
           <div className="sc-row">더 빨리 가는 노인 <b>{f.effect.faster.toLocaleString()}명</b> (1명당 {f.effect.minPer}분)</div>
           <div className="sc-row">트램에 처음 닿는 노인 <b>{f.effect.newReach.toLocaleString()}명</b></div>
           <div className="sc-row">하루 승차 {(f.effect.tramDaily + f.effect.lifeDaily).toLocaleString()}회 · 1대 최대 약 {f.effect.peakOnboard}명</div>
@@ -2386,7 +2386,7 @@ function ScenarioSummary({ data }) {
         {Object.entries(data.tramAdd).map(([k, v]) => (
           <div className="sc-row" key={k}>{k.replace(/\(.*\)/, '')} <b>+{v.toLocaleString()}명/일</b></div>
         ))}
-        <div className="sc-row">예비차 2대 · 새 버스 0대</div>
+        <div className="sc-row">예비차 {data.spare}대 · 새 버스 0대</div>
       </div>
     </div>
   )
@@ -3090,7 +3090,7 @@ export default function TransitMap() {
   const [layers, setLayers] = useState(INITIAL_LAYER_STATE)
 
   // 현재 / 가상: 가상은 201·106·605·706 배차를 늘려 14대를 빼고(버스가 덜 다님),
-  // 석교·산성 지선 2개(각 6대·8분)를 더한다. 나머지 화면 구조는 현재와 같다.
+  // 석교(6대)·산성(7대) 지선 2개(8분, 방향별 도로)를 더한다. 나머지 화면 구조는 현재와 같다.
   const [scenario, setScenario] = useState('현재')
   const [virtualScenario, setVirtualScenario] = useState(null)
   const V = scenario === '가상' ? virtualScenario : null
@@ -4371,10 +4371,10 @@ export default function TransitMap() {
               <Pane name="virtualFeederPane" style={{ zIndex: 640 }}>
                 {V.feeders.map((f) => (
                   <Polyline key={f.route.routeId} positions={f.line.geometry.coordinates.map(([x, y]) => [y, x])} color={FEEDER_COLORS[f.route.routeId]} weight={6} opacity={0.9}>
-                    <Tooltip sticky>{f.route.routeNo} · 6대 · 8분 · 편도 {f.route.runDistKm} km</Tooltip>
+                    <Tooltip sticky>{f.route.routeNo} · {f.route.buses}대 · 8분 · 갈 때 {f.route.runDistKm} km · 올 때 {f.route.backDistKm} km</Tooltip>
                   </Polyline>
                 ))}
-                {V.feeders.flatMap((f) => f.stops.slice(0, Math.ceil(f.stops.length / 2)).map((st) => (
+                {V.feeders.flatMap((f) => f.stops.map((st) => (
                   <CircleMarker key={`${f.route.routeId}-${st.seq}`} center={[st.lat, st.lng]} radius={5} color={FEEDER_COLORS[f.route.routeId]} weight={2} fillColor="#fff" fillOpacity={1}>
                     <Tooltip>{f.route.routeNo} · {st.name}</Tooltip>
                   </CircleMarker>
