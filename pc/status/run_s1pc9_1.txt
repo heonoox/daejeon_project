@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T19:46:25
+﻿updated 2026-12-05T19:48:30
 sumo running: True
-    <step time="31707.00" loaded="153060" inserted="144578" running="20094" waiting="15" ended="124484" arrived="124484" collisions="365" teleports="0" halting="7399" stopped="152" meanWaitingTime="0.90" meanTravelTime="1084.58" meanSpeed="8.23" meanSpeedRelative="0.53" discarded="0" duration="1475"/>
-    <step time="31708.00" loaded="153060" inserted="144601" running="20102" waiting="14" ended="124499" arrived="124499" collisions="365" teleports="0" halting="7450" stopped="158" meanWaitingTime="0.90" meanTravelTime="1084.57" meanSpeed="8.22" meanSpeedRelative="0.53" discarded="0" duration="1144"/>
-    <step tim
+    <step time="31788.00" loaded="153060" inserted="145953" running="20274" waiting="14" ended="125679" arrived="125679" collisions="375" teleports="0" halting="8412" stopped="135" meanWaitingTime="0.91" meanTravelTime="1085.99" meanSpeed="7.68" meanSpeedRelative="0.49" discarded="0" duration="1263"/>
+    <step time="31789.00" loaded="153060" inserted="145967" running="20272" waiting="14" ended="125695" arrived="125695" collisions="375" teleports="0" halting="8456" stopped="135" meanWaitingTime="0.91" meanTravelTime="1085.93" meanSpeed="7.66" meanSpeedRelative="0.49" discarded="0" duration="1231"/>
+    <step time="31790.00" loaded="153060" inse
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_227_228' found.
-Warning: No connection between edge '7745
+Warning: No connection between edge '774546693#2' and edge 'tr_232_233' found.
+Warning: Vehicle 'bus_30300127.1' performs emergency
