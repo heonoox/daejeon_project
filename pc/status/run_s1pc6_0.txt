@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T14:34:35
+﻿updated 2026-12-05T14:36:40
 sumo running: True
-    <step time="25829.00" loaded="61752" inserted="54825" running="11595" waiting="1" ended="43230" arrived="43230" collisions="169" teleports="0" halting="4312" stopped="77" meanWaitingTime="0.80" meanTravelTime="1086.54" meanSpeed="8.26" meanSpeedRelative="0.54" discarded="0" duration="1124"/>
-    <step time="25830.00" loaded="61752" inserted="54836" running="11597" waiting="0" ended="43239" arrived="43239" collisions="170" teleports="0" halting="4261" stopped="74" meanWaitingTime="0.80" meanTravelTime="1086.56" meanSpeed="8.23" meanSpeedRelative="0.54" discarded="0" duration="632"/>
-    <step time="25831.00" loaded="61752" inserted="54851" running="11604" waiting="0" ended="43247" arrived="43247" collisions="170" teleports="0" halting="4270" stopped="73" meanWaitingTime="0.80" meanTravelTime="1086.51" meanSpeed="8.22
+    <step time="25981.00" loaded="64590" inserted="57018" running="12402" waiting="3" ended="44616" arrived="44616" collisions="180" teleports="0" halting="4424" stopped="105" meanWaitingTime="0.80" meanTravelTime="1077.84" meanSpeed="8.37" meanSpeedRelative="0.55" discarded="0" duration="869"/>
+    <step time="25982.00" loaded="64590" inserted="57040" running="12418" waiting="2" ended="44622" arrived="44622" collisions="180" teleports="0" halting="4433" stopped="106" meanWaitingTime="0.80" meanTravelTime="1077.76" meanSpeed="8.37" meanSpeedRelative="0.55" discarded="0" duration="1625"/>
+    <step time="25983.00" loaded="64590" inserted="57051" running="12420" waiting="1" ended="44631" arrived="44631" collisions="180" teleports="0" halting="4419" stopped="109" meanWaitingT
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,5 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: No connection between stop 'stop_8001219' and stop 'stop_8001704' found.
-Warning: Vehicle 'h07f_7861_d8694' 
+Warning: Vehicle 'h07f_9738_d9482' performs emergency braking on lane '550127058#2_3' with decel=9.00, wished=4.50, severity=1.00, time=25952.00.
+Warning: Vehicle 'h06_7955' performs emergency
