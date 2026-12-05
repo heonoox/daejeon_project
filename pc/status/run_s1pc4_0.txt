@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T13:16:02
+﻿updated 2026-12-05T13:18:06
 sumo running: True
-    <step time="20646.00" loaded="29907" inserted="23386" running="1389" waiting="0" ended="21997" arrived="21997" collisions="37" teleports="0" halting="398" stopped="10" meanWaitingTime="0.62" meanTravelTime="1272.76" meanSpeed="10.41" meanSpeedRelative="0.64" discarded="0" duration="56"/>
-    <step time="20647.00" loaded="29907" inserted="23388" running="1387" waiting="0" ended="22001" arrived="22001" collisions="37" teleports="0" halting="404" stopped="9" meanWaitingTime="0.62" meanTravelTime="1272.73" meanSpeed="10.33" meanSpeedRelative="0.63" discarded="0" duration="40"/>
-    <step time="20648.00" loaded="29907" inserted="23388" running="1385" waiting="0" ended="22003" arrived="22003" collisions="37" teleports="0" halting="414" stopped="10" meanWaitingTime="0.62" meanTravelTime="1272.80" meanSpeed="10.21" meanSpe
+    <step time="20674.00" loaded="29907" inserted="23415" running="1381" waiting="0" ended="22034" arrived="22034" collisions="38" teleports="0" halting="439" stopped="5" meanWaitingTime="0.62" meanTravelTime="1272.69" meanSpeed="9.76" meanSpeedRelative="0.60" discarded="0" duration="145"/>
+    <step time="20675.00" loaded="29907" inserted="23415" running="1379" waiting="0" ended="22036" arrived="22036" collisions="38" teleports="0" halting="430" stopped="5" meanWaitingTime="0.62" meanTravelTime="1272.62" meanSpeed="9.82" meanSpeedRelative="0.60" discarded="0" duration="35"/>
+    <step time="20676.00" loaded="29907" inserted="23416" running="1379" waiting="0" ended="22037" arrived="22037" collisions="38" teleports="0" halting="434" stopped="8" meanWaitingTime="0.62" meanTravelTime="1272.61" meanSpeed="9.87" meanSpeedRelat
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
-Warning: Vehicle 'h04_1740'; junction collision with vehicle 'h04_2286', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.18, time=18854.00, stage=move.
-Warning: Vehicle 'h04_2431'; junction co
+Warning: Vehicle 'h05_2338' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=20639.00.
+Warning: Vehicle 'h05f_16'; junction collision with vehicle 'h05_3054', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1mo
