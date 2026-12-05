@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T11:30:28
+﻿updated 2026-12-05T11:32:32
 sumo running: True
-    <step time="72835.00" loaded="657556" inserted="655915" running="9778" waiting="5" ended="646137" arrived="646137" collisions="1731" teleports="5" halting="4035" stopped="169" meanWaitingTime="1.40" meanTravelTime="1191.23" meanSpeed="7.89" meanSpeedRelative="0.50" discarded="0" duration="364"/>
-    <step time="72836.00" loaded="657556" inserted="655927" running="9785" waiting="5" ended="646142" arrived="646142" collisions="1731" teleports="5" halting="4051" stopped="171" meanWaitingTime="1.40" meanTravelTime="1191.22" meanSpeed="7.89" meanSpeedRelative="0.50" discarded="0" duration="207"/>
-    <st
+    <step time="73188.00" loaded="660403" inserted="658443" running="9584" waiting="7" ended="648859" arrived="648859" collisions="1760" teleports="5" halting="3896" stopped="169" meanWaitingTime="1.40" meanTravelTime="1192.00" meanSpeed="8.03" meanSpeedRelative="0.50" discarded="0" duration="356"/>
+    <step time="73189.00" loaded="660403" inserted="658453" running="9584" waiting="6" ended="648869" arrived="648869" collisions="1760" teleports="5" halting="3920" stopped="165" meanWaitingTime="1.40" meanTravelTime="1191.99" meanSpeed="8.02" meanSpeedRelative="0.50" discarded="0" duration="231"/>
+    <step time="73190.00" loaded="660403" inserted="658461" running="9585" waiting="7" ended="648876" arrived="648876" collisions="1760" teleports="5" halting="3819" stopped="161" meanWaitingTime="1.40" meanTr
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
@@ -11,5 +11,5 @@ st_66600.00.xml.gz
 st_68400.00.xml.gz
 st_70200.00.xml.gz
 st_72000.00.xml.gz
-Warning: Vehicle 'bus_30300088.61' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=72843.00.
-Warning: Vehicle 'bus_30300001.21' performs emergency stop at the end of lane '468281987#1_2' because of a red traffic light (decel=0.00, offse
+Warning: Teleporting person 'pb112920'; waited too long, from edge '1427332892', time=73155.00.
+Warning: Vehicle 'h19_10755' performs
