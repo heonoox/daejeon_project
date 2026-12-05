@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T23:24:51
+﻿updated 2026-12-05T23:26:55
 sumo running: True
-    <step time="54981.00" loaded="418709" inserted="413980" running="15235" waiting="7" ended="398745" arrived="398745" collisions="2820" teleports="0" halting="5542" stopped="144" meanWaitingTime="1.28" meanTravelTime="1177.23" meanSpeed="8.14" meanSpeedRelative="0.53" discarded="0" duration="590"/>
-    <step time="54982.00" loaded="418709" inserted="413992" running="15236" waiting="5" ended="398756" arrived="398756" collisions="2820" teleports="0" halting="5514" stopped="142" meanWaitingTime="1.28" meanTravelTime="1177.21" meanSpeed="8.16" meanSpeedRelative="0.53" discarded="0" duration="612"/>
-    <step time="54983.00" loaded="418709" inserted="414012" running="15237" waiting="6" ended="398775" arrived="398775" collisions="2820" teleports="0" halting="5
+    <step time="55212.00" loaded="421658" inserted="417340" running="15541" waiting="2" ended="401799" arrived="401799" collisions="2850" teleports="0" halting="5717" stopped="141" meanWaitingTime="1.28" meanTravelTime="1176.19" meanSpeed="8.33" meanSpeedRelative="0.53" discarded="0" duration="397"/>
+    <step time="55213.00" loaded="421658" inserted="417357" running="15543" waiting="3" ended="401814" arrived="401814" collisions="2850" teleports="0" halting="5759" stopped="139" meanWaitingTime="1.28" meanTravelTime="1176.17" meanSpeed="8.32" meanSpeedRelative="0.53" discarded="0" duration="434"/>
+    <step time="55214.00" loaded
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -18,5 +18,5 @@ st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
 st_54000.00.xml.gz
-Warning: Vehicle 'h14_2644_d562' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=54988.00.
-Warning: Vehicle 'bus_30300088.40' performs emergency stop at the end of lane '-44291630#0_0' because of a red
+Warning: Vehicle 'bus_30300037.47'; junction collision with vehicle 'h14_8903', lane=':cluster_13647471800_8946214763_3_2', gap=-10.40, time=55127.00, stage=move.
+Warning: Vehicle 'h15_1909_d50
