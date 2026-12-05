@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T13:32:33
+﻿updated 2026-12-05T13:34:37
 sumo running: True
-    <step time="22435.00" loaded="36090" inserted="29458" running="4376" waiting="5" ended="25082" arrived="25082" collisions="45" teleports="0" halting="1595" stopped="41" meanWaitingTime="0.71" meanTravelTime="1223.58" meanSpeed="8.68" meanSpeedRelative="0.56" discarded="0" duration="116"/>
-    <step time="22436.00" loaded="36090" inserted="29463" running="4377" waiting="5" ended="25086" arrived="25086" collisions="45" teleports="0" halting="1593" stopped="41" meanWaitingTime="0.71" meanTravelTime="1223.44" meanSpeed="8.67" meanSpeedRelative="0.56" discarded="0" duration="258"/>
-    <step time="22437.00" loaded="36090" inserted="29470" running="4381" waiting="5" ended
+    <step time="22909.00" loaded="39609" inserted="32255" running="5319" waiting="4" ended="26936" arrived="26936" collisions="54" teleports="0" halting="1777" stopped="46" meanWaitingTime="0.74" meanTravelTime="1187.74" meanSpeed="9.32" meanSpeedRelative="0.59" discarded="0" duration="358"/>
+    <step time="22910.00" loaded="39609" inserted="32257" running="5318" waiting="4" ended="26939" arrived="26939" collisions="54" teleports="0" halting="1793" stopped="46" meanWaitingTime="0.74" meanTravelTime="1187.69" meanSpeed="9.28" meanSpeedRelative="0.58" discarded="0" duration="165"/>
+    <ste
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
 st_21600.00.xml.gz
-Warning: Teleporting person 'pt480608x'; waited too long, from edge '972224171#1', time=22203.00.
-Warning: Teleporting person 'pb227263'; waited too long, from edge '-25521607#2', time=2
+Warning: Teleporting person 'pb206353'; waited too long, from edge '888676299#1', time=22882.00.
+Warning: Teleporting person 'pb313896x'; 
