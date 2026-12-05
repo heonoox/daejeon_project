@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T20:48:47
+﻿updated 2026-12-05T20:50:52
 sumo running: True
-    <step time="37062.00" loaded="214165" inserted="209072" running="12797" waiting="5" ended="196275" arrived="196275" collisions="1043" teleports="0" halting="4671" stopped="145" meanWaitingTime="1.29" meanTravelTime="1165.88" meanSpeed="8.58" meanSpeedRelative="0.54" discarded="0" duration="353"/>
-    <step time="37063.00" loaded="214165" inserted="209085" running="12798" waiting="4" ended="196287" arrived="196287" collisions="1043" teleports="0" halting="4694" stopped="137" meanWaitingTime="1.29" meanTravelTime="1165.88" meanSpeed="8.54" meanSpeedRelative="0.54" discarded="0" duration="564"/>
-    <step time="37064.00" loaded="214165" inserted="209096" running="12795" waiting="4" ended="196301" arrived="196301" collisions="1043" teleports="0" halting="4737" stopped="136" meanWaitingTime="1.29" meanTravelTime="1165.96" meanSpeed="8.51" meanSpeedRelative="0.53" discarded="0" duration="382"
+    <step time="37334.00" loaded="218129" inserted="211756" running="12509" waiting="2" ended="199247" arrived="199247" collisions="1069" teleports="0" halting="4909" stopped="157" meanWaitingTime="1.30" meanTravelTime="1167.71" meanSpeed="8.05" meanSpeedRelative="0.51" discarded="0" duration="333"/>
+    <step time="37335.00" loaded="218129" inserted="211763" running="12502" waiting="2" ended="199261" arrived="199261" collisions="1069" teleports="0" halting="4912" stopped="153" meanWaitingTime="1.30" meanTravelTime="1167.66" meanSpeed="8.03" meanSpeedRelative="0.51" discarded="0" duration="497"/>
+    <step time="37336.00" loaded="218129" inserted="211772" running="12498
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
 st_36000.00.xml.gz
-Warning: No connection between stop 'stop_8001167' and stop 'stop_8001166' found.
-Warning: No connection between stop 'ts_tr_221_222' and sto
+Warning: Vehicle 'h09_13642' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=37236.00.
+Warning: Vehicle 'h10f_2998_d10529'; junction collision with vehicle 'h10_1184', lane=':cluster_3957030760_cluster_1074
