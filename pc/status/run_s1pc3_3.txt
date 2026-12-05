@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T09:53:32
+﻿updated 2026-12-05T09:55:36
 sumo running: True
-    <step time="65833.00" loaded="583440" inserted="580387" running="19280" waiting="15" ended="561107" arrived="561107" collisions="893" teleports="4" halting="8151" stopped="140" meanWaitingTime="1.28" meanTravelTime="1168.54" meanSpeed="7.49" meanSpeedRelative="0.48" discarded="0" duration="1036"/>
-    <step time="65834.00" loaded="583440" inserted="580401" running="19280" waiting="13" ended="561121" arrived="561121" collisions="893" teleports="4" halting="8135" stopped="139" meanWaitingTime="1.28" meanTravelTime="1168.55" meanSpeed="7.50" meanSpeedRelative="0.48" discarded="0" duration="1383"/>
-    <step time="65835.00" loaded="583440" inserted="580419" running="19283" waiting="13" ended="561136" arrived="561136" collis
+    <step time="65955.00" loaded="586480" inserted="582219" running="19238" waiting="16" ended="562981" arrived="562981" collisions="906" teleports="4" halting="7417" stopped="137" meanWaitingTime="1.28" meanTravelTime="1168.80" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="1080"/>
+    <step time="65956.00" loaded="586480" inserted="582232" running="19240" waiting="16" ended="562992" arrived="562992" collisions="906" teleports="4" halting="7439" stopped="134" meanWaitingTime="1.28" meanTravelTime="1168.80" meanSpeed="7.80" meanSpeedRelative="0.50" discarded="0" duration="1173"/>
+    <step time="65957.00" loaded="586480" inserted="582246" running="19242" waiting="16" 
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
-Warning: No connection between edge '66642155#2' and edge 'tr_235_236' found.
-Warning: No connection between edge '66642155#2' and edge 'tr_231_23
+Warning: Vehicle 'bus_30300083.33' performs emergency stop at the end of lane '28724790#10_0' because of a red traffic light (decel=0.00, offset=4.00), time=65938.00.
+Warning: Vehicle 'bus_30300083.33' performs emergency stop at the end of lane '28724790#10_0' because of a red traffic light (de
