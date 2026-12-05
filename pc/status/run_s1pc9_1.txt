@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T22:05:45
+﻿updated 2026-12-05T22:07:50
 sumo running: True
-    <step time="46274.00" loaded="313167" inserted="308986" running="14653" waiting="0" ended="294333" arrived="294333" collisions="1879" teleports="0" halting="5754" stopped="154" meanWaitingTime="1.38" meanTravelTime="1170.65" meanSpeed="8.12" meanSpeedRelative="0.51" discarded="0" duration="575"/>
-    <step time="46275.00" loaded="313167" inserted="308995" running="14650" waiting="0" ended="294345" arrived="294345" collisions="1880" teleports="0" halting="5661" stopped="154" meanWaitingTime="1.38" meanTravelTime="1170.64" meanSpeed="8.13" meanSpeedRelative="0.51" discarded="0" duration="643"/>
-    <step time="46276.00" loaded="313167" inserted="309004" running="14645" waiting="0" ended="294359" arrived="294359" collisions="1880" tel
+    <step time="46491.00" loaded="315527" inserted="311541" running="14735" waiting="0" ended="296806" arrived="296806" collisions="1897" teleports="0" halting="5687" stopped="156" meanWaitingTime="1.37" meanTravelTime="1170.83" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" duration="602"/>
+    <step time="46492.00" loaded="315527" inserted="311550" running="14728" waiting="0" ended="296822" arrived="296822" collisions="1897" teleports="0" halting="5721" stopped="155" meanWaitingTime="1.37" meanTravelTime="1170.83" meanSpeed="8.08" meanSpeedRelative="0.51" discarded="0" duration="574"/>
+    <step time="46493.00" loaded="315527" inserted="311564" running="14734" waiting="0" ended="296830" arrived="296830" collisions="1897" telep
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -13,5 +13,5 @@ st_39600.00.xml.gz
 st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
-Warning: Vehicle 'h12_6654' performs emergency braking on lane ':cluster_323136304_323136550_9_0' with decel=9.00, wished=4.50, severity=1.00, time=46241.00.
-Warning: No c
+Warning: Vehicle 'bus_30300043.29' performs emergency stop at the end of lane '481846693#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=46459.00.
+Warning: Vehicle 'bus_30300043.29' performs emergency stop
