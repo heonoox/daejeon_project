@@ -1,12 +1,13 @@
-﻿updated 2026-12-05T12:53:17
-sumo running: True
-    <step time="86444.00" loaded="718890" inserted="718874" running="1230" waiting="2" ended="717644" arrived="717644" collisions="194" teleports="0" halting="501" stopped="96" meanWaitingTime="1.41" meanTravelTime="1217.12" meanSpeed="8.39" meanSpeedRelative="0.52" discarded="0" duration="48"/>
-    <step time="86445.00" loaded="718890" inserted="718874" running="1230" waiting="2" ended="717644" arrived="717644" collisions="194" teleports="0" halting="503" stopped="96" meanWaitingTime="1.41" meanTravelTime="1217.12" meanSpeed="8.35" meanSpeedRelative="0.52" discarded="0" duration="50"/>
-    <step time="86446.00" loaded="718890" inserted="718874" running="1230" waiting="2" ended="717644" arri
+﻿updated 2026-12-05T12:55:21
+sumo running: False
+    <step time="88258.00" loaded="718890" inserted="718890" running="414" waiting="0" ended="718476" arrived="718476" collisions="195" teleports="0" halting="194" stopped="51" meanWaitingTime="1.50" meanTravelTime="1220.36" meanSpeed="6.38" meanSpeedRelative="0.42" discarded="0" duration="35"/>
+    <step time="88259.00" loaded="718890" inserted="718890" running="414" waiting="0" ended="718476" arrived="718476" collisions="195" teleports="0" halting="195" stopped="49" meanWaitingTime="1.50" meanTravelTime="1220.36" meanSpeed="6.39" meanSpeedRelative="0.42" discarded="0" duration="63"/>
+</summary>
 st_79200.00.xml.gz
 st_81000.00.xml.gz
 st_82800.00.xml.gz
 st_84600.00.xml.gz
 st_86400.00.xml.gz
-Warning: Invalid departPos 50.40 given for person 'pb176613x' walking from edge '-138114515#8'. Using edge end instead.
-Warning: Teleporting person 'pb15475'; waited too long, from edge '1321844112#0', time
+st_88200.00.xml.gz
+Error: bad allocation
+Quitting (on error).
