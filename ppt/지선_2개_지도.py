@@ -47,11 +47,12 @@ d = lambda a, b: math.hypot((a[0] - b[0]) * 89900, (a[1] - b[1]) * 110540)
 OFF = [((8, 0), "left"), ((-8, 0), "right")]
 FIX = {"산성어린이도서관": ((-8, -12), "right"), "사정교": ((10, 6), "left"), "유천동서대전농협": ((14, -40), "left"), "유천(유천시장)": ((14, 10), "left"), "버드내네거리": ((14, -16), "left")}   # 겹치는 이름표만 옮김
 INFO = {"석교동": "대성삼거리 → 보문산공원역\n4.3 km · 정류장 12곳 · 6대 · 8분", "산성동": "보문산교통광장 → 사정교 → 유천역\n4.6 km · 정류장 15곳 · 6대 · 8분"}
+RATIO = 1.0
 def panel(ax, n, r):
     base(ax, 0.8); c = COL[n]
     xs, ys = zip(*r["경로"]); cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
-    half = max((max(ys) - min(ys)) / 2 + 0.006, (max(xs) - min(xs)) / 2 / ASP * 1.0 + 0.004)   # 정사각형 칸
-    x0, x1, y0, y1 = cx - half * ASP * 0.95, cx + half * ASP * 0.95, cy - half, cy + half
+    hy = max((max(ys) - min(ys)) / 2 + 0.004, ((max(xs) - min(xs)) / 2 + 0.004) / (ASP * RATIO))   # 칸 비율 RATIO(가로/세로)에 맞춤
+    x0, x1, y0, y1 = cx - hy * ASP * RATIO, cx + hy * ASP * RATIO, cy - hy, cy + hy
     ax.plot(*zip(*r["경로"]), color=c, lw=5, zorder=4, solid_capstyle="round")
     seq = [s for i, s in enumerate(r["정류장"]) if s not in r["정류장"][i + 1:]]
     for j, s in enumerate(seq):
@@ -70,11 +71,9 @@ def panel(ax, n, r):
     ax.set_xlim(x0, x1); ax.set_ylim(y0, y1)
 fig, axs = plt.subplots(1, 2, figsize=(18, 9.5), dpi=200)
 for ax, (n, r) in zip(axs, R.items()): panel(ax, n, r)
-fig.text(0.5, 0.06, "검은 선·■ = 트램 2호선과 역(노선 400 m 안 역만 이름)  ·  분홍 = 대상 동  ·  숫자 = 지선 정류장 순서", ha="center", fontsize=12, color="#666")
 fig.savefig(os.path.join(ROOT, "ppt/지선_2개_확대.png"), bbox_inches="tight", facecolor="white"); plt.close(fig)
-NOTE = "검은 선·■ = 트램 2호선과 역(노선 400 m 안 역만 이름)  ·  분홍 = 대상 동  ·  숫자 = 지선 정류장 순서"
-for n, r in R.items():   # 노선마다 한 장
-    fig, ax = plt.subplots(figsize=(10, 10), dpi=200); panel(ax, n, r)
-    fig.text(0.5, 0.06, NOTE, ha="center", fontsize=11, color="#666")
-    fig.savefig(os.path.join(ROOT, f"ppt/지선_{n[:2]}_확대.png"), bbox_inches="tight", facecolor="white"); plt.close(fig)
+RATIO = 840.8 / 637.6   # 미리캔버스 이미지 칸 840.8 × 637.6
+for n, r in R.items():   # 노선마다 한 장, 칸 비율 그대로(2배 해상도)
+    fig = plt.figure(figsize=(8.408, 6.376), dpi=200); ax = fig.add_axes([0, 0, 1, 1]); panel(ax, n, r)
+    fig.savefig(os.path.join(ROOT, f"ppt/지선_{n[:2]}_확대.png"), facecolor="white"); plt.close(fig)
 print("ok")
