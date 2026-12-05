@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T17:51:49
+﻿updated 2026-12-05T17:53:54
 sumo running: True
-    <step time="27606.00" loaded="87760" inserted="80691" running="16959" waiting="5" ended="63732" arrived="63732" collisions="300" teleports="0" halting="6175" stopped="127" meanWaitingTime="0.82" meanTravelTime="1026.51" meanSpeed="8.44" meanSpeedRelative="0.53" discarded="0" duration="866"/>
-    <step time="27607.00" loaded="87760" inserted="80698" running="16952" waiting="7" ended="63746" arrived="63746" collisions="300" teleports="0" halting="6206" stopped="129" meanWaitingTime="0.82" meanTravelTime="1026.47" meanSpeed="8.47" meanSpeedRelative="0.53" discarded="0" duration="677"/>
-    <ste
+    <step time="27729.00" loaded="90672" inserted="82467" running="17205" waiting="5" ended="65262" arrived="65262" collisions="308" teleports="0" halting="6039" stopped="119" meanWaitingTime="0.82" meanTravelTime="1026.36" meanSpeed="8.74" meanSpeedRelative="0.55" discarded="0" duration="707"/>
+    <step time="27730.00" loaded="90672" inserted="82480" running="17213" waiting="5" ended="65267" arrived="65267" collisions="308" teleports="0" halting="6081" stopped="120" meanWaitingTime="0.82" meanTravelTime="1026.34" meanSpeed="8.74" meanSpeedRelative="0.55" discarded="0" duration="853"/>
+    <step time="27731.00" loaded="90672" inserted="82491" running="17198" waiting="5" ended="65293" arrived="65293" collisions="308" teleports="0" halting="6109" stopped="118" meanWaitingTime="0.82" meanTravelTime="1026.46" meanSpeed="8.73" meanSpeedRelative="0.55" discarded="0" dur
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: Vehicle 'h07_11033'; collision with vehicle 'h07_8597', lane='1117613942_1', gap=-6.15, time=27549.00, stage=move.
-Warning: Vehicle 'h07_8259'; junction collision 
+Warning: Vehicle 'bus_30300039.1'; collision with vehicle 'h07_2873', lane='923326981_3', gap=-5.98, time=27670.00, stage=move.
+Warning: Vehicle 'h07f_9579'; junction collision with vehicle 'h07_284_d829', lane=':cluster_12853655627_4634655646_13_0', gap=-6.02, time=2767
