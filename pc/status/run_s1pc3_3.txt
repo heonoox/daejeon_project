@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T10:28:34
+﻿updated 2026-12-05T10:30:38
 sumo running: True
-    <step time="67846.00" loaded="613235" inserted="610609" running="18820" waiting="22" ended="591789" arrived="591789" collisions="1203" teleports="4" halting="7301" stopped="145" meanWaitingTime="1.26" meanTravelTime="1173.50" meanSpeed="7.75" meanSpeedRelative="0.50" discarded="0" duration="1767"/>
-    <step time="67847.00" loaded="613235" inserted="610623" running="18827" waiting="22" ended="591796" arrived="591796" collisions="1203" teleports="4" halting="7320" stopped="142" meanWaitingTime="1.26" meanTravelTime="1173.50" meanSpeed="7.78" meanSpeedRelative="0.50" discarded="0" duration="1170"/>
-    <step time="67848.00" loaded="613235" inserted="610639" running="18832" waiting="22" ended="591807" arrived="591807" collisions="1203" teleports="4" halting="7303" stopped="139" meanWaitingTime="1.26" meanTravelTime="1173.49" meanSpeed="7.82" meanSpeed
+    <step time="67968.00" loaded="616285" inserted="612421" running="18735" waiting="22" ended="593686" arrived="593686" collisions="1227" teleports="4" halting="7850" stopped="150" meanWaitingTime="1.27" meanTravelTime="1173.81" meanSpeed="7.50" meanSpeedRelative="0.48" discarded="0" duration="1064"/>
+    <step time="67969.00" loaded="616285" inserted="612436" running="18734" waiting="24" ended="593702" arrived="593702" collisions="1227" teleports="4" halting="7884" stopped="144" meanWaitingTime="1.27" meanTravelTime="1173.83" meanSpeed="7.48" meanSpeedRelative="0.48" discarded="0" duration="1289"/>
+    <step time="67970.00" loaded="616285" inserted="612453" running="18742" waiting="22" ended=
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: Vehicle 'bus_30300145.33' performs emergency stop at the end of lane '468281987#2_1' because of a red traffic light (decel=0.00, offset=4.00), time=67854.00.
-Wa
+Warning: Vehicle 'bus_30300088.55' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=67979.00.
+Warning: Vehi
