@@ -1,13 +1,13 @@
-﻿updated 2026-12-05T10:55:23
+﻿updated 2026-12-05T10:57:26
 sumo running: True
-    <step time="69561.00" loaded="631995" inserted="629213" running="13890" waiting="17" ended="615323" arrived="615323" collisions="1416" teleports="4" halting="5622" stopped="161" meanWaitingTime="1.27" meanTravelTime="1179.82" meanSpeed="7.94" meanSpeedRelative="0.50" discarded="0" duration="624"/>
-    <step time="69562.00" loaded="631995" inserted="629222" running="13888" waiting="17" ended="615334" arrived="615334" collisions="1416" teleports="4" halting="5636" stopped="159" meanWaitingTime="1.27" meanTravelTime="1179.82" meanSpeed="7.93" meanSpeedRelative="0.50" discarded="0" duration="1315"/>
-    <step time="69563.00" loaded="631995" inserted="629231" running="13884" waiting="17" ended="615347" arrived="615347" collisions="1416" teleports="4" halting="5650" stopped="159" meanWaitingTime="1.27" meanTravelTime="1179.83" meanSpeed="7.90"
+    <step time="69710.00" loaded="631995" inserted="630533" running="13525" waiting="16" ended="617008" arrived="617008" collisions="1430" teleports="4" halting="5615" stopped="169" meanWaitingTime="1.27" meanTravelTime="1180.60" meanSpeed="7.77" meanSpeedRelative="0.49" discarded="0" duration="818"/>
+    <step time="69711.00" loaded="631995" inserted="630542" running="13517" waiting="16" ended="617025" arrived="617025" collisions="1430" teleports="4" halting="5615" stopped="162" meanWaitingTime="1.27" meanTravelTime="1180.61" meanSpeed="7.74" meanSpeedRelative="0.49" discarded="0" duration="890"/>
+    <step time="69712.00" loaded="631995" inserted="630553" running="13517" waiting="16" ended="617036" arrived="617036" collision
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: Vehicle 'bus_30300088.57' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=69528.00.
-Warning: Vehicle 
+Warning: Teleporting person 'pb249257'; waited too long, from edge '41014467#0', time=69720.00.
+Warning: Teleporting person 'pb1120
