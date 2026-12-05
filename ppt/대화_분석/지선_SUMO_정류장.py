@@ -76,7 +76,7 @@ for name, r in J("ppt/대화_분석/지선_방향별_경로.json")["노선"].ite
                 cands = [(c[0], k) for c, k in cands if c[1] > 0.5 and c[0] < 80]
                 if cands:
                     new = min(cands)[1]
-                    note = f"{sid} 대신(방향·위치)" if new != sid else f"종점: 노선 끝 교차로에서 {min(cands)[0]:.0f} m 더 들어간 곳"
+                    note = f"{sid} 대신(방향·위치)" if new != sid else f"같은 차로로 {min(cands)[0]:.0f} m 앞에서 출발해 그대로 직진"
                     sid = new; ok = True
                 elif i in (1, len(r[leg]["정류장"])) and BYNAME.get(st["이름"]):   # 종점: 한쪽에만 있으면 회차해서 그 차로로 들어옴
                     sid = min(BYNAME[st["이름"]], key=lambda k: check(k, path)[0]); ok = True
