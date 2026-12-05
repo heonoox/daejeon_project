@@ -1,12 +1,12 @@
-﻿updated 2026-12-05T10:30:38
+﻿updated 2026-12-05T10:32:42
 sumo running: True
-    <step time="67968.00" loaded="616285" inserted="612421" running="18735" waiting="22" ended="593686" arrived="593686" collisions="1227" teleports="4" halting="7850" stopped="150" meanWaitingTime="1.27" meanTravelTime="1173.81" meanSpeed="7.50" meanSpeedRelative="0.48" discarded="0" duration="1064"/>
-    <step time="67969.00" loaded="616285" inserted="612436" running="18734" waiting="24" ended="593702" arrived="593702" collisions="1227" teleports="4" halting="7884" stopped="144" meanWaitingTime="1.27" meanTravelTime="1173.83" meanSpeed="7.48" meanSpeedRelative="0.48" discarded="0" duration="1289"/>
-    <step time="67970.00" loaded="616285" inserted="612453" running="18742" waiting="22" ended=
+    <step time="68089.00" loaded="616285" inserted="614275" running="18784" waiting="20" ended="595491" arrived="595491" collisions="1244" teleports="4" halting="7988" stopped="127" meanWaitingTime="1.27" meanTravelTime="1174.16" meanSpeed="7.39" meanSpeedRelative="0.48" discarded="0" duration="743"/>
+    <step time="68090.00" loaded="616285" inserted="614288" running="18782" waiting="20" ended="595506" arrived="595506" collisions="1246" teleports="4" halting="7866" stopped="133" meanWaitingTime="1.27" meanTravelTime="1174.15" meanSpeed="7.38" meanSpeedRelative="0.48" discarded="0" duration="616"/>
+    <step time="68091.00" loaded="616285" inserted="614306" running="18786" waiting="20" ended="595520" arrived="595520" collisions="1246" teleports="4" halting="7831" stopped="136" meanWaitingTime="1.27" meanTravelTime="1174.16" meanSpeed="7.3
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: Vehicle 'bus_30300088.55' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=67979.00.
-Warning: Vehi
+Warning: No connection between edge '-792431457#1' and edge 'sw_111_112' found.
+Warning: Vehicle 'bus_30300061.27' performs emergency stop at the end of lane '-97994140
