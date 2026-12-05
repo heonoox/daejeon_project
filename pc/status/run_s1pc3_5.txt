@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T12:40:55
+﻿updated 2026-12-05T12:42:59
 sumo running: True
-    <step time="82087.00" loaded="713650" inserted="713354" running="6626" waiting="2" ended="706728" arrived="706728" collisions="119" teleports="0" halting="2447" stopped="151" meanWaitingTime="1.41" meanTravelTime="1204.77" meanSpeed="8.83" meanSpeedRelative="0.54" discarded="0" duration="301"/>
-    <step time="82088.00" loaded="713650" inserted="713357" running="6626" waiting="2" ended="706731" arrived="706731" collisions="119" teleports="0" halting="2455" stopped="154" meanWaitingTime="1.41" meanTravelTime="1204.77" meanSpeed="8.80" meanSpeedRelative="0.54" discarded="0" duration="247"/>
-    <step time="82089.00" loaded="713650" inserted="713361" running="6623" waiting
+    <step time="82496.00" loaded="715560" inserted="715260" running="6484" waiting="3" ended="708776" arrived="708776" collisions="140" teleports="0" halting="2480" stopped="152" meanWaitingTime="1.41" meanTravelTime="1205.44" meanSpeed="8.54" meanSpeedRelative="0.53" discarded="0" duration="395"/>
+    <step time="82497.00" loaded="715560" inserted="715266" running="6488" waiting="3" ended="708778" arrived="708778" collisions="140" teleports="0" halting="2511" stopped="154" meanWaitingTime="1.41" meanTravelTime="1205.45" meanSpeed="8.50" meanSpeedRelative="0.53" discarded="0" duration="397"/>
+    <step time="82498.00" loaded="715560" inserted="715274" running="6490" waiting="3" ended="708784" arrived="708784" collisions="141" teleports="0" halting="2528" stopped="154" meanWaitingTime="1.41" meanTravelTime="1205.45" meanSpeed="8.47" meanSpeedRelative=
 st_79200.00.xml.gz
 st_81000.00.xml.gz
-Warning: Vehicle 'h22_1044_d2234'; collision with vehicle 'h22_2051', lane='490630821#1_0', gap=-70.46, time=81803.00, stage=move.
-Warning: Vehicle 'h22_1044_d2234' performs emergency braking on lane '490630821#1_0' with decel=9.00
+Warning: Vehicle 'bus_30300063.65' performs emergency stop at the end of lane '-754812536#4_0' because of a red traffic light (decel=0.00, offset=4.00), time=82486.00.
+Warning: Ve
