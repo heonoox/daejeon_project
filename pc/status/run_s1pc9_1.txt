@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T02:26:14
+﻿updated 2026-12-06T02:28:18
 sumo running: True
-    <step time="68782.00" loaded="625074" inserted="622479" running="16911" waiting="10" ended="605568" arrived="605568" collisions="4848" teleports="0" halting="7259" stopped="139" meanWaitingTime="1.22" meanTravelTime="1177.07" meanSpeed="7.54" meanSpeedRelative="0.47" discarded="0" duration="1360"/>
-    <step time="68783.00" loaded="625074" inserted="622486" running="16912" waiting="11" ended="605574" arrived="605574" collisions="4849" teleports="0" halting="7279" stopped="137" meanWaitingTime="1.22" meanTravelTime="1177.07" meanSpeed="7.53" meanSpeedRelative="0.47" discarded="0" duration="767"/>
-    <step time="68784.00" loaded="625074" inserted="622502" running="16918" waiting="11" ended="605584" arrived="605584" collisions="4849" teleports="0" halting="7303" stopped="131" meanWaitingTime="
+    <step time="68917.00" loaded="625074" inserted="623606" running="16165" waiting="11" ended="607441" arrived="607441" collisions="4871" teleports="0" halting="6596" stopped="153" meanWaitingTime="1.22" meanTravelTime="1177.79" meanSpeed="7.99" meanSpeedRelative="0.50" discarded="0" duration="935"/>
+    <step time="68918.00" loaded="625074" inserted="623616" running="16166" waiting="11" ended="607450" arrived="607450" collisions="4871" teleports="0" halting="6616" stopped="152" meanWaitingTime="1.22" meanTravelTime="1177.80" meanSpeed="7.97" meanSpeedRelative="0.49" discarded="0" duration="824"/>
+    <step time="68919.00" loaded="625074" inserted="623626" running="16158" waiting="11" ended="607468" arrived="607468" collisions="4871" teleports="0" halting="6635" stopped="153" meanWaitingTime="1.22" me
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -26,5 +26,5 @@ st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: Vehicle 'bus_30300047.41' performs emergency stop at the end of lane '1090351510#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=68792.00.
-Warning: Vehicle 'bus_30300088.48' perf
+Warning: No connection between edge '774546692#0' and edge 'sw_107_108' found.
+Warning: Vehicle '
