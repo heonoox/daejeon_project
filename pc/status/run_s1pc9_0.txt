@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T18:12:35
+﻿updated 2026-12-05T18:14:40
 sumo running: True
-    <step time="28733.00" loaded="105186" inserted="97066" running="18168" waiting="8" ended="78898" arrived="78898" collisions="419" teleports="0" halting="6802" stopped="130" meanWaitingTime="0.82" meanTravelTime="1038.99" meanSpeed="8.19" meanSpeedRelative="0.52" discarded="0" duration="1328"/>
-    <step time="28734.00" loaded="105186" inserted="97082" running="18171" waiting="7" ended="78911" arrived="78911" collisions="419" teleports="0" halting="6842" stopped="130" meanWaitingTime="0.82" meanTravelTime="1038.99" meanSpeed="8.18" meanSpeedRelative="0.52" discarded="0" duration="1340"/>
-    <step time="28735.00" loaded="105186" inserted="97096" running="18176" waiting="7" ended="78920" arrived="78920" collisions="419" teleports="0" halting="6838" stopped="128" meanWaitingTime="0.82" meanTravelTime="1038.98" meanSpeed="8.18" meanSpeedRelative
+    <step time="28843.00" loaded="105186" inserted="98765" running="18387" waiting="10" ended="80378" arrived="80378" collisions="427" teleports="0" halting="6875" stopped="129" meanWaitingTime="0.82" meanTravelTime="1040.57" meanSpeed="8.21" meanSpeedRelative="0.53" discarded="0" duration="1336"/>
+    <step time="28844.00" loaded="105186" inserted="98785" running="18393" waiting="11" ended="80392" arrived="80392" collisions="427" teleports="0" halting="6893" stopped="128" meanWaitingTime="0.82" meanTravelTime="1040.58" meanSpeed="8.20" meanSpeedRelative="0.52" discarded="0" duration="1015"/>
+    <step time="28845.00" loaded="105186" inserted="98807" running="18403" waiting="11" ended="80404" arrived="80404" collisions="427" teleports="0" halting="6875" stopped="133
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,6 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
+st_28800.00.xml.gz
 Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warning: No connection between edge '774546693#2' and edge 
+Warning: Vehicle 'h07_12791_d16330' performs emergency braking on lane ':cluster_412126344_5370429886_9065210685_8_0' with decel=9.00, wis
