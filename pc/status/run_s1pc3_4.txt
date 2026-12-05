@@ -1,11 +1,12 @@
-﻿updated 2026-12-05T12:16:07
+﻿updated 2026-12-05T12:18:11
 sumo running: True
-    <step time="78866.00" loaded="697806" inserted="696986" running="8409" waiting="3" ended="688577" arrived="688577" collisions="420" teleports="0" halting="3289" stopped="141" meanWaitingTime="1.43" meanTravelTime="1200.29" meanSpeed="8.34" meanSpeedRelative="0.52" discarded="0" duration="321"/>
-    <step time="78867.00" loaded="697806" inserted="696995" running="8409" waiting="2" ended="688586" arrived="688586" collisions="420" teleports="0" halting="3324" stopped="140" meanWaitingTime="1.43" meanTravelTime="1200.29" meanSpeed="8.31" meanSpeedRelative="0.52" discarded="0" duration="358"/>
-    <step time="78868.00" loaded="697806" inserted="696995" running="8399" waiting="2" ended="688596" arrived="688596" collisions="420" teleports="0" halting="3358" stopped="143" meanWaitingTime=
+    <step time="79194.00" loaded="700168" inserted="699128" running="8352" waiting="2" ended="690776" arrived="690776" collisions="435" teleports="0" halting="3464" stopped="140" meanWaitingTime="1.42" meanTravelTime="1200.54" meanSpeed="8.20" meanSpeedRelative="0.50" discarded="0" duration="403"/>
+    <step time="79195.00" loaded="700168" inserted="699134" running="8346" waiting="2" ended="690788" arrived="690788" collisions="435" teleports="0" halting="3447" stopped="140" meanWaitingTime="1.42" meanTravelTime="1200.55" meanSpeed="8.18" meanSpeedRelative="0.50" discarded="0" duration="235"/>
+    <step time="79196.00" loaded="700168" inserted="699136" running="8342" waiting="2" ended="69079
 st_72000.00.xml.gz
 st_73800.00.xml.gz
 st_75600.00.xml.gz
 st_77400.00.xml.gz
-Warning: Vehicle 'bus_30300108.39' performs emergency stop at the end of lane '53259881#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=78866.00.
-Warning: Vehicle 'bus_30300108.39' performs emergency stop at the end of lane '53259881#2_
+st_79200.00.xml.gz
+Warning: Teleporting person 'pb1116'; waited too long, from edge '-25381954#4', time=79140.00.
+Warning: Teleport
