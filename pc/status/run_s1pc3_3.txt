@@ -1,9 +1,9 @@
-﻿updated 2026-12-05T09:10:11
+﻿updated 2026-12-05T09:12:15
 sumo running: True
-    <step time="62686.00" loaded="534660" inserted="532063" running="18812" waiting="11" ended="513251" arrived="513251" collisions="425" teleports="4" halting="7655" stopped="153" meanWaitingTime="1.30" meanTravelTime="1163.21" meanSpeed="7.74" meanSpeedRelative="0.50" discarded="0" duration="474"/>
-    <step time="62687.00" loaded="534660" inserted="532078" running="18819" waiting="9" ended="513259" arrived="513259" collisions="425" teleports="4" halting="7698" stopped="161" meanWaitingTime="1.30" meanTravelTime="1163.21" meanSpeed="7.73" meanSpeedRelative="0.49" discarded="0" duration="718"/>
-    <step time="62688.00" loaded="534660" inserted="532098" running="18825" waiting="10" ended="513273" arrived="513273" collisions="425" teleports="4" halting="7767" stopped="166" meanWaitingTime="1.30" meanT
+    <step time="62863.00" loaded="537724" inserted="534770" running="18752" waiting="10" ended="516018" arrived="516018" collisions="443" teleports="4" halting="7773" stopped="142" meanWaitingTime="1.30" meanTravelTime="1163.50" meanSpeed="7.63" meanSpeedRelative="0.49" discarded="0" duration="528"/>
+    <step time="62864.00" loaded="537724" inserted="534788" running="18754" waiting="10" ended="516034" arrived="516034" collisions="443" teleports="4" halting="7807" stopped="145" meanWaitingTime="1.30" meanTravelTime="1163.49" meanSpeed="7.60" meanSpeedRelative="0.49" discarded="0" duration="583"/>
+    <step time="62865.00" loaded="537724" inserted="534805" runn
 st_59400.00.xml.gz
 st_61200.00.xml.gz
-Warning: Vehicle 'bus_30300090.43' performs emergency stop at the end of lane '481846693#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=62622.00.
-Warning: Vehicle 'bus_30300090.43' performs emergency stop at the end of lane '481846693#1_0' because of a red traffic light (
+Warning: Vehicle 'bus_30300040.75' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=62877.00.
+Warning: Vehicle 'h17_16052_d26068' performs emergency braking on lane ':cluster_5650482614_cluster_10272576225_1027
