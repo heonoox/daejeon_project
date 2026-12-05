@@ -1,0 +1,8 @@
+﻿updated 2026-12-05T13:05:42
+sumo running: True
+    <step time="15214.00" loaded="23588" inserted="16980" running="1438" waiting="0" ended="15542" arrived="15542" collisions="2" teleports="0" halting="433" stopped="0" meanWaitingTime="0.60" meanTravelTime="1274.63" meanSpeed="10.16" meanSpeedRelative="0.60" discarded="0" duration="131"/>
+    <step time="15215.00" loaded="23588" inserted="16982" running="1440" waiting="0" ended="15542" arrived="15542" collisions="2" teleports="0" halting="419" stopped="0" meanWaitingTime="0.60" meanTravelTime="1274.63" meanSpeed="10.24" meanSpeedRelative="0.61" discarded="0" duration="110"/>
+    <step time="15216.00" loaded="23588" inserted="16983" running="1439" waiting="0" ended="15544" arrived="1554
+st_14400.00.xml.gz
+Warning: Vehicle 'h03_1442' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=14563.00.
+Warning: Vehicle 'h04_73' performs emergency braking on lane ':cluster_11998756405_414675693_33_0' with decel=9.00, wished=4.50, se

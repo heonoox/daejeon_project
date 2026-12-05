@@ -1,0 +1,2 @@
+﻿12-05 13:03:39 시작
+12-05 13:03:39 실행 0 state=C:\tram\pcrun\sumo\st_s1_0400.xml.gz seed=301 SKIP=pb314221
