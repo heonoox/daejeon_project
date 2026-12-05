@@ -1,0 +1,64 @@
+﻿==== s1pc6_1 run.err
+    traci.start([SUMO_BIN] + SARGS)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files (x86)\SUMO\tools\traci\main.py", line 147, in start
+    result = init(sumoPort, numRetries, "localhost", label, sumoProcess, doSwitch, traceFile, traceGetters)
+  File "C:\Program Files (x86)\SUMO\tools\traci\main.py", line 119, in init
+    return con.getVersion()
+           ~~~~~~~~~~~~~~^^
+  File "C:\Program Files (x86)\SUMO\tools\traci\connection.py", line 383, in getVersion
+    result = self._sendCmd(command, None, None)
+  File "C:\Program Files (x86)\SUMO\tools\traci\connection.py", line 232, in _sendCmd
+    return self._sendExact()
+           ~~~~~~~~~~~~~~~^^
+  File "C:\Program Files (x86)\SUMO\tools\traci\connection.py", line 137, in _sendExact
+    raise FatalTraCIError("Connection closed by SUMO.")
+traci.exceptions.FatalTraCIError: Connection closed by SUMO.
+==== s1pc6_1 micro.log
+Warning: Vehicle 'bus_30300047.5' loads persons on edge '888665457#2', time=28800.00 without starting the stop.
+Warning: Vehicle 'bus_30300047.7' loads persons on edge '112551500#1-AddedOffRampEdge', time=28800.00 without starting the stop.
+Warning: Vehicle 'bus_30300047.7' loads persons on edge '112551500#1-AddedOffRampEdge', time=28800.00 without starting the stop.
+Warning: Vehicle 'bus_30300037.2' loads persons on edge '1294929386#8', time=28800.00 without starting the stop.
+Warning: Vehicle 'bus_30300002.7' loads persons on edge '-37786085', time=28800.00 without starting the stop.
+Warning: Vehicle 'bus_30300002.8' loads persons on edge '55350354#3', time=28800.00 without starting the stop.
+Warning: Vehicle 'bus_30300002.6' loads persons on edge '81606757#5', time=28800.00 without starting the stop.
+Warning: Vehicle 'bus_30300002.6' loads persons on edge '81606757#5', time=28800.00 without starting the stop.
+Warning: Vehicle 'bus_30300047.4' loads persons on edge '1314576431#2', time=28800.00 without starting the stop.
+Warning: Vehicle 'bus_30300047.2' loads persons on edge '29377003#3', time=28800.00 without starting the stop.
+Warning: Vehicle 'bus_30300047.3' loads persons on edge '25381954#2', time=28800.00 without starting the stop.
+Warning: Vehicle 'bus_30300047.0' loads persons on edge '979948502', time=28800.00 without starting the stop.
+Warning: Vehicle 'bus_30300047.7' loads persons on edge '112551500#1-AddedOffRampEdge', time=28800.00 without starting the stop.
+Error: Bus stop 'stop_8001647' is not connected to arrival edge '395949120#0' for person 'pb101226x' walking from edge '928793620#1'.
+Quitting (on error).
+==== s1pc6_0 run.err
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+==== s1pc6_0 micro.log
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+Warning: No connection between edge '774546693#2' and edge
