@@ -1,11 +1,11 @@
-﻿updated 2026-12-05T10:01:47
+﻿updated 2026-12-05T10:03:51
 sumo running: True
-    <step time="66307.00" loaded="589539" inserted="587617" running="19319" waiting="16" ended="568298" arrived="568298" collisions="958" teleports="4" halting="7760" stopped="142" meanWaitingTime="1.28" meanTravelTime="1169.34" meanSpeed="7.62" meanSpeedRelative="0.49" discarded="0" duration="1916"/>
-    <step time="66308.00" loaded="589539" inserted="587633" running="19331" waiting="19" ended="568302" arrived="568302" collisions="958" teleports="4" halting="7793" stopped="147" meanWaitingTime="1.28" meanTravelTime="1169.34" meanSpeed="7.65" meanSpeedRelative="0.49" discarded="0" duration="902"/>
-    <step time="66309.00" loaded="589539" inserted="587641" running="19329" waiting="19" ended="568312" arrived=
+    <step time="66429.00" loaded="592582" inserted="589467" running="19283" waiting="14" ended="570184" arrived="570184" collisions="972" teleports="4" halting="7714" stopped="163" meanWaitingTime="1.28" meanTravelTime="1169.80" meanSpeed="7.71" meanSpeedRelative="0.50" discarded="0" duration="868"/>
+    <step time="66430.00" loaded="592582" inserted="589482" running="19279" waiting="14" ended="570203" arrived="570203" collisions="972" teleports="4" halting="7640" stopped="164" meanWaitingTime="1.28" meanTravelTime="1169.81" meanSpeed="7.72" meanSpeedRelative="0.50" discarded="0" duration="851"/>
+    <step time="66431.00" loaded="592582" inserted="589503" running="19287" waiting="13" ende
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
-Warning: Vehicle 'bus_30300061.26' performs emergency stop at the end of lane '-979941407_1' because of a red traffic light (decel=0.00, offset=4.00), time=66313.00.
-Warning: Vehicle 'bus_30300
+Warning: Vehicle 'bus_30300060.30'; junction collision with vehicle 'h17_9479', lane=':cluster_1039244910_11397893804_11397893807_11397893810_#1more_1_0', gap=-1.85, time=66427.00, stage=move.
+Warning: Vehicle 'bus_30300155.21' performs emergency stop at the end of lane '550127062_0' be
