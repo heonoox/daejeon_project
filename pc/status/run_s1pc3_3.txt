@@ -1,13 +1,13 @@
-﻿updated 2026-12-05T10:47:08
+﻿updated 2026-12-05T10:49:12
 sumo running: True
-    <step time="68967.00" loaded="626769" inserted="624029" running="15767" waiting="14" ended="608262" arrived="608262" collisions="1356" teleports="4" halting="6019" stopped="135" meanWaitingTime="1.27" meanTravelTime="1176.63" meanSpeed="8.12" meanSpeedRelative="0.51" discarded="0" duration="832"/>
-    <step time="68968.00" loaded="626769" inserted="624039" running="15766" waiting="14" ended="608273" arrived="608273" collisions="1356" teleports="4" halting="6064" stopped="135" meanWaitingTime="1.27" meanTravelTime="1176.65" meanSpeed="8.15" meanSpeedRelative="0.51" discarded="0" duration="751"/>
-    <step time="68969.00" loaded="626769" inserted="624048" running="15768" waiting="14" ended="608280" arrived="608280" co
+    <step time="69116.00" loaded="626769" inserted="625318" running="15278" waiting="17" ended="610040" arrived="610040" collisions="1374" teleports="4" halting="6656" stopped="142" meanWaitingTime="1.27" meanTravelTime="1177.49" meanSpeed="7.60" meanSpeedRelative="0.47" discarded="0" duration="489"/>
+    <step time="69117.00" loaded="626769" inserted="625325" running="15274" waiting="16" ended="610051" arrived="610051" collisions="1374" teleports="4" halting="6647" stopped="146" meanWaitingTime="1.27" meanTravelTime="1177.48" meanSpeed="7.60" meanSpeedRelative="0.47" discarded="0" duration="667"/>
+    <s
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: Vehicle 'bus_30300053.51' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=68976.00.
-Warning: Vehicle 'h18f_7515_d2840'; junction collision with vehi
+Warning: Vehicle 'h17_10195_d25560' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=69119.00.
+Warning: Vehicle 'bus_30300053.51' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light 
