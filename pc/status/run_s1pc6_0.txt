@@ -1,8 +1,8 @@
-﻿updated 2026-12-05T14:51:07
+﻿updated 2026-12-05T14:53:12
 sumo running: True
-    <step time="26905.00" loaded="79095" inserted="70539" running="15767" waiting="3" ended="54772" arrived="54772" collisions="247" teleports="0" halting="5690" stopped="129" meanWaitingTime="0.80" meanTravelTime="1036.73" meanSpeed="8.62" meanSpeedRelative="0.54" discarded="0" duration="1323"/>
-    <step time="26906.00" loaded="79095" inserted="70547" running="15766" waiting="3" ended="54781" arrived="54781" collisions="247" teleports="0" halting="5688" stopped="122" meanWaitingTime="0.80" meanTravelTime="1036.68" meanSpeed="8.61" meanSpeedRelative="0.54" discarded="0" duration="1038"/>
-    <step time="26907.00" loaded="79095" inserted="70570" running="15777" waiting="1" ended="54793" arrived="54793" collisions="247" teleports="0" hal
+    <step time="27029.00" loaded="79095" inserted="72384" running="16106" waiting="3" ended="56278" arrived="56278" collisions="255" teleports="0" halting="6333" stopped="123" meanWaitingTime="0.80" meanTravelTime="1032.17" meanSpeed="8.17" meanSpeedRelative="0.51" discarded="0" duration="687"/>
+    <step time="27030.00" loaded="79095" inserted="72400" running="16115" waiting="3" ended="56285" arrived="56285" collisions="255" teleports="0" halting="6271" stopped="122" meanWaitingTime="0.80" meanTravelTime="1032.15" meanSpeed="8.17" meanSpeedRelative="0.51" discarded="0" duration="795"/>
+    <step time="27031.00" loaded="79095" inserted="72419" running="16125" waiting="2" ended="56294" arrived="56294" collisions="255" teleports=
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,6 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: No connection between edge '66642155#3' and edge 'sw_116_117' found.
-Warning: No connection between edge '774
+st_27000.00.xml.gz
+Warning: Vehicle 'h07_4097'; junction collision with vehicle 'h07f_10171', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.37, time=27002.00, stage=move.
+Warning: Vehicle 'h07_13512_d6531' performs emergency braking on lane ':312216945_9_
