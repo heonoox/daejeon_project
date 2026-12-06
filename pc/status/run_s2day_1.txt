@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T06:08:18
+﻿updated 2026-12-07T06:10:25
 sumo running: True
-    <step time="77500.00" loaded="689116" inserted="688319" running="8348" waiting="2" ended="679971" arrived="679971" collisions="5553" teleports="0" halting="3234" stopped="160" meanWaitingTime="1.46" meanTravelTime="1199.46" meanSpeed="8.35" meanSpeedRelative="0.52" discarded="0" duration="438"/>
-    <step time="77501.00" loaded="689116" inserted="688330" running="8354" waiting="1" ended="679976" arrived="679976" collisions="5553" teleports="0" halting="3222" stopped="166" meanWaitingTime="1.46" meanTravelTime="1199.46" meanSpeed="8.38" meanSpeedRelative="0.52" discarded="0" duration="192"/>
-    <step time="77502.00" loaded="689116" inserted="688338" running="8356" waiting="2" ended="679982" arrived="679982" collision
+    <step time="77881.00" loaded="691751" inserted="690885" running="8278" waiting="2" ended="682607" arrived="682607" collisions="5571" teleports="0" halting="3056" stopped="167" meanWaitingTime="1.46" meanTravelTime="1199.91" meanSpeed="8.42" meanSpeedRelative="0.52" discarded="0" duration="412"/>
+    <step time="77882.00" loaded="691751" inserted="690890" running="8274" waiting="2" ended="682616" arrived="682616" collisions="5571" teleports="0" halting="3047" stopped="169" meanWaitingTime="1.46" meanTravelTime="1199.91" meanSpeed="8.47" meanSpeedRelative="0.53" discarded="0" duration="357"/>
+    <step time="77883.00" loaded="691751" inserted="690898" running="8280" waiting="1" ended="682618" arrived="682618" collisions="5571
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -31,5 +31,5 @@ st_72000.00.xml.gz
 st_73800.00.xml.gz
 st_75600.00.xml.gz
 st_77400.00.xml.gz
-Warning: Vehicle 'bus_30300047.55'; collision with vehicle 'bus_30300040.80', lane='468281987#2_1', gap=-11.09, time=77136.00, stage=move.
-Warning: Vehicle 'bus_30300154.56'; junction collision with vehicle 'h20f_5705'
+Warning: Vehicle 'h21f_1946' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=77853.00.
+Warning: Vehicle 'bus_30300154.56'; collision with vehicle 'h20_5883', lane='550122120#2-AddedOffRampEdg
