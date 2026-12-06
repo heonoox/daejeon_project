@@ -12,7 +12,7 @@ cmd = [GUI, '-n', 'net.xml.gz', '-r', V + r'\schedule_s2.rou.xml,cars_69low_24h.
        '--gui-settings-file', V + r'\view.xml', '--seed', '802']
 traci.start(cmd)
 v = traci.gui.DEFAULT_VIEW
-traci.gui.setSchema(v, 'vid'); traci.gui.setOffset(v, 21418, 22290); traci.gui.setZoom(v, 780)
+traci.gui.setOffset(v, 21418, 22290); traci.gui.setZoom(v, 780)
 COL = [('feeder_seokgyo', (40, 110, 255, 255)), ('feeder_sanseong', (0, 170, 70, 255)), ('bus_', (255, 140, 0, 255)),
        ('rail_tram', (220, 30, 30, 255)), ('rail_subway', (130, 60, 180, 255))]
 done = set(); N = 600
