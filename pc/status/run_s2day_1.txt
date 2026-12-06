@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T05:57:57
+﻿updated 2026-12-07T06:00:01
 sumo running: True
-    <step time="75663.00" loaded="677375" inserted="676119" running="8664" waiting="2" ended="667455" arrived="667455" collisions="5458" teleports="0" halting="3378" stopped="152" meanWaitingTime="1.47" meanTravelTime="1197.70" meanSpeed="8.43" meanSpeedRelative="0.52" discarded="0" duration="244"/>
-    <step time="75664.00" loaded="677375" inserted="676126" running="8664" waiting="1" ended="667462" arrived="667462" collisions="5458" teleports="0" halting="3400" stopped="151" meanWaitingTime="1.47" meanTravelTime="1197.69" meanSpeed="8.40" meanSpeedRelative="0.52" discarded="0" duration="449"/>
-    <step time="75665.00" loaded="677375" inserted="676138" running="8672" waiting="1" ended="667466" arrived=
+    <step time="76044.00" loaded="680003" inserted="678707" running="8586" waiting="2" ended="670121" arrived="670121" collisions="5486" teleports="0" halting="3398" stopped="163" meanWaitingTime="1.46" meanTravelTime="1197.89" meanSpeed="8.23" meanSpeedRelative="0.52" discarded="0" duration="411"/>
+    <step time="76045.00" loaded="680003" inserted="678719" running="8594" waiting="2" ended="670125" arrived="670125" collisions="5486" teleports="0" halting="3375" stopped="165" meanWaitingTime="1.46" meanTravelTime="1197.88" meanSpeed="8.23" meanSpeedRelative="0.52" discarded="0" duration="175"/>
+    <step time="76046.00" loaded="680003" inserted="678722" running="8590" waiting="2" ended="670132" arrived="670132
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -30,5 +30,5 @@ st_70200.00.xml.gz
 st_72000.00.xml.gz
 st_73800.00.xml.gz
 st_75600.00.xml.gz
-Warning: Vehicle 'bus_30300108.36' performs emergency stop at the end of lane '53259881#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=75656.00.
-Warning: Vehicle 'bus_30300108.36' performs emergency stop at the end of lane '53259881#1_0' because
+Warning: Vehicle 'h21f_3129'; junction collision with vehicle 'h20f_2560', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.40, time=75952.00, stage=move.
+Warning: Vehicle 'h19_15080'; col
