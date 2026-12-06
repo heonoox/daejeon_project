@@ -28,6 +28,6 @@ for t in B:   # ②에만 있는 표(지선)는 ② 값만
                 xa = sum(float(ra[h][i]) for h in hs if h in ra and ra[h][i] != ''); xb = sum(float(rb[h][i]) for h in hs if rb[h][i] != '')
             except ValueError: s.append(''); continue
             s.append(('%d→%d' % (xa, xb)) if t in A else '%d' % xb)
-        s = ['' if ('중앙' in c or '최대' in c or c.endswith('도로')) else x for x, c in zip(s, cb[1:])]   # 시간·속도·최대는 더하지 않음
+        s = ['' if ('중앙' in c or '최대' in c or '%' in c or '÷' in c or '(분)' in c or c.endswith('도로')) else x for x, c in zip(s, cb[1:])]   # 시간·속도·최대는 더하지 않음
         out.append('| 합(%02d~%02d) | ' % (h0, h1) + ' | '.join(s) + ' |')
 print('\n'.join(out))
