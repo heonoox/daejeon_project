@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T23:43:58
+﻿updated 2026-12-06T23:46:03
 sumo running: True
-    <step time="40847.00" loaded="252721" inserted="247405" running="12102" waiting="19" ended="235303" arrived="235303" collisions="1484" teleports="0" halting="4648" stopped="174" meanWaitingTime="1.22" meanTravelTime="1173.89" meanSpeed="8.31" meanSpeedRelative="0.53" discarded="0" duration="509"/>
-    <step time="40848.00" loaded="252721" inserted="247416" running="12101" waiting="18" ended="235315" arrived="235315" collisions="1484" teleports="0" halting="4673" stopped="168" meanWaitingTime="1.22" meanTravelTime="1173.86" meanSpeed="8.27" meanSpeedRelative="0.53" discarded="0" duration="404"/>
-    <step time="40849.00" loaded="252721" inserted="247426" running="12102" waiting="18" ended="235324" arrived="235324" collisions="1484" teleports="0" halting="4700" stopped="168" meanWaitingTime="1.22" me
+    <step time="41104.00" loaded="254784" inserted="250119" running="12243" waiting="16" ended="237876" arrived="237876" collisions="1504" teleports="0" halting="4328" stopped="159" meanWaitingTime="1.22" meanTravelTime="1173.82" meanSpeed="8.38" meanSpeedRelative="0.53" discarded="0" duration="398"/>
+    <step time="41105.00" loaded="254784" inserted="250129" running="12244" waiting="15" ended="237885" arrived="237885" collisions="1504" teleports="0" halting="4318" stopped="167" meanWaitingTime="1.22" meanTravelTime="1173.81" meanSpeed="8.45" meanSpeedRelative="0.53" discarded="0" duration="616"/>
+    <step time="41106.00" loaded="254784" inserted="250136" running="12242" waiting="15" ended="237894" arrived="237894" collisions="1504" teleports="0" halting
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -10,5 +10,5 @@ st_34200.00.xml.gz
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
-Warning: Vehicle 'h11_3383'; junction collision with vehicle 'h11_2305', lane=':cluster_305671688_9063941328_8_1', gap=-6.07, time=40769.00, stage=move.
-Warning: Vehicle 'bus_30300155.12' performs emergency stop at the end of lane '148854
+Warning: Vehicle 'bus_30300094.7'; junction collision with vehicle 'h10f_3639', lane=':490630821#1-AddedOffRampNode_0_5', gap=-1.43, time=41070.00, stage=move.
+W
