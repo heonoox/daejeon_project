@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T21:28:44
+﻿updated 2026-12-06T21:30:48
 sumo running: True
-    <step time="29524.00" loaded="118521" inserted="109837" running="19467" waiting="11" ended="90370" arrived="90370" collisions="77" teleports="0" halting="7032" stopped="123" meanWaitingTime="0.82" meanTravelTime="1048.04" meanSpeed="8.16" meanSpeedRelative="0.52" discarded="0" duration="1291"/>
-    <step time="29525.00" loaded="118521" inserted="109849" running="19463" waiting="12" ended="90386" arrived="90386" collisions="77" teleports="0" halting="7026" stopped="120" meanWaitingTime="0.82" meanTravelTime="1048.15" meanSpeed="8.21" meanSpeedRelative="0.52" discarded="0" duration="1383"/>
-    <step time="29526.00" loaded="118521" inserted="109866" running="19468" waiting="13" en
+    <step time="29633.00" loaded="118521" inserted="111572" running="19563" waiting="11" ended="92009" arrived="92009" collisions="102" teleports="0" halting="7700" stopped="123" meanWaitingTime="0.82" meanTravelTime="1049.78" meanSpeed="7.92" meanSpeedRelative="0.51" discarded="0" duration="1185"/>
+    <step time="29634.00" loaded="118521" inserted="111586" running="19567" waiting="13" ended="92019" arrived="92019" collisions="102" teleports="0" halting="7793" stopped="126" meanWaitingTime="0.82" meanTravelTime="1049.80" meanSpeed="7.90" meanSpeedRelative="0.50" discarded="0" duration="1021"/>
+    <step time="29635.00" loaded="118521" inserted="111603" running="19571" waiting="12" ended="92032" arrived="92032" collisions="102" teleports="0" halting="7835" stopped="
 st_28800.00.xml.gz
-Warning: Vehicle 'feeder_sanseong_back.17' performs emergency stop at the end of lane '-774603107#7_0' because of a red traffic light (decel=0.00, offset=4.00), time=29524.00.
-Warning: Vehicle 'feeder_sanseong_back.17' performs emergency stop at the end of lane '-774603107#7_0' because of a red traffic light (decel=0.00, offset=4.00), time=29525.0
+Warning: Vehicle 'h07_14812_d8212' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=29637.00.
+Warning: Vehicle 'bus_30300078.3' performs emergency stop at the end of 
