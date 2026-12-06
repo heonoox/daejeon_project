@@ -1,12 +1,12 @@
-﻿updated 2026-12-06T16:48:48
+﻿updated 2026-12-06T16:50:52
 sumo running: True
-    <step time="61838.00" loaded="523156" inserted="519260" running="18422" waiting="7" ended="500838" arrived="500838" collisions="959" teleports="0" halting="7403" stopped="135" meanWaitingTime="1.33" meanTravelTime="1162.82" meanSpeed="7.70" meanSpeedRelative="0.50" discarded="0" duration="692"/>
-    <step time="61839.00" loaded="523156" inserted="519277" running="18424" waiting="6" ended="500853" arrived="500853" collisions="959" teleports="0" halting="7435" stopped="137" meanWaitingTime="1.33" meanTravelTime="1162.81" meanSpeed="7.69" meanSpeedRelative="0.50" discarded="0" duration="642"/>
-    <step time="61840.00" loaded="523156" inserted="519289" running="18421" waiting="6" 
+    <step time="62028.00" loaded="526215" inserted="522171" running="18515" waiting="6" ended="503656" arrived="503656" collisions="977" teleports="0" halting="7443" stopped="151" meanWaitingTime="1.33" meanTravelTime="1162.91" meanSpeed="7.65" meanSpeedRelative="0.49" discarded="0" duration="436"/>
+    <step time="62029.00" loaded="526215" inserted="522184" running="18512" waiting="6" ended="503672" arrived="503672" collisions="977" teleports="0" halting="7475" stopped="147" meanWaitingTime="1.33" meanTravelTime="1162.90" meanSpeed="7.63" meanSpeedRelative="0.49" discarded="0" duration="644"/>
+    <step time="62030.00" loaded="526215" inserted="522193" running="18496" waiting="6" ended="503697" arrived="503697" collisions="977" teleports="0" halting="7496" stopped="154" meanWaitingTime="1.33" meanTravelTim
 st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
 st_59400.00.xml.gz
 st_61200.00.xml.gz
-Warning: Vehicle 'bus_30300108.25' performs emergency stop at the end of lane '53259881#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=61847.00.
-Warning: Vehicle 'bus_30300088.48' performs em
+Warning: Vehicle 'bus_30300040.73' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=62028.00.
+Warning: Vehicle 'bus_30300056.28' performs 
