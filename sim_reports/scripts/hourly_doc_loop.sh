@@ -10,7 +10,7 @@ while true; do
     echo "- 실행 중인 결과는 기록이 쓰이는 중이라 마지막 시간 줄은 덜 찬 값"; echo
     cat $S/h1.md; echo
     [ -n "$C" ] && nice -n 15 python3 $G/sim_reports/scripts/hourly_log.py "② 클라우드 04~15시 (실행 중)" $C; echo
-    [ -n "$L" ] && nice -n 15 python3 $G/sim_reports/scripts/hourly_log.py "② PC 00시부터 (40번, 실행 중)" $L; } > $DOC.tmp 2>&1 && mv $DOC.tmp $DOC
+    [ -n "$L" ] && nice -n 15 python3 $G/sim_reports/scripts/hourly_log.py "② PC 00시부터 (40번, 실행 중)" $L; true; } > $DOC.tmp 2>&1 && mv $DOC.tmp $DOC
   cd $G && git add $DOC && git commit -qm "시간대별 기록 갱신 $(TZ=Asia/Seoul date +%H:%M)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q origin claude/optimistic-euler-gia3ob 2>/dev/null
   sleep 1800
 done
