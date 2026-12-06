@@ -2400,3 +2400,523 @@ Warning: Vehicle 'bus_30300088.6' performs emergency stop at the end of lane '43
 Warning: Vehicle 'bus_30300088.6' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=26792.00.
 Warning: Vehicle 'h07_9236_d19038'; collision with vehicle 'h07f_5716', lane='979941398#1_1', gap=-6.35, time=26797.00, stage=move.
 Warning: Vehicle 'h07_2595'; junction collision with vehicle 'h07f_9577', lane=':11483511524_4_0', gap=-6.21, time=26800.00, stage=move.
+Warning: Vehicle 'h07_18001_d9844' performs emergency braking on lane '972224190#1_2' with decel=9.00, wished=4.50, severity=1.00, time=26804.00.
+Warning: Vehicle 'h07f_3268_d5998' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=26808.00.
+Warning: Vehicle 'h07_6827'; junction collision with vehicle 'h07f_6305', lane=':6313645334_2_0', gap=-6.45, time=26824.00, stage=move.
+Warning: Vehicle 'h07_12490_d18448' performs emergency braking on lane ':cluster_10262018647_cluster_10262018645_6314020999_6314021000_30_0' with decel=9.00, wished=4.50, severity=1.00, time=26825.00.
+Warning: No connection between stop 'stop_8007277' and stop 'stop_8007278' found.
+Warning: Vehicle 'h07_10127_d19280' performs emergency braking on lane '774536564_2' with decel=9.00, wished=4.50, severity=1.00, time=26833.00.
+Warning: Vehicle 'h07f_9919'; junction collision with vehicle 'h07_10628_d1855', lane=':cluster_7170696752_951131760_cluster_312220611_4213322164_22_0', gap=-6.19, time=26836.00, stage=move.
+Warning: No connection between edge '66642155#3' and edge 'sw_116_117' found.
+Warning: No connection between edge '66642155#3' and edge 'sw_116_117' found.
+Warning: No connection between edge '1239558222#1' and edge 'tr_224_225' found.
+Warning: No connection between edge '1239558222#1' and edge 'tr_224_225' found.
+Warning: No connection between stop 'stop_8002960' and stop 'stop_8002997' found.
+Warning: Vehicle 'h06_10588' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=26841.00.
+Warning: Vehicle 'h06_9895' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=26846.00.
+Warning: Vehicle 'h07f_0'; junction collision with vehicle 'h07_5759', lane=':3987517276_4_1', gap=-6.27, time=26846.00, stage=move.
+Warning: Vehicle 'h07_9389_d10942' performs emergency braking on lane '41014456#3_1' with decel=9.00, wished=4.50, severity=1.00, time=26851.00.
+Warning: Vehicle 'h06_5172'; collision with vehicle 'h06_7582', lane='490630822_4', gap=-5.97, time=26851.00, stage=move.
+Warning: Vehicle 'h07_6221_d13762'; junction collision with vehicle 'h07_17759_d13018', lane=':315808772_25_0', gap=-6.43, time=26856.00, stage=move.
+Warning: Vehicle 'h07f_4644'; junction collision with vehicle 'h07f_8967', lane=':13854788608_0_2', gap=-6.28, time=26858.00, stage=move.
+Warning: Vehicle 'h06_9687'; junction collision with vehicle 'h07_11568_d10242', lane=':7045321265_1_0', gap=-6.38, time=26860.00, stage=move.
+Warning: Vehicle 'h07_3581'; junction collision with vehicle 'h07f_781', lane=':5648718756_0_3', gap=-6.45, time=26862.00, stage=move.
+Warning: Vehicle 'h07f_2774_d3120'; junction collision with vehicle 'h06f_6509_d1449', lane=':5648718756_0_1', gap=-6.44, time=26862.00, stage=move.
+Warning: Vehicle 'h07_7680' performs emergency braking on lane ':80219348-AddedOffRampNode_0_37' with decel=9.00, wished=4.50, severity=1.00, time=26877.00.
+Warning: No connection between edge '928793620#1' and edge 'tr_211_212' found.
+Warning: No connection between edge '928793620#1' and edge 'tr_234_233' found.
+Warning: No connection between edge '928793620#1' and edge 'sw_111_112' found.
+Warning: No connection between edge '928793620#1' and edge 'sw_108_109' found.
+Warning: No connection between edge '928793620#1' and edge 'sw_108_109' found.
+Warning: No connection between edge '928793620#1' and edge 'sw_111_112' found.
+Warning: Invalid arrivalPos 65.25 given for person 'pb22048x' walking to edge '-1376410028'. Using edge end instead.
+Warning: No connection between edge '928793620#1' and edge 'tr_241_242' found.
+Warning: Invalid arrivalPos 58.00 given for person 'pb22258x' walking to edge '41014447#0'. Using edge end instead.
+Warning: Vehicle 'h07f_5283_d5146'; junction collision with vehicle 'h07f_4223_d9010', lane=':cluster_4213322099_cluster_322725257_4213322096_19_1', gap=-6.22, time=26894.00, stage=move.
+Warning: Vehicle 'h07_5349' performs emergency braking on lane ':9065211922_4_0' with decel=9.00, wished=4.50, severity=1.00, time=26898.00.
+Warning: Vehicle 'h07f_11742' performs emergency braking on lane '26179257_1' with decel=9.00, wished=4.50, severity=1.00, time=26905.00.
+Warning: Vehicle 'h07f_10017'; junction collision with vehicle 'h06_9798', lane=':313915242_14_0', gap=-6.26, time=26905.00, stage=move.
+Warning: No connection between stop 'stop_8002402' and stop 'stop_8007541' found.
+Warning: Vehicle 'h07_6002_d13688' performs emergency braking on lane ':436863939_0_0' with decel=9.00, wished=4.50, severity=1.00, time=26917.00.
+Warning: No connection between edge '-792431457#1' and edge 'sw_104_103' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_111_112' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_104_103' found.
+Warning: Vehicle 'h06f_6163' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=26925.00.
+Warning: No connection between edge '-792431457#1' and edge 'sw_111_112' found.
+Warning: No connection between stop 'stop_8007271' and stop 'stop_8007272' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_113_114' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_113_114' found.
+Warning: Vehicle 'h07f_8702'; junction collision with vehicle 'h07_16847_d230', lane=':11483511524_4_0', gap=-6.46, time=26960.00, stage=move.
+Warning: No connection between stop 'stop_8002920' and stop 'stop_8002921' found.
+Warning: Vehicle 'h06_10343' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=26964.00.
+Warning: No connection between edge '66642155#3' and edge 'sw_110_111' found.
+Warning: No connection between edge '66642155#3' and edge 'sw_110_111' found.
+Warning: Invalid arrivalPos 32.60 given for person 'pb273793' walking to edge '968346213'. Using edge end instead.
+Warning: Vehicle 'h07f_9398' performs emergency braking on lane ':cluster_12599742068_12599742072_cluster_11952286235_8947572959_18_2' with decel=9.00, wished=4.50, severity=1.00, time=26980.00.
+Warning: No connection between stop 'stop_8002402' and stop 'stop_8002401' found.
+Warning: Invalid arrivalPos 129.50 given for person 'pb145613x' walking to edge '774893316#1'. Using edge end instead.
+Warning: No connection between edge '972224171#1' and edge 'tr_207_206' found.
+Warning: Vehicle 'h07_7591'; junction collision with vehicle 'h07f_7690_d1795', lane=':4679515128_3_0', gap=-6.37, time=26990.00, stage=move.
+Warning: No connection between stop 'stop_8002721' and stop 'ts_tr_223_224' found.
+Warning: No connection between edge '1239558222#1' and edge 'sw_120_121' found.
+Warning: No connection between edge '1239558222#1' and edge 'sw_120_121' found.
+Warning: No connection between edge '33812802' and edge 'tr_218_219' found.
+Warning: Vehicle 'h06_7434'; junction collision with vehicle 'h07f_2691_d7128', lane=':13854788608_0_2', gap=-6.21, time=27008.00, stage=move.
+Warning: Invalid arrivalPos 129.50 given for person 'pb113708' walking to edge '-34057252#3'. Using edge end instead.
+Warning: Vehicle 'h07_15584_d14743'; junction collision with vehicle 'h07f_851', lane=':cluster_13626316133_13626316136_cluster_11664847796_13952283035_764841594_18_0', gap=-6.43, time=27022.00, stage=move.
+Warning: No connection between stop 'ts_sw_119_118' and stop 'stop_8002973' found.
+Warning: No connection between edge '66642155#2' and edge 'tr_221_222' found.
+Warning: No connection between edge '66642155#2' and edge 'tr_221_222' found.
+Warning: Vehicle 'h07f_2373' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=27033.00.
+Warning: No connection between stop 'stop_8007368' and stop 'stop_8001644' found.
+Warning: Vehicle 'h07f_10352_d250'; junction collision with vehicle 'h07_4116', lane=':5648718756_0_1', gap=-6.30, time=27042.00, stage=move.
+Warning: Vehicle 'bus_30300063.6'; junction collision with vehicle 'h07f_4657', lane=':cluster_5370429915_5370429917_5_0', gap=-6.20, time=27042.00, stage=move.
+Warning: Vehicle 'h07_7714' performs emergency braking on lane '26179257_1' with decel=9.00, wished=4.50, severity=1.00, time=27046.00.
+Warning: No connection between edge '66642155#2' and edge 'tr_233_234' found.
+Warning: No connection between edge '66642155#2' and edge 'tr_233_234' found.
+Warning: Vehicle 'h07_8960_d7013' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=27051.00.
+Warning: Vehicle 'h07f_8601' performs emergency braking on lane ':cluster_13541481385_305660066_17_0' with decel=9.00, wished=4.50, severity=1.00, time=27052.00.
+Warning: Vehicle 'h07f_10806_d13449'; collision with vehicle 'h07_3013_d6759', lane='-774546683#0_1', gap=-6.41, time=27056.00, stage=move.
+Warning: Vehicle 'h06_9634' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=27058.00.
+Warning: No connection between stop 'stop_8002694' and stop 'stop_8002973' found.
+Warning: Vehicle 'h07_5540_d15447' performs emergency braking on lane '198743083#0_2' with decel=9.00, wished=4.50, severity=1.00, time=27061.00.
+Warning: Vehicle 'h07f_4922' performs emergency braking on lane '1288729487_1' with decel=9.00, wished=4.50, severity=1.00, time=27074.00.
+Warning: Vehicle 'h07f_4922' performs emergency stop at the end of lane '1288729487_1' because of a red traffic light (decel=-15.75, offset=2.11), time=27074.00.
+Warning: Vehicle 'h07_7352' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=27075.00.
+Warning: Vehicle 'h07_5790' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=27076.00.
+Warning: Vehicle 'h07f_7959_d12890'; junction collision with vehicle 'h07_7124', lane=':324877736_9_0', gap=-6.49, time=27080.00, stage=move.
+Warning: No connection between edge '-792431457#1' and edge 'sw_106_105' found.
+Warning: No connection between edge '928793620#1' and edge 'sw_112_113' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_106_105' found.
+Warning: Vehicle 'h07f_5168'; junction collision with vehicle 'h07_8478', lane=':cluster_13647471800_8946214763_7_0', gap=-6.40, time=27090.00, stage=move.
+Warning: No connection between stop 'ts_sw_116_117' and stop 'stop_8007540' found.
+Warning: No connection between stop 'ts_sw_116_117' and stop 'stop_8007540' found.
+Warning: Invalid arrivalPos 165.40 given for person 'pb257395' walking to edge '-28102917#9'. Using edge end instead.
+Warning: Invalid arrivalPos 64.01 given for person 'pb133204x' walking to edge '1499975426#1'. Using edge end instead.
+Warning: Vehicle 'h07_17288_d14901'; junction collision with vehicle 'h07f_3022', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.47, time=27112.00, stage=move.
+Warning: No connection between stop 'stop_8002960' and stop 'stop_8002997' found.
+Warning: Vehicle 'h07_6191'; junction collision with vehicle 'h07f_11961_d5780', lane=':cluster_320428761_515658644_17_0', gap=-6.30, time=27121.00, stage=move.
+Warning: No connection between stop 'stop_8002141' and stop 'stop_8002142' found.
+Warning: Vehicle 'h07_18838_d7413'; junction collision with vehicle 'h07f_4863', lane=':3987517276_4_0', gap=-6.44, time=27126.00, stage=move.
+Warning: Invalid arrivalPos 38.50 given for person 'pt491331x' walking to edge '1365668692#2'. Using edge end instead.
+Warning: No connection between stop 'stop_8007517' and stop 'stop_8007271' found.
+Warning: No connection between stop 'stop_8007274' and stop 'stop_8007273' found.
+Warning: Vehicle 'h07_17629_d14628' performs emergency braking on lane ':cluster_11403433241_315806678_9063941266_10_0' with decel=9.00, wished=4.50, severity=1.00, time=27140.00.
+Warning: Vehicle 'h07f_8824_d6077' performs emergency braking on lane '26179257_1' with decel=9.00, wished=4.50, severity=1.00, time=27147.00.
+Warning: Vehicle 'h07_13732_d6299'; junction collision with vehicle 'h07_5654', lane=':7045321265_1_0', gap=-6.43, time=27147.00, stage=move.
+Warning: Vehicle 'h07f_7318_d14105'; collision with vehicle 'h07f_4165', lane='1117613942_1', gap=-6.20, time=27149.00, stage=move.
+Warning: Vehicle 'h07_7447'; junction collision with vehicle 'h07_14373_d18125', lane=':cluster_5313632196_6261202623_16_1', gap=-6.14, time=27150.00, stage=move.
+Warning: Vehicle 'h07_6189'; collision with vehicle 'h07_15894_d4764', lane='468281987#2_1', gap=-6.48, time=27150.00, stage=move.
+Warning: Vehicle 'h07_14949_d15203'; junction collision with vehicle 'h07_14970_d9085', lane=':cluster_5313632196_6261202623_19_0', gap=-6.30, time=27150.00, stage=move.
+Warning: Vehicle 'h07_4067' performs emergency braking on lane ':cluster_496944198_8947580607_5_0' with decel=9.00, wished=4.50, severity=1.00, time=27152.00.
+Warning: Vehicle 'h07_18017_d7934' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=27167.00.
+Warning: Vehicle 'h07_3996' performs emergency braking on lane ':4713339540_1_3' with decel=9.00, wished=4.50, severity=1.00, time=27171.00.
+Warning: Vehicle 'h07_3996' performs emergency stop at the end of lane '1409942262_3' because there is no connection to the next edge (decel=-18.03, offset=3.13), time=27171.00.
+Warning: Vehicle 'h07_16265_d12908'; junction collision with vehicle 'h07_6580_d4827', lane=':321741495_1_0', gap=-6.27, time=27172.00, stage=move.
+Warning: Vehicle 'h07_904' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=27174.00.
+Warning: Vehicle 'h07_13512_d6531'; junction collision with vehicle 'h07_9647', lane=':320868229_7_0', gap=-6.46, time=27180.00, stage=move.
+Warning: Invalid arrivalPos 39.97 given for person 'ps390934x' walking to edge '-28209205#9'. Using edge end instead.
+Warning: No connection between stop 'stop_8070017' and stop 'stop_8070012' found.
+Warning: Vehicle 'h07_18258_d17612'; junction collision with vehicle 'h07_3494', lane=':cluster_305671688_9063941328_8_1', gap=-6.28, time=27183.00, stage=move.
+Warning: Vehicle 'h07_14186_d150' performs emergency braking on lane '972224190#1_2' with decel=9.00, wished=4.50, severity=1.00, time=27186.00.
+Warning: Vehicle 'h07f_3178_d7821'; junction collision with vehicle 'h07_5042', lane=':cluster_496944198_8947580607_5_0', gap=-6.48, time=27192.00, stage=move.
+Warning: Vehicle 'h07f_5341'; junction collision with vehicle 'h07_6824', lane=':cluster_309314093_8954425962_0_0', gap=-6.22, time=27199.00, stage=move.
+Warning: No connection between edge '-792431457#1' and edge 'sw_111_112' found.
+Warning: Vehicle 'h07_7284' performs emergency braking on lane ':278191536_0_0' with decel=9.00, wished=4.50, severity=1.00, time=27200.00.
+Warning: Vehicle 'h07_7284' performs emergency stop at the end of lane '1342050213#1_0' because there is no connection to the next edge (decel=-15.45, offset=1.20), time=27200.00.
+Warning: Vehicle 'h07_7965' performs emergency braking on lane ':cluster_12250973423_13342508678_2974117906_2974117907_#3more_22_0' with decel=9.00, wished=4.50, severity=1.00, time=27200.00.
+Warning: Vehicle 'h07_5141' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=27203.00.
+Warning: No connection between edge '972224171#1' and edge 'tr_216_215' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_111_112' found.
+Warning: Vehicle 'h07f_2737'; junction collision with vehicle 'h07f_3959', lane=':13954828474_3_0', gap=-5.63, time=27212.00, stage=move.
+Warning: Vehicle 'h07f_3665' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=27214.00.
+Warning: No connection between edge '66642155#2' and edge 'tr_202_201' found.
+Warning: No connection between edge '66642155#2' and edge 'tr_202_201' found.
+Warning: No connection between edge '66642155#2' and edge 'tr_210_211' found.
+Warning: No connection between edge '66642155#2' and edge 'tr_210_211' found.
+Warning: No connection between edge '66642155#2' and edge 'tr_215_216' found.
+Warning: No connection between edge '66642155#2' and edge 'tr_215_216' found.
+Warning: Vehicle 'h07f_10040'; junction collision with vehicle 'h06_5136_d89', lane=':cluster_5370429915_5370429917_2_1', gap=-6.30, time=27217.00, stage=move.
+Warning: No connection between edge '66642155#2' and edge 'tr_221_222' found.
+Warning: No connection between edge '66642155#2' and edge 'tr_221_222' found.
+Warning: Vehicle 'h07f_2934'; junction collision with vehicle 'h07_4308_d8265', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.07, time=27220.00, stage=move.
+Warning: Vehicle 'h07_262_d5219'; junction collision with vehicle 'h07f_6840', lane=':5648718756_0_1', gap=-6.36, time=27222.00, stage=move.
+Warning: Vehicle 'h07_9432'; junction collision with vehicle 'h07_4972', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.47, time=27222.00, stage=move.
+Warning: No connection between edge '929117953#2' and edge 'tr_211_210' found.
+Warning: Invalid arrivalPos 89.41 given for person 'ps418487x' walking to edge '1365668692#2'. Using edge end instead.
+Warning: Vehicle 'h07_9763'; junction collision with vehicle 'h07_10447', lane=':663129921_5_2', gap=-6.38, time=27245.00, stage=move.
+Warning: Vehicle 'h07f_9577'; junction collision with vehicle 'h07_9209', lane=':663129921_5_1', gap=-6.35, time=27245.00, stage=move.
+Warning: No connection between edge '792431454#1' and edge 'tr_240_239' found.
+Warning: No connection between edge '1239558222#1' and edge '1414449704#1' found.
+Warning: No connection between edge '1239558222#1' and edge '-1414449702#1' found.
+Warning: Vehicle 'h07_5155' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=27248.00.
+Warning: No connection between edge '1239558222#1' and edge '1414449702#1' found.
+Warning: Vehicle 'h07f_7318'; collision with vehicle 'h07f_691', lane='1117613942_1', gap=-6.50, time=27249.00, stage=move.
+Warning: No connection between edge '1239558222#1' and edge 'tr_205_204' found.
+Warning: Vehicle 'h07_5721_d1368' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=27255.00.
+Warning: Vehicle 'h07_362_d8897'; junction collision with vehicle 'h07_18602_d2609', lane=':414675732_17_1', gap=-6.31, time=27262.00, stage=move.
+Warning: Vehicle 'h07_655' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=27271.00.
+Warning: Vehicle 'h07f_8209' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=27275.00.
+Warning: Vehicle 'h07_11252_d15648' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=27276.00.
+Warning: Vehicle 'h07f_6135_d5147'; junction collision with vehicle 'h07f_10701_d14749', lane=':cluster_13954729705_13954743384_13954743387_3399376536_3_0', gap=-6.39, time=27285.00, stage=move.
+Warning: Vehicle 'h07_8930' performs emergency braking on lane '122211234#0_2' with decel=9.00, wished=4.50, severity=1.00, time=27287.00.
+Warning: Vehicle 'h07f_8734_d11226' performs emergency braking on lane '774889144#1_2' with decel=9.00, wished=4.50, severity=1.00, time=27290.00.
+Warning: Invalid arrivalPos 63.15 given for person 'pb297667x' walking to edge '1294765715#3'. Using edge end instead.
+Warning: No connection between edge '774546693#2' and edge 'tr_225_226' found.
+Warning: No connection between edge '493050622-AddedOffRampEdge' and edge 'tr_224_225' found.
+Warning: No connection between edge '493050622-AddedOffRampEdge' and edge 'tr_235_236' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_225_226' found.
+Warning: No connection between edge '493050622-AddedOffRampEdge' and edge 'tr_224_225' found.
+Warning: No connection between edge '493050622-AddedOffRampEdge' and edge 'tr_235_236' found.
+Warning: Vehicle 'h07_15081_d4161'; collision with vehicle 'h07f_9995_d16313', lane='1342052811_0', gap=-2.03, time=27301.00, stage=move.
+Warning: Invalid arrivalPos 28.80 given for person 'pb120955x' walking to edge '138114515#8'. Using edge end instead.
+Warning: Vehicle 'h07_4047_d702' performs emergency braking on lane '122211234#0_2' with decel=9.00, wished=4.50, severity=1.00, time=27306.00.
+Warning: Vehicle 'h07_4646_d13538' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=27308.00.
+Warning: No connection between edge '774546692#0' and edge 'sw_116_117' found.
+Warning: No connection between edge '774546692#0' and edge 'sw_116_117' found.
+Warning: Vehicle 'h07_4467' performs emergency braking on lane '122211234#0_2' with decel=9.00, wished=4.50, severity=1.00, time=27313.00.
+Warning: No connection between edge '774546692#0' and edge 'sw_111_112' found.
+Warning: No connection between edge '774546692#0' and edge 'sw_111_112' found.
+Warning: No connection between edge '774546692#0' and edge 'sw_105_106' found.
+Warning: No connection between edge '774546692#0' and edge 'sw_105_106' found.
+Warning: Vehicle 'h07_1553' performs emergency braking on lane ':8971225580_4_1' with decel=9.00, wished=4.50, severity=1.00, time=27320.00.
+Warning: Vehicle 'h07_10388' performs emergency braking on lane '38098576#1_2' with decel=9.00, wished=4.50, severity=1.00, time=27325.00.
+Warning: No connection between edge '774546693#2' and edge 'tr_225_226' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_225_226' found.
+Warning: Vehicle 'h07_7656'; collision with vehicle 'h07_13818_d118', lane='1533154480#4_2', gap=-1.83, time=27329.00, stage=move.
+Warning: Vehicle 'h07_9008_d255'; junction collision with vehicle 'h07_8102_d14415', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.36, time=27332.00, stage=move.
+Warning: No connection between edge '774546692#0' and edge 'sw_111_112' found.
+Warning: No connection between edge '774546692#0' and edge 'sw_111_112' found.
+Warning: Invalid arrivalPos 89.41 given for person 'pb145876x' walking to edge '1239558223#0'. Using edge end instead.
+Warning: Vehicle 'h07f_7246' performs emergency braking on lane '26179257_1' with decel=9.00, wished=4.50, severity=1.00, time=27342.00.
+Warning: No connection between edge '774546692#0' and edge 'sw_110_111' found.
+Warning: No connection between edge '774546692#0' and edge 'sw_110_111' found.
+Warning: No connection between edge '774546692#0' and edge 'sw_116_117' found.
+Warning: No connection between edge '774546692#0' and edge 'sw_116_117' found.
+Warning: Vehicle 'h07_5125_d8728'; collision with vehicle 'h07_7242', lane='929117971#1-AddedOffRampEdge_4', gap=-0.82, time=27345.00, stage=move.
+Warning: Vehicle 'h07_5125_d8728' performs emergency braking on lane '929117971#1-AddedOffRampEdge_4' with decel=9.00, wished=4.50, severity=1.00, time=27346.00.
+Warning: No connection between edge '774546692#0' and edge 'sw_109_110' found.
+Warning: No connection between edge '774546692#0' and edge 'sw_109_110' found.
+Warning: No connection between edge '774546692#0' and edge 'sw_118_119' found.
+Warning: No connection between edge '774546692#0' and edge 'sw_118_119' found.
+Warning: Vehicle 'h07_9797'; junction collision with vehicle 'h07f_11173_d10913', lane=':cluster_305671688_9063941328_8_1', gap=-6.34, time=27353.00, stage=move.
+Warning: No connection between edge '-792431457#1' and edge 'sw_118_119' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_105_104' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_105_104' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_118_119' found.
+Warning: Vehicle 'bus_30300053.5'; collision with vehicle 'h07_567_d12026', lane='883802468#0-AddedOffRampEdge_4', gap=-8.11, time=27360.00, stage=move.
+Warning: Vehicle 'h07f_8797'; junction collision with vehicle 'h07_9733', lane=':320868229_7_0', gap=-6.16, time=27360.00, stage=move.
+Warning: No connection between stop 'stop_8002720' and stop 'ts_tr_223_224' found.
+Warning: Invalid arrivalPos 80.69 given for person 'pb127407x' walking to edge '979815163#2'. Using edge end instead.
+Warning: Vehicle 'bus_30300039.0'; junction collision with vehicle 'h07_14083_d13779', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_17_0', gap=-6.12, time=27370.00, stage=move.
+Warning: Vehicle 'h07f_8862' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=27375.00.
+Warning: No connection between edge '-792431457#1' and edge 'sw_118_119' found.
+Warning: Vehicle 'h07f_10216' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=27382.00.
+Warning: Vehicle 'h07_9140' performs emergency braking on lane '198743070#2_1' with decel=9.00, wished=4.50, severity=1.00, time=27382.00.
+Warning: No connection between edge '-792431457#1' and edge 'sw_110_111' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_121_122' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_111_112' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_109_110' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_118_119' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_121_122' found.
+Warning: Vehicle 'h07f_2671_d2479' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=27389.00.
+Warning: No connection between edge '-792431457#1' and edge 'sw_110_111' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_109_110' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_111_112' found.
+Warning: No connection between edge '493050622-AddedOffRampEdge' and edge 'sw_112_111' found.
+Warning: No connection between edge '493050622-AddedOffRampEdge' and edge 'sw_112_111' found.
+Warning: Invalid arrivalPos 65.94 given for person 'ps436330x' walking to edge '-1411423240'. Using edge end instead.
+Warning: No connection between edge '479419796' and edge 'sw_110_111' found.
+Warning: Vehicle 'h07f_11153'; junction collision with vehicle 'h07_1389', lane=':5648718756_0_1', gap=-6.12, time=27402.00, stage=move.
+Warning: Invalid arrivalPos 129.50 given for person 'pb17821x' walking to edge '479417088#1'. Using edge end instead.
+Warning: Invalid arrivalPos 65.94 given for person 'ps415347x' walking to edge '-1376410028'. Using edge end instead.
+Warning: Invalid arrivalPos 65.94 given for person 'ps415328x' walking to edge '-884022762#0'. Using edge end instead.
+Warning: No connection between edge '479419796' and edge 'tr_237_238' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_224_225' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_224_225' found.
+Warning: No connection between edge '66642155#3' and edge 'sw_114_115' found.
+Warning: No connection between edge '66642155#3' and edge 'sw_115_116' found.
+Warning: No connection between edge '66642155#3' and edge 'sw_115_116' found.
+Warning: No connection between edge '66642155#3' and edge 'sw_114_115' found.
+Warning: No connection between edge '1239558222#1' and edge 'sw_118_119' found.
+Warning: No connection between edge '1239558222#1' and edge 'sw_118_119' found.
+Warning: Invalid arrivalPos 65.94 given for person 'ps386019x' walking to edge '1294930648'. Using edge end instead.
+Warning: No connection between edge '774546693#1' and edge '774886264#4' found.
+Warning: Vehicle 'h07_9310'; junction collision with vehicle 'h06_5957_d507', lane=':11483511524_4_1', gap=-6.21, time=27440.00, stage=move.
+Warning: Vehicle 'h07f_261'; collision with vehicle 'h07f_3685', lane='-1300899704#2_1', gap=-6.36, time=27445.00, stage=move.
+Warning: No connection between edge '774546693#1' and edge 'sw_110_109' found.
+Warning: Vehicle 'h07f_1454'; junction collision with vehicle 'h07_14254_d7800', lane=':13854788608_0_2', gap=-6.31, time=27458.00, stage=move.
+Warning: Vehicle 'h06_6286'; junction collision with vehicle 'h07_7124_d16422', lane=':cluster_1563588625_312218938_4_1', gap=-6.24, time=27460.00, stage=move.
+Warning: No connection between edge '774546692#0' and edge 'sw_120_121' found.
+Warning: No connection between edge '479419796' and edge '884091825#0' found.
+Warning: No connection between edge '774546692#0' and edge 'sw_120_121' found.
+Warning: No connection between edge '774546692#0' and edge 'sw_104_105' found.
+Warning: Invalid arrivalPos 68.50 given for person 'pb300530x' walking to edge '924597184#1'. Using edge end instead.
+Warning: No connection between edge '774546692#0' and edge 'sw_104_105' found.
+Warning: No connection between edge '33812802' and edge 'tr_223_224' found.
+Warning: Vehicle 'h07f_6090_d15184' performs emergency braking on lane '26179253#1_1' with decel=9.00, wished=4.50, severity=1.00, time=27479.00.
+Warning: Vehicle 'h07_15500_d13104' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=27480.00.
+Warning: Vehicle 'h07_5172_d15198' performs emergency braking on lane '972224190#1_2' with decel=9.00, wished=4.50, severity=1.00, time=27485.00.
+Warning: No connection between edge '-792431457#1' and edge 'sw_107_106' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_107_106' found.
+Warning: Invalid arrivalPos 35.80 given for person 'ps436056x' walking to edge '-28724121#7'. Using edge end instead.
+Warning: No connection between edge '66642155#3' and edge 'sw_105_104' found.
+Warning: Vehicle 'h07_6677_d13417' performs emergency braking on lane '774536564_2' with decel=9.00, wished=4.50, severity=1.00, time=27504.00.
+Warning: Invalid arrivalPos 63.15 given for person 'pb314238' walking to edge '1294765715#3'. Using edge end instead.
+Warning: Invalid arrivalPos 66.40 given for person 'ps390459x' walking to edge '-1383017857'. Using edge end instead.
+Warning: Invalid arrivalPos 63.15 given for person 'pb313897' walking to edge '39201236#4'. Using edge end instead.
+Warning: No connection between edge '774546693#2' and edge 'tr_232_233' found.
+Warning: Invalid arrivalPos 66.40 given for person 'ps390889x' walking to edge '37864225#1'. Using edge end instead.
+Warning: Vehicle 'h07_7164'; junction collision with vehicle 'h07f_1932', lane=':cluster_5313632196_6261202623_16_1', gap=-6.31, time=27511.00, stage=move.
+Warning: Vehicle 'h07f_6261' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=27521.00.
+Warning: No connection between edge '28161122#3' and edge 'sw_107_108' found.
+Warning: Vehicle 'h07f_5386'; junction collision with vehicle 'h07f_2972', lane=':cluster_305671688_9063941328_8_1', gap=-6.44, time=27523.00, stage=move.
+Warning: Vehicle 'h07_7147' performs emergency braking on lane '32748026_1' with decel=9.00, wished=4.50, severity=1.00, time=27532.00.
+Warning: No connection between stop 'stop_8001193' and stop 'stop_8001192' found.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '38141837#19_0' because of a red traffic light (decel=0.00, offset=3.00), time=27540.00.
+Warning: Vehicle 'bus_30300050.2'; collision with vehicle 'h07_14165_d18759', lane='966971414#2_2', gap=-2.06, time=27540.00, stage=move.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '38141837#19_0' because of a red traffic light (decel=0.00, offset=4.00), time=27541.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '38141837#19_0' because of a red traffic light (decel=0.00, offset=4.00), time=27542.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '38141837#19_0' because of a red traffic light (decel=0.00, offset=4.00), time=27543.00.
+Warning: Vehicle 'bus_30300050.2'; collision with vehicle 'h07_612', lane='966971414#2_2', gap=-1.05, time=27543.00, stage=move.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '38141837#19_0' because of a red traffic light (decel=0.00, offset=4.00), time=27544.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '38141837#19_0' because of a red traffic light (decel=0.00, offset=4.00), time=27545.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '38141837#19_0' because of a red traffic light (decel=0.00, offset=4.00), time=27546.00.
+Warning: Vehicle 'h07_11504_d14878'; junction collision with vehicle 'h07f_12116', lane=':3987517276_4_1', gap=-6.18, time=27546.00, stage=move.
+Warning: Vehicle 'bus_30300069.0'; junction collision with vehicle 'h07f_10076', lane=':3987517276_4_0', gap=-6.07, time=27546.00, stage=move.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '38141837#19_0' because of a red traffic light (decel=0.00, offset=4.00), time=27547.00.
+Warning: No connection between edge '928793620#1' and edge 'sw_106_107' found.
+Warning: Invalid arrivalPos 60.50 given for person 'pb11297x' walking to edge '-28209205#9'. Using edge end instead.
+Warning: No connection between edge '928793620#1' and edge 'sw_106_107' found.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '38141837#19_0' because of a red traffic light (decel=0.00, offset=4.00), time=27548.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '38141837#19_0' because of a red traffic light (decel=0.00, offset=4.00), time=27549.00.
+Warning: Vehicle 'h07_14537_d7675'; junction collision with vehicle 'h07_17118_d2477', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.46, time=27552.00, stage=move.
+Warning: Vehicle 'bus_30300050.2'; collision with vehicle 'h07f_9069_d9298', lane='966971415_2', gap=-2.03, time=27553.00, stage=move.
+Warning: Vehicle 'h07_14180_d12504'; collision with vehicle 'bus_30300050.2', lane='972224213_2', gap=-13.18, time=27560.00, stage=move.
+Warning: Vehicle 'h07_11972'; junction collision with vehicle 'h07_5561', lane=':8408623738_6_0', gap=-6.45, time=27561.00, stage=move.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=-4.00, offset=0.48), time=27562.00.
+Warning: Vehicle 'h07f_10769_d7648' performs emergency braking on lane ':cluster_13626163474_13626163475_13626163478_13626163479_#4more_63_0' with decel=9.00, wished=4.50, severity=1.00, time=27563.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27563.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27564.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27565.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27566.00.
+Warning: No connection between stop 'stop_8001167' and stop 'stop_8001166' found.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27567.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27568.00.
+Warning: No connection between edge '66642155#2' and edge 'tr_219_220' found.
+Warning: No connection between edge '66642155#2' and edge 'tr_219_220' found.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27569.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27570.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27571.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27572.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27573.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27574.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27575.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27576.00.
+Warning: No connection between edge '928793620#1' and edge 'tr_243_244' found.
+Warning: No connection between edge '928793620#1' and edge 'tr_211_212' found.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27577.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27578.00.
+Warning: Vehicle 'h07_17919_d9651'; junction collision with vehicle 'h07_10825', lane=':12246886762_0_0', gap=-6.01, time=27578.00, stage=move.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27579.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27580.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27581.00.
+Warning: Vehicle 'h07f_11794_d3246' performs emergency braking on lane '26179257_1' with decel=9.00, wished=4.50, severity=1.00, time=27582.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27582.00.
+Warning: Vehicle 'h07f_8186_d15866'; junction collision with vehicle 'h07f_4300', lane=':5648718756_0_1', gap=-6.26, time=27582.00, stage=move.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27583.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27584.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27585.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27586.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27587.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27588.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27589.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27590.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27591.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27592.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27593.00.
+Warning: No connection between stop 'stop_8007366' and stop 'stop_8001025' found.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27594.00.
+Warning: No connection between edge '479417088#1' and edge '357998396#1' found.
+Warning: Invalid arrivalPos 129.50 given for person 'pb157694x' walking to edge '357998396#1'. Using edge end instead.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27595.00.
+Warning: No connection between edge '66642155#2' and edge 'tr_215_216' found.
+Warning: No connection between edge '66642155#2' and edge 'tr_215_216' found.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27596.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27597.00.
+Warning: No connection between edge '66642155#2' and edge 'tr_227_228' found.
+Warning: No connection between edge '66642155#2' and edge 'tr_222_223' found.
+Warning: No connection between edge '66642155#2' and edge 'tr_227_228' found.
+Warning: No connection between edge '66642155#2' and edge 'tr_222_223' found.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27598.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27599.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27600.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27601.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27602.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27603.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27604.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27605.00.
+Warning: Vehicle 'bus_69690112.1'; collision with vehicle 'h07_14165_d18759', lane='966971414#2_2', gap=-2.98, time=27605.00, stage=move.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27606.00.
+Warning: Vehicle 'h07_7836' performs emergency braking on lane ':277873679_3_1' with decel=9.00, wished=4.50, severity=1.00, time=27607.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27607.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27608.00.
+Warning: Vehicle 'bus_69690112.1'; collision with vehicle 'h07_612', lane='966971414#2_2', gap=-1.84, time=27608.00, stage=move.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27609.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27610.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27611.00.
+Warning: Vehicle 'h07_9010_d8950' performs emergency braking on lane '122211234#0_2' with decel=9.00, wished=4.50, severity=1.00, time=27612.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27612.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27613.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27614.00.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27615.00.
+Warning: Vehicle 'h07_18587_d6676' performs emergency braking on lane ':cluster_4849256859_6313584580_6313584584_6313584586_#3more_27_0' with decel=9.00, wished=4.50, severity=1.00, time=27615.00.
+Warning: Vehicle 'h07_14700_d16602'; collision with vehicle 'h07_347_d10798', lane='-1300899704#2_1', gap=-6.29, time=27615.00, stage=move.
+Warning: Vehicle 'bus_30300145.6' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=27616.00.
+Warning: Vehicle 'bus_69690112.1'; collision with vehicle 'h07f_584_d19603', lane='966971415_2', gap=-2.86, time=27618.00, stage=move.
+Warning: No connection between stop 'ts_sw_117_118' and stop 'stop_8002973' found.
+Warning: Vehicle 'h07_7911' performs emergency braking on lane '122211234#0_2' with decel=9.00, wished=4.50, severity=1.00, time=27620.00.
+Warning: No connection between edge '1239558222#1' and edge 'sw_116_117' found.
+Warning: No connection between edge '1239558222#1' and edge 'sw_116_117' found.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=-4.00, offset=3.86), time=27622.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27623.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27624.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27625.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27626.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27627.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27628.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27629.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27630.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27631.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27632.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27633.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27634.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27635.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27636.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27637.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27638.00.
+Warning: No connection between stop 'stop_8007480' and stop 'stop_8007481' found.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27639.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27640.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27641.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27642.00.
+Warning: Invalid arrivalPos 80.69 given for person 'pb41017x' walking to edge '70118921#2'. Using edge end instead.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27643.00.
+Warning: No connection between edge '33812802' and edge 'tr_234_235' found.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27644.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27645.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27646.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27647.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27648.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27649.00.
+Warning: Vehicle 'h07_11065' performs emergency braking on lane '122211234#0_2' with decel=9.00, wished=4.50, severity=1.00, time=27650.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27650.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27651.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27652.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27653.00.
+Warning: Invalid arrivalPos 110.10 given for person 'pb190709x' walking to edge '979829939#0'. Using edge end instead.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27654.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27655.00.
+Warning: Vehicle 'bus_30300083.1'; collision with vehicle 'h07f_9748', lane='1090351510#4_1', gap=-5.71, time=27655.00, stage=move.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27656.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27657.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27658.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27659.00.
+Warning: No connection between edge '1193887835' and edge '884091825#0' found.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27660.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27661.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27662.00.
+Warning: No connection between stop 'stop_8007540' and stop 'stop_8001168' found.
+Warning: Vehicle 'h07_11505'; junction collision with vehicle 'h07_9070_d1465', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.32, time=27662.00, stage=move.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27663.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27664.00.
+Warning: Vehicle 'h07f_11961'; junction collision with vehicle 'h07f_10195_d11060', lane=':cluster_320428761_515658644_17_0', gap=-6.45, time=27664.00, stage=move.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27665.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27666.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27667.00.
+Warning: Vehicle 'h07_8916_d4531' performs emergency braking on lane ':cluster_278191530_8947829423_0_0' with decel=9.00, wished=4.50, severity=1.00, time=27667.00.
+Warning: Vehicle 'h07_7596' performs emergency braking on lane ':cluster_278191530_8947829423_1_0' with decel=9.00, wished=4.50, severity=1.00, time=27668.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27668.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27669.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27670.00.
+Warning: Vehicle 'h07_16642_d9112'; junction collision with vehicle 'h07_10260_d5173', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.18, time=27670.00, stage=move.
+Warning: Vehicle 'h07_10731_d2740' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=27671.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27671.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27672.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27673.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27674.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27675.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27676.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27677.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27678.00.
+Warning: Vehicle 'h07_8717' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=27679.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27679.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27680.00.
+Warning: Vehicle 'bus_69690112.1' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=27681.00.
+Warning: Vehicle 'bus_69690112.1'; junction collision with vehicle 'h06f_2168', lane=':cluster_13647471800_8946214763_3_2', gap=-10.17, time=27682.00, stage=move.
+Warning: Vehicle 'h07_11391' performs emergency braking on lane '774889146#0-AddedOnRampEdge_1' with decel=9.00, wished=4.50, severity=1.00, time=27683.00.
+Warning: Vehicle 'h07_2286'; junction collision with vehicle 'h07_9429', lane=':cluster_10706347243_10706347247_10706347248_414675714_#1more_22_2', gap=-6.28, time=27690.00, stage=move.
+Warning: Vehicle 'h07_8291' performs emergency braking on lane ':cluster_12255475975_13614746020_13614746021_8946186901_#1more_37_0' with decel=9.00, wished=4.50, severity=1.00, time=27693.00.
+Warning: No connection between stop 'stop_8002721' and stop 'stop_8001296' found.
+Warning: Vehicle 'h07_7028' performs emergency braking on lane '26179257_1' with decel=9.00, wished=4.50, severity=1.00, time=27702.00.
+Warning: Vehicle 'bus_30300130.0'; collision with vehicle 'h07f_9406', lane='392486618#2_0', gap=-5.73, time=27702.00, stage=move.
+Warning: Vehicle 'h07_12220_d3709' performs emergency braking on lane '87137620#1_1' with decel=9.00, wished=4.50, severity=1.00, time=27704.00.
+Warning: Vehicle 'h07_2558_d10794'; junction collision with vehicle 'h07_18842_d11901', lane=':7045321265_1_0', gap=-6.15, time=27705.00, stage=move.
+Warning: Vehicle 'h07f_4620_d11329' performs emergency braking on lane '972224190#1_2' with decel=9.00, wished=4.50, severity=1.00, time=27709.00.
+Warning: Vehicle 'h07f_11091' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=27713.00.
+Warning: Vehicle 'h07f_2352' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=27714.00.
+Warning: Vehicle 'h07f_9000'; junction collision with vehicle 'h07_1739_d18301', lane=':cluster_370798251_559368567_10_0', gap=-6.19, time=27719.00, stage=move.
+Warning: Vehicle 'h07_15749_d3932'; junction collision with vehicle 'h07f_7492', lane=':324877736_9_0', gap=-6.46, time=27720.00, stage=move.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=-4.00, offset=1.63), time=27727.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27728.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27729.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27730.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27731.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27732.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27733.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27734.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27735.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27736.00.
+Warning: No connection between stop 'ts_sw_118_119' and stop 'stop_8001269' found.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27737.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27738.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27739.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27740.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27741.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27742.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27743.00.
+Warning: Vehicle 'h07_12835_d11238' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=27744.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27744.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27745.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27746.00.
+Warning: No connection between edge '33812802' and edge 'sw_112_113' found.
+Warning: No connection between edge '33812802' and edge 'sw_112_113' found.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27747.00.
+Warning: No connection between stop 'stop_8002886' and stop 'stop_8002897' found.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27748.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27749.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27750.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27751.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27752.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27753.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27754.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27755.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27756.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27757.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27758.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27759.00.
+Warning: No connection between edge '-792431457#1' and edge 'sw_110_111' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_111_112' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_106_105' found.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27760.00.
+Warning: Vehicle 'h07_16143_d9108'; junction collision with vehicle 'h07_4589', lane=':11483511524_4_0', gap=-6.48, time=27760.00, stage=move.
+Warning: No connection between edge '-792431457#1' and edge 'sw_106_105' found.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27761.00.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27762.00.
+Warning: Vehicle 'h06_7748'; junction collision with vehicle 'h07f_9652_d11441', lane=':5648718756_0_1', gap=-6.05, time=27762.00, stage=move.
+Warning: Vehicle 'bus_30300079.4' performs emergency stop at the end of lane '-884101017_2' because of a red traffic light (decel=0.00, offset=4.00), time=27763.00.
+Warning: No connection between edge '-792431457#1' and edge 'sw_110_111' found.
+Warning: No connection between edge '-792431457#1' and edge 'sw_111_112' found.
+Warning: No connection between edge '972224171#1' and edge 'sw_108_107' found.
+Warning: Vehicle 'h07_10031_d310' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=27766.00.
+Warning: Vehicle 'h07_5034_d17802'; junction collision with vehicle 'h07_18202_d16877', lane=':cluster_5370429915_5370429917_2_1', gap=-6.38, time=27767.00, stage=move.
