@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T21:41:12
+﻿updated 2026-12-06T21:43:17
 sumo running: True
-    <step time="30205.00" loaded="128118" inserted="120759" running="19743" waiting="12" ended="101016" arrived="101016" collisions="171" teleports="0" halting="7838" stopped="132" meanWaitingTime="0.86" meanTravelTime="1059.94" meanSpeed="7.87" meanSpeedRelative="0.50" discarded="0" duration="2055"/>
-    <step time="30206.00" loaded="128118" inserted="120783" running="19751" waiting="12" ended="101032" arrived="101032" collisions="171" teleports="0" halting="7810" stopped="129" meanWaitingTime="0.86" meanTravelTime="1059.92" meanSpeed="7.88" meanSpeedRelative="0.50" discarded="0" duration="1120"/>
-    <step time="30207.00" loaded="128118" inserted="120800" running="19754" waiting="12" ended="101046" arrived="101046" collision
+    <step time="30313.00" loaded="131347" inserted="122480" running="19771" waiting="15" ended="102709" arrived="102709" collisions="179" teleports="0" halting="7613" stopped="131" meanWaitingTime="0.87" meanTravelTime="1062.26" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="1333"/>
+    <step time="30314.00" loaded="131347" inserted="122493" running="19765" waiting="16" ended="102728" arrived="102728" collisions="179" teleports="0" halting="7672" stopped="130" meanWaitingTime="0.87" meanTravelTime="1062.34" meanSpeed="7.98" meanSpeedRelative="0.51" discarded="0" duration="1444"/>
+    <step time="30315.00" loaded="131347" inserted="122503" running="19765" waiting="16" ended="102738" arrived="102738" collisions="179" teleports="0" halting="7660" stopped="132" meanWaitingTime="0.87" meanTra
 st_28800.00.xml.gz
-Warning: Vehicle 'bus_30300127.7' performs emergency stop at the end of lane '43011574#2_2' because of a red traffic light (decel=0.00, offset=4.00), time=30204.00.
-Warning: Vehicle 'bus_30300003.2' performs emergency stop at the end of lane '43011506#0
+Warning: No connection between edge '-792431457#1' and edge 'sw_108_109' found.
+Warning: No connection between edg
