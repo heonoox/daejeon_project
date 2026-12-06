@@ -1,5 +1,5 @@
-# ② 하루 전체 다시(42번): 일반 승객도 지선을 탈 수 있게 한 승객 파일 persons_s2g_v5t(지선 정류장 500 m 안 일반 승객 42,441명 중 지선이 더 빠른 1,215명 경로 바꿈)
-#  나머지 설정은 40번과 같음(00:00부터 저장본 없이, 시드 801, 08:17 멈춤 등은 같은 방식으로 이어 돌림). 결과: pc/results/s2gday_k/
+# ② 하루 전체 다시(42번, 사용자 지시 12/7): 일반 승객도 지선을 탈 수 있게 한 승객 파일 persons_s2g_v5t
+#  지선 정류장 500 m 안 일반 승객 중 지선이 더 빠른 1,248명 + 목적지가 트램역 근처라 지선+트램으로 가는 146명(겹침 69) = 1,325명 경로 바꿈. 나머지 설정은 40번과 같음. 결과: pc/results/s2gday_k/
 $R = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $S = "$R\pc\status\42_s2g_day0.txt"
 function Log($m) { Add-Content -Encoding utf8 $S "$(Get-Date -Format 'MM-dd HH:mm:ss') $m" }

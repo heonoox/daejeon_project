@@ -6,7 +6,8 @@
 # 사용: python3 elderly_route_choice.py <시간표.rou.xml> <승객.rou.xml> <출력 승객.rou.xml> <작업폴더>
 #  일반 승객(②, 12/7): SEL=general → 노약자가 아니고 첫·마지막 정류장이 지선 정류장 NEAR m 안인 승객만 다시 고름.
 #   KEEP=feeder_ 이면 새 경로가 지선을 탈 때만 바꿈(아니면 교통카드 경로 그대로), ONLY_CHANGED=1 이면 바뀐 승객만 출력
-#   걷기 WV(m/s)·환승 벌점 PEN(초)·집 걷기 ACCESS(m)는 환경변수로 바꿈
+#   걷기 WV(m/s)·환승 벌점 PEN(초)·집 걷기 ACCESS(m)·첫 정류장에서 다른 정류장까지 걷기 ORIG(m)는 환경변수로 바꿈
+#   TRAMDEST=1 이면 마지막 정류장이 트램역 NEAR m 안인 승객만(지선+트램으로 갈 수 있는 사람). KEEP은 쉼표로 여럿 = 모두 타야 바꿈
 import sys, re, json, math, os, subprocess, collections, gzip
 SCH, PERS, OUT, WD = sys.argv[1:5]
 SB = os.environ.get('SB', '/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build')
@@ -14,7 +15,8 @@ NET = os.environ.get('NET', SB + '/osm_lean_v45.net.xml'); CSA = os.environ.get(
 D = '/home/user/daejeon_project/public/data/'
 WV, DET, XFER, ACCESS, CHG, PEN = 0.7, 1.3, 300, 1000, 120, 600   # PEN: 환승 1회 벌점 10분(노약자는 갈아타기를 꺼림)
 WV, ACCESS, PEN = float(os.environ.get('WV', WV)), float(os.environ.get('ACCESS', ACCESS)), int(os.environ.get('PEN', PEN))
-SEL, KEEP, NEAR = os.environ.get('SEL', 'elderly'), os.environ.get('KEEP', ''), float(os.environ.get('NEAR', 500))
+SEL, KEEP, NEAR = os.environ.get('SEL', 'elderly'), [k for k in os.environ.get('KEEP', '').split(',') if k], float(os.environ.get('NEAR', 500))
+ORIG = float(os.environ.get('ORIG', XFER))
 TRAM_V = 22.06 / 3.6; SUB_TOTAL = 40 * 60
 os.makedirs(WD, exist_ok=True)
 
@@ -116,6 +118,9 @@ if SEL == 'general':   # 첫·마지막 정류장이 지선 정류장 NEAR m 안
     FS = {s for rid, (_, st) in routes.items() if rid.startswith('feeder_') for s, _ in st}
     nf = lambda s: s in SXY and any(f in FS for f, _ in near(SXY[s], NEAR))
     eld = [i for i in eld if (lambda st: st and (nf(st[0]) or nf(st[-1])))(re.findall(r'busStop="([^"]+)"', persons[i]))]
+    if os.environ.get('TRAMDEST'):
+        nt = lambda s: s in SXY and any(f.startswith('ts_tr_') for f, _ in near(SXY[s], NEAR))
+        eld = [i for i in eld if (lambda st: nf(st[0]) and nt(st[-1]))(re.findall(r'busStop="([^"]+)"', persons[i]))]
 q = {}
 with open(WD + '/queries.txt', 'w') as f:
     for i in eld:
@@ -128,7 +133,7 @@ with open(WD + '/queries.txt', 'w') as f:
         else:
             o = stops_in[0]
             if o not in SXY: continue
-            src = [(o, 0.0)] + [(s, d * DET / WV) for s, d in near(SXY[o], XFER) if s != o]; origin = ('stop', o)
+            src = [(o, 0.0)] + [(s, d * DET / WV) for s, d in near(SXY[o], ORIG) if s != o]; origin = ('stop', o)
         if dest not in SXY or not src: continue
         dst = [(dest, 0.0)] + [(s, d * DET / WV) for s, d in near(SXY[dest], XFER) if s != dest]
         q[i] = (origin, dest)
@@ -165,7 +170,7 @@ for line in open(WD + '/answers.txt'):
             body.append(f'<ride busStop="{lg[3]}" lines="{lg[1]}"/>'); cur = lg[3]
     if cur != dest: body.append(f'<walk busStop="{dest}"/>')
     old_lines = re.findall(r'lines="([^"]+)"', persons[i]); new_lines = re.findall(r'lines="([^"]+)"', ' '.join(body))
-    if KEEP and not any(KEEP in l for l in new_lines): kept += 1; continue
+    if KEEP and not all(any(k in l for l in new_lines) for k in KEEP): kept += 1; continue
     if old_lines == new_lines: same += 1
     else: changed += 1
     tag = re.match(r'<person [^>]*>', persons[i]).group(0)
