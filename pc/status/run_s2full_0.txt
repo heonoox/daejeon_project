@@ -1,9 +1,9 @@
-﻿updated 2026-12-06T17:40:30
+﻿updated 2026-12-06T17:42:34
 sumo running: True
-    <step time="16242.00" loaded="25655" inserted="18218" running="1543" waiting="0" ended="16675" arrived="16675" collisions="10" teleports="0" halting="529" stopped="0" meanWaitingTime="0.60" meanTravelTime="1275.14" meanSpeed="9.54" meanSpeedRelative="0.57" discarded="0" duration="38"/>
-    <step time="16243.00" loaded="25655" inserted="18219" running="1542" waiting="0" ended="16677" arrived="16677" collisions="10" teleports="0" halting="530" stopped="0" meanWaitingTime="0.60" meanTravelTime="1275.46" meanSpeed="9.59" meanSpeedRelative="0.57" discarded="0" duration="182"/>
-    <step time="16244.00" loaded="25655" inserted="18220" running="1543" waiting="0" ended="16677" arrived="16677" collisions="10" teleports="0" ha
+    <step time="17337.00" loaded="27008" inserted="19451" running="1451" waiting="0" ended="18000" arrived="18000" collisions="21" teleports="0" halting="492" stopped="0" meanWaitingTime="0.60" meanTravelTime="1278.34" meanSpeed="10.01" meanSpeedRelative="0.60" discarded="0" duration="53"/>
+    <step time="17338.00" loaded="27008" inserted="19452" running="1452" waiting="0" ended="18000" arrived="18000" collisions="21" teleports="0" halting="495" stopped="0" meanWaitingTime="0.60" meanTravelTime="1278.34" meanSpeed="9.94" meanSpeedRelative="0.59" discarded="0" duration="74"/>
+    <step time="17339.00" loaded="27008" inserted="19452" running="1450" waiting="0" ended="18002" arrived="18002" collisions="21" teleports="0" ha
 st_14400.00.xml.gz
 st_16200.00.xml.gz
-Warning: Vehicle 'h03_1442' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=14563.00.
-Warning: Vehicle 'h04f_876' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severi
+Warning: Vehicle 'h04_711'; junction collision with vehicle 'h04_1610', lane=':5648718756_0_1', gap=-6.11, time=16835.00, stage=move.
+Warning: Vehicle 'h04f_463'; junction collision with vehicle 'h04_1558', lane=':564871875

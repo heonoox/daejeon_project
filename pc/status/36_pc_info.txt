@@ -1,0 +1,4 @@
+﻿메모리 전체 32 GB, 남음 5 GB
+CPU Intel(R) Core(TM) i7-14700K 코어 20 스레드 28 사용률 12%
+python pid=7952 메모리 142 MB
+sumo pid=26252 메모리 8492 MB
