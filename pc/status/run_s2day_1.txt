@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T04:41:10
+﻿updated 2026-12-07T04:43:14
 sumo running: True
-    <step time="68600.00" loaded="623890" inserted="621291" running="17879" waiting="7" ended="603412" arrived="603412" collisions="4856" teleports="0" halting="7826" stopped="121" meanWaitingTime="1.42" meanTravelTime="1175.37" meanSpeed="7.39" meanSpeedRelative="0.47" discarded="0" duration="996"/>
-    <step time="68601.00" loaded="623890" inserted="621299" running="17871" waiting="7" ended="603428" arrived="603428" collisions="4856" teleports="0" halting="7727" stopped="119" meanWaitingTime="1.42" meanTravelTime="1175.38" meanSpeed="7.40" meanSpeedRelative="0.47" discarded="0" duration="1027"/>
-    <step time="68602.00" loaded="623890" inserted="621307" running="17868" waiting="7" ended="603439" arrived="603439" collisions="4857" teleports="0
+    <step time="68708.00" loaded="623890" inserted="622199" running="17181" waiting="7" ended="605018" arrived="605018" collisions="4869" teleports="0" halting="7208" stopped="128" meanWaitingTime="1.42" meanTravelTime="1175.70" meanSpeed="7.62" meanSpeedRelative="0.48" discarded="0" duration="1170"/>
+    <step time="68709.00" loaded="623890" inserted="622205" running="17177" waiting="7" ended="605028" arrived="605028" collisions="4869" teleports="0" halting="7233" stopped="131" meanWaitingTime="1.42" meanTravelTime="1175.70" meanSpeed="7.62" meanSpeedRelative="0.48" discarded="0" duration="788"/>
+    <step time="68710.00" loaded="623890" inserted="622218" running="17181" waiting="7" ended="605037" arrived="605037" collisions="4869" teleports="0" halting="7162" stopped="127" meanWaitingTime="1.42" meanTravelTime="
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -27,4 +27,4 @@ st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
 Warning: No connection between edge '774546693#2' and edge 'tr_236_237' found.
-Warning: Vehicle 'h18_18205'; junction collision with vehicle 'h18_1394_d5367', lane=':8964537390_3_2', gap=-6.34, time=68605.0
+Warning: Vehicle 'bus_30300003.20' performs emergency stop at the end of lane '-44291630#0_0
