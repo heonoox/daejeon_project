@@ -1,0 +1,617 @@
+Warning: State was written at a different time=14400.00 than the begin time 0 (set option load-state.offset to force a different begin)!
+Warning: Unsafe green phase 5 in tlLogic 'cluster_cluster_11230559462_13630137242_13630137243_13630137265_#10more_cluster_11230559537_13645241523', program '0'. Lane '28009781#1_0' is targeted by 2 'G'-links. (use 'g' instead)
+Warning: Program 'inc' at tlLogic 'cluster_12964781098_1550035439_4629152310_4727565266_#5more' is incompatible with logic at junction 'cluster_12964781098_1550035439_4629152310_4727565266_#5more' (mutual conflict between link indices 3,8 tl indices 3,8 phase 0).
+  To avoid deadlock/collisions, either: rebuild the signal plan with a newer version of netconvert/netedit
+  or rebuild the network with option '--tls.ignore-internal-junction-jam' or include the program when building.
+Warning: At actuated tlLogic 'joinedS_276557656_cluster_4828163413_4828163416_4828163418_4828163420_#6more', actuated phase 9 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_276557656_cluster_4828163413_4828163416_4828163418_4828163420_#6more', linkIndex 6,7,8,9,10,11 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_cluster_13630150803_2945398485_8947766384_cluster_11230542632_13630150861_13630150862_2945398483_#1more_#2more_cluster_13630150864_cluster_11230502124_11230559463_11230559465_13630150806_#2more_cluster_13645241533_13645241534', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_cluster_13630150803_2945398485_8947766384_cluster_11230542632_13630150861_13630150862_2945398483_#1more_#2more_cluster_13630150864_cluster_11230502124_11230559463_11230559465_13630150806_#2more_cluster_13645241533_13645241534', actuated phase 18 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_cluster_13630150803_2945398485_8947766384_cluster_11230542632_13630150861_13630150862_2945398483_#1more_#2more_cluster_13630150864_cluster_11230502124_11230559463_11230559465_13630150806_#2more_cluster_13645241533_13645241534', actuated phase 22 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_cluster_13630150803_2945398485_8947766384_cluster_11230542632_13630150861_13630150862_2945398483_#1more_#2more_cluster_13630150864_cluster_11230502124_11230559463_11230559465_13630150806_#2more_cluster_13645241533_13645241534', actuated phase 23 has no controlling detector.
+Warning: At actuated tlLogic 'joinedS_cluster_13630150803_2945398485_8947766384_cluster_11230542632_13630150861_13630150862_2945398483_#1more_#2more_cluster_13630150864_cluster_11230502124_11230559463_11230559465_13630150806_#2more_cluster_13645241533_13645241534', linkIndex 22,23,24,25,26,27,28,29,30,31,32,98,99,100,101,102,103,104,105,106,107,129,130,131,151,152 has no controlling detector.
+Warning: At actuated tlLogic '4721933330', actuated phase 1 has no controlling detector.
+Warning: At actuated tlLogic '4721933330', actuated phase 3 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12964781098_1550035439_4629152310_4727565266_#5more', actuated phase 3 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13647471800_8946214763', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_3780612113_3780612114_5370429892_5370429893', actuated phase 1 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_3780612113_3780612114_5370429892_5370429893', actuated phase 3 has no controlling detector.
+Warning: At actuated tlLogic '10613940301', linkIndex 0,1 has no controlling detector.
+Warning: At actuated tlLogic '11385093277', linkIndex 0,1 has no controlling detector.
+Warning: At actuated tlLogic '11416392231', linkIndex 0,1 has no controlling detector.
+Warning: At actuated tlLogic '12046263068', linkIndex 15,16,17 has no controlling detector.
+Warning: At actuated tlLogic '1278965548', linkIndex 2,3,4 has no controlling detector.
+Warning: At actuated tlLogic '1313837289', linkIndex 14,15,16,17 has no controlling detector.
+Warning: At actuated tlLogic '1313837381', linkIndex 14,15,16,17 has no controlling detector.
+Warning: At actuated tlLogic '1313837390', linkIndex 4,5,6 has no controlling detector.
+Warning: At actuated tlLogic '1313837557', linkIndex 3,4,5,6 has no controlling detector.
+Warning: At actuated tlLogic '1313838356', linkIndex 2,3,4,14,15,16,22,23,24,25 has no controlling detector.
+Warning: At actuated tlLogic '1391931691', linkIndex 12,13,14 has no controlling detector.
+Warning: At actuated tlLogic '2282789478', linkIndex 6,7,8 has no controlling detector.
+Warning: At actuated tlLogic '278124836', linkIndex 16,17,18 has no controlling detector.
+Warning: At actuated tlLogic '278184473', linkIndex 9,10,11 has no controlling detector.
+Warning: At actuated tlLogic '281221934', linkIndex 10,11,12,15,16,17 has no controlling detector.
+Warning: At actuated tlLogic '282178917', linkIndex 3,4,5 has no controlling detector.
+Warning: At actuated tlLogic '290927001', linkIndex 2,3,4,5,8,9,10 has no controlling detector.
+Warning: At actuated tlLogic '290928099', linkIndex 2,3,4,5 has no controlling detector.
+Warning: At actuated tlLogic '2932528209', linkIndex 13,14,15,16 has no controlling detector.
+Warning: At actuated tlLogic '306110374', linkIndex 10,11,27,29,31,32,33 has no controlling detector.
+Warning: At actuated tlLogic '307687555', linkIndex 6,7,8,9,14,15,16 has no controlling detector.
+Warning: At actuated tlLogic '307687628', linkIndex 10,11,12 has no controlling detector.
+Warning: At actuated tlLogic '307688102', linkIndex 5,6,7,8 has no controlling detector.
+Warning: At actuated tlLogic '308203340', linkIndex 2,3,4,5,6,22,23 has no controlling detector.
+Warning: At actuated tlLogic '308203548', linkIndex 12,13,14 has no controlling detector.
+Warning: At actuated tlLogic '308204234', linkIndex 2,3,4,17,18,19,20 has no controlling detector.
+Warning: At actuated tlLogic '308477641', linkIndex 17,18,19 has no controlling detector.
+Warning: At actuated tlLogic '309314014', linkIndex 4,5,6 has no controlling detector.
+Warning: At actuated tlLogic '309314079', linkIndex 18,19,20,21,22,23 has no controlling detector.
+Warning: At actuated tlLogic '309836416', linkIndex 8,9,10 has no controlling detector.
+Warning: At actuated tlLogic '309836418', linkIndex 8,9 has no controlling detector.
+Warning: At actuated tlLogic '310215285', linkIndex 8,9,10,11 has no controlling detector.
+Warning: At actuated tlLogic '310215545', linkIndex 0,1,2,3,4 has no controlling detector.
+Warning: At actuated tlLogic '311757610', linkIndex 5,6,7,8 has no controlling detector.
+Warning: At actuated tlLogic '311757910', linkIndex 0,1,2,3 has no controlling detector.
+Warning: At actuated tlLogic '312219413', linkIndex 0,1,2,3,4 has no controlling detector.
+Warning: At actuated tlLogic '312219473', linkIndex 12,13,14,20,21,22,23 has no controlling detector.
+Warning: At actuated tlLogic '313915138', linkIndex 0,1,2,3,4,5,6,7,27,28,29,30,31,32 has no controlling detector.
+Warning: At actuated tlLogic '313915242', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '313915242', linkIndex 2,3,4,11,12,13,14,15,16,17,18 has no controlling detector.
+Warning: At actuated tlLogic '315807086', linkIndex 14,15,16,17 has no controlling detector.
+Warning: At actuated tlLogic '315808472', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '315808472', linkIndex 4,5,9,10,11 has no controlling detector.
+Warning: At actuated tlLogic '315808772', actuated phase 7 has no controlling detector.
+Warning: At actuated tlLogic '315808772', linkIndex 8,9,10,11,21,22,23,25,26,27,28,29 has no controlling detector.
+Warning: At actuated tlLogic '315808782', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic '315808782', linkIndex 8,9,10,11,25,26,27 has no controlling detector.
+Warning: At actuated tlLogic '315809694', linkIndex 5,6,7,8,9 has no controlling detector.
+Warning: At actuated tlLogic '318361338', linkIndex 3,4,5 has no controlling detector.
+Warning: At actuated tlLogic '320423807', linkIndex 2,3,4 has no controlling detector.
+Warning: At actuated tlLogic '320868341', linkIndex 8,9,10,11,12,15,16,17 has no controlling detector.
+Warning: At actuated tlLogic '322725453', linkIndex 11,12,13,14,15,16,17,18 has no controlling detector.
+Warning: At actuated tlLogic '322725460', linkIndex 2,3,4 has no controlling detector.
+Warning: At actuated tlLogic '327131280', linkIndex 0,1,2 has no controlling detector.
+Warning: At actuated tlLogic '327131334', linkIndex 14,15,16 has no controlling detector.
+Warning: At actuated tlLogic '327131350', linkIndex 5,6,7,8,9 has no controlling detector.
+Warning: At actuated tlLogic '327131453', linkIndex 12,13,14 has no controlling detector.
+Warning: At actuated tlLogic '327131493', linkIndex 12,13,14 has no controlling detector.
+Warning: At actuated tlLogic '327131771', linkIndex 11,12,13 has no controlling detector.
+Warning: At actuated tlLogic '3329528843', linkIndex 17,18,19 has no controlling detector.
+Warning: At actuated tlLogic '3329545754', linkIndex 2,3,4 has no controlling detector.
+Warning: At actuated tlLogic '335146925', linkIndex 16,17,18 has no controlling detector.
+Warning: At actuated tlLogic '342047541', linkIndex 4,5,6 has no controlling detector.
+Warning: At actuated tlLogic '352963976', linkIndex 17,18,19 has no controlling detector.
+Warning: At actuated tlLogic '357192582', linkIndex 4,5,6 has no controlling detector.
+Warning: At actuated tlLogic '364685663', linkIndex 15,16,17 has no controlling detector.
+Warning: At actuated tlLogic '376353118', linkIndex 11,12,13,14 has no controlling detector.
+Warning: At actuated tlLogic '376353174', linkIndex 0,1,2,3,4 has no controlling detector.
+Warning: At actuated tlLogic '382917203', linkIndex 4,5,6 has no controlling detector.
+Warning: At actuated tlLogic '382917208', linkIndex 4,5,6 has no controlling detector.
+Warning: At actuated tlLogic '387271831', linkIndex 3,4,5 has no controlling detector.
+Warning: At actuated tlLogic '390265493', linkIndex 12,13,14 has no controlling detector.
+Warning: At actuated tlLogic '412126175', linkIndex 5,6,7,8 has no controlling detector.
+Warning: At actuated tlLogic '414675684', linkIndex 10,11,12,13 has no controlling detector.
+Warning: At actuated tlLogic '414675724', linkIndex 0,9,10,11 has no controlling detector.
+Warning: At actuated tlLogic '414675732', linkIndex 18,19,20 has no controlling detector.
+Warning: At actuated tlLogic '414675773', linkIndex 2,3,4,15,16,17,18 has no controlling detector.
+Warning: At actuated tlLogic '4189566894', linkIndex 5,6,7,8 has no controlling detector.
+Warning: At actuated tlLogic '427902588', actuated phase 3 has no controlling detector.
+Warning: At actuated tlLogic '427902588', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic '427902588', linkIndex 0,1,2,3,8,9,10,11 has no controlling detector.
+Warning: At actuated tlLogic '431018619', linkIndex 10,11,12 has no controlling detector.
+Warning: At actuated tlLogic '436793097', linkIndex 8,9,10 has no controlling detector.
+Warning: At actuated tlLogic '436801387', linkIndex 12,13,14 has no controlling detector.
+Warning: At actuated tlLogic '436876441', actuated phase 3 has no controlling detector.
+Warning: At actuated tlLogic '436876441', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic '436876441', linkIndex 0,1,2,3,8,9,10,11 has no controlling detector.
+Warning: At actuated tlLogic '4444061634', linkIndex 4,5,6,7,8 has no controlling detector.
+Warning: At actuated tlLogic '448900284', linkIndex 14,15,16 has no controlling detector.
+Warning: At actuated tlLogic '454104419', linkIndex 2,3,4 has no controlling detector.
+Warning: At actuated tlLogic '4634564131', linkIndex 0,1 has no controlling detector.
+Warning: At actuated tlLogic '473392559', linkIndex 12,13,14 has no controlling detector.
+Warning: At actuated tlLogic '4948033349', linkIndex 15,16 has no controlling detector.
+Warning: At actuated tlLogic '559374979', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic '559374979', linkIndex 7,8,9,10,24,25,26 has no controlling detector.
+Warning: At actuated tlLogic '578948387', linkIndex 14,15,16,17,18 has no controlling detector.
+Warning: At actuated tlLogic '6659535682', linkIndex 10,11,12 has no controlling detector.
+Warning: At actuated tlLogic '6712191320', linkIndex 14,15,16,17,18 has no controlling detector.
+Warning: At actuated tlLogic '6800930848', linkIndex 2,3,4 has no controlling detector.
+Warning: At actuated tlLogic '761891294', linkIndex 2,3 has no controlling detector.
+Warning: At actuated tlLogic '951131824', linkIndex 0,1,2,3,4 has no controlling detector.
+Warning: At actuated tlLogic 'GS_2188465040', linkIndex 2,3,4 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10033212740_11952343814_11952343815_12809175264_#4more', linkIndex 12,13,14,15 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10033376409_10033376410_13890392154_321599979_#1more', linkIndex 7,8,9,10,11 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10034052637_11668808668_11668831472_277881193_#1more', linkIndex 7,8,9 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10038816391_10038816392_318917950_414674780_#1more', linkIndex 6,7,8,9,10 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10055684096_13464209524_cluster_278485111_8947618238', linkIndex 7,8,9,10 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10065676955_10065676956_12250973364_12250973365_#8more', linkIndex 23,24,25 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10185405096_10185405100_11993592688_11993592689_#9more', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10185405096_10185405100_11993592688_11993592689_#9more', linkIndex 4,5,6,7,12,13,20,21,22,23,24,39,40,41,42 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10212321352_317557153', linkIndex 0,1,2,3,4 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10221664474_10221664475_10221664478_10221664479_#6more', linkIndex 11,12,13,27,28,29 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10221664601_312217419', actuated phase 7 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10221664601_312217419', linkIndex 6,7,8,9,10,13,14,15,16,17,18,19,20,21 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10262018647_cluster_10262018645_6314020999_6314021000', linkIndex 4,5,6 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10272559196_12581492112_317557161', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10272559196_12581492112_317557161', linkIndex 0,1,2,10,11 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_1039244910_11397893804_11397893807_11397893810_#1more', linkIndex 9,10,11 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10597007747_307687734_9063941353', linkIndex 18,19,20,21,22 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10599827482_10599827483_10599827484_10599827485_#4more', linkIndex 11,12,13,16,17,18 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10599828106_10599828107_10599828110_11071410120_#2more', linkIndex 6,7,8,9,10,14,15,16 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10619463985_12255475996_746404648_9039349011', linkIndex 18,19,20,21,22 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10658448107_10658448127_277760689', linkIndex 6,7,8 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10681012030_8941183423', linkIndex 9,10,11,12,13,14,15 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10697690242_454104640_626311563', linkIndex 3,4,5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10706347243_10706347247_10706347248_414675714_#1more', linkIndex 11,12,13,18,19,20 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10706619331_10814834502', linkIndex 2,3 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10727002481_10727002489_10727002490_10727038603_#3more', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10727002481_10727002489_10727002490_10727038603_#3more', linkIndex 0,1,2,3,4,5,6,7,10,11,12,13,24,25,29,30 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10727008126_1313837973', linkIndex 0,1,2,3,4,5,6,13,15,16,18,19,29,30 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10727008128_cluster_12946590085_1602067555', linkIndex 7,8,9 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10734844397_cluster_3174033731_6313902174_6313902177_837542817_#3more', linkIndex 10,11,12 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10749742233_10761109878_315811398_cluster_315811408_382904851', linkIndex 2,3,4,5,6,7,8,9,10,11 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10761109890_cluster_10761109868_313915214_313915217', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10761109890_cluster_10761109868_313915214_313915217', linkIndex 7,8,9,17,18,19 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10815824667_10815824669_cluster_10815824668_10815824670_10815824684_2932642966', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10815824667_10815824669_cluster_10815824668_10815824670_10815824684_2932642966', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10815824667_10815824669_cluster_10815824668_10815824670_10815824684_2932642966', linkIndex 36,38,39,40,41,42,43,63,64,65,66,67,68,69,70,72,73,74,75,76 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10816466271_cluster_10816466233_10816466273_10817761945_4286876287', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10816466271_cluster_10816466233_10816466273_10817761945_4286876287', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10816466271_cluster_10816466233_10816466273_10817761945_4286876287', actuated phase 7 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10816466271_cluster_10816466233_10816466273_10817761945_4286876287', linkIndex 0,1,2,3,4,5,7,8,9,10,11,12,13,32,33,34,35,36,37,38,46,49,50,51 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10819784047_10819784064_10819784103_10819787805_#1more', linkIndex 2,3,4,17,18,19 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10857021534_2188433699_8012988372', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10857021534_2188433699_8012988372', linkIndex 13,14,15,24,25,26,27 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10857045276_5325170061_5325170062', linkIndex 4,5,6,7,8,9 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10857045304_2141039351', linkIndex 13,14,15,16,19,20,21 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_10968741520_cluster_10968712792_10968712795_10968741522_4867604894', linkIndex 6,7,8,9 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11058604157_11295653813_11295653814_cluster_10857021584_11058604158_11058604159_2188433870_#1more', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11058604157_11295653813_11295653814_cluster_10857021584_11058604158_11058604159_2188433870_#1more', linkIndex 25,26,27,31,32,54 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11082177372_278184445_7171085573', linkIndex 10,11,12,15,16,21,22,23,27,28,29,30,31 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11230559473_11230559475_11230559476_13630168239_#2more', linkIndex 17,18,19,20 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11230559530_1738173343_1738173363_cluster_280043781_5669675543_5669675547_8947586777_#9more', linkIndex 26,27,28 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11297282562_cluster_10107620466_10107620468_10107620471_10107620481_#6more', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11297282562_cluster_10107620466_10107620468_10107620471_10107620481_#6more', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11297282562_cluster_10107620466_10107620468_10107620471_10107620481_#6more', linkIndex 0,1,2,5,6,7,8,28,29,30,31,32,33 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11341284302_cluster_11341284300_11341284301_11341284305_11341284306_#3more', linkIndex 15,16,17,18,19,20 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11364320307_309314071', actuated phase 3 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11364320307_309314071', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11364320307_309314071', linkIndex 0,1,2,3,8,9,10,11 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11374030328_11374030385_436809068', linkIndex 14,15,16 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11397893828_11397893884_11397893886_11397893904_#1more', linkIndex 5,6,7,8 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11403366628_11403366630_312219606', linkIndex 4,5,6,7,8 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11403366667_cluster_11403366665_11403366671_305660032_312219586', linkIndex 9,10,11,12,13 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11412068261_11412068325_992631221', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11412068261_11412068325_992631221', linkIndex 8,9,10,11,31,33,34,35 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11418267468_414675654', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11418267468_414675654', linkIndex 15,16,17,26,27,28,29 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11442949975_11442949976_11442950000_11442950001_#4more', linkIndex 3,4,5,6,25,26,27 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11450988970_11465497928_11465497929_11465497930_#4more', linkIndex 15,16,17 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11450998127_11450998132_11501961434_11501961436_#1more', linkIndex 16,17,18,19 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11468796665_cluster_11468860377_11503255599_11503255611_4798237063_#1more', linkIndex 14,15,16 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11468825397_11468825398_11468825400_11468825402_#1more', linkIndex 12,13,14 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11486077774_8987924862_8987924869_cluster_11486077789_11486077791_11486077793_11486077795_#1more', linkIndex 16,17,18,19 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11486077803_11492908763_11494361366_318917862_#1more', linkIndex 3,4,5,6,7,8,9,10 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11492908707_11492908760_cluster_11468860376_11503255576_827556167', linkIndex 14,15,16 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11493460816_11493460817_cluster_11492908726_11492908727_11492908729_11492908765_#2more', linkIndex 8,9,10 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11494417798_cluster_11468860380_11468860382_318917865_4798362083_#1more', linkIndex 4,5,6,7,8,12,13,14 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11502032397_cluster_11502032395_11502032398_11502032403_11502032420_#7more', linkIndex 2,3,4,23,24,25 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11503255621_11503255625_11503255629_11503255633_#1more', linkIndex 8,9,10 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11503255931_11503255936_11503255938_11503255944_#4more', linkIndex 12,13,14 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11507539128_1417905629_8941183514', linkIndex 0,1,2,3,4,5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11507539167_11507539168_12349936775_12349936776_#4more', linkIndex 4,5,6,7 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11508039700_11513607136_11910144608_cluster_11454146058_11508039697_11513607132_11910144614_#1more', linkIndex 31,32,33,34 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11515615413_414675510', linkIndex 10,11,12,13,21,22,23 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11668857865_11668857866_11668857867_13956176592_#6more', actuated phase 3 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11668857865_11668857866_11668857867_13956176592_#6more', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11668857865_11668857866_11668857867_13956176592_#6more', linkIndex 65,66,67,68,143,144,145,146,147,148,149,150,151,152,153,154 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11773758789_11773758794_11773758798_11773758802_#4more', linkIndex 19,20,21,22 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11821152557_cluster_13955967118_448138718_8947769153', linkIndex 14,15,16,17,18,19,20 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11841551509_13626163466_13626163467_13626163470_#8more', linkIndex 3,4,5,6,53,54,55,56,57 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11885894639_11885894640_11885894642_11885894643_#10more', linkIndex 6,7,8 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11915687214_313915180', linkIndex 0,1,2,4,5,6,7,8,11,12,13 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11950388740_cluster_11950388743_11950388752_cluster_11950388753_11950388754_11950388756_11950388757_#3more', linkIndex 9,11,12,13,14,60,61,62,63 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11950388746_11950388747_11950388750_9626364405', linkIndex 10,11,12,13,14 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11950389307_1233482441_1233483061', linkIndex 4,5,6 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11950389386_11950389387_11950389393_11950389394_#5more', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11950389386_11950389387_11950389393_11950389394_#5more', linkIndex 5,6,13,14,15,16 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11952286165_11952286171_11952286174_382917210', linkIndex 6,7,8,9 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11993592729_318361362', linkIndex 3,4,5,6 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11998756393_278184433', linkIndex 8,9,10 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11998756401_414675695', linkIndex 3,4,5,6,11,12,13,16,17,18 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_11998756417_626311567', linkIndex 8,9,10 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12000337116_12032647067_318917887', linkIndex 6,7,8 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12021255623_13734812486_278078925', linkIndex 13,14,15 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12032665579_13907915714_13907915715_13907915719_#4more', linkIndex 16,17,18 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12032665593_4849284006_4849284009_cluster_12032665584_12032665585_12032665591_12032665592_#7more', linkIndex 8,9,10 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12165084303_cluster_12165084301_12165084302_12165084304_12165084305_#4more', linkIndex 0,1,5,11,12,13,19,35,36,37,38 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12165084326_cluster_11083768783_12165084327_12165084331_12165084332_#7more', linkIndex 5,6,7,22,23,24,30,31,32,33 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12184580874_12184580875_cluster_12184503615_6313972473_8261788551_8941183495', linkIndex 23,24,25 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12238742576_12238742577_2918799965_3140074732_#4more', linkIndex 7,8,9 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12246886650_12246886652_841482239', linkIndex 22,23,24,25 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12250973226_8948647460_8948647467', linkIndex 6,7,8,9,10 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12415112637_12415112640_312217059', linkIndex 22,23,24 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12726208639_12726208667_12726208668_13424830703_#11more', linkIndex 9,10,11,16,17,18,19 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12749520812_12749520813_cluster_8941171102_8941171103', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12749520812_12749520813_cluster_8941171102_8941171103', linkIndex 2,3,12,13,22,23,24 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12752508825_286680942', linkIndex 0,1,2,3 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12786218529_331390692', linkIndex 4,5,6,7 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_12853655627_4634655646', linkIndex 21,22,23 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_1313838125_cluster_10727008136_1602067773', linkIndex 8,14,15,16 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_1313838373_cluster_13705352107_13705352108', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_1313838373_cluster_13705352107_13705352108', linkIndex 8,9,10,11,31,33,34,35,36 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13463340476_cluster_13463340472_13463340473_382917432_382917433', linkIndex 17,18,19 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13464209481_390265519', linkIndex 8,9,10,11,12,13 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13479353940_cluster_11416426107_13907375393_278085795', linkIndex 8,9,10,11 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13546716566_13546738001_431031705_8578533929_#3more', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13546716566_13546738001_431031705_8578533929_#3more', linkIndex 0,2,3,4,5,44,45,46,48,49 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_1354800403_312217106', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_1354800403_312217106', actuated phase 7 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_1354800403_312217106', linkIndex 2,3,4,5,8,9,10,11,20,21,22,26,27,28 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13614766147_13614766148_13614766149_13624697608_#2more', linkIndex 17,18,19,20 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13624697644_13624697645_cluster_526753584_8946186893', linkIndex 3,4,5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13626163462_13626163463_778834883_8579174184', linkIndex 4,5,24,25 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13626163474_13626163475_13626163478_13626163479_#4more', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13626163474_13626163475_13626163478_13626163479_#4more', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13626163474_13626163475_13626163478_13626163479_#4more', actuated phase 7 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13626163474_13626163475_13626163478_13626163479_#4more', linkIndex 13,14,15,16,17,26,27,47,48,49,50,51,60,61 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13626316153_13626316156_13626316157_cluster_13626316150_13954354685_13954354686_13954354687_#3more_#4more', linkIndex 3,4,22,23,24,25,26 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13626316160_cluster_13626304766_13954378696_13954378697_13954378698_#2more_cluster_13626316163_13954354663_13954378606_cluster_13954354664_13954378612_#1more', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13626316160_cluster_13626304766_13954378696_13954378697_13954378698_#2more_cluster_13626316163_13954354663_13954378606_cluster_13954354664_13954378612_#1more', linkIndex 4,5,17,18,19,20,33,34,35,36,43,44,45,46,47,48,49 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13629668517_13629668518_13629668519_cluster_13629668504_382917291', linkIndex 10,11,12,13,17,18,19 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13630150831_cluster_13546823864_13546823865_13546823866_13546823867_#12more_cluster_13546823875_13630168231_cluster_13630150824_13630150825_13630150827_13630150830', linkIndex 45,46,47,48,49,50,51,52,53,54,55,76,77,78,79,80 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13644745085_cluster_11736919776_496944217_cluster_11736919777_13644745084_4901680717_496944219_#2more', linkIndex 6,7,8,9,10,11,12,13,14 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13664600452_cluster_1313838679_8941183446', actuated phase 7 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13664600452_cluster_1313838679_8941183446', linkIndex 12,13,14,15,20,21,22,31,32,33,34,35,36 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13727796659_322725554', linkIndex 2,3,12,13,14 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13866806894_13866806899_13866806900_13866841501_#2more', linkIndex 2,3,4,10,11,12,13 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13876217703_13876217704_13876217705_13876217706_#2more', linkIndex 4,5,6 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13890392137_13890392149_13890392155_414675511', linkIndex 19,20,21,22 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13907835390_4849256873_6313584583_6313584590_#2more', linkIndex 10,11,12,13,25,26,27 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13955521772_663133095', linkIndex 8,9,10 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13956176591_3329528591', linkIndex 5,6,7,8 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13956176607_4631968798', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13956176607_4631968798', linkIndex 3,5,6,7 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13956670079_13956670088', linkIndex 17,18,19 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_13969528754_13969528755_446009209_446046729', linkIndex 11,12,13,14 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_14066028247_477202043', linkIndex 3,4,5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_1514128969_327121414', linkIndex 5,6 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_1514128975_539314985', linkIndex 7,8,9,16,17,18 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_2088430960_2088430980_8616874049_8616874050', linkIndex 16,17 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_276653987_4798166348', linkIndex 25,26,27 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_277117856_7226702063', linkIndex 3,4,5,6,21,22,23,24 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_277563232_7226507121_7226701943_7226701944', linkIndex 13,14 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_277760893_7226702052', linkIndex 15,16 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_278085797_cluster_1417905757_8941183524', linkIndex 5,6,13,14,15 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_278191427_8579364427_8614337732_8614337733', linkIndex 3,4,5,6,15,16,17 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_278191434_5370429854_5370429861_5370429868_#1more', linkIndex 12,13,14,19,20,21,25,26,27,33,34,35 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_278191451_342049589', linkIndex 12,13 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_278191530_8947829423', linkIndex 11,12,13,14,24,25,26 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_278191533_8616874048', linkIndex 2,3,4,18,19,20,26,27,28 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_280236914_4189567622', linkIndex 13,14,15,19,20,21 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_280237023_8964535465', linkIndex 9,10,11,12,13,14 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_286673454_8941171075', linkIndex 16,17,18 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_304937578_7171156254', linkIndex 14,15,16,17,18 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_304995272_8947823516', linkIndex 7,8,9 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_305545864_540731590', linkIndex 13,14,15 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_305671688_9063941328', linkIndex 21,22,23 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_307687543_4948033490', linkIndex 10,11,12 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_309314080_431018604', linkIndex 2,3,4,5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_309314093_8954425962', linkIndex 2,3,4,5,9,10,11,33,34,35 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_310215731_7171129270', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_310215731_7171129270', actuated phase 7 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_310215731_7171129270', linkIndex 8,9,10,15,16,17,20,21,22,23,27,28,29,30 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_310215777_7171190759_7171190762_cluster_320423839_7171190755', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_310215777_7171190759_7171190762_cluster_320423839_7171190755', linkIndex 0,1,2,3,8,16,17,18 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_310335354_8941171064', linkIndex 2,3,4 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_313915231_431018648_8954404200_8954425955', linkIndex 15,16,17 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_315746646_8614223535_8614223540_8614223542', linkIndex 3,4,5,10,11,12,17,18,19,20 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_315808906_7171129255_7171129259', linkIndex 6,7,8,9,10,11,12 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_315809202_8901765886', linkIndex 2,3,4 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_315809462_8954523252', linkIndex 20,21,22 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_315810927_352961958', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_315810927_352961958', linkIndex 13,14,15,23,24,25,26 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_315811049_323136290', linkIndex 3,4,5,18,19 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_315811083_5370429908', linkIndex 0,1,2,3,4 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_315811182_8954523253', linkIndex 17,18,19 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_315811343_663131647', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_315811343_663131647', linkIndex 13,14,15,23,24,25,26 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_317411175_9063941381', linkIndex 26,27,28 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_318361228_8941183548', linkIndex 6,7,8,9 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_318917943_414674782_8941183431', linkIndex 7,8,9,10,11,12,17,18,19,20 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_320428761_515658644', linkIndex 5,6,7,8,9 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_321741438_8963304315', linkIndex 17,18,19 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_321741445_339129864', linkIndex 9,10,11,12,13,17,18,19 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_321741453_540731635', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_321741453_540731635', linkIndex 13,14,15,23,24,25,26 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_322725197_4213322135', linkIndex 17,18,19,20 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_323136280_3957030792', linkIndex 6,7,8 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_3379496990_452361889_452361906', linkIndex 8 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_338518713_9065210703_9065210706', linkIndex 2,3,4,13,14,15,16,17 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_3399377141_5653956273_5653956278_8234414012_#5more', linkIndex 8,9,10 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_342046920_8947829425', linkIndex 18,19,20 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_343602667_4838045138', linkIndex 12,13,14 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_387271829_8964535461', linkIndex 5,6,7,8,12,13,14 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_387272012_8239290281', linkIndex 7,8,9 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_412126069_412126088', linkIndex 4,5,6,7,16,17,18 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_412126095_8239290388', linkIndex 14,15,16 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_412126122_7226702057', linkIndex 4,5,6,7,13,14,15,16,20,21,22 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_414674778_8941183427', linkIndex 12,13,14,18,19,20 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_414675569_7226701892_7226701931', linkIndex 21,22,23,24 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_414675704_8954404179', linkIndex 11,12,13,25,26,27,28 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_4191601842_4191601844', linkIndex 8,9,10 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_430550133_430550143', linkIndex 9,10,11,12 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_436808081_7226701912', linkIndex 4,5,6 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_4444061614_cluster_4996276802_4996276803_6314338914_6314338915_#5more', linkIndex 9,10,11 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_446046818_446046822_6248448513_6248448518_#1more', linkIndex 24,25,26 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_4634564098_761868913', actuated phase 3 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_4634564098_761868913', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_4634564098_761868913', linkIndex 0,1,2,3,9,10,11,12 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_4744360253_8941171051', linkIndex 19,20,21 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_477201995_9385385799', linkIndex 6,7,8,9,10 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_527742464_527742578_8964537395', linkIndex 2,3,4,15,16,17 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_5370424313_8221989631_8578249207_8947769176', linkIndex 21,22 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_5370429915_5370429917', linkIndex 3,4,5,6,15,16,17 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_540731547_cluster_306110192_8963304303', linkIndex 6,7,8 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_547803117_599910292', linkIndex 14,15,16 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_559368572_7226701908', linkIndex 10,11,24,25,26 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_578948344_578948345', linkIndex 9,10,11,12,13 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_599905376_599905377_8120903522', linkIndex 15,16,17 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_6241808038_764819562', actuated phase 3 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_6241808038_764819562', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_6241808038_764819562', linkIndex 0,1,2,6,7,8 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_7170696752_951131760_cluster_312220611_4213322164', linkIndex 8,9,21,22,23 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_746404778_9039328231', linkIndex 0,1,2,3,4,7,8,9 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_8234428259_8234428264_cluster_13971767217_275898961_8234428257', linkIndex 7,8,9,10,11,12,13,14 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_8261788548_8261788599_8261788602_8941183493', linkIndex 5,6,7 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_8614223576_cluster_309314056_414675722', linkIndex 3,4,5,14,15,16 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_8947768710_8947768711', actuated phase 2 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_8947768710_8947768711', linkIndex 2,3,4,8,9,10 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_8948682841_8948682845_cluster_579252376_8262016912_8948682840_8948682846', actuated phase 3 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_8948682841_8948682845_cluster_579252376_8262016912_8948682840_8948682846', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_8948682841_8948682845_cluster_579252376_8262016912_8948682840_8948682846', linkIndex 0,1,2,8,9,10 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_8954523238_8954523246', linkIndex 10,11,12,13,23,24 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_8954523257_8954523258', linkIndex 4,5,6 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_8960059414_8960097921_cluster_1391931750_8960059413', linkIndex 10,11,12 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_cluster_10033318290_10033318291_11952344256_5313632212_#2more_cluster_10033318298_11952344277_11952344278_446046721_#2more', linkIndex 7,8,9,10,11 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_cluster_11230559462_13630137242_13630137243_13630137265_#10more_cluster_11230559537_13645241523', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_cluster_11230559462_13630137242_13630137243_13630137265_#10more_cluster_11230559537_13645241523', actuated phase 5 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_cluster_11230559462_13630137242_13630137243_13630137265_#10more_cluster_11230559537_13645241523', actuated phase 7 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_cluster_11230559462_13630137242_13630137243_13630137265_#10more_cluster_11230559537_13645241523', linkIndex 12,13,14,15,16,19,20,21,22,24,31,57,60,61,62,94,95,99,102,132,133,135,137,138,139,140,142,144 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_cluster_11230559494_11230559531_cluster_11230559496_11230559498_11230559499_11230559500_#6more', linkIndex 21,23,43,44,47,48 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_cluster_11950228757_12250973244_12250973245_12250973247_cluster_11950228758_12250973248', linkIndex 6,7,8,12,13,25,26 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_cluster_12160074898_12383985529_13476877094_cluster_12351387620_13476877092_13476877093_13476877095_#2more', linkIndex 12,13,14,15 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_cluster_1313838662_13546823850_13666706216_13666706218_#10more_cluster_13666706215_13666706238_cluster_13666706222_13666732223', actuated phase 0 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_cluster_1313838662_13546823850_13666706216_13666706218_#10more_cluster_13666706215_13666706238_cluster_13666706222_13666732223', linkIndex 36,37,38,39,40,41,42,108,109,112,113,114,115,116,119 has no controlling detector.
+Warning: At actuated tlLogic 'cluster_cluster_13630168245_13630168246_13630168247_13630168253_#2more_cluster_13630168300_13630178001', linkIndex 12,13,15,16,17,32,33 has no controlling detector.
+Warning: busStop 'stop_kkjc_11074' on lane 'kkjc_out_e0_0' is too short for vehicle 'bus_93000168.0'.
+Warning: busStop 'stop_kkjc_11082' on lane 'kkjc_out_e6_0' is too short for vehicle 'bus_93000168.0'.
+Warning: busStop 'stop_kkjc_11002' on lane 'kkjc_ret_e2_0' is too short for vehicle 'bus_93000168.0'.
+Warning: busStop 'stop_kkjc_11088' on lane 'kkjc_ret_e8_0' is too short for vehicle 'bus_93000168.0'.
+Warning: busStop 'stop_kkjc_11081' on lane 'kkjc_ret_e9_0' is too short for vehicle 'bus_93000168.0'.
+Warning: busStop 'stop_kkjc_11048' on lane 'kkjc_ret_e11_0' is too short for vehicle 'bus_93000168.0'.
+Warning: Block after insertion lane 'tr_240_201_0' exceeds maximum length (stopped searching after edge ':tr_223_0' (length=20218.92m).
+Warning: Block after insertion lane 'tr_202_201_0' exceeds maximum length (stopped searching after edge ':tr_218_1' (length=20031.97m).
+Warning: busStop 'stop_8001688' on lane '807429509_0' is too short for vehicle 'bus_30300158.0'.
+Warning: busStop 'stop_8002868' on lane '-774893306#1_0' is too short for vehicle 'bus_30300088.0'.
+Warning: busStop 'stop_8001863' on lane '57637991#3_0' is too short for vehicle 'bus_30300063.0'.
+Warning: busStop 'stop_8002854' on lane '-620507243#4_0' is too short for vehicle 'bus_30300063.0'.
+Warning: busStop 'stop_8005043' on lane '-155381150#4_0' is too short for vehicle 'bus_93000039.0'.
+Warning: busStop 'stop_8005098' on lane '779120172#18_0' is too short for vehicle 'bus_93000210.0'.
+Warning: Duplicate schedule for 'bus_30300074' at time=20400.00.
+Warning: Vehicle 'h03_582'; junction collision with vehicle 'h03f_1069', lane=':5648718756_0_1', gap=-6.35, time=14435.00, stage=move.
+Warning: Vehicle 'h03_1328' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=14464.00.
+Warning: Vehicle 'h03_483' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=14549.00.
+Warning: Vehicle 'h03_1418' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=14560.00.
+Warning: Vehicle 'h03_1442' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=14563.00.
+Warning: Vehicle 'h04f_876' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=14710.00.
+Warning: Vehicle 'h03_382' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=14712.00.
+Warning: Vehicle 'h03_1465' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=14772.00.
+Warning: Vehicle 'h03_1513' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=14870.00.
+Warning: Vehicle 'h04_111' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=14884.00.
+Warning: Vehicle 'h03_1639' performs emergency braking on lane '774877359_3' with decel=9.00, wished=4.50, severity=1.00, time=14918.00.
+Warning: Vehicle 'h04f_439'; junction collision with vehicle 'h03_1193', lane=':5648718756_0_1', gap=-6.44, time=15185.00, stage=move.
+Warning: Vehicle 'h04_465' performs emergency braking on lane '41015703_2' with decel=9.00, wished=4.50, severity=1.00, time=15303.00.
+Warning: Vehicle 'h03_1543'; junction collision with vehicle 'h04_44', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.31, time=15466.00, stage=move.
+Warning: Vehicle 'h04_157'; junction collision with vehicle 'h04_163', lane=':7045321265_1_0', gap=-6.29, time=15496.00, stage=move.
+Warning: Vehicle 'h04_375'; junction collision with vehicle 'h04_770', lane=':6313645334_2_0', gap=-6.44, time=15780.00, stage=move.
+Warning: Vehicle 'h04_443'; junction collision with vehicle 'h03_1328', lane=':5648718756_0_1', gap=-6.28, time=15785.00, stage=move.
+Warning: Vehicle 'h04f_56'; junction collision with vehicle 'h04_299', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.40, time=15829.00, stage=move.
+Warning: Vehicle 'h04_757' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=15834.00.
+Warning: Vehicle 'h04_937' performs emergency braking on lane '41015703_2' with decel=9.00, wished=4.50, severity=1.00, time=15912.00.
+Warning: Vehicle 'h04_276'; junction collision with vehicle 'h04_465', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.21, time=15950.00, stage=move.
+Warning: Vehicle 'h04_978' performs emergency braking on lane '41015703_2' with decel=9.00, wished=4.50, severity=1.00, time=16013.00.
+Warning: Vehicle 'h04f_105'; junction collision with vehicle 'h04_241', lane=':5648718756_0_1', gap=-6.38, time=16085.00, stage=move.
+Warning: Vehicle 'h04_275'; junction collision with vehicle 'h04f_765', lane=':5648718756_0_1', gap=-6.32, time=16235.00, stage=move.
+Warning: Vehicle 'h04f_220' performs emergency braking on lane ':cluster_12250973423_13342508678_2974117906_2974117907_#3more_22_0' with decel=9.00, wished=4.50, severity=1.00, time=16250.00.
+Warning: Vehicle 'h04_349'; junction collision with vehicle 'h04_69', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.47, time=16313.00, stage=move.
+Warning: Vehicle 'h04_926'; junction collision with vehicle 'h04_558', lane=':6313645334_2_0', gap=-6.45, time=16380.00, stage=move.
+Warning: Vehicle 'h04_343'; junction collision with vehicle 'h04_281', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.27, time=16434.00, stage=move.
+Warning: Vehicle 'h04_633' performs emergency braking on lane '122211235#2_1' with decel=9.00, wished=4.50, severity=1.00, time=16550.00.
+Warning: Vehicle 'h03_1643' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=16560.00.
+Warning: Vehicle 'h03f_1152'; junction collision with vehicle 'h04f_761', lane=':5648718756_0_1', gap=-6.49, time=16685.00, stage=move.
+Warning: Vehicle 'h03_1516' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=16769.00.
+Warning: Vehicle 'h04_711'; junction collision with vehicle 'h04_1610', lane=':5648718756_0_1', gap=-6.11, time=16835.00, stage=move.
+Warning: Vehicle 'h04f_463'; junction collision with vehicle 'h04_1558', lane=':5648718756_0_1', gap=-6.13, time=16985.00, stage=move.
+Warning: Vehicle 'h03_1613' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=17000.00.
+Warning: Vehicle 'h04_1653' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=17125.00.
+Warning: Vehicle 'h04f_526'; junction collision with vehicle 'h04_1051', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.47, time=17160.00, stage=move.
+Warning: Vehicle 'h04_1402'; junction collision with vehicle 'h04_1371', lane=':6313645334_2_0', gap=-6.24, time=17220.00, stage=move.
+Warning: Vehicle 'h04f_209'; junction collision with vehicle 'h04f_1304', lane=':8971251518_0_2', gap=-1.95, time=17236.00, stage=move.
+Warning: Vehicle 'h04_1022' performs emergency braking on lane ':499979855_1_3' with decel=9.00, wished=4.50, severity=1.00, time=17237.00.
+Warning: Vehicle 'h04_975'; junction collision with vehicle 'h04_911', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.46, time=17281.00, stage=move.
+Warning: Vehicle 'h04f_26'; junction collision with vehicle 'h04_1091', lane=':5648718756_0_1', gap=-6.04, time=17285.00, stage=move.
+Warning: Vehicle 'h04_1737'; junction collision with vehicle 'h04_1890', lane=':6313645334_2_0', gap=-6.20, time=17580.00, stage=move.
+Warning: Vehicle 'h04_2140' performs emergency braking on lane '94501221#13_1' with decel=9.00, wished=4.50, severity=1.00, time=17755.00.
+Warning: Vehicle 'h04_777' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=17955.00.
+Warning: Vehicle 'h04f_138' performs emergency braking on lane '775668763#0_1' with decel=9.00, wished=4.50, severity=1.00, time=18000.00.
+Warning: Vehicle 'h04f_138' performs emergency stop at the end of lane '775668763#0_1' because of a red traffic light (decel=-14.74, offset=1.64), time=18000.00.
+Warning: Vehicle 'h04_1740'; junction collision with vehicle 'h04_991', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.27, time=18007.00, stage=move.
+Warning: Vehicle 'h04_1221' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=18050.00.
+Warning: Vehicle 'h04_1047'; junction collision with vehicle 'h04_869', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.48, time=18128.00, stage=move.
+Warning: No connection between stop 'ts_tr_236_235' and stop 'stop_8001013' found.
+Warning: No connection between stop 'stop_8002997' and stop 'stop_8002960' found.
+Warning: Vehicle 'h04_1988'; junction collision with vehicle 'h04_1522', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.31, time=18249.00, stage=move.
+Warning: Vehicle 'h05f_3179'; junction collision with vehicle 'h05f_2850', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.16, time=18249.00, stage=move.
+Warning: No connection between stop 'stop_8070018' and stop 'stop_8070011' found.
+Warning: Vehicle 'h04_1555'; collision with vehicle 'h04_2008', lane='-888670729_2', gap=-4.75, time=18455.00, stage=move.
+Warning: No connection between stop 'stop_8003003' and stop 'stop_8002077' found.
+Warning: Vehicle 'h04_1158'; junction collision with vehicle 'h05_309', lane=':cluster_10185405078_10185405079_1563588621_312218945_18_0', gap=-6.50, time=18490.00, stage=move.
+Warning: Vehicle 'h05_244'; junction collision with vehicle 'h04_1591', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.29, time=18491.00, stage=move.
+Warning: No connection between stop 'ts_tr_236_235' and stop 'stop_8001013' found.
+Warning: No connection between stop 'stop_8007273' and stop 'stop_8007370' found.
+Warning: Vehicle 'h04_2230'; junction collision with vehicle 'h04f_315', lane=':5648718756_0_1', gap=-6.48, time=18635.00, stage=move.
+Warning: Vehicle 'h04_1302' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=18655.00.
+Warning: No connection between stop 'stop_8007273' and stop 'stop_8007370' found.
+Warning: Vehicle 'h04f_1135'; junction collision with vehicle 'h04_2352', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.37, time=18854.00, stage=move.
+Warning: Vehicle 'h04_2093'; junction collision with vehicle 'h04_2431', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.30, time=18975.00, stage=move.
+Warning: No connection between stop 'stop_8002997' and stop 'stop_8002960' found.
+Warning: Vehicle 'h04_2347'; junction collision with vehicle 'h05f_453', lane=':5648718756_0_1', gap=-6.35, time=19085.00, stage=move.
+Warning: Vehicle 'h05_239' performs emergency braking on lane '26179253#1_1' with decel=9.00, wished=4.50, severity=1.00, time=19255.00.
+Warning: Vehicle 'h05_334' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=19306.00.
+Warning: Vehicle 'h05_651' performs emergency braking on lane '657116022#3-AddedOnRampEdge_3' with decel=9.00, wished=4.50, severity=1.00, time=19307.00.
+Warning: No connection between stop 'ts_tr_223_224' and stop 'stop_8002721' found.
+Warning: Vehicle 'h05f_1490'; junction collision with vehicle 'h04_841', lane=':cluster_1563588625_312218938_4_1', gap=-6.38, time=19390.00, stage=move.
+Warning: No connection between stop 'ts_tr_221_222' and stop 'stop_8002873' found.
+Warning: No connection between stop 'ts_tr_223_222' and stop 'stop_8002873' found.
+Warning: Vehicle 'h05f_1768'; junction collision with vehicle 'h05f_1019', lane=':13646959066_0_3', gap=-6.15, time=19641.00, stage=move.
+Warning: No connection between stop 'stop_8007269' and stop 'stop_8007270' found.
+Warning: No connection between stop 'ts_tr_223_222' and stop 'stop_8002873' found.
+Warning: Vehicle 'h05_1529'; junction collision with vehicle 'h05_1756', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.24, time=19822.00, stage=move.
+Warning: Vehicle 'h05_2861'; junction collision with vehicle 'h05f_3020', lane=':473404097_8_0', gap=-6.35, time=19948.00, stage=move.
+Warning: No connection between stop 'stop_8007273' and stop 'stop_8007370' found.
+Warning: Vehicle 'h05f_139' performs emergency braking on lane '550127058#2_3' with decel=9.00, wished=4.50, severity=1.00, time=20096.00.
+Warning: No connection between stop 'ts_tr_225_224' and stop 'stop_8002720' found.
+Warning: No connection between stop 'ts_sw_118_117' and stop 'stop_8001169' found.
+Warning: No connection between stop 'ts_sw_118_117' and stop 'stop_8007565' found.
+Warning: Vehicle 'h05_1475'; junction collision with vehicle 'h05_1781', lane=':5648718756_0_1', gap=-6.18, time=20435.00, stage=move.
+Warning: Vehicle 'h05_1529' performs emergency braking on lane '122211235#2_1' with decel=9.00, wished=4.50, severity=1.00, time=20448.00.
+Warning: Vehicle 'h05_3090' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=20463.00.
+Warning: No connection between stop 'ts_tr_225_224' and stop 'stop_8002721' found.
+Warning: Vehicle 'h05_3163' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severity=1.00, time=20553.00.
+Warning: Vehicle 'h05_1771' performs emergency braking on lane '1114783667#1_1' with decel=9.00, wished=4.50, severity=1.00, time=20649.00.
+Warning: Vehicle 'h05_3143' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=20722.00.
+Warning: Vehicle 'h05_955' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=20915.00.
+Warning: No connection between stop 'stop_8002405' and stop 'stop_8007540' found.
+Warning: No connection between stop 'ts_tr_225_224' and stop 'stop_8002720' found.
+Warning: Vehicle 'h05_563' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=20985.00.
+Warning: Vehicle 'h05_3168' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=21002.00.
+Warning: Vehicle 'h05_1305' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=21011.00.
+Warning: Vehicle 'h05_981' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=21018.00.
+Warning: Vehicle 'h05f_2583' performs emergency braking on lane '972224190#1_2' with decel=9.00, wished=4.50, severity=1.00, time=21023.00.
+Warning: No connection between stop 'stop_8007518' and stop 'stop_8007271' found.
+Warning: No connection between stop 'stop_8007518' and stop 'stop_8007271' found.
+Warning: No connection between stop 'stop_8001162' and stop 'stop_8001163' found.
+Warning: No connection between stop 'stop_8002722' and stop 'stop_8002721' found.
+Warning: No connection between stop 'stop_8007518' and stop 'stop_8007271' found.
+Warning: No connection between stop 'stop_8070011' and stop 'stop_8070018' found.
+Warning: Vehicle 'h05_1882' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=21418.00.
+Warning: No connection between stop 'ts_tr_223_222' and stop 'stop_8002873' found.
+Warning: Vehicle 'h05f_1329' performs emergency braking on lane '1288729487_1' with decel=9.00, wished=4.50, severity=1.00, time=21579.00.
+Warning: Vehicle 'h05f_1329' performs emergency stop at the end of lane '1288729487_1' because of a red traffic light (decel=-13.18, offset=1.53), time=21579.00.
+Warning: Vehicle 'h05_3738' performs emergency braking on lane '774536531#2_0' with decel=9.00, wished=4.50, severity=1.00, time=21600.00.
+Warning: No connection between stop 'stop_8007565' and stop 'ts_sw_118_117' found.
+Warning: No connection between stop 'ts_sw_116_117' and stop 'stop_8007565' found.
+Warning: No connection between stop 'ts_sw_116_117' and stop 'stop_8007565' found.
+Warning: Vehicle 'h05_5337'; junction collision with vehicle 'h05_3213', lane=':5648718756_0_1', gap=-6.29, time=21634.00, stage=move.
+Warning: No connection between stop 'ts_sw_116_117' and stop 'stop_8007565' found.
+Warning: No connection between stop 'ts_sw_116_117' and stop 'stop_8007565' found.
+Warning: No connection between stop 'stop_8002403' and stop 'stop_8002402' found.
+Warning: No connection between stop 'stop_8002960' and stop 'stop_8002412' found.
+Warning: No connection between stop 'stop_8002961' and stop 'stop_8002997' found.
+Warning: No connection between stop 'ts_sw_117_118' and stop 'stop_8002973' found.
+Warning: No connection between stop 'ts_tr_214_215' and stop 'stop_8007279' found.
+Warning: No connection between stop 'stop_8005997' and stop 'stop_8005996' found.
+Warning: No connection between stop 'stop_8002402' and stop 'stop_8002401' found.
+Warning: Vehicle 'h05_3628' performs emergency braking on lane '774536564_2' with decel=9.00, wished=4.50, severity=1.00, time=21877.00.
+Warning: Vehicle 'h06_11240_d252'; collision with vehicle 'h06f_4784', lane='-888670729_2', gap=-6.50, time=21922.00, stage=move.
+Warning: No connection between stop 'stop_8002720' and stop 'stop_8002721' found.
+Warning: No connection between stop 'stop_8002720' and stop 'stop_8002721' found.
+Warning: Vehicle 'h06f_1766'; junction collision with vehicle 'h06_258', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.45, time=21942.00, stage=move.
+Warning: No connection between stop 'stop_8007271' and stop 'stop_8007370' found.
+Warning: Vehicle 'h05_4379'; junction collision with vehicle 'h06_203', lane=':5648718756_0_1', gap=-6.08, time=21954.00, stage=move.
+Warning: Vehicle 'h05_351'; junction collision with vehicle 'h05_156', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_17_0', gap=-6.44, time=21961.00, stage=move.
+Warning: No connection between stop 'stop_8002997' and stop 'stop_8002960' found.
+Warning: No connection between stop 'stop_8007244' and stop 'stop_8070013' found.
+Warning: Vehicle 'h06_274' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=22060.00.
+Warning: Vehicle 'h05f_716' performs emergency braking on lane ':1164802767#0-AddedOffRampNode_0_4' with decel=9.00, wished=4.50, severity=1.00, time=22077.00.
+Warning: No connection between stop 'stop_8007271' and stop 'stop_8007272' found.
+Warning: No connection between stop 'stop_8002412' and stop 'stop_8002960' found.
+Warning: Vehicle 'h06f_5995_d484' performs emergency braking on lane ':cluster_12853655627_4634655646_5_4' with decel=9.00, wished=4.50, severity=1.00, time=22124.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '38141837#21_0' because of a red traffic light (decel=-4.00, offset=2.41), time=22147.00.
+Warning: Vehicle 'bus_30300001.1'; collision with vehicle 'h05_5497', lane='-468281987#2_0', gap=-4.07, time=22150.00, stage=move.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=-4.00, offset=1.07), time=22153.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22154.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22155.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22156.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22157.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22158.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22159.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22160.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22161.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22162.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22163.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22164.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22165.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22166.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22167.00.
+Warning: No connection between stop 'ts_tr_221_222' and stop 'stop_8002872' found.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22168.00.
+Warning: Vehicle 'h06_1452' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=22169.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22169.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22170.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22171.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22172.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22173.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22174.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22175.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22176.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22177.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22178.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22179.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22180.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22181.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22182.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22183.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22184.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22185.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22186.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22187.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22188.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22189.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22190.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22191.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22192.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22193.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22194.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22195.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22196.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22197.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22198.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22199.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22200.00.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22201.00.
+Warning: Vehicle 'h06f_4821'; junction collision with vehicle 'h06f_4344_d1499', lane=':3987517276_4_0', gap=-6.34, time=22201.00, stage=move.
+Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22202.00.
+Warning: Vehicle 'bus_30300001.1'; junction collision with vehicle 'h05_5378', lane=':3620762946_0_0', gap=-10.04, time=22203.00, stage=move.
+Warning: Vehicle 'h05f_1417'; junction collision with vehicle 'h06f_2106', lane=':cluster_13647471800_8946214763_6_0', gap=-6.22, time=22246.00, stage=move.
+Warning: No connection between stop 'stop_8002236' and stop 'stop_8007279' found.
+Warning: Vehicle 'h06_1581'; junction collision with vehicle 'h06_309', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.10, time=22272.00, stage=move.
+Warning: Vehicle 'h06_1117'; junction collision with vehicle 'h05f_529', lane=':5648718756_0_1', gap=-6.49, time=22274.00, stage=move.
+Warning: No connection between stop 'stop_8007279' and stop 'stop_8002235' found.
+Warning: Vehicle 'h06_10014_d1779' performs emergency braking on lane '87137620#1_1' with decel=9.00, wished=4.50, severity=1.00, time=22340.00.
+Warning: Vehicle 'h06_1134' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=22342.00.
+Warning: Vehicle 'h05_5503'; junction collision with vehicle 'h06_1045', lane=':cluster_305671688_9063941328_8_1', gap=-6.21, time=22369.00, stage=move.
+Warning: Vehicle 'h06_2243'; junction collision with vehicle 'h06_1832', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.13, time=22382.00, stage=move.
+Warning: Vehicle 'h05f_409' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=22429.00.
+Warning: Vehicle 'h06_1690'; junction collision with vehicle 'h06_1842', lane=':5648718756_0_1', gap=-6.34, time=22434.00, stage=move.
+Warning: No connection between stop 'stop_8002402' and stop 'stop_8002403' found.
+Warning: Vehicle 'h06_1592'; junction collision with vehicle 'h06_1898', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.26, time=22492.00, stage=move.
+Warning: Vehicle 'h06_1272' performs emergency braking on lane '972224190#1_2' with decel=9.00, wished=4.50, severity=1.00, time=22496.00.
+Warning: No connection between stop 'stop_8001168' and stop 'stop_8007566' found.
+Warning: No connection between stop 'ts_sw_116_117' and stop 'stop_8001169' found.
+Warning: Vehicle 'h06_2671'; junction collision with vehicle 'h06_1391', lane=':cluster_3780612113_3780612114_5370429892_5370429893_9_1', gap=-6.09, time=22512.00, stage=move.
+Warning: No connection between stop 'ts_sw_116_117' and stop 'stop_8001169' found.
+Warning: Vehicle 'h05_3274' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=22515.00.
+Warning: No connection between stop 'ts_sw_116_117' and stop 'stop_8001169' found.
+Warning: No connection between stop 'stop_8002721' and stop 'ts_tr_223_224' found.
+Warning: Vehicle 'h05_3850' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=22541.00.
