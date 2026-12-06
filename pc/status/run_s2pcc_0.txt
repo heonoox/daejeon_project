@@ -1,10 +1,10 @@
-﻿updated 2026-12-06T16:09:29
+﻿updated 2026-12-06T16:11:33
 sumo running: True
-    <step time="58383.00" loaded="469804" inserted="464631" running="17248" waiting="7" ended="447383" arrived="447383" collisions="489" teleports="0" halting="6583" stopped="148" meanWaitingTime="1.35" meanTravelTime="1167.78" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="375"/>
-    <step time="58384.00" loaded="469804" inserted="464647" running="17253" waiting="10" ended="447394" arrived="447394" collisions="489" teleports="0" halting="6582" stopped="143" meanWaitingTime="1.35" meanTravelTime="1167.78" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="501"/>
-    <step time="58385.00" loaded="469804" inserted="464667" runni
+    <step time="58573.00" loaded="472976" inserted="467633" running="17411" waiting="7" ended="450222" arrived="450222" collisions="512" teleports="0" halting="6427" stopped="135" meanWaitingTime="1.34" meanTravelTime="1167.45" meanSpeed="8.22" meanSpeedRelative="0.53" discarded="0" duration="543"/>
+    <step time="58574.00" loaded="472976" inserted="467644" running="17409" waiting="8" ended="450235" arrived="450235" collisions="512" teleports="0" halting="6493" stopped="138" meanWaitingTime="1.34" meanTravelTime="1167.45" meanSpeed="8.19" meanSpeedRelative="0.52" discarded="0" duration="522"/>
+    <step time="58575.00" loaded="472976" inserted="467663" running="17409" waiting="7" ended="450254" arrived="450254" collisions="513" teleports="0" halting="6396" stopped="138" meanWaitingTime="1
 st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
-Warning: Vehicle 'h15_5259_d17736' performs emergency braking on lane '41015703_2' with decel=9.00, wished=4.50, severity=1.00, time=58373.00.
-Warning: Ve
+Warning: Vehicle 'bus_30300005.4' performs emergency stop at the end of lane '291082682#0_1' because of a red traffic light (decel=0.00, offset=4.00), time=58587.00.
+Warning: Vehicle 'bus_30300005.4' performs emergency stop at the end of lane '291082682#0_1' because of a red traffic light (decel=0.00, offse
