@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T05:18:29
+﻿updated 2026-12-07T05:20:36
 sumo running: True
-    <step time="70844.00" loaded="642478" inserted="640478" running="11536" waiting="11" ended="628942" arrived="628942" collisions="5081" teleports="0" halting="4530" stopped="175" meanWaitingTime="1.40" meanTravelTime="1186.48" meanSpeed="7.94" meanSpeedRelative="0.50" discarded="0" duration="780"/>
-    <step time="70845.00" loaded="642478" inserted="640488" running="11535" waiting="11" ended="628953" arrived="628953" collisions="5081" teleports="0" halting="4543" stopped="170" meanWaitingTime="1.40" meanTravelTime="1186.48" meanSpeed="7.95" meanSpeedRelative="0.50" discarded="0" duration="1529"/>
-    <step time="70846.00" loaded="642478" inserted="640495" running="11531" waiting="11" ended="628964" arrived="628964" collisions="5081" teleports="0" halting="4547" stopped="163" meanWaitingTime="1.40" meanTravelTime="11
+    <step time="70993.00" loaded="644155" inserted="641695" running="11312" waiting="10" ended="630383" arrived="630383" collisions="5092" teleports="0" halting="4475" stopped="156" meanWaitingTime="1.40" meanTravelTime="1187.14" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="1230"/>
+    <step time="70994.00" loaded="644155" inserted="641703" running="11313" waiting="10" ended="630390" arrived="630390" collisions="5092" teleports="0" halting="4510" stopped="157" meanWaitingTime="1.40" meanTravelTime="1187.15" meanSpeed="7.96" meanSpeedRelative="0.50" discarded="0" duration="1421"/>
+    <step time="70995.00" loaded="644155" inserted="641709" running="11305" waiting="10" ende
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -28,4 +28,4 @@ st_66600.00.xml.gz
 st_68400.00.xml.gz
 st_70200.00.xml.gz
 Warning: No connection between edge '774546693#2' and edge 'tr_236_237' found.
-Warning: Vehicle 'bus_30300127.27' performs emergency stop at the end of lane '43011506#0_0' bec
+Warning: No connection between 
