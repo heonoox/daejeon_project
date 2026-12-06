@@ -1,16 +1,17 @@
-﻿updated 2026-12-06T19:13:47
+﻿updated 2026-12-06T19:15:52
 sumo running: True
-    <step time="15304.00" loaded="24344" inserted="17088" running="1436" waiting="0" ended="15652" arrived="15652" collisions="51" teleports="0" halting="450" stopped="0" meanWaitingTime="0.60" meanTravelTime="1269.61" meanSpeed="9.87" meanSpeedRelative="0.59" discarded="0" duration="119"/>
-    <step time="15305.00" loaded="24344" inserted="17088" running="1435" waiting="0" ended="15653" arrived="15653" collisions="51" teleports="0" halting="452" stopped="0" meanWaitingTime="0.60" meanTravelTime="1269.56" meanSpeed="9.90" meanSpeedRelative="0.59" discarded="0" duration="102"/>
-    <step time="15306.00" loaded="24344" inserted="17089" running="1435" waiting="0" ended="15654" arrived="15654" collisions="51" teleports="0" 
+    <step time="16343.00" loaded="25508" inserted="18343" running="1550" waiting="0" ended="16793" arrived="16793" collisions="59" teleports="0" halting="527" stopped="0" meanWaitingTime="0.60" meanTravelTime="1271.00" meanSpeed="9.75" meanSpeedRelative="0.59" discarded="0" duration="48"/>
+    <step time="16344.00" loaded="25508" inserted="18343" running="1550" waiting="0" ended="16793" arrived="16793" collisions="59" teleports="0" halting="532" stopped="0" meanWaitingTime="0.60" meanTravelTime="1271.00" meanSpeed="9.67" meanSpeedRelative="0.58" discarded="0" duration="227"/>
+    <step time="16345.00" loaded="25508" inserted="18344" ru
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
 st_14400.00.xml.gz
+st_16200.00.xml.gz
 st_1800.00.xml.gz
 st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: Vehicle 'h03_1317'; junction collision with vehicle 'h03_1170', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.07, time=13549.00, stage=move.
-Warning: Vehicle 'h02f_739' perform
+Warning: Vehicle 'h04_68'; junction collision with vehicle 'h04_44', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.47, time=15587.00, stage=move.
+Warning: Vehicle 'h03_1188' performs e
