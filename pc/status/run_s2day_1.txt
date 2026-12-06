@@ -1,10 +1,10 @@
-﻿updated 2026-12-06T22:35:14
+﻿updated 2026-12-06T22:37:19
 sumo running: True
-    <step time="32816.00" loaded="167501" inserted="160928" running="19004" waiting="15" ended="141924" arrived="141924" collisions="519" teleports="0" halting="7169" stopped="151" meanWaitingTime="0.92" meanTravelTime="1102.16" meanSpeed="8.24" meanSpeedRelative="0.52" discarded="0" duration="694"/>
-    <step time="32817.00" loaded="167501" inserted="160940" running="19007" waiting="16" ended="141933" arrived="141933" collisions="519" teleports="0" halting="7169" stopped="151" meanWaitingTime="0.92" meanTravelTime="1102.15" meanSpeed="8.25" meanSpeedRelative="0.52" discarded="0" duration="499"/>
-    <step time="32818.00" loaded="167501" inserted="160952" running="19009" waiting="17" ended="141943" arrived="141943" collisions="519" teleports="0" halting="7192" stopped="148" meanWaitingTime="0.92" meanTravelTime="1102.14" meanSpeed="8.24" meanSpeedRelative="0.52" discard
+    <step time="33020.00" loaded="169844" inserted="163349" running="18273" waiting="12" ended="145076" arrived="145076" collisions="551" teleports="0" halting="7117" stopped="159" meanWaitingTime="0.92" meanTravelTime="1105.63" meanSpeed="8.11" meanSpeedRelative="0.51" discarded="0" duration="542"/>
+    <step time="33021.00" loaded="169844" inserted="163362" running="18276" waiting="13" ended="145086" arrived="145086" collisions="552" teleports="0" halting="7086" stopped="154" meanWaitingTime="0.92" meanTravelTime="1105.63" meanSpeed="8.12" meanSpeedRelative="0.51" discarded="0" duration="423"/>
+    <step time="33022.00" loaded="169844" inserted="163372" running="18262" waiting="12" ended="145110" arriv
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
-Warning: Vehicle 'bus_30300043.17' performs emergency stop at the end of lane '1306183424_1' because of a red traffic light (decel=0.00, offset=4.00), time=32829.00.
-Warning: Vehicle 'bus_30300043.17'
+Warning: Vehicle 'bus_30300145.10' performs emergency stop at the end of lane '774632158#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=32990.00.
+Warning: Vehicle 'bus_30300093
