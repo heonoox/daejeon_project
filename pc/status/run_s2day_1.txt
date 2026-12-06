@@ -1,9 +1,9 @@
-﻿updated 2026-12-06T21:51:36
+﻿updated 2026-12-06T21:53:40
 sumo running: True
-    <step time="30746.00" loaded="137713" inserted="129427" running="19935" waiting="15" ended="109492" arrived="109492" collisions="224" teleports="0" halting="7302" stopped="144" meanWaitingTime="0.87" meanTravelTime="1067.77" meanSpeed="8.24" meanSpeedRelative="0.53" discarded="0" duration="1542"/>
-    <step time="30747.00" loaded="137713" inserted="129446" running="19939" waiting="15" ended="109507" arrived="109507" collisions="224" teleports="0" halting="7343" stopped="137" meanWaitingTime="0.87" meanTravelTime="1067.77" meanSpeed="8.24" meanSpeedRelative="0.53" discarded="0" duration="1192"/>
-    <step time="30748.00" loaded="137713" inserted="129463" running="19942" waiting="16" ended="109521" arrived="109521" collisions="224" teleports="0" halting="7385" stopped="137" meanWaitingTime="0.87" meanTravelTime="1067.88" meanSpeed="8.23"
+    <step time="30868.00" loaded="137713" inserted="131427" running="19993" waiting="17" ended="111434" arrived="111434" collisions="243" teleports="0" halting="8195" stopped="137" meanWaitingTime="0.88" meanTravelTime="1069.08" meanSpeed="7.64" meanSpeedRelative="0.49" discarded="0" duration="876"/>
+    <step time="30869.00" loaded="137713" inserted="131443" running="19994" waiting="16" ended="111449" arrived="111449" collisions="243" teleports="0" halting="8235" stopped="138" meanWaitingTime="0.88" meanTravelTime="1069.06" meanSpeed="7.63" meanSpeedRelative="0.49" discarded="0" duration="999"/>
+    <step time="30870.00" loaded="137713" inserted="131456" running="19994" waiting="16" ended="111462" arrived="111462" collisions="243" teleports="0" halting="8180" stopped="134" meanWait
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: Vehicle 'bus_30300088.4' performs emergency stop at the end of lane '774886264#6_1' because of a red traffic light (decel=-4.00, offset=3.67), time=30731.00.
-Warning: Vehicle 'bus_30300048.1' performs emergency stop at the end of la
+Warning: Vehicle 'feeder_sanseong_back.18' performs emergency stop at the end of lane '-774603107#7_0' because of a red traffic light (decel=0.00, offset=4.00), time=30814.00.
+Warning: No connection between edge '28955327#15' and edge '42247026#1' found
