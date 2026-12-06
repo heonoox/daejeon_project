@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T18:36:22
+﻿updated 2026-12-06T18:38:36
 sumo running: True
-    <step time="27205.00" loaded="82889" inserted="74973" running="16480" waiting="1" ended="58493" arrived="58493" collisions="276" teleports="0" halting="5817" stopped="113" meanWaitingTime="0.81" meanTravelTime="1030.10" meanSpeed="8.53" meanSpeedRelative="0.54" discarded="0" duration="808"/>
-    <step time="27206.00" loaded="82889" inserted="74989" running="16482" waiting="1" ended="58507" arrived="58507" collisions="276" teleports="0" halting="5812" stopped="118" meanWaitingTime="0.81" meanTravelTime="1030.01" meanSpeed="8.60" meanSpeedRelative="0.54" discarded="0" duration="992"/>
-    <step time="27207.00" loaded="82889" inserted="75005" running="16489" waiting="1" ended="58516" arrived="58516" collisions="276" teleports="0" halting="5820" stopped="119" meanWaitingTime="0.81" meanT
+    <step time="27329.00" loaded="85717" inserted="76742" running="16670" waiting="1" ended="60072" arrived="60072" collisions="285" teleports="0" halting="6325" stopped="102" meanWaitingTime="0.81" meanTravelTime="1028.33" meanSpeed="8.30" meanSpeedRelative="0.52" discarded="0" duration="1156"/>
+    <step time="27330.00" loaded="85717" inserted="76758" running="16680" waiting="1" ended="60078" arrived="60078" collisions="287" teleports="0" halting="6330" stopped="97" meanWaitingTime="0.81" meanTravelTime="1028.32" meanSpeed="8.27" meanSpeedRelative="0.52" discarded="0" duration="841"/>
+    <step time="27331.00" loaded="85717" inserted="76776" running="16690" waiting="1" ended="60086" arrived="60086" collisions="287" teleports="0" halting="6364" stopped="100" 
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: No connection between stop 'stop_8002960' and stop 'stop_8002997' found.
-Warning: Vehicle '
+Warning: Vehicle 'h07_16085_d4585' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=27328.00.
+Warning: Vehicle 'h06_5286'; junction collis
