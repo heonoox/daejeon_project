@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T04:51:33
+﻿updated 2026-12-07T04:53:37
 sumo running: True
-    <step time="69169.00" loaded="629004" inserted="626136" running="15000" waiting="8" ended="611136" arrived="611136" collisions="4923" teleports="0" halting="5852" stopped="160" meanWaitingTime="1.41" meanTravelTime="1177.97" meanSpeed="8.20" meanSpeedRelative="0.51" discarded="0" duration="911"/>
-    <step time="69170.00" loaded="629004" inserted="626146" running="15003" waiting="8" ended="611143" arrived="611143" collisions="4923" teleports="0" halting="5881" stopped="164" meanWaitingTime="1.41" meanTravelTime="1177.97" meanSpeed="8.18" meanSpeedRelative="0.51" discarded="0" duration="787"/>
-    <step 
+    <step time="69290.00" loaded="629004" inserted="627200" running="14581" waiting="8" ended="612619" arrived="612619" collisions="4941" teleports="0" halting="5660" stopped="132" meanWaitingTime="1.41" meanTravelTime="1178.47" meanSpeed="8.12" meanSpeedRelative="0.51" discarded="0" duration="828"/>
+    <step time="69291.00" loaded="629004" inserted="627207" running="14580" waiting="8" ended="612627" arrived="612627" collisions="4941" teleports="0" halting="5640" stopped="131" meanWaitingTime="1.41" meanTravelTime="1178.47" meanSpeed="8.12" meanSpeedRelative="0.51" discarded="0" duration="1065"/>
+    <step time="69292.00" loaded="629004" inserted="627215" running="14576" waiting="8" ended="612639" arrived="612639" collisions="4941" teleports="0" halting="5653" stopped="130" meanWaitingTime="1.41" meanTravelTime="1178.48" meanSpeed="8.11" meanSpeedRelative="0.
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -26,5 +26,5 @@ st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: Vehicle 'bus_69690112.19' performs emergency stop at the end of lane '-1314576430#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=69168.00.
-Warning: No connection between edge '774546693#2' and ed
+Warning: No connection between edge '774546693#2' and edge 'tr_236_237' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_236_2
