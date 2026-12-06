@@ -1,9 +1,9 @@
-﻿updated 2026-12-06T21:59:54
+﻿updated 2026-12-06T22:01:59
 sumo running: True
-    <step time="31166.00" loaded="144029" inserted="136125" running="19998" waiting="17" ended="116127" arrived="116127" collisions="276" teleports="0" halting="8300" stopped="142" meanWaitingTime="0.88" meanTravelTime="1074.64" meanSpeed="7.64" meanSpeedRelative="0.48" discarded="0" duration="1387"/>
-    <step time="31167.00" loaded="144029" inserted="136142" running="19998" waiting="17" ended="116144" arrived="116144" collisions="276" teleports="0" halting="8345" stopped="145" meanWaitingTime="0.88" meanTravelTime="1074.70" meanSpeed="7.63" meanSpeedRelative="0.48" discarded="0" duration="795"/>
-    <step time="31168.00" loaded="144029" inserted="136157" running="19996" w
+    <step time="31260.00" loaded="144029" inserted="137663" running="20039" waiting="20" ended="117624" arrived="117624" collisions="285" teleports="0" halting="8012" stopped="133" meanWaitingTime="0.89" meanTravelTime="1076.50" meanSpeed="7.87" meanSpeedRelative="0.50" discarded="0" duration="1834"/>
+    <step time="31261.00" loaded="144029" inserted="137676" running="20039" waiting="20" ended="117637" arrived="117637" collisions="285" teleports="0" halting="8031" stopped="137" meanWaitingTime="0.89" meanTravelTime="1076.47" meanSpeed="7.85" meanSpeedRelative="0.50" discarded="0" duration="1666"/>
+    <step time="31262.00" loaded="144029" inserted="137684" running="20031" waiting="19" ended="117653" arrived="117653" collisions="285" teleports="0" halting="8040" stopped="134" meanWaitingTime="0.89" meanTravelTime="1076.45" meanSpeed="7.82" meanSpeedRelative="0.50" disca
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 Warning: No connection between edge '774546693#2' and edge 'tr_232_233' found.
-Warning: Vehicle 'h08f
+Warning: Vehicle 'bus_30300088.12' performs emergency stop at the end of lane '-44291630#0_0'
