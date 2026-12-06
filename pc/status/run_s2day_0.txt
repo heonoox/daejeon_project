@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T19:53:18
+﻿updated 2026-12-06T19:55:22
 sumo running: True
-    <step time="26018.00" loaded="65087" inserted="57599" running="12492" waiting="1" ended="45107" arrived="45107" collisions="211" teleports="0" halting="4589" stopped="91" meanWaitingTime="0.80" meanTravelTime="1077.01" meanSpeed="8.32" meanSpeedRelative="0.54" discarded="0" duration="965"/>
-    <step time="26019.00" loaded="65087" inserted="57617" running="12501" waiting="1" ended="45116" arrived="45116" collisions="211" teleports="0" halting="4614" stopped="95" meanWaitingTime="0.80" meanTravelTime="1076.88" meanSpeed="8.32" meanSpeedRelative="0.54" discarded="0" duration="1287"/>
-    <step time="26020.00" loaded="65087" inserted="57625" running="12500" waiting="1" ended="45125" arrived="45125" collisions="211" teleports="0" halting="4608" stopped="94" meanWaitingTime="0.80" meanTravelTim
+    <step time="26142.00" loaded="68006" inserted="59405" running="13056" waiting="0" ended="46349" arrived="46349" collisions="220" teleports="0" halting="4751" stopped="108" meanWaitingTime="0.80" meanTravelTime="1070.13" meanSpeed="8.44" meanSpeedRelative="0.55" discarded="0" duration="1066"/>
+    <step time="26143.00" loaded="68006" inserted="59423" running="13064" waiting="0" ended="46359" arrived="46359" collisions="220" teleports="0" halting="4800" stopped="109" meanWaitingTime="0.80" meanTravelTime="1070.07" meanSpeed="8.40" meanSpeedRelative="0.55" discarded="0" duration="960"/>
+    <step time="26144.00" loaded="68006" inserted="59439" running="13069" waiting="0" ended="46370" arrived="46370" collisions="220" teleports="0" halting="4809" stopped="108" meanWaitingTime="0.80" meanTravelTime="1070.03" meanSpeed="8.38" meanSpeedRela
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -18,5 +18,5 @@ st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: Vehicle 'h06_10324' performs emergency braking on lane '143805017#1_0' with decel=9.00, wished=4.50, severity=1.00, time=25879.00.
-Warning: Vehicle 'h06_6242' performs emergency braking on lane '38098576#1_2' with decel=9.00, 
+Warning: No connection between edge '33812802' and edge 'sw_115_116' found.
+Warning: No connec
