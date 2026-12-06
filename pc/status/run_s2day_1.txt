@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T00:36:01
+﻿updated 2026-12-07T00:38:07
 sumo running: True
-    <step time="46741.00" loaded="320643" inserted="314667" running="14678" waiting="15" ended="299989" arrived="299989" collisions="2021" teleports="0" halting="5560" stopped="144" meanWaitingTime="1.43" meanTravelTime="1171.23" meanSpeed="8.23" meanSpeedRelative="0.52" discarded="0" duration="659"/>
-    <step time="46742.00" loaded="320643" inserted="314676" running="14678" waiting="15" ended="299998" arrived="299998" collisions="2021" teleports="0" halting="5496" stopped="142" meanWaitingTime="1.43" meanTravelTime="1171.24" meanSpeed="8.24" meanSpeedRelative="0.52" discarded="0" duration="465"/>
-    <step time="46743.00" loaded="320643" inserted="314688" running="14676" waiting="15" ended="300012" arrived="300012" collisions="2022" teleports="0" halting="5508" stopped="1
+    <step time="46944.00" loaded="322991" inserted="317078" running="14642" waiting="14" ended="302436" arrived="302436" collisions="2041" teleports="0" halting="5420" stopped="152" meanWaitingTime="1.43" meanTravelTime="1171.31" meanSpeed="8.38" meanSpeedRelative="0.53" discarded="0" duration="704"/>
+    <step time="46945.00" loaded="322991" inserted="317089" running="14643" waiting="14" ended="302446" arrived="302446" collisions="2041" teleports="0" halting="5428" stopped="159" meanWaitingTime="1.43" meanTravelTime="1171.32" meanSpeed="8.38" meanSpeedRelative="0.53" discarded="0" duration="568"/>
+    <step time="46946.00" loaded="322991" inserted="317100" running="14647" waiting="14" ended="302453" arri
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -13,5 +13,6 @@ st_39600.00.xml.gz
 st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
-Warning: Vehicle 'h12f_439_d11962' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=46652.00.
-Warning: Vehicle 'h12f_2787' performs emergency braking on la
+st_46800.00.xml.gz
+Warning: No connection between stop 'stop_8001167' and stop 'stop_8001166' found.
+Warning: Vehicle 'h12_10599' performs 
