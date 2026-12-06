@@ -1,0 +1,11 @@
+<viewsettings>
+  <scheme name="vid">
+    <background backgroundColor="255,255,255" showGrid="0"/>
+    <edges laneEdgeMode="0" laneShowBorders="0" showLinkDecals="0" showRails="0" hideConnectors="1" widthExaggeration="1.5">
+      <colorScheme name="uniform"><entry color="190,190,190" name="uniform"/></colorScheme>
+    </edges>
+    <vehicles vehicleMode="0" vehicleQuality="0" vehicleSize.exaggeration="7" showBlinker="0"/>
+    <persons personSize.exaggeration="1"/>
+    <additionals busStopColor="160,160,160"/>
+  </scheme>
+</viewsettings>
