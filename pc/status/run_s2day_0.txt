@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T20:07:44
+﻿updated 2026-12-06T20:09:48
 sumo running: True
-    <step time="26900.00" loaded="76743" inserted="70516" running="15705" waiting="3" ended="54811" arrived="54811" collisions="274" teleports="0" halting="5502" stopped="123" meanWaitingTime="0.81" meanTravelTime="1037.80" meanSpeed="8.59" meanSpeedRelative="0.54" discarded="0" duration="1060"/>
-    <step time="26901.00" loaded="76743" inserted="70529" running="15701" waiting="2" ended="54828" arrived="54828" collisions="274" teleports="0" halting="5492" stopped="129" meanWaitingTime="0.81" meanTravelTime="1037.72" meanSpeed="8.59" meanSpeedRelative="0.54" discarded="0" duration="983"/>
-    <step time="26902.00" loaded="76743" inserted="70543" running="15706" waiting="2" ended="54837" arrived="54837" collisions="274" teleports="0" halting="5537" stopped="132" meanWaitingTime="0.81" meanTravelTime="1037.65" meanSpeed="8.58" meanSpeedRelative="0.54
+    <step time="27024.00" loaded="79592" inserted="72370" running="16018" waiting="4" ended="56352" arrived="56352" collisions="283" teleports="0" halting="6154" stopped="130" meanWaitingTime="0.81" meanTravelTime="1033.95" meanSpeed="8.27" meanSpeedRelative="0.52" discarded="0" duration="904"/>
+    <step time="27025.00" loaded="79592" inserted="72386" running="16020" waiting="4" ended="56366" arrived="56366" collisions="283" teleports="0" halting="6176" stopped="129" meanWaitingTime="0.81" meanTravelTime="1033.89" meanSpeed="8.23" meanSpeedRelative="0.52" discarded="0" duration="1140"/>
+    <step time="27026.00" loaded="79592" inserted="72399" running="16021" waiting="3" ended="56378" arrived="56378" collisions="283" teleports="0" halting="6214" stopped="129" meanWaitingTime="0.81" meanTravelTime="1033.89" meanSpeed="8.20" meanSpeedRelati
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -14,9 +14,10 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
+st_27000.00.xml.gz
 st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: Vehicle 'h07_11850_d620'; collision with vehicle 'h07_5575', lane='145085494#0_0', gap=-6.37, time=26893.00, stage=move.
-Warning: Vehicle 'h07f_5283_d5146'; junction collision with vehicle 'h07f_11616_d14049', lane=':cluster_
+Warning: No connection between edge '33812802' and edge 'tr_222_223' found.
+Warning: No connection between sto
