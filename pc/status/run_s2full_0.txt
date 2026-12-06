@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T18:34:18
+﻿updated 2026-12-06T18:36:22
 sumo running: True
-    <step time="27081.00" loaded="79950" inserted="73134" running="16211" waiting="2" ended="56923" arrived="56923" collisions="268" teleports="0" halting="6138" stopped="117" meanWaitingTime="0.81" meanTravelTime="1032.33" meanSpeed="8.31" meanSpeedRelative="0.52" discarded="0" duration="885"/>
-    <step time="27082.00" loaded="79950" inserted="73142" running="16212" waiting="2" ended="56930" arrived="56930" collisions="268" teleports="0" halting="6166" stopped="114" meanWaitingTime="0.81" meanTravelTime="1032.28" meanSpeed="8.29" meanSpeedRelative="0.52" discarded="0" duration="894"/>
-    <step time="27083.00" loaded="79950" inserted="73152" running="16211" waiting="4" ended="56941" arrived="56941" collisions="268" teleports="0" halting="6188" stopped="112" meanWaitingTime="0.81" meanTravelTime="1032.
+    <step time="27205.00" loaded="82889" inserted="74973" running="16480" waiting="1" ended="58493" arrived="58493" collisions="276" teleports="0" halting="5817" stopped="113" meanWaitingTime="0.81" meanTravelTime="1030.10" meanSpeed="8.53" meanSpeedRelative="0.54" discarded="0" duration="808"/>
+    <step time="27206.00" loaded="82889" inserted="74989" running="16482" waiting="1" ended="58507" arrived="58507" collisions="276" teleports="0" halting="5812" stopped="118" meanWaitingTime="0.81" meanTravelTime="1030.01" meanSpeed="8.60" meanSpeedRelative="0.54" discarded="0" duration="992"/>
+    <step time="27207.00" loaded="82889" inserted="75005" running="16489" waiting="1" ended="58516" arrived="58516" collisions="276" teleports="0" halting="5820" stopped="119" meanWaitingTime="0.81" meanT
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -11,5 +11,5 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
-Warning: No connection between edge '1239558222#1' and edge 'sw_120_121' found.
-Warning: Vehicle 'h07_15322_d8612'; junction collision wi
+Warning: No connection between stop 'stop_8002960' and stop 'stop_8002997' found.
+Warning: Vehicle '
