@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T20:40:54
+﻿updated 2026-12-06T20:42:58
 sumo running: True
-    <step time="28730.00" loaded="105683" inserted="97098" running="18302" waiting="7" ended="78796" arrived="78796" collisions="438" teleports="0" halting="7044" stopped="132" meanWaitingTime="0.82" meanTravelTime="1037.52" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="1241"/>
-    <step time="28731.00" loaded="105683" inserted="97114" running="18305" waiting="7" ended="78809" arrived="78809" collisions="438" teleports="0" halting="7024" stopped="129" meanWaitingTime="0.82" meanTravelTime="1037.63" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="901"/>
-    <step time="28732.00" loaded="105683" inserted="97125" running="18303" waiting="7" ended="78822" arrived="78822" collisions="438" teleports="0" halting="7018" stopped="125" meanWaitingTime="0.82" meanTravelTime="1037.64" meanSpeed="7.99" meanSpeedRelative="0.51" discard
+    <step time="28826.00" loaded="105683" inserted="98549" running="18428" waiting="9" ended="80121" arrived="80121" collisions="443" teleports="0" halting="6485" stopped="140" meanWaitingTime="0.82" meanTravelTime="1039.75" meanSpeed="8.44" meanSpeedRelative="0.54" discarded="0" duration="1272"/>
+    <step time="28827.00" loaded="105683" inserted="98563" running="18431" waiting="9" ended="80132" arrived="80132" collisions="443" teleports="0" halting="6515" stopped="147" meanWaitingTime="0.82" meanTravelTime="1039.71" meanSpeed="8.44" meanSpeedRelative="0.54" discarded="0" duration="1048"/>
+    <step time="28828.00" loaded="105683" inserted="98587" running="18437" waiting="9" ended="80150" arrived="80150" collisions="443" teleports="0" halting="6537" stopped="144" meanWaitingTime="0.82" meanTravelTime="1039.75" meanSpeed="8.43" meanSpeedRelative="
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -15,9 +15,10 @@ st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
 st_27000.00.xml.gz
+st_28800.00.xml.gz
 st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warning: No connecti
+Warning: Vehicle 'bus_30300045.2' performs emergency stop at the end of lane '774889140#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=28829.00.
+Warning: No connection between edge '774546693#2' a
