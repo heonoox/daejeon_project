@@ -1,9 +1,9 @@
-﻿updated 2026-12-06T15:59:09
+﻿updated 2026-12-06T16:01:13
 sumo running: True
-    <step time="57365.00" loaded="454158" inserted="448743" running="16303" waiting="14" ended="432440" arrived="432440" collisions="391" teleports="0" halting="5992" stopped="150" meanWaitingTime="1.30" meanTravelTime="1170.45" meanSpeed="8.06" meanSpeedRelative="0.52" discarded="0" duration="544"/>
-    <step time="57366.00" loaded="454158" inserted="448750" running="16300" waiting="14" ended="432450" arrived="432450" collisions="391" teleports="0" halting="5930" stopped="147" meanWaitingTime="1.30" meanTravelTime="1170.44" meanSpeed="8.11" meanSpeedRelative="0.52" discarded="0" duration="556"/>
-    <step time="57367.00" loaded="454158" inserted="448760" running="16291" waiting="12" ended="432469" arrived="432469" collisions="392" teleports="0" halting="5886" stopped="147" meanWaitingTim
+    <step time="57582.00" loaded="457196" inserted="451946" running="16333" waiting="12" ended="435613" arrived="435613" collisions="410" teleports="0" halting="6639" stopped="131" meanWaitingTime="1.31" meanTravelTime="1169.93" meanSpeed="7.75" meanSpeedRelative="0.49" discarded="0" duration="578"/>
+    <step time="57583.00" loaded="457196" inserted="451957" running="16329" waiting="11" ended="435628" arrived="435628" collisions="410" teleports="0" halting="6668" stopped="130" meanWaitingTime="1.31" meanTravelTime="1169.94" meanSpeed="7.74" meanSpeedRelative="0.49" discarded="0" duration="510"/>
+    <step time="57584.00" loaded="457196" inserted="451968" running="16327" waiting="12" ended="435641" arrived="435641" collisions="410" teleports="0" halting="6707" stopped="135" meanWaitingTime=
 st_54000.00.xml.gz
 st_55800.00.xml.gz
-Warning: Vehicle 'h15_9547'; junction collision with vehicle 'h15f_2310', lane=':8971251518_0_2', gap=-6.08, time=57318.00, stage=move.
-Warning: Vehicle 'h15_11580_d22473'; junction collision 
+Warning: Vehicle 'bus_30300037.83' performs emergency stop at the end of lane '774889158#2_1' because there is no connection to the next edge (decel=0.00, offset=4.00), time=57589.00.
+Warning: Vehicle 'bus_3030
