@@ -1,9 +1,9 @@
-﻿updated 2026-12-06T21:53:40
+﻿updated 2026-12-06T21:55:45
 sumo running: True
-    <step time="30868.00" loaded="137713" inserted="131427" running="19993" waiting="17" ended="111434" arrived="111434" collisions="243" teleports="0" halting="8195" stopped="137" meanWaitingTime="0.88" meanTravelTime="1069.08" meanSpeed="7.64" meanSpeedRelative="0.49" discarded="0" duration="876"/>
-    <step time="30869.00" loaded="137713" inserted="131443" running="19994" waiting="16" ended="111449" arrived="111449" collisions="243" teleports="0" halting="8235" stopped="138" meanWaitingTime="0.88" meanTravelTime="1069.06" meanSpeed="7.63" meanSpeedRelative="0.49" discarded="0" duration="999"/>
-    <step time="30870.00" loaded="137713" inserted="131456" running="19994" waiting="16" ended="111462" arrived="111462" collisions="243" teleports="0" halting="8180" stopped="134" meanWait
+    <step time="30963.00" loaded="140856" inserted="132955" running="19978" waiting="17" ended="112977" arrived="112977" collisions="253" teleports="0" halting="7515" stopped="142" meanWaitingTime="0.88" meanTravelTime="1070.86" meanSpeed="7.85" meanSpeedRelative="0.50" discarded="0" duration="1086"/>
+    <step time="30964.00" loaded="140856" inserted="132978" running="19982" waiting="18" ended="112996" arrived="112996" collisions="253" teleports="0" halting="7539" stopped="139" meanWaitingTime="0.88" meanTravelTime="1070.83" meanSpeed="7.89" meanSpeedRelative="0.50" discarded="0" duration="1146"/>
+    <step time="30965.00" loaded="140856" inserted="132986" running="19979" waiting="18" ended
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: Vehicle 'feeder_sanseong_back.18' performs emergency stop at the end of lane '-774603107#7_0' because of a red traffic light (decel=0.00, offset=4.00), time=30814.00.
-Warning: No connection between edge '28955327#15' and edge '42247026#1' found
+Warning: No connection between edge '774546693#2' and edge 'tr_232_233' found.
+Warning: Vehicle 'h08_11546'; junction collision with vehicle 'h08_10160_d138
