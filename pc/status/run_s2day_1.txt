@@ -1,13 +1,13 @@
-﻿updated 2026-12-06T23:21:03
+﻿updated 2026-12-06T23:23:07
 sumo running: True
-    <step time="37988.00" loaded="224453" inserted="218332" running="12063" waiting="0" ended="206269" arrived="206269" collisions="1242" teleports="0" halting="4828" stopped="165" meanWaitingTime="1.25" meanTravelTime="1168.62" meanSpeed="8.04" meanSpeedRelative="0.51" discarded="0" duration="446"/>
-    <step time="37989.00" loaded="224453" inserted="218340" running="12064" waiting="0" ended="206276" arrived="206276" collisions="1242" teleports="0" halting="4810" stopped="161" meanWaitingTime="1.25" meanTravelTime="1168.59" meanSpeed="8.03" meanSpeedRelative="0.51" discarded="0" duration="362"/>
-    <step time="37990.00" loaded="224453" inserted="218350" running="12063" waiting="1" ended="206287" arrived="206287" collisions="1242" teleports="0" halting="4792" stopped="160" meanWaitingTime="1.25" meanTravelTime="1168.57" meanSpe
+    <step time="38260.00" loaded="226466" inserted="221106" running="12032" waiting="0" ended="209074" arrived="209074" collisions="1265" teleports="0" halting="4333" stopped="152" meanWaitingTime="1.24" meanTravelTime="1170.44" meanSpeed="8.42" meanSpeedRelative="0.54" discarded="0" duration="387"/>
+    <step time="38261.00" loaded="226466" inserted="221112" running="12029" waiting="0" ended="209083" arrived="209083" collisions="1265" teleports="0" halting="4350" stopped="156" meanWaitingTime="1.24" meanTravelTime="1170.46" meanSpeed="8.41" meanSpeedRelative="0.53" discarded="0" duration="352"/>
+    <step ti
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
 st_36000.00.xml.gz
 st_37800.00.xml.gz
-Warning: Vehicle 'bus_30300108.7' performs emergency stop at the end of lane '53259881#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=37979.00.
-Warning: Vehicle 'bus_30300108.7' performs emergency stop at the end of lane '53259881#2_0'
+Warning: Vehicle 'h10_3840' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=38156.00.
+Warning: Vehicle 'h10_1329'; collision with vehicle 'h10f_8200', la
