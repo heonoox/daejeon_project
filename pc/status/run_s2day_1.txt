@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T00:11:02
+﻿updated 2026-12-07T00:13:07
 sumo running: True
-    <step time="44092.00" loaded="287313" inserted="282794" running="13232" waiting="31" ended="269562" arrived="269562" collisions="1764" teleports="0" halting="5296" stopped="160" meanWaitingTime="1.29" meanTravelTime="1171.86" meanSpeed="7.98" meanSpeedRelative="0.51" discarded="0" duration="436"/>
-    <step time="44093.00" loaded="287313" inserted="282805" running="13239" waiting="32" ended="269566" arrived="269566" collisions="1764" teleports="0" halting="5330" stopped="162" meanWaitingTime="1.29" meanTravelTime="1171.85" meanSpeed="7.95" meanSpeedRelative="0.51" discarded="0" duration="539"/>
-    <step 
+    <step time="44321.00" loaded="292077" inserted="285584" running="13521" waiting="29" ended="272063" arrived="272063" collisions="1783" teleports="0" halting="5023" stopped="145" meanWaitingTime="1.29" meanTravelTime="1171.17" meanSpeed="8.28" meanSpeedRelative="0.53" discarded="0" duration="459"/>
+    <step time="44322.00" loaded="292077" inserted="285593" running="13522" waiting="29" ended="272071" arrived="272071" collisions="1783" teleports="0" halting="4982" stopped="144" meanWaitingTime="1.29" meanTravelTime="1171.18" meanSpeed="8.29" meanSpeedRelative="0.53" discarded="0" duration="560"/>
+    <step time="44323.00" loaded="292077" inserted="285604" running="13527" waiting="29" ended="272077" arrived="272077" collisions="1783" teleports="0" halting="4997" stopped="138" meanWaitingTime="1.29" meanTravelTime="1171.17" meanSpeed="8.30" meanSpee
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -12,5 +12,5 @@ st_37800.00.xml.gz
 st_39600.00.xml.gz
 st_41400.00.xml.gz
 st_43200.00.xml.gz
-Warning: Vehicle 'bus_30300003.9' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=44090.00.
-Warning: Vehicle 'bus_30300003.9' performs emergency stop at the end of lane '-44291630
+Warning: Vehicle 'h11_11296'; junction collision with vehicle 'h12f_1592', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.34, time=44239.00, stage=move.
+Warning: Vehicle 'h12_1785' performs emergency braking on lane '28889900#0_1' with decel=9.00, wis
