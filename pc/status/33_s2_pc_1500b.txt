@@ -1,0 +1,2 @@
+﻿12-06 15:13:40 시작
+12-06 15:13:40 실행 0 state=C:\tram\pcrun\pc\s2\st_s2_54000.xml.gz seed=802
