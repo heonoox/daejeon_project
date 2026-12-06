@@ -1,10 +1,10 @@
-﻿updated 2026-12-06T22:33:09
+﻿updated 2026-12-06T22:35:14
 sumo running: True
-    <step time="32627.00" loaded="165147" inserted="158680" running="19633" waiting="13" ended="139047" arrived="139047" collisions="490" teleports="0" halting="8405" stopped="134" meanWaitingTime="0.92" meanTravelTime="1098.55" meanSpeed="7.57" meanSpeedRelative="0.47" discarded="0" duration="468"/>
-    <step time="32628.00" loaded="165147" inserted="158698" running="19639" waiting="13" ended="139059" arrived="139059" collisions="490" teleports="0" halting="8413" stopped="133" meanWaitingTime="0.92" meanTravelTime="1098.58" meanSpeed="7.55" meanSpeedRelative="0.47" discarded="0" duration="683"/>
-    <step ti
+    <step time="32816.00" loaded="167501" inserted="160928" running="19004" waiting="15" ended="141924" arrived="141924" collisions="519" teleports="0" halting="7169" stopped="151" meanWaitingTime="0.92" meanTravelTime="1102.16" meanSpeed="8.24" meanSpeedRelative="0.52" discarded="0" duration="694"/>
+    <step time="32817.00" loaded="167501" inserted="160940" running="19007" waiting="16" ended="141933" arrived="141933" collisions="519" teleports="0" halting="7169" stopped="151" meanWaitingTime="0.92" meanTravelTime="1102.15" meanSpeed="8.25" meanSpeedRelative="0.52" discarded="0" duration="499"/>
+    <step time="32818.00" loaded="167501" inserted="160952" running="19009" waiting="17" ended="141943" arrived="141943" collisions="519" teleports="0" halting="7192" stopped="148" meanWaitingTime="0.92" meanTravelTime="1102.14" meanSpeed="8.24" meanSpeedRelative="0.52" discard
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
-Warning: Vehicle 'bus_30300040.14'; junction collision with vehicle 'h08_9779', lane=':3987517276_4_0', gap=-6.10, time=32586.00, stage=move.
-Warning: Vehicle 'h08_17130' performs emergency braking on lane '282
+Warning: Vehicle 'bus_30300043.17' performs emergency stop at the end of lane '1306183424_1' because of a red traffic light (decel=0.00, offset=4.00), time=32829.00.
+Warning: Vehicle 'bus_30300043.17'
