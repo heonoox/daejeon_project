@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T04:11:56
+﻿updated 2026-12-07T04:14:02
 sumo running: True
-    <step time="66979.00" loaded="601926" inserted="598068" running="19063" waiting="11" ended="579005" arrived="579005" collisions="4610" teleports="0" halting="7977" stopped="151" meanWaitingTime="1.43" meanTravelTime="1171.28" meanSpeed="7.52" meanSpeedRelative="0.48" discarded="0" duration="1110"/>
-    <step time="66980.00" loaded="601926" inserted="598079" running="19060" waiting="12" ended="579019" arrived="579019" collisions="4610" teleports="0" halting="7939" stopped="148" meanWaitingTime="1.43" meanTravelTime="1171.27" meanSpeed="7.51" meanSpeedRelative="0.48" discarded="0" duration="1157"/>
-    <step time="66981.00" loaded="601926" inserted="598095" running="19069" waiting="12" ended="579026" arrived="579026" collisions="4610" teleports="0" halting="7974" stopped="149" meanWaitingTime="1.43" meanTravelTime="1171.27" meanSpeed="7.51" meanSpeedRelative="0.48" 
+    <step time="67087.00" loaded="601926" inserted="599653" running="19021" waiting="11" ended="580632" arrived="580632" collisions="4620" teleports="0" halting="7885" stopped="139" meanWaitingTime="1.43" meanTravelTime="1171.46" meanSpeed="7.45" meanSpeedRelative="0.48" discarded="0" duration="1144"/>
+    <step time="67088.00" loaded="601926" inserted="599665" running="19016" waiting="12" ended="580649" arrived="580649" collisions="4620" teleports="0" halting="7912" stopped="140" meanWaitingTime="1.43" meanTravelTime="1171.48" meanSpeed="7.46" meanSpeedRelative="0.48" discarded="0" duration="1308"/>
+    <step time="67089.00" loaded="601926" inserted="599682" running="19019" waiting="12" ended="580663" arrived="580663" collisions="4620" teleports="0" halting="7950" stopped="139" meanWaitingTime="1.43" meanTravelTime="1171.48" meanSpeed="7.47" meanSpeedRelative="0.48" discarded="0" duratio
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -25,5 +25,5 @@ st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: Vehicle 'bus_93000168.47'; junction collision with vehicle 'h17_1014_d17119', lane=':cluster_5313632196_6261202623_19_0', gap=-6.30, time=66933.00, stage=move.
-Warning: Vehicle 'h18f_866
+Warning: Vehicle 'bus_30300053.49' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=67074.00.
+Warning: Vehicle 'bus_30300053.49' performs emergency stop at the
