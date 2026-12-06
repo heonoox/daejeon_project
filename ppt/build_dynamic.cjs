@@ -203,21 +203,16 @@ const big = (s, x, y, w, num, label, col) => {
 
 // 4. 만차
 {
-  const s = slide("부록 B · 정원을 넘는 노선은 SUMO에서 매번 만차가 된다", "57명이 꽉 찬 운행 (꽉 찬 시각 기준, 하루 1,491회)  ·  정적 예측 vs SUMO");
+  const s = slide("부록 B · 출근 · 퇴근에 버스가 정원 57명으로 꽉 찬다", "57명이 꽉 찬 운행 (꽉 찬 시각 기준)  ·  전체 버스, 하루 1,491회");
   const lab = HRS(6, 22).map((h) => h + "시");
   const v = [4, 94, 96, 96, 61, 40, 78, 75, 87, 129, 181, 192, 189, 98, 39, 24, 7];
   s.addChart(pres.ChartType.bar, [{ name: "만차 운행", labels: lab, values: v }], Object.assign(chartBase(), {
-    x: 0.5, y: 1.6, w: 6.6, h: 4.2, barDir: "col", chartColors: [H.accent4], title: "57명 만차 운행 (회)", dataLabelFontSize: 9, catAxisLabelFontSize: 9, showLegend: false, valAxisLabelFormatCode: "#,##0" }));
-  const hd = (t) => ({ text: t, options: { bold: true, color: H.lt1, fill: { color: H.dk2 }, align: "center" } });
-  const rows = [["102번 07시", "102명", "57명", "1,514 → 857"], ["102번 08시", "131명", "57명", "1,985 → 1,203"], ["102번 09시", "72명", "57명", "1,268 → 1,055"],
-                ["605번 07시", "74명", "57명", "786 → 659"], ["605번 08시", "78명", "57명", "866 → 694"]];
-  s.addTable([[hd("노선 · 시간"), hd("정적 1대 최대"), hd("SUMO 1대 최대"), hd("탑승 정적 → SUMO")],
-    ...rows.map((r) => r.map((t, j) => ({ text: t, options: { align: j ? "center" : "left", bold: j === 2, color: j === 2 ? H.accent4 : H.dk1 } })))], {
-    x: 7.4, y: 1.6, w: 5.4, colW: [1.35, 1.25, 1.25, 1.55], rowH: 0.5, fontSize: 13, fontFace: "Malgun Gothic", valign: "middle",
-    border: { type: "solid", pt: 0.5, color: "DDE3E8" }, fill: { color: H.lt1 }, margin: [0, 0.08, 0, 0.08], autoPage: false });
-  T(s, "정적 분석에서 정원을 넘던 102 · 605번 출근 시간은 SUMO에서 모든 운행이 57명 만차다. 넘친 승객은 다음 차를 기다리거나 다른 노선을 다시 찾는다.", { x: 7.4, y: 4.75, w: 5.4, h: 1.1, fontSize: 13, color: C.accent3 });
-  band(s, "② 확인", "605번은 감차 노선(11 → 13분)  →  ②에서 출근 시간 만차 · 못 탄 사람이 얼마나 느는지가 핵심 지표");
-  s.addNotes("정원 57명이 꽉 찬 운행은 하루 1,491회입니다. 퇴근 시간 16시부터 18시, 출근 시간 7시부터 9시에 몰립니다. 정적 분석에서 1대에 102명, 131명이 탄다고 나온 102번 출근 시간은 SUMO에서 모든 운행이 57명 만차이고, 탑승은 1,985회에서 1,203회로 줄어듭니다. 605번도 같습니다. 605번은 우리가 배차를 11분에서 13분으로 늘리는 감차 노선이라, ②에서 출근 시간 만차와 못 탄 사람이 얼마나 느는지가 가장 중요한 확인 지표입니다.");
+    x: 0.5, y: 1.6, w: 8.2, h: 4.2, barDir: "col", chartColors: [H.accent4], title: "57명 만차 운행 (회)", dataLabelFontSize: 9, catAxisLabelFontSize: 9, showLegend: false, valAxisLabelFormatCode: "#,##0" }));
+  big(s, 9.0, 1.6, 3.8, "1,491회", "하루 57명 만차 운행 (전체 버스)", C.accent4);
+  big(s, 9.0, 3.2, 3.8, "562회", "퇴근 16~18시 (하루의 38%)", C.accent2);
+  big(s, 9.0, 4.8, 3.8, "286회", "출근 07~09시 (하루의 19%)", C.accent1);
+  band(s, "② 확인", "감차 4개 노선(201 · 106 · 605 · 706)의 출근 · 퇴근 만차와 못 탄 사람이 ①보다 얼마나 느는지");
+  s.addNotes("정적 분석은 1시간 승객이 버스마다 고르게 나뉜다고 봐서 만차를 따로 세지 않았습니다. SUMO에서는 버스마다 정원 57명이 있어서, 전체 버스에서 57명이 꽉 찬 운행이 하루 1,491회 나옵니다. 퇴근 16시부터 18시에 562회로 하루의 38%, 출근 7시부터 9시에 286회로 19%가 몰립니다. 넘친 승객은 다음 차를 기다리거나 다른 노선을 다시 찾습니다. ②에서는 배차를 늘리는 감차 4개 노선, 201, 106, 605, 706번의 출근과 퇴근 만차와 못 탄 사람이 ①보다 얼마나 느는지가 핵심 확인 지표입니다.");
 }
 
 // 5. 기다림
