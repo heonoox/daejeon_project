@@ -4,12 +4,17 @@
 #  - 지하철: 판암~반석 40분(정차 포함)에 맞춘 속도, 트램: 표정속도 22.06 km/h(정차 포함)
 #  - 걷기 0.7 m/s, 직선 x1.3. 갈아탈 때 걷기 최대 300 m, 갈아타기 최소 2분, 환승 1회당 10분 벌점(도착+벌점이 가장 작은 경로). 집에서 걷는 노약자는 집 1,000 m 안 정류장 중 선택
 # 사용: python3 elderly_route_choice.py <시간표.rou.xml> <승객.rou.xml> <출력 승객.rou.xml> <작업폴더>
-import sys, re, json, math, os, subprocess, collections
+#  일반 승객(②, 12/7): SEL=general → 노약자가 아니고 첫·마지막 정류장이 지선 정류장 NEAR m 안인 승객만 다시 고름.
+#   KEEP=feeder_ 이면 새 경로가 지선을 탈 때만 바꿈(아니면 교통카드 경로 그대로), ONLY_CHANGED=1 이면 바뀐 승객만 출력
+#   걷기 WV(m/s)·환승 벌점 PEN(초)·집 걷기 ACCESS(m)는 환경변수로 바꿈
+import sys, re, json, math, os, subprocess, collections, gzip
 SCH, PERS, OUT, WD = sys.argv[1:5]
-SB = '/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build'
-NET = SB + '/osm_lean_v45.net.xml'; CSA = '/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/csa'
+SB = os.environ.get('SB', '/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/sumo_build')
+NET = os.environ.get('NET', SB + '/osm_lean_v45.net.xml'); CSA = os.environ.get('CSA', '/tmp/claude-0/-home-user-daejeon-project/754fb04c-8122-53e4-a358-9f54dfd38aa0/scratchpad/csa')
 D = '/home/user/daejeon_project/public/data/'
 WV, DET, XFER, ACCESS, CHG, PEN = 0.7, 1.3, 300, 1000, 120, 600   # PEN: 환승 1회 벌점 10분(노약자는 갈아타기를 꺼림)
+WV, ACCESS, PEN = float(os.environ.get('WV', WV)), float(os.environ.get('ACCESS', ACCESS)), int(os.environ.get('PEN', PEN))
+SEL, KEEP, NEAR = os.environ.get('SEL', 'elderly'), os.environ.get('KEEP', ''), float(os.environ.get('NEAR', 500))
 TRAM_V = 22.06 / 3.6; SUB_TOTAL = 40 * 60
 os.makedirs(WD, exist_ok=True)
 
@@ -21,7 +26,7 @@ vehs = [(m.group(1), m.group(2), float(m.group(3)), m.group(4)) for m in
         re.finditer(r'<vehicle id="([^"]+)" type="\w+" route="([^"]+)" depart="([\d.]+)"[^>]*line="([^"]+)"', sch)]
 del sch
 stoplane = {}
-for f in (SB + '/bus_stops_v5.add.xml', SB + '/rail_stops.add.xml'):
+for f in (SB + '/bus_stops_v5.add.xml', SB + '/rail_stops.add.xml'):  # SB 폴더에 정류장 파일
     for sid, lane, ep in re.findall(r'<(?:busStop|trainStop) id="([^"]+)"[^>]*?lane="([^"]+)"[^>]*?endPos="([\d.]+)"', open(f, encoding='utf-8').read()):
         stoplane[sid] = (lane, float(ep))
 
@@ -30,6 +35,7 @@ ptxt = open(PERS, encoding='utf-8').read()
 persons = re.findall(r'(<person [^>]*>.*?</person>)', ptxt, re.S)
 head = ptxt[:ptxt.find('<person ')]; del ptxt
 eld = [i for i, p in enumerate(persons) if 'type="elderly"' in p]
+if SEL == 'general': eld = [i for i, p in enumerate(persons) if 'type="elderly"' not in p]   # 아래에서 지선 정류장 근처만 남김
 homeedges = set()
 for i in eld:
     m = re.search(r'<walk from="([^"]+)"', persons[i])
@@ -39,7 +45,7 @@ for i in eld:
 need_len = {e for edges, _ in routes.values() for e in edges}
 need_shape = {l for l, _ in stoplane.values()} | {e + '_0' for e in homeedges}
 elen, shp = {}, {}
-for line in open(NET, encoding='utf-8'):
+for line in (gzip.open(NET, 'rt', encoding='utf-8') if NET.endswith('.gz') else open(NET, encoding='utf-8')):
     if '<lane ' not in line: continue
     lid = re.search(r'id="([^"]+)"', line).group(1); e = lid.rsplit('_', 1)[0]
     if lid.endswith('_0') and e in need_len: elen[e] = float(re.search(r'length="([\d.]+)"', line).group(1))
@@ -106,6 +112,10 @@ with open(WD + '/foot.txt', 'w') as f:
     f.write(f'{len(foot)}\n'); f.writelines(f'{a} {b} {t:.1f}\n' for a, b, t in foot)
 
 # ---------- 질의: 노약자마다 ----------
+if SEL == 'general':   # 첫·마지막 정류장이 지선 정류장 NEAR m 안인 승객만
+    FS = {s for rid, (_, st) in routes.items() if rid.startswith('feeder_') for s, _ in st}
+    nf = lambda s: s in SXY and any(f in FS for f, _ in near(SXY[s], NEAR))
+    eld = [i for i in eld if (lambda st: st and (nf(st[0]) or nf(st[-1])))(re.findall(r'busStop="([^"]+)"', persons[i]))]
 q = {}
 with open(WD + '/queries.txt', 'w') as f:
     for i in eld:
@@ -155,17 +165,20 @@ for line in open(WD + '/answers.txt'):
             body.append(f'<ride busStop="{lg[3]}" lines="{lg[1]}"/>'); cur = lg[3]
     if cur != dest: body.append(f'<walk busStop="{dest}"/>')
     old_lines = re.findall(r'lines="([^"]+)"', persons[i]); new_lines = re.findall(r'lines="([^"]+)"', ' '.join(body))
+    if KEEP and not any(KEEP in l for l in new_lines): kept += 1; continue
     if old_lines == new_lines: same += 1
     else: changed += 1
     tag = re.match(r'<person [^>]*>', persons[i]).group(0)
     new[i] = tag + '\n        ' + '\n        '.join(body) + '\n    </person>'
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write(head)
-    for i, p in enumerate(persons): f.write('    ' + new.get(i, p).strip() + '\n')
+    for i, p in enumerate(persons):
+        if os.environ.get('ONLY_CHANGED') and i not in new: continue
+        f.write('    ' + new.get(i, p).strip() + '\n')
     f.write('</routes>\n')
 st = {'노약자': len(eld), '질의': len(q), '경로 찾음': same + changed, '실측과 같은 노선 순서': same, '실측과 다름': changed,
       '경로 못 찾음(원래 계획 유지)': kept + len(eld) - len(q), '연결 수': len(conns), '정류장 수': len(SIDX)}
 json.dump(st, open(WD + '/summary.json', 'w'), ensure_ascii=False, indent=1); print(st)
 # 자체 확인: 모든 노약자가 출력에 한 번씩 있고, 새 계획의 마지막 정류장은 원래 목적지
-assert len(new) + kept + len(eld) - len(q) == len(eld)
+assert len(new) + kept + len(eld) - len(q) == len(eld), (len(new), kept, len(eld), len(q))
 assert all(re.findall(r'busStop="([^"]+)"', new[i])[-1] == q[i][1] for i in new)
