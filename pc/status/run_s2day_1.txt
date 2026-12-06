@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T23:37:42
+﻿updated 2026-12-06T23:39:48
 sumo running: True
-    <step time="40077.00" loaded="244311" inserted="239276" running="11877" waiting="10" ended="227399" arrived="227399" collisions="1421" teleports="0" halting="4573" stopped="170" meanWaitingTime="1.21" meanTravelTime="1174.51" meanSpeed="8.12" meanSpeedRelative="0.52" discarded="0" duration="314"/>
-    <step time="40078.00" loaded="244311" inserted="239284" running="11875" waiting="10" ended="227409" arrived="227409" collisions="1421" teleports="0" halting="4615" stopped="172" meanWaitingTime="1.21" meanTravelTime="1174.49" meanSpeed="8.10" meanSpeedRelative="0.52" discarded="0" duration="533"/>
-    <step time="40079.00" loaded="244311" ins
+    <step time="40347.00" loaded="248393" inserted="242090" running="11920" waiting="15" ended="230170" arrived="230170" collisions="1441" teleports="0" halting="4887" stopped="149" meanWaitingTime="1.21" meanTravelTime="1174.03" meanSpeed="7.91" meanSpeedRelative="0.50" discarded="0" duration="354"/>
+    <step time="40348.00" loaded="248393" inserted="242100" running="11921" waiting="15" ended="230179" arrived="230179" collisions="1441" teleports="0" halting="4866" stopped="153" meanWaitingTime="1.21" meanTravelTime="1174.02" meanSpeed="7.90" meanSpeedRelative="0.50" discarded="0" duration="561"/>
+    <step time="40349.00" loaded="248393" inserted="242111" running="11924" waiting="15" ended="230187" arrived="230187" collisions="1441" teleports="0" ha
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -10,5 +10,5 @@ st_34200.00.xml.gz
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
-Warning: No connection between stop 'stop_8007517' and stop 'stop_8007272' found.
-Warning: Vehicle 'bus_30300067.12' performs emergency braking on lane '
+Warning: Vehicle 'bus_30300045.10' performs emergency stop at the end of lane '493026838#1_1' because of a red traffic light (decel=0.00, offset=4.00), time=40285.00.
+Warning: Vehicle 'bus_30300045.10' performs emergency stop at the end of lane '493026838#1_1' because of a red traffic
