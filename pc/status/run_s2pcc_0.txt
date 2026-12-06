@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T17:23:57
+﻿updated 2026-12-06T17:26:02
 sumo running: True
-    <step time="64793.00" loaded="569278" inserted="565019" running="19586" waiting="12" ended="545433" arrived="545433" collisions="1421" teleports="0" halting="8511" stopped="133" meanWaitingTime="1.30" meanTravelTime="1166.31" meanSpeed="7.38" meanSpeedRelative="0.47" discarded="0" duration="592"/>
-    <step time="64794.00" loaded="569278" inserted="565030" running="19582" waiting="12" ended="545448" arrived="545448" collisions="1421" teleports="0" halting="8458" stopped="129" meanWaitingTime="1.30" meanTravelTime="1166.32" meanSpeed="7.39" meanSpeedRelative="0.47" discarded="0" duration="590"/>
-    <step time="64795.00" loaded="569278" inserted="565050" running="19580" waiting="12" ended="545470" arrived="545470" collisions="1421" teleports="0" halting="8443" stopped="126" meanWaitingTime="1.30" meanTravelTime="1166.32" meanSpeed="7.39" meanSpeedRelative="0.47" discarded="0" duration="856"/
+    <step time="64888.00" loaded="569278" inserted="566424" running="19391" waiting="16" ended="547033" arrived="547033" collisions="1461" teleports="0" halting="7668" stopped="133" meanWaitingTime="1.30" meanTravelTime="1166.53" meanSpeed="7.81" meanSpeedRelative="0.50" discarded="0" duration="1203"/>
+    <step time="64889.00" loaded="569278" inserted="566444" running="19404" waiting="17" ended="547040" arrived="547040" collisions="1461" teleports="0" halting="7717" stopped="136" meanWaitingTime="1.30" meanTravelTime="1166.53" meanSpeed="7.80" meanSpeedRelative="0.50" discarded="0" duration="1101"/>
+    <step time="64890.00" loaded="569278" inserted="566459" running="19404" waiting="15" ended="547055" arrived="547055" collisions=
 st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
@@ -10,5 +10,5 @@ st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
-Warning: Vehicle 'h17_16155' performs emergency braking on lane '1427331084_0' with decel=9.00, wished=4.50, severity=1.00, time=64800.00.
-Warning: Vehicle 'h17_16155' performs emergency stop at the end of lane '1427331084_0' because there is no connection to the next edge (decel=-20.39, offset=4.
+Warning: Vehicle 'bus_30300127.30'; collision with vehicle 'h17_9771', lane='966971414#2_2', gap=-0.78, time=64884.00, stage=move.
+Warning: Vehicle 'h17_15534' performs emergency braking on
