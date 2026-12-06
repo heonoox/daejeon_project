@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T23:48:09
+﻿updated 2026-12-06T23:50:14
 sumo running: True
-    <step time="41347.00" loaded="258921" inserted="252640" running="12234" waiting="16" ended="240406" arrived="240406" collisions="1522" teleports="0" halting="4832" stopped="173" meanWaitingTime="1.22" meanTravelTime="1173.74" meanSpeed="8.13" meanSpeedRelative="0.51" discarded="0" duration="461"/>
-    <step time="41348.00" loaded="258921" inserted="252649" running="12231" waiting="16" ended="240418" arrived="240418" collisions="1522" teleports="0" halting="4848" stopped="162" meanWaitingTime="1.22" meanTravelTime="1173.74" meanSpeed="8.12" meanSpeedRelative="0.51" discarded="0" duration="516"/>
-    <step time="41349.00" loaded="258921" inserted="252659" running="12234" waiting="17" ended="240425" arrived="240425" collisions="1522" teleports="0" halting="4848" stopped="155" meanWaitingTime="1.22" meanTravelTime="1173.83" meanSpeed="8.11" meanSpeedRel
+    <step time="41591.00" loaded="260984" inserted="255228" running="12280" waiting="15" ended="242948" arrived="242948" collisions="1549" teleports="0" halting="4704" stopped="155" meanWaitingTime="1.22" meanTravelTime="1173.01" meanSpeed="8.13" meanSpeedRelative="0.52" discarded="0" duration="409"/>
+    <step time="41592.00" loaded="260984" inserted="255238" running="12284" waiting="16" ended="242954" arrived="242954" collisions="1550" teleports="0" halting="4734" stopped="152" meanWaitingTime="1.22" meanTravelTime="1173.00" meanSpeed="8.11" meanSpeedRelative="0.52" discarded="0" duration="480"/>
+    <step time="41593.00" loaded="260984" inserted="25
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -10,5 +10,6 @@ st_34200.00.xml.gz
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
-Warning: Vehicle 'bus_30300060.9' performs emergency stop at the end of lane '28724147#3_0' because of a red traffic light (decel=0.00, offset=4.00), time=41303.00.
-Warning: Vehicle 'bus_30300060.9' performs emergency stop at the end of lane '28724147#3_0' because of a red tr
+st_41400.00.xml.gz
+Warning: Vehicle 'bus_30300094.8'; collision with vehicle 'bus_30300043.23', lane='481846693#1_0', gap=-29.00, time=41511.00, stage=move.
+Warning: Vehicle 'bus_30300041.13'; junction collision with vehicle 'bus_30300041.15', lan
