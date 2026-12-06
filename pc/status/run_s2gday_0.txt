@@ -1,9 +1,10 @@
-﻿updated 2026-12-07T08:44:04
+﻿updated 2026-12-07T08:46:09
 sumo running: True
-    <step time="3182.00" loaded="12393" inserted="5321" running="2080" waiting="0" ended="3241" arrived="3241" collisions="12" teleports="0" halting="708" stopped="0" meanWaitingTime="0.60" meanTravelTime="766.75" meanSpeed="9.80" meanSpeedRelative="0.59" discarded="0" duration="121"/>
-    <step time="3183.00" loaded="12393" inserted="5324" running="2082" waiting="0" ended="3242" arrived="3242" collisions="12" teleports="0" halting="712" stopped="0" meanWaitingTime="0.60" meanTravelTime="766.60" meanSpeed="9.70" meanSpeedRelative="0.58" discarded="0" duration="63"/>
-    <step time="3184.00" loaded="12393" inserted="5325" running="2080" waiting="0" ended="3245" 
+    <step time="4151.00" loaded="13748" inserted="6669" running="1867" waiting="0" ended="4802" arrived="4802" collisions="19" teleports="0" halting="580" stopped="0" meanWaitingTime="0.60" meanTravelTime="902.88" meanSpeed="10.22" meanSpeedRelative="0.60" discarded="0" duration="121"/>
+    <step time="4152.00" loaded="13748" inserted="6669" running="1865" waiting="0" ended="4804" arrived="4804" collisions="19" teleports="0" halting="577" stopped="0" meanWaitingTime="0.60" meanTravelTime="903.07" meanSpeed="10.21" meanSpeedRelative="0.60" discarded="0" duration="82"/>
+    <step time="4153.00" loaded="13748" inserted="6669" running="1862" waiting="0" ended="4807" arrived="4807" collisions="19" teleports="0" halting="578" stopped="0" meanWaitingTime="0.60" meanTravelTime="903.34" meanSpeed="10.21" meanSpee
 st_0.00.xml.gz
 st_1800.00.xml.gz
-Warning: Vehicle 'h00f_1495'; junction collision with vehicle 'h00_527', lane=':5648718756_0_1', gap=-6.25, time=1685.00, stage=move.
-Warning: Vehicle 'h00_
+st_3600.00.xml.gz
+Warning: Vehicle 'h00_1926'; junction collision with vehicle 'h00_2124', lane=':5648718756_0_1', gap=-6.50, time=3185.00, stage=move.
+Warning: Vehicle 'h00f_1377' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, 
