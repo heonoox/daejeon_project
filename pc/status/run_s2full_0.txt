@@ -1,12 +1,12 @@
-﻿updated 2026-12-06T17:52:55
+﻿updated 2026-12-06T17:54:59
 sumo running: True
-    <step time="22351.00" loaded="36945" inserted="28957" running="4148" waiting="5" ended="24809" arrived="24809" collisions="49" teleports="0" halting="1356" stopped="40" meanWaitingTime="0.71" meanTravelTime="1230.20" meanSpeed="9.06" meanSpeedRelative="0.58" discarded="0" duration="267"/>
-    <step time="22352.00" loaded="36945" inserted="28961" running="4152" waiting="5" ended="24809" arrived="24809" collisions="49" teleports="0" halting="1371" stopped="40" meanWaitingTime="0.71" meanTravelTime="1230.20" meanSpeed="9.03" meanSpeedRelative="0.58" discarded="0" duration="199"/>
-    <step time="22353.00" loaded="36945" inserted="28964" running="4153" waiting="5" ended="24811" arrived="24811" collisions="49" teleports="0" halting="1379" stopped="42" meanWaitingTime="0.71" meanTravelTime="1230.12" meanSpeed="8.99" meanSpeedRelative="0.
+    <step time="22825.00" loaded="39260" inserted="31796" running="5232" waiting="3" ended="26564" arrived="26564" collisions="57" teleports="0" halting="1588" stopped="54" meanWaitingTime="0.75" meanTravelTime="1193.88" meanSpeed="9.58" meanSpeedRelative="0.61" discarded="0" duration="361"/>
+    <step time="22826.00" loaded="39260" inserted="31801" running="5232" waiting="3" ended="26569" arrived="26569" collisions="57" teleports="0" halting="1580" stopped="51" meanWaitingTime="0.74" meanTravelTime="1193.71" meanSpeed="9.62" meanSpeedRelative="0.61" discarded="0" duration="198"/>
+    <step time="22827.00" loaded="39260" inserted="31804" running="5229" waiting="3" ended="26575" arrived="26575" collisions="57" teleports="0" halting="1583" stopped="
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
 st_21600.00.xml.gz
-Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=22195.00.
-Warning: Vehicle 'bus_30300001.1' performs emergency stop at the end of lane 
+Warning: No connection between stop 'stop_8002721' and stop 'ts_tr_223_224' found.
+Warning: Vehicle 'h05_38
