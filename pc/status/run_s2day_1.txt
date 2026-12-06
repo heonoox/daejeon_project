@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T21:32:53
+﻿updated 2026-12-06T21:34:58
 sumo running: True
-    <step time="29742.00" loaded="121805" inserted="113279" running="19562" waiting="15" ended="93717" arrived="93717" collisions="108" teleports="0" halting="8165" stopped="136" meanWaitingTime="0.82" meanTravelTime="1050.76" meanSpeed="7.68" meanSpeedRelative="0.49" discarded="0" duration="1053"/>
-    <step time="29743.00" loaded="121805" inserted="113297" running="19564" waiting="15" ended="93733" arrived="93733" collisions="108" teleports="0" halting="8185" stopped="133" meanWaitingTime="0.82" meanTravelTime="1050.82" meanSpeed="7.67" meanSpeedRelative="0.49" discarded="0" duration="953"/>
-    <step time="29744.00" loaded="121805" inserted="113319" running="19568" waiting="16" ended="93751" arrived="93751" collisions="108" teleports="0" halting="8187" stopped="128" 
+    <step time="29865.00" loaded="121805" inserted="115348" running="19630" waiting="13" ended="95718" arrived="95718" collisions="126" teleports="0" halting="7685" stopped="155" meanWaitingTime="0.85" meanTravelTime="1053.04" meanSpeed="7.91" meanSpeedRelative="0.50" discarded="0" duration="895"/>
+    <step time="29866.00" loaded="121805" inserted="115357" running="19618" waiting="13" ended="95739" arrived="95739" collisions="127" teleports="0" halting="7702" stopped="154" meanWaitingTime="0.85" meanTravelTime="1053.05" meanSpeed="7.90" meanSpeedRelative="0.50" discarded="0" duration="1184"/>
+    <step time="29867.00" loaded="121805" inserted="115372" running=
 st_28800.00.xml.gz
-Warning: Vehicle 'bus_30300078.3' performs emergency stop at the end of lane '1193994401_2' because there is no connection to the next edge (decel=0.00, offset=4.00), time=29751.00.
-Warning: Vehicle 'bus_30300078.3' performs emergency stop at the end of lane '1193994401_2' because there is no connection to the next edge (decel=0.00, offset=
+Warning: Vehicle 'h08_2328_d5255'; junction collision with vehicle 'h07f_3522', lane=':cluster_5313632196_6261202623_16_1', gap=-6.40, time=29850.00, stage=move.
+Warning: Vehicle 'h07f_1600_d10622'; junction coll
