@@ -1,0 +1,6 @@
+12-06 17:44:40 실행 0 state=/tmp/claude-0/s/342109617645/scratchpad/st_s2_0400.xml.gz seed=801
+12-06 21:06:43 실행 0 시뮬레이션 시간 29872 에서 10분째 멈춤 -> 끄고 다시
+12-06 21:06:48 실행 0 끝 t=29872 멈춤=1 Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found. Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found. 
+12-06 21:06:48 실행 1 state=/tmp/claude-0/s/342109617645/scratchpad/runs2c/s2c_0/st_28800.00.xml.gz seed=802
+12-07 05:02:00 실행 1 끝 t=54599 멈춤=0 Warning: Vehicle 'h15f_9343'; junction collision with vehicle 'h15f_5801', lane=':cluster_10734844397_cluster_3174033731_6313902174_6313902177_837542817_#3more_4_2', gap=-6.44, time=54590.00, stage=mo
+12-07 05:02:00 완료
