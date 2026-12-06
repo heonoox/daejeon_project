@@ -1,9 +1,9 @@
-﻿updated 2026-12-06T21:49:31
+﻿updated 2026-12-06T21:51:36
 sumo running: True
-    <step time="30638.00" loaded="134513" inserted="127726" running="19983" waiting="17" ended="107743" arrived="107743" collisions="214" teleports="0" halting="7907" stopped="145" meanWaitingTime="0.87" meanTravelTime="1066.39" meanSpeed="7.91" meanSpeedRelative="0.51" discarded="0" duration="745"/>
-    <step time="30639.00" loaded="134513" inserted="127746" running="19995" waiting="16" ended="107751" arrived="107751" collisions="214" teleports="0" halting="7954" stopped="142" meanWaitingTime="0.87" meanTravelTime="1066.34" meanSpeed="7.90" meanSpeedRelative="0.51" discarded="0" duration="1053"/>
-    <step time="30640.00" loaded="134513" inserted="127760" running="19990" waiting="15" ended="107770" arrived="107770" collisions="214" teleports="0" halting
+    <step time="30746.00" loaded="137713" inserted="129427" running="19935" waiting="15" ended="109492" arrived="109492" collisions="224" teleports="0" halting="7302" stopped="144" meanWaitingTime="0.87" meanTravelTime="1067.77" meanSpeed="8.24" meanSpeedRelative="0.53" discarded="0" duration="1542"/>
+    <step time="30747.00" loaded="137713" inserted="129446" running="19939" waiting="15" ended="109507" arrived="109507" collisions="224" teleports="0" halting="7343" stopped="137" meanWaitingTime="0.87" meanTravelTime="1067.77" meanSpeed="8.24" meanSpeedRelative="0.53" discarded="0" duration="1192"/>
+    <step time="30748.00" loaded="137713" inserted="129463" running="19942" waiting="16" ended="109521" arrived="109521" collisions="224" teleports="0" halting="7385" stopped="137" meanWaitingTime="0.87" meanTravelTime="1067.88" meanSpeed="8.23"
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: No connection between edge '774546692#0' and edge 'sw_110_111' found.
-Warn
+Warning: Vehicle 'bus_30300088.4' performs emergency stop at the end of lane '774886264#6_1' because of a red traffic light (decel=-4.00, offset=3.67), time=30731.00.
+Warning: Vehicle 'bus_30300048.1' performs emergency stop at the end of la
