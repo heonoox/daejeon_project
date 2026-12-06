@@ -66,6 +66,7 @@ for k, (f, a, b) in enumerate(TRIPS):
             dep, dur = float(g['depart']), float(g['duration']); done = not (dur < 0 or g.get('arrival') == '-1')
             arr = dep + dur
             if not (mine(arr, a, b) or (last and arr >= a) or (last and not done)): continue
+            if dep < 0: continue   # 끝날 때까지 출발도 못 한 승객(출발 시각 -1)
             h = int(dep // 3600); i = g['id']
             for r in rides:
                 if float(r.get('depart', -1)) >= 0: RW[(r['vehicle'].rsplit('.', 1)[0], int(float(r['depart']) // 3600))].append(float(r['waitingTime']) / 60)
