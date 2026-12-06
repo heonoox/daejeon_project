@@ -7,6 +7,7 @@
 #  일반 승객(②, 12/7): SEL=general → 노약자가 아니고 첫·마지막 정류장이 지선 정류장 NEAR m 안인 승객만 다시 고름.
 #   KEEP=feeder_ 이면 새 경로가 지선을 탈 때만 바꿈(아니면 교통카드 경로 그대로), ONLY_CHANGED=1 이면 바뀐 승객만 출력
 #   걷기 WV(m/s)·환승 벌점 PEN(초)·집 걷기 ACCESS(m)·첫 정류장에서 다른 정류장까지 걷기 ORIG(m)는 환경변수로 바꿈
+#   ONLY_LINES=feeder_,rail_tram 이면 그 노선들만으로 경로를 찾음(지선+트램 경로가 가장 빠른 길보다 몇 분 느린지 비교용)
 #   TRAMDEST=1 이면 마지막 정류장이 트램역 NEAR m 안인 승객만(지선+트램으로 갈 수 있는 사람). KEEP은 쉼표로 여럿 = 모두 타야 바꿈
 import sys, re, json, math, os, subprocess, collections, gzip
 SCH, PERS, OUT, WD = sys.argv[1:5]
@@ -27,6 +28,7 @@ routes = {rid: (edges.split(), re.findall(r'<stop (?:busStop|trainStop)="([^"]+)
 vehs = [(m.group(1), m.group(2), float(m.group(3)), m.group(4)) for m in
         re.finditer(r'<vehicle id="([^"]+)" type="\w+" route="([^"]+)" depart="([\d.]+)"[^>]*line="([^"]+)"', sch)]
 del sch
+if os.environ.get('ONLY_LINES'): vehs = [v for v in vehs if any(k in v[3] for k in os.environ['ONLY_LINES'].split(','))]   # 이 노선들만으로 경로 찾기(지선+트램 경로 시간 재기)
 stoplane = {}
 for f in (SB + '/bus_stops_v5.add.xml', SB + '/rail_stops.add.xml'):  # SB 폴더에 정류장 파일
     for sid, lane, ep in re.findall(r'<(?:busStop|trainStop) id="([^"]+)"[^>]*?lane="([^"]+)"[^>]*?endPos="([\d.]+)"', open(f, encoding='utf-8').read()):
