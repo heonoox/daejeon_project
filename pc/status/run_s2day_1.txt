@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T05:24:44
+﻿updated 2026-12-07T05:26:48
 sumo running: True
-    <step time="71249.00" loaded="645844" inserted="643910" running="11116" waiting="14" ended="632794" arrived="632794" collisions="5105" teleports="0" halting="4388" stopped="146" meanWaitingTime="1.39" meanTravelTime="1188.18" meanSpeed="7.92" meanSpeedRelative="0.51" discarded="0" duration="1708"/>
-    <step time="71250.00" loaded="645844" inserted="643914" running="11114" waiting="13" ended="632800" arrived="632800" collisions="5105" teleports="0" halting="4333" stopped="151" meanWaitingTime="1.39" meanTravelTime="1188.17" meanSpeed="7.93" meanSpeedRelative="0.51" discarded="0" duration="1574"/>
-    <step time="71251.00" loaded="645844" inserted="643928" running="11114" waiting="13" ended="632814" arrived="632814" collisions="5105" teleports="0" halting="4368" stopped="151" meanWaitingTime="1.39" meanTravelTime="1188.17" meanSpeed="7.94" meanSpeedRelative="0.51" dis
+    <step time="71384.00" loaded="647515" inserted="645028" running="11071" waiting="11" ended="633957" arrived="633957" collisions="5114" teleports="0" halting="4241" stopped="148" meanWaitingTime="1.39" meanTravelTime="1188.70" meanSpeed="8.10" meanSpeedRelative="0.52" discarded="0" duration="1028"/>
+    <step time="71385.00" loaded="647515" inserted="645038" running="11066" waiting="11" ended="633972" arrived="633972" collisions="5114" teleports="0" halting="4260" stopped="147" meanWaitingTime="1.39" meanTravelTime="1188.71" meanSpeed="8.06" meanSpeedRelative="0.52" discarded="0" duration="1351"/>
+    <step time="71386.00" loaded="647515" inserted="645044" running="11064" waiting="11" ended="633980" arrived="633980" collisions="5114" teleports="0" halting="4282" stopped="150" meanWaitingTime="1.39" meanTravelTime="1188.71" meanSpeed="8.05" meanSpeedRelative="0.52" discarded="0" durat
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -27,5 +27,5 @@ st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
 st_70200.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_236_237' found.
-Warning: No connection between edge '3381
+Warning: Vehicle 'bus_30300108.34' performs emergency stop at the end of lane '53259881#0_1' because of a red traffic light (decel=0.00, offset=4.00), time=71382.00.
+Warn
