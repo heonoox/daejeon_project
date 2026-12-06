@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T05:20:36
+﻿updated 2026-12-07T05:22:40
 sumo running: True
-    <step time="70993.00" loaded="644155" inserted="641695" running="11312" waiting="10" ended="630383" arrived="630383" collisions="5092" teleports="0" halting="4475" stopped="156" meanWaitingTime="1.40" meanTravelTime="1187.14" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="1230"/>
-    <step time="70994.00" loaded="644155" inserted="641703" running="11313" waiting="10" ended="630390" arrived="630390" collisions="5092" teleports="0" halting="4510" stopped="157" meanWaitingTime="1.40" meanTravelTime="1187.15" meanSpeed="7.96" meanSpeedRelative="0.50" discarded="0" duration="1421"/>
-    <step time="70995.00" loaded="644155" inserted="641709" running="11305" waiting="10" ende
+    <step time="71114.00" loaded="644155" inserted="642752" running="11259" waiting="10" ended="631493" arrived="631493" collisions="5101" teleports="0" halting="4652" stopped="153" meanWaitingTime="1.40" meanTravelTime="1187.62" meanSpeed="7.77" meanSpeedRelative="0.49" discarded="0" duration="1105"/>
+    <step time="71115.00" loaded="644155" inserted="642766" running="11264" waiting="10" ended="631502" arrived="631502" collisions="5101" teleports="0" halting="4612" stopped="150" meanWaitingTime="1.40" meanTravelTime="1187.62" meanSpeed="7.76" meanSpeedRelative="0.49" discarded="0" duration="845"/>
+    <step time="71116.00" loaded="644155" inserted="642772" running="11267" waiting="10" ended="631505" arrived="631505" collisions="5101" teleports="0" halting="4618" stopped="154" meanWaitingTime="1.40" meanTravelTime="1187.62" meanSpeed="7.74" meanSpeedRelativ
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -27,5 +27,5 @@ st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
 st_70200.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_236_237' found.
-Warning: No connection between 
+Warning: Vehicle 'bus_30300040.79' performs emergency stop at the end of lane '86579413#0_1' because of a red traffic light (decel=0.00, offset=4.00), time=71117.00.
+Warning: No connection between edge '774546693#2
