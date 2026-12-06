@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T21:20:22
+﻿updated 2026-12-06T21:22:27
 sumo running: True
-    <step time="29058.00" loaded="108961" inserted="102271" running="18798" waiting="9" ended="83473" arrived="83473" collisions="26" teleports="0" halting="6884" stopped="156" meanWaitingTime="0.82" meanTravelTime="1041.79" meanSpeed="8.32" meanSpeedRelative="0.53" discarded="0" duration="1089"/>
-    <step time="29059.00" loaded="108961" inserted="102290" running="18805" waiting="9" ended="83485" arrived="83485" collisions="26" teleports="0" halting="6902" stopped="153" meanWaitingTime="0.82" meanTravelTime="1041.84" meanSpeed="8.31" meanSpeedRelative="0.53" discarded="0" duration="965"/>
-    <step time="29060.00" loaded="108961" inserted="102303" running="18806" waiting="8" ended="83497" arrived="8
+    <step time="29181.00" loaded="112159" inserted="104305" running="19139" waiting="8" ended="85166" arrived="85166" collisions="44" teleports="0" halting="7457" stopped="135" meanWaitingTime="0.82" meanTravelTime="1043.19" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="1013"/>
+    <step time="29182.00" loaded="112159" inserted="104320" running="19146" waiting="8" ended="85174" arrived="85174" collisions="44" teleports="0" halting="7480" stopped="137" meanWaitingTime="0.82" meanTravelTime="1043.26" meanSpeed="7.97" meanSpeedRelative="0.51" discarded="0" duration="1263"/>
+    <step time="29183.00" loaded="112159" inserted="104338" running="19154" waiting="8" ended="85184" arrived="85184" collisions="44" teleports="0" halting="7512" stopped="140" meanWaitingTime="0.82" meanTravelTime="1043.26" meanSpeed="7.96" meanSpeedRelati
 st_28800.00.xml.gz
-Warning: Vehicle 'h07_17399'; junction collision with vehicle 'h07f_4875', lane=':11483511524_4_0', gap=-6.45, time=29040.00, stage=move.
-Warning: Vehicle 'h07_14123' performs emergency braking on la
+Warning: Vehicle 'h07_655_d8971' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=29148.00.
+Warning: Vehicle 'h07f_4165_d9759'; collision with vehicle 'h07_9639_d11177', lane='1117613942_1', 
