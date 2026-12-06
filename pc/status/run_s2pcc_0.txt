@@ -1,12 +1,12 @@
-﻿updated 2026-12-06T16:46:43
+﻿updated 2026-12-06T16:48:48
 sumo running: True
-    <step time="61661.00" loaded="520105" inserted="516524" running="18298" waiting="8" ended="498226" arrived="498226" collisions="926" teleports="0" halting="7775" stopped="123" meanWaitingTime="1.33" meanTravelTime="1162.96" meanSpeed="7.47" meanSpeedRelative="0.48" discarded="0" duration="845"/>
-    <step time="61662.00" loaded="520105" inserted="516540" running="18300" waiting="8" ended="498240" arrived="498240" collisions="926" teleports="0" halting="7795" stopped="121" meanWaitingTime="1.33" meanTravelTime="1162.95" meanSpeed="7.46" meanSpeedRelative="0.48" discarded="0" duration="635"/>
-    <step time="61663.00" loaded="520105" inserted="516558" running="18301" waiting="7" ended="498257" arrived="498257" colli
+    <step time="61838.00" loaded="523156" inserted="519260" running="18422" waiting="7" ended="500838" arrived="500838" collisions="959" teleports="0" halting="7403" stopped="135" meanWaitingTime="1.33" meanTravelTime="1162.82" meanSpeed="7.70" meanSpeedRelative="0.50" discarded="0" duration="692"/>
+    <step time="61839.00" loaded="523156" inserted="519277" running="18424" waiting="6" ended="500853" arrived="500853" collisions="959" teleports="0" halting="7435" stopped="137" meanWaitingTime="1.33" meanTravelTime="1162.81" meanSpeed="7.69" meanSpeedRelative="0.50" discarded="0" duration="642"/>
+    <step time="61840.00" loaded="523156" inserted="519289" running="18421" waiting="6" 
 st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
 st_59400.00.xml.gz
 st_61200.00.xml.gz
-Warning: Vehicle 'bus_30300108.25' performs emergency stop at the end of lane '53259881#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=61671.00.
-Warning: Vehicle 'bus_30300108.25' performs emergency stop at the end of lane '53259881#0_0' because of a red traff
+Warning: Vehicle 'bus_30300108.25' performs emergency stop at the end of lane '53259881#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=61847.00.
+Warning: Vehicle 'bus_30300088.48' performs em
