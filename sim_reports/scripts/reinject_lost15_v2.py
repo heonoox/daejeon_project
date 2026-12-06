@@ -4,14 +4,18 @@
 #     우선순위: ① 같은 사람 기록상 15:00에 그 노선 버스 안이던 사람 → 그 노선을 다음에 탈 사람(이미 탔다고 봄) 순, 출발이 이른 사람부터
 #  3) 배정된 승객: 그 차가 다음에 설 정류장에서 '그 차'(차 번호 지정, 못 타면 같은 노선)를 다시 타고 원래 내릴 곳까지 → 남은 경로
 #  4) 배정 안 된 빠진 승객: 다음에 탈 정류장에서 15:00부터 기다림(정류장 대기·걷는 중)
-#  새 id = 원래 id + '~15'. 노약자 표시(type="elderly")는 원래 승객 그대로
+#  새 id = 원래 id + '~15'(환경변수 T0·SUF로 다른 시각에도 씀: 18:00이면 T0=64800 SUF=18, 승객 파일은 쉼표로 여러 개). 노약자 표시(type="elderly")는 원래 승객 그대로
 #  2차: 모자란 차는 조건을 넓혀 다시 배정 / 3차: 그래도 모자라면 보충 승객(fill15_, 그 차의 실제 하차 기록 정류장에 내림, 개인 분석에서는 뺌)
 #  5) 15:00~15:11에 도착해 끊긴 실행에 기록이 있는 승객은 기록 그대로(탄 차 번호·시각) 넣음
 # 사용: python3 reinject_lost15_v2.py <lost15.json> <② 승객 파일> <① tripinfo.xml.gz> <imputed15.csv.gz> <s2c_1 stops.xml.gz> <schedule_s2.rou.xml> <출력 rou.xml> <배정 결과 json> <s2c_1 tripinfo.xml.gz>
 import sys, json, re, gzip, csv, collections
 LOST, PERS, T1, IMP, STOPS, SCH, OUT, REP = sys.argv[1:9]
-T0 = 54000.0
-lost = set(json.load(open(LOST)))
+import os
+T0 = float(os.environ.get('T0', 54000)); SUF = os.environ.get('SUF', '15')   # 다시 넣는 시각(초)·새 id 꼬리표(18:00이면 T0=64800 SUF=18)
+def read_all(paths):  # 승객 파일 여러 개(쉼표), .gz 가능
+    return ''.join((gzip.open if f.endswith('.gz') else open)(f, 'rt', encoding='utf-8').read() for f in paths.split(','))
+base = lambda i: i.split('~')[0]
+lost = set(json.load(open(LOST))); lostbase = {base(i) for i in lost}
 RS = {rid: re.findall(r'(?:busStop|trainStop)="([^"]+)"', b) for rid, b in re.findall(r'<route id="([^"]+)" edges="[^"]+">(.*?)</route>', open(SCH, encoding='utf-8').read(), re.S)}
 VR = dict(re.findall(r'<vehicle id="([^"]+)"[^>]*route="([^"]+)"', open(SCH, encoding='utf-8').read()))
 # 1) 차별 15:00 상태
@@ -28,13 +32,14 @@ for v, e in ev.items():
     veh[v] = (VR[v], len(b), b[-1][2])
 # 2) 빠진 승객 계획
 P = {}
-for m in re.finditer(r'(<person ([^>]*)>)(.*?)</person>', open(PERS, encoding='utf-8').read(), re.S):
+PTXT = read_all(PERS)
+for m in re.finditer(r'(<person ([^>]*)>)(.*?)</person>', PTXT, re.S):
     i = re.search(r'id="([^"]+)"', m.group(2)).group(1)
     if i in lost: P[i] = (m.group(1), re.findall(r'<(?:stop|walk|ride) [^>]*/>', m.group(3)))
 R1 = collections.defaultdict(list); cur = None
 for l in gzip.open(T1, 'rt', encoding='utf-8'):
     if '<personinfo ' in l:
-        i = re.search(r' id="([^"]+)"', l).group(1); cur = i if i in lost else None
+        i = re.search(r' id="([^"]+)"', l).group(1); cur = i if i in lostbase else None
     elif cur and '<ride ' in l:
         g = dict(re.findall(r'(\w+)="([^"]*)"', l)); R1[cur].append((float(g['depart']), float(g['arrival'])))
     elif '</personinfo>' in l: cur = None
@@ -53,7 +58,7 @@ try:
         elif '</personinfo>' in l: cur = None
 except EOFError: pass
 EXACT = {i: r for i, r in EXACT.items() if r}
-for m in re.finditer(r'(<person ([^>]*)>)(.*?)</person>', open(PERS, encoding='utf-8').read(), re.S):
+for m in re.finditer(r'(<person ([^>]*)>)(.*?)</person>', PTXT, re.S):
     i = re.search(r'id="([^"]+)"', m.group(2)).group(1)
     if i in EXACT: P[i] = (m.group(1), re.findall(r'<(?:stop|walk|ride) [^>]*/>', m.group(3)))
 def stops_of(els): return [re.search(r'busStop="([^"]+)"', e).group(1) if 'busStop="' in e else None for e in els]
@@ -74,7 +79,8 @@ for i, (tag, els) in P.items():
     if i in EXACT: continue
     rides = [k for k, e in enumerate(els) if e.startswith('<ride ')]
     if not rides: continue
-    dep = float(re.search(r'depart="([\d.]+)"', tag).group(1)); rt = R1.get(i)
+    dep = float(re.search(r'depart="([\d.]+)"', tag).group(1)); rt = R1.get(base(i))
+    if rt and '~' in i and len(rt) > len(rides): rt = rt[-len(rides):]   # 앞서 다시 넣은 승객(남은 경로만): ① 기록의 뒷부분
     if rt and len(rt) == len(rides) and imp.get(i, {}).get('ln_same') == '1':
         k = next((n for n, (a, b) in enumerate(rt) if b > T0), len(rides) - 1); onb = rt[k][0] <= T0 < rt[k][1]
     else:
@@ -128,12 +134,12 @@ for v, (rid, kk, n) in veh.items():
     j = 0
     for s_, c in al.items():
         for _ in range(c):
-            fillers.append('<person id="fill15_%s_%d" depart="%d">\n        <stop busStop="%s" duration="0"/>\n        <ride busStop="%s" lines="%s %s"/>\n    </person>' % (v, j, T0, route[kk], s_, v, rid)); j += 1
+            fillers.append('<person id="fill' + SUF + '_%s_%d" depart="%d">\n        <stop busStop="%s" duration="0"/>\n        <ride busStop="%s" lines="%s %s"/>\n    </person>' % (v, j, T0, route[kk], s_, v, rid)); j += 1
     filled[v] += m
 # 3)·4) 승객 파일
 out, st_c, per_v = [], collections.Counter(), collections.defaultdict(lambda: [0, 0])
 for i, (tag, els, rides, k, onb) in info.items():
-    dep = float(re.search(r'depart="([\d.]+)"', tag).group(1)); new = tag.replace('id="%s"' % i, 'id="%s~15"' % i)
+    dep = float(re.search(r'depart="([\d.]+)"', tag).group(1)); new = tag.replace('id="%s"' % i, 'id="%s~%s"' % (base(i), SUF))
     new = re.sub(r'depart="[\d.]+"', 'depart="%d"' % T0, new)
     if i in assign:
         v, rid, kk, ri = assign[i]; nxt = RS[rid][kk]
@@ -150,7 +156,7 @@ out += fillers
 open(OUT, 'w', encoding='utf-8').write('<routes>\n' + '\n'.join('    ' + s for s in sorted(out)) + '\n</routes>\n')
 need = sum(n for _, _, n in veh.values()); got = sum(x[0] for x in per_v.values())
 rep = dict(보충_승객=len(fillers), 기록으로_정확히_넣은_승객=len([i for i in EXACT if i in info]), 그중_차안=sum(1 for i in EXACT if i in assign), 차_15시_운행중_사람탄차=len(veh), 차안_인원_정확=need, 배정된_승객=got, 배정된_노약자=sum(x[1] for x in per_v.values()),
-           차별_정확히_채운_차=sum(1 for v, (_, _, n) in veh.items() if per_v[v][0] + sum(1 for f in fillers if 'fill15_%s_' % v in f) == n), 처리=dict(st_c),
+           차별_정확히_채운_차=sum(1 for v, (_, _, n) in veh.items() if per_v[v][0] + sum(1 for f in fillers if 'fill%s_%s_' % (SUF, v) in f) == n), 처리=dict(st_c),
            차별=[dict(차=v, 노선=rid, 차안=n, 배정=per_v[v][0], 보충=n - per_v[v][0] if n > per_v[v][0] else 0, 노약자=per_v[v][1]) for v, (rid, kk, n) in sorted(veh.items())])
 json.dump(rep, open(REP, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print({k: v for k, v in rep.items() if k != '차별'})
