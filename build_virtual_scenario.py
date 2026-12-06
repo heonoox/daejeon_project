@@ -3,14 +3,15 @@
 입력: ppt/대화_분석/지선_방향별_경로.json(방향별 길·정류장, 끝 = 트램역 앞 버스정류장),
       ppt/대화_분석/지선_방향별_효과.json(1안: 석교 6대 · 산성 7대 · 예비 1대, 8분 배차),
       ppt/headway_cut_result.json(감차 노선 새 배차·새 최대 재차), 버스 정류장·승하차 실측.
-지선 시간표는 정적 분석과 같은 14.4 km/h(102번 실측 평균)로 잡는다.
+지선 시간표는 그 길의 교통포털 평일 실측 버스 속도(ppt/대화_분석/지선_실측속도_방향별.json, 하루 05~23시)로 잡는다.
 """
 import json, math, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 J = lambda p: json.load(open(os.path.join(ROOT, p)))
 d = lambda a, b: math.hypot((a[0] - b[0]) * 89900, (a[1] - b[1]) * 110540)
-SPEED = 14.4  # km/h
+MEAS = J("ppt/대화_분석/지선_실측속도_방향별.json")
+DAY = "하루 05~23시"
 TRIPS_PER_HOUR = 60 / 8
 
 DIR = J("ppt/대화_분석/지선_방향별_경로.json")["노선"]
@@ -30,7 +31,7 @@ routes = {r["routeNo"]: r for r in J("public/data/bus/bus_route_list.json")["rou
 rid_ride = J("public/data/bus/route_stop_ridership.json")["routes"]
 cut_info = {c["노선"]: c for c in J("ppt/headway_cut_result.json")["트램겹침후보"]}
 
-out = {"note": "정적 분석 가상안: 201·106·605·706 배차를 늘려 14대를 빼고, 석교(6대)·산성(7대) 지선을 8분 배차로 새로 넣고 1대는 예비. 지선은 방향별 도로(갈 때·올 때 길이 다름)를 따른다. 지선 시간표는 14.4 km/h, 차 안 인원은 모형 하루 승차 × 지금 그 정류장 시간대 승차 비중.",
+out = {"note": "정적 분석 가상안: 201·106·605·706 배차를 늘려 14대를 빼고, 석교(6대)·산성(7대) 지선을 8분 배차로 새로 넣고 1대는 예비. 지선은 방향별 도로(갈 때·올 때 길이 다름)를 따른다. 지선 시간표는 그 길의 실측 속도, 차 안 인원은 모형 하루 승차 × 지금 그 정류장 시간대 승차 비중.",
        "cuts": {}, "feeders": [], "tramAdd": {}, "spare": SPARE}
 
 for no, new in CUTS.items():
@@ -64,8 +65,11 @@ for rid, name, tram_split in FEEDERS:
             stops.append({"seq": len(stops) + 1, "stopId": st["stopId"], "name": st["이름"], "lat": st["lat"], "lng": st["lng"]})
             idx.append(j); cur = j
     n_out = len(go["정류장"])   # 갈 때 정류장 수(끝 포함)
-    offs = [round(cum[j] / 1000 / SPEED * 60, 2) for j in idx]
-    total = round(cum[-1] / 1000 / SPEED * 60, 1)
+    m = MEAS[name]["방향"]; go_min, back_min = m["갈때"]["시간대"][DAY]["분"], m["올때"]["시간대"][DAY]["분"]
+    gm = cum[half - 1]   # 갈 때 길이(m)
+    t_at = lambda c: c / gm * go_min if c <= gm else go_min + (c - gm) / (cum[-1] - gm) * back_min
+    offs = [round(t_at(cum[j]), 2) for j in idx]
+    total = round(go_min + back_min, 1)
     one_way_km = go["길이_km"]
 
     # 시간대 비중: 지금 그 정류장(같은 stopId)의 모든 노선 승차, 요일 종류별
@@ -93,13 +97,13 @@ for rid, name, tram_split in FEEDERS:
 
     out["feeders"].append({
         "route": {"routeId": rid, "routeNo": name, "routeType": "4", "busStopCount": len(stops), "runDistKm": one_way_km,
-                  "runTimeMin": round(go["길이_km"] / SPEED * 60, 1), "firstBus": "530", "lastBus": "2330", "intervalMin": 8, "intervalMinSat": 8, "intervalMinSun": 8,
+                  "runTimeMin": go_min, "firstBus": "530", "lastBus": "2330", "intervalMin": 8, "intervalMinSat": 8, "intervalMinSun": 8,
                   "virtual": True, "buses": EFF[name]["버스"], "backDistKm": back["길이_km"], "stopsGo": n_out, "stopsBack": len(back["정류장"])},
         "line": {"type": "Feature", "properties": {"routeId": rid}, "geometry": {"type": "LineString", "coordinates": [[round(x, 6), round(y, 6)] for x, y in line]}},
         "shape": {"stopIds": [s["stopId"] for s in stops], "stopIndex": idx, "stopOffsetMin": offs, "totalMin": total},
         "stops": stops, "onboard": onboard,
         "effect": {"faster": eff["더빨라진_노인"], "minPer": eff["노인1명당_줄어든_분"], "newReach": eff["트램에_처음_닿는_노인"],
-                   "tramDaily": eff["트램_하루승차"], "lifeDaily": eff["생활_하루승차"], "peakOnboard": peak, "oneWayMin": round(go["길이_km"] / SPEED * 60, 1)},
+                   "tramDaily": eff["트램_하루승차"], "lifeDaily": eff["생활_하루승차"], "peakOnboard": peak, "oneWayMin": go_min},
     })
     for st, share in tram_split.items():
         out["tramAdd"][st] = out["tramAdd"].get(st, 0) + round(eff["트램_하루승차"] * share)

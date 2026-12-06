@@ -1,5 +1,5 @@
 """지선 효과를 '방향별 정류장'으로 다시 계산 (1안: 석교 6대 · 산성 7대 · 예비 1대, 8분 배차).
-효과 식은 ppt/feeder_shapes.py(OBJ=최종)와 같다: 노인 0.7 m/s로 정류장까지 걷고, 기다림 = 배차 ÷ 2, 버스 14.4 km/h,
+효과 식은 ppt/feeder_shapes.py(OBJ=최종)와 같다: 노인 0.7 m/s로 정류장까지 걷고, 기다림 = 배차 ÷ 2, 버스 속도는 그 지선 길의 교통포털 평일 실측(하루 05~23시, ppt/대화_분석/지선_실측속도_방향별.json),
 목적지 4종(트램역·병원·복지관·시장) 중 지금보다 2분 넘게 빨라지는 노인을 센다.
 다른 점: 노선을 '갈 때 정류장 → 올 때 정류장' 한 바퀴로 보고, 탄 정류장에서 진행 방향으로만 간다.
           길 한쪽에만 있는 정류장은 그 방향에서만 탈 수 있다(ppt/대화_분석/지선_방향별_경로.json).
@@ -17,9 +17,10 @@ g = ns.get
 oas_of, SP, FAC, TRAM, DEST, KINDS, NEAR, WALK_M, NEED_M, WMIN, BMIN, CAP_T, FAST, RAIL, LIFE, d = (g(k) for k in
     ("oas_of", "SP", "FAC", "TRAM", "DEST", "KINDS", "NEAR", "WALK_M", "NEED_M", "WMIN", "BMIN", "CAP_T", "FAST", "RAIL", "LIFE", "d"))
 TRAMNEAR = g("TRAMNEAR")
-SPEED, LAY, H = 14.4, 10, 8
+LAY, H = 10, 8
+MEAS = json.load(open(os.path.join(ROOT, "ppt/대화_분석/지선_실측속도_방향별.json")))
 
-def evaluate(dong, stops, Ltot):
+def evaluate(dong, stops, Ltot, BMIN):
     """stops: [(한 바퀴 위치 m, 이름, (lng, lat))] 한 바퀴 순서. 탄 곳에서 진행 방향으로 (위치 차 mod Ltot)만큼 탄다."""
     oas = oas_of(dong)
     is_tram_pt = lambda n: n in TRAM
@@ -68,7 +69,9 @@ for f in V["feeders"]:
             _, at = NEAR_LINE((s["lng"], s["lat"]), line)
             stops.append((base + at, s["이름"], (s["lng"], s["lat"])))
         base += r[leg]["길이_km"] * 1000
-    new = evaluate(DONG[name], stops, base)
+    m = MEAS[name]["방향"]; day = "하루 05~23시"
+    bmin = sum(m[w]["시간대"][day]["분"] for w in m) / base   # 실측 하루 평균: 1 m 타는 데 걸리는 분
+    new = evaluate(DONG[name], stops, base, bmin)
     out[name] = {"방향별": new, "한바퀴_분": r["한바퀴_분"], "버스": 6 if name == "석교 지선" else 7}
     print(name, "방향별   ", new["더빨라진_노인"], new["노인1명당_줄어든_분"], new["목적지별_빨라지는_노인"], new["트램에_처음_닿는_노인"], new["트램_하루승차"], new["생활_하루승차"])
 json.dump(out, open(os.path.join(ROOT, "ppt/대화_분석/지선_방향별_효과.json"), "w"), ensure_ascii=False, indent=1)
