@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T04:45:18
+﻿updated 2026-12-07T04:47:24
 sumo running: True
-    <step time="68817.00" loaded="625571" inserted="623162" running="16682" waiting="7" ended="606480" arrived="606480" collisions="4885" teleports="0" halting="6475" stopped="142" meanWaitingTime="1.42" meanTravelTime="1176.04" meanSpeed="8.17" meanSpeedRelative="0.51" discarded="0" duration="837"/>
-    <step time="68818.00" loaded="625571" inserted="623170" running="16678" waiting="7" ended="606492" arrived="606492" collisions="4885" teleports="0" halting="6494" stopped="143" meanWaitingTime="1.42" meanTravelTime="1176.06" meanSpeed="8.16" meanSpeedRelative="0.51" discarded="0" duration="860"/>
-    <
+    <step time="68938.00" loaded="627266" inserted="624161" running="16010" waiting="8" ended="608151" arrived="608151" collisions="4902" teleports="0" halting="6905" stopped="141" meanWaitingTime="1.41" meanTravelTime="1176.54" meanSpeed="7.56" meanSpeedRelative="0.47" discarded="0" duration="1223"/>
+    <step time="68939.00" loaded="627266" inserted="624177" running="16013" waiting="8" ended="608164" arrived="608164" collisions="4902" teleports="0" halting="6905" stopped="142" meanWaitingTime="1.41" meanTravelTime="1176.54" meanSpeed="7.56" meanSpeedRelative="0.47" discarded="0" duration="1017"/>
+    <step time="68940.00" loaded="627266" inserted="624186" running="15922" waiting="12" ended="608264" arrived="608264" collisions="4902" teleports="0" halting="6757" stopped="142" meanWaitingTime="1.41" meanTravelTime="1176.68" meanSpeed="7.61" meanSpeedRelativ
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -26,5 +26,5 @@ st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_236_237' found.
-Warning
+Warning: Vehicle 'bus_30300053.65' performs emergency stop at the end of lane '1234000288#0_2' because of a red traffic light (decel=0.00, offset=4.00), time=68946.00.
+Warning: No connection between edge '774546693#2' and edge 'tr_236_237' foun
