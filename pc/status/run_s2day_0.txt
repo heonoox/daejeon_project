@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T19:26:21
+﻿updated 2026-12-06T19:28:25
 sumo running: True
-    <step time="21880.00" loaded="33090" inserted="26187" running="2651" waiting="3" ended="23536" arrived="23536" collisions="84" teleports="0" halting="884" stopped="42" meanWaitingTime="0.65" meanTravelTime="1258.07" meanSpeed="8.56" meanSpeedRelative="0.59" discarded="0" duration="81"/>
-    <step time="21881.00" loaded="33090" inserted="26192" running="2655" waiting="3" ended="23537" arrived="23537" collisions="84" teleports="0" halting="908" stopped="40" meanWaitingTime="0.65" meanTravelTime="1258.05" meanSpeed="8.50" meanSpeedRelative="0.58" discarded="0" duration="54"/>
-    <step time="21882.00" loaded="33090" inserted="26197" running="2657" waiting="3" ended="23540"
+    <step time="22437.00" loaded="36587" inserted="29492" running="4404" waiting="5" ended="25088" arrived="25088" collisions="92" teleports="0" halting="1554" stopped="43" meanWaitingTime="0.71" meanTravelTime="1220.47" meanSpeed="8.71" meanSpeedRelative="0.56" discarded="0" duration="313"/>
+    <step time="22438.00" loaded="36587" inserted="29496" running="4406" waiting="5" ended="25090" arrived="25090" collisions="92" teleports="0" halting="1557" stopped="44" meanWaitingTime="0.71" meanTravelTime="1220.42" meanSpeed="8.70" meanSpeedRelative="0.56" discarded="0" duration="189"/>
+    <step time="22439.00" loaded="36587" inserted="29503" running="4409" waiting="5" ended="25094" arrived="25094" collisions="92" teleports="0" halting="1593" stopped="43" meanWaitingTime="0.71" meanTravelTime="1220.38" meanSpeed="8.69" meanSpeedRelative="0.56" discarded="0" duration="
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -16,5 +16,5 @@ st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: No connection between stop 'ts_sw_116_117' and stop 'stop_8007565' found.
-Warning: No conne
+Warning: Vehicle 'h06_1511' performs emergency braking on lane '1288729487_1' with decel=9.00, wished=4.50, severity=1.00, time=22352.00.
+Warning: No connection between stop 'stop_8002402' and stop 'stop_8002403' foun
