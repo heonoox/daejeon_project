@@ -1,9 +1,9 @@
-﻿updated 2026-12-06T15:55:02
+﻿updated 2026-12-06T15:57:06
 sumo running: True
-    <step time="56945.00" loaded="448305" inserted="442647" running="16385" waiting="11" ended="426262" arrived="426262" collisions="340" teleports="0" halting="6158" stopped="148" meanWaitingTime="1.31" meanTravelTime="1171.17" meanSpeed="8.19" meanSpeedRelative="0.52" discarded="0" duration="483"/>
-    <step time="56946.00" loaded="448305" inserted="442668" running="16391" waiting="12" ended="426277" arrived="426277" collisions="340" teleports="0" halting="6190" stopped="152" meanWaitingTime="1.31" meanTravelTime="1171.20" meanSpeed="8.18" meanSpeedRelative="0.52" discarded="0" duration="347"/>
-    <step time="56947.00" loaded="448305" inserted="442684"
+    <step time="57148.00" loaded="451236" inserted="445567" running="16354" waiting="14" ended="429213" arrived="429213" collisions="369" teleports="0" halting="6403" stopped="145" meanWaitingTime="1.31" meanTravelTime="1170.68" meanSpeed="8.04" meanSpeedRelative="0.51" discarded="0" duration="518"/>
+    <step time="57149.00" loaded="451236" inserted="445583" running="16359" waiting="13" ended="429224" arrived="429224" collisions="369" teleports="0" halting="6395" stopped="145" meanWaitingTime="1.31" meanTravelTime="1170.67" meanSpeed="8.04" meanSpeedRelative="0.51" discarded="0" duration="713"/>
+    <step time="57150.00" loaded="451236" inserted="445607" running="16369" waiting="13" ended="429238" arrived="429238" collisions="369" teleports="0" halting="6034" stopped="143" meanWaitingT
 st_54000.00.xml.gz
 st_55800.00.xml.gz
-Warning: Vehicle 'bus_30300094.18' performs emergency stop at the end of lane '481846693#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=56870.00.
-W
+Warning: Vehicle 'bus_30300043.44' performs emergency stop at the end of lane '481846693#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=57144.00.
+Warning: Vehicle 'bus_30300043.44' performs emergency stop at the end of lane '481846693#1_0' because of a red traffic light (decel=0.00, offset=4.00), tim
