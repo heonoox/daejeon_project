@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T04:22:19
+﻿updated 2026-12-07T04:24:34
 sumo running: True
-    <step time="67546.00" loaded="610808" inserted="606503" running="19017" waiting="12" ended="587486" arrived="587486" collisions="4693" teleports="0" halting="7652" stopped="150" meanWaitingTime="1.42" meanTravelTime="1172.57" meanSpeed="7.64" meanSpeedRelative="0.50" discarded="0" duration="1112"/>
-    <step time="67547.00" loaded="610808" inserted="606515" running="19016" waiting="12" ended="587499" arrived="587499" collisions="4693" teleports="0" halting="7674" stopped="150" meanWaitingTime="1.42" meanTravelTime="1172.57" meanSpeed="7.63" meanSpeedRelative="0.50" discarded="0" duration="917"/>
-    <step time="67548.00" loaded="610808" inserted="606531" running="19016" waiting="12" ended="587515" arrived="587515" collisions="4693" teleports="0" halting="7707" stopped="153" meanWaitingTime="1.42" meanTravelTime="1172.58" meanS
+    <step time="67668.00" loaded="610808" inserted="608333" running="19026" waiting="11" ended="589307" arrived="589307" collisions="4715" teleports="0" halting="8256" stopped="130" meanWaitingTime="1.42" meanTravelTime="1172.89" meanSpeed="7.36" meanSpeedRelative="0.47" discarded="0" duration="1714"/>
+    <step time="67669.00" loaded="610808" inserted="608342" running="19019" waiting="11" ended="589323" arrived="589323" collisions="4715" teleports="0" halting="8317" stopped="124" meanWaitingTime="1.42" meanTravelTime="1172.90" meanSpeed="7.35" meanSpeedRelative="0.47" discarded="0" duration="1598"/>
+    <step time="67670.00" loaded="610808" inserted="608355" running="
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -25,5 +25,5 @@ st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: Vehicle 'bus_30300056.29' performs emergency stop at the end of lane '774632158#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=67554.00.
-Warning: Vehicle 'bus_30300079.53' performs emergency stop at the end of lane '-1090351510#4_0' because of a red traffic
+Warning: Vehicle 'h18f_3782_d12' performs emergency braking on lane ':cluster_10614047177_1298415118_4632162118_8289795290_2_0' with decel=9.00, wished=4.50, severity=1.00, time=67606.00.
+Warning: No connection be
