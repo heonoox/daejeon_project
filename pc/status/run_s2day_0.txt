@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T20:16:02
+﻿updated 2026-12-06T20:18:06
 sumo running: True
-    <step time="27382.00" loaded="85359" inserted="77462" running="16658" waiting="5" ended="60804" arrived="60804" collisions="314" teleports="0" halting="5873" stopped="133" meanWaitingTime="0.81" meanTravelTime="1027.44" meanSpeed="8.68" meanSpeedRelative="0.55" discarded="0" duration="1231"/>
-    <step time="27383.00" loaded="85359" inserted="77473" running="16657" waiting="4" ended="60816" arrived="60816" collisions="314" teleports="0" halting="5882" stopped="132" meanWaitingTime="0.81" meanTravelTime="1027.39" meanSpeed="8.67" meanSpeedRelative="0.55" discarded="0" duration="1337"/>
-    <step time="27384.00" loaded="85359" inserted="77497" running="16673" waiting="4" ended="60824" arrived="60824" collisions="314" teleports="0" halting="5931" stopped="131" meanWaitingTime="0.81" meanTravelTime="1027.33" meanSpeed="8.65" meanSpeedRelative="0.55" discard
+    <step time="27493.00" loaded="85359" inserted="79105" running="16898" waiting="6" ended="62207" arrived="62207" collisions="321" teleports="0" halting="6526" stopped="129" meanWaitingTime="0.81" meanTravelTime="1026.88" meanSpeed="8.28" meanSpeedRelative="0.52" discarded="0" duration="982"/>
+    <step time="27494.00" loaded="85359" inserted="79122" running="16903" waiting="7" ended="62219" arrived="62219" collisions="321" teleports="0" halting="6537" stopped="131" meanWaitingTime="0.81" meanTravelTime="1026.83" meanSpeed="8.25" meanSpeedRelative="0.52" discarded="0" duration="810"/>
+    <step
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -19,5 +19,5 @@ st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: No connection between stop 'stop_8007277' and stop 'stop_8007278' found.
-Warning: Invalid arrivalPos 80.
+Warning: No connection between stop 'stop_8001167' and stop 'stop_8001166' found.
+Warning: Invalid arrivalPos 66.40 given for person 'ps
