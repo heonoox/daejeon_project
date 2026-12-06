@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T06:39:27
+﻿updated 2026-12-07T06:41:32
 sumo running: True
-    <step time="84005.00" loaded="718093" inserted="717965" running="3110" waiting="0" ended="714855" arrived="714855" collisions="5797" teleports="0" halting="1168" stopped="136" meanWaitingTime="1.44" meanTravelTime="1209.70" meanSpeed="8.98" meanSpeedRelative="0.53" discarded="0" duration="94"/>
-    <step time="84006.00" loaded="718093" inserted="717966" running="3109" waiting="0" ended="714857" arrived="714857" collisions="5797" teleports="0" halting="1167" stopped="135" meanWaitingTime="1.44" meanTravelTime="1209.71" meanSpeed="9.05" meanSpeedRelative="0.54" discarded="0" duration="78"/>
-    <step time="84007.00" loaded="718093" inserted="717966" running="3108" waiting="0" ended="714858" arrived="714858" collisions="5797" teleports=
+    <step time="85126.00" loaded="718667" inserted="718620" running="1846" waiting="0" ended="716774" arrived="716774" collisions="5803" teleports="0" halting="674" stopped="99" meanWaitingTime="1.44" meanTravelTime="1213.82" meanSpeed="8.77" meanSpeedRelative="0.54" discarded="0" duration="83"/>
+    <step time="85127.00" loaded="718667" inserted="718620" running="1844" waiting="0" ended="716776" arrived="716776" collisions="5803" teleports="0" halting="683" stopped="99" meanWaitingTime="1.44" meanTravelTime="1213.84" meanSpeed="8.79" meanSpeedRelative="0.54" discarded="0" duration="86"/>
+    <step time="85128.00" loaded="718667" inserted="718620" running="1843" waiting="0" ended="716777" arrived="716777" collision
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -34,5 +34,6 @@ st_77400.00.xml.gz
 st_79200.00.xml.gz
 st_81000.00.xml.gz
 st_82800.00.xml.gz
+st_84600.00.xml.gz
 Warning: Vehicle 'bus_30300049.46'; collision with vehicle 'bus_30300046.53', lane='888665465#1_0', gap=-12.22, time=83948.00, stage=move.
 Warning: Vehicle 'h22_7228' performs emergency braking on lane '26179257_1' with decel=9.00, wished=4.50, severity=1.00, time=839
