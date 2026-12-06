@@ -1,0 +1,8 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "sumo-pc-files": false,
+      "claude/optimistic-euler-gia3ob": false
+    }
+  }
+}
