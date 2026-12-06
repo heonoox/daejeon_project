@@ -1,13 +1,13 @@
-﻿updated 2026-12-06T17:13:37
+﻿updated 2026-12-06T17:15:41
 sumo running: True
-    <step time="63927.00" loaded="557245" inserted="551806" running="19454" waiting="7" ended="532352" arrived="532352" collisions="1304" teleports="0" halting="7908" stopped="128" meanWaitingTime="1.31" meanTravelTime="1164.35" meanSpeed="7.64" meanSpeedRelative="0.49" discarded="0" duration="441"/>
-    <step time="63928.00" loaded="557245" inserted="551818" running="19452" waiting="7" ended="532366" arrived="532366" collisions="1304" teleports="0" halting="7942" stopped="131" meanWaitingTime="1.31" meanTravelTime="1164.35" meanSpeed="7.63" meanSpeedRelative="0.49" discarded="0" duration="760"/>
-    <step time="63929.00" loaded="557245" inserted="551838" running="1
+    <step time="64103.00" loaded="557245" inserted="554540" running="19561" waiting="9" ended="534979" arrived="534979" collisions="1323" teleports="0" halting="8070" stopped="139" meanWaitingTime="1.31" meanTravelTime="1164.40" meanSpeed="7.64" meanSpeedRelative="0.49" discarded="0" duration="512"/>
+    <step time="64104.00" loaded="557245" inserted="554556" running="19568" waiting="7" ended="534988" arrived="534988" collisions="1323" teleports="0" halting="8103" stopped="138" meanWaitingTime="1.31" meanTravelTime="1164.39" meanSpeed="7.64" meanSpeedRelative="0.49" discarded="0" duration="490"/>
+    <step time="64105.00" loaded="557245" inserted="554574" running="19571" waiting="7" ended="535003" arrived="535003" collisions="1323" teleports="0" halti
 st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
-Warning: Vehicle 'bus_30300040.77' performs emergency stop at the end of lane '38141837#19_0' because of a red traffic light (decel=0.00, offset=4.00), time=63921.00.
-Warning: Vehicle 'bus_30300040.
+Warning: Vehicle 'bus_93000039.23' performs emergency stop at the end of lane '774632158#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=64097.00.
+Warning: Vehicle 'bus_93000
