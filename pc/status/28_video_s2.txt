@@ -9,3 +9,5 @@ At C:\tram\pcrun\pc\jobs\28_video_s2.ps1:9 char:1
 [notice] A new release of pip is available: 26.2.1 -> 26.3
 [notice] To update, run: python.exe -m pip install --upgrade pip
 12-06 13:07:35 패키지 설치 끝
+frame 0 30601.0
+frame 60 30661.0
