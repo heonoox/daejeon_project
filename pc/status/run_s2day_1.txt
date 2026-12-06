@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T02:59:21
+﻿updated 2026-12-07T03:01:25
 sumo running: True
-    <step time="61888.00" loaded="522798" inserted="520026" running="18318" waiting="6" ended="501708" arrived="501708" collisions="3838" teleports="0" halting="7452" stopped="149" meanWaitingTime="1.44" meanTravelTime="1163.49" meanSpeed="7.74" meanSpeedRelative="0.49" discarded="0" duration="536"/>
-    <step time="61889.00" loaded="522798" inserted="520035" running="18315" waiting="6" ended="501720" arrived="501720" collisions="3838" teleports="0" halting="7512" stopped="151" meanWaitingTime="1.44" meanTravelTime="1163.49" meanSpeed="7.74" meanSpeedRelative="0.49" discarded="0" duration="638"/>
-    <step time="61890.00" loaded="522798" inserted="520053" running="18321" waiting="6" ended="501732" arrived="501732" collisions="3838" teleports="0" halting="7503" stopped="150" meanWaitingTime=
+    <step time="62078.00" loaded="525857" inserted="522944" running="18304" waiting="7" ended="504640" arrived="504640" collisions="3860" teleports="0" halting="7697" stopped="141" meanWaitingTime="1.44" meanTravelTime="1163.51" meanSpeed="7.58" meanSpeedRelative="0.48" discarded="0" duration="506"/>
+    <step time="62079.00" loaded="525857" inserted="522957" running="18305" waiting="8" ended="504652" arrived="504652" collisions="3860" teleports="0" halting="7723" stopped="143" meanWaitingTime="1.44" meanTravelTime="1163.51" meanSpeed="7.56" meanSpeedRelative="0.48" discarded="0" duration="760"/>
+    <step time="62080.00" loaded="525857" inserted="522974" running="18307" waiting="8" ended="504667" arrived="504667" collisions="3860" teleports="0" 
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -22,5 +22,5 @@ st_55800.00.xml.gz
 st_57600.00.xml.gz
 st_59400.00.xml.gz
 st_61200.00.xml.gz
-Warning: Vehicle 'h16_12366' performs emergency braking on lane '550127058#2_3' with decel=9.00, wished=4.50, severity=1.00, time=61866.00.
-Warning: Vehicle 'b
+Warning: Vehicle 'h16_12072_d27896'; junction collision with vehicle 'h17_11365_d24418', lane=':473404097_7_0', gap=-6.29, time=62008.00, stage=move.
+Warning: Vehicle 'h16_15438_d10218'; junction
