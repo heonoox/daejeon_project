@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T00:29:46
+﻿updated 2026-12-07T00:31:51
 sumo running: True
-    <step time="46092.00" loaded="311312" inserted="307032" running="14727" waiting="20" ended="292305" arrived="292305" collisions="1960" teleports="0" halting="5484" stopped="153" meanWaitingTime="1.38" meanTravelTime="1170.37" meanSpeed="8.33" meanSpeedRelative="0.53" discarded="0" duration="546"/>
-    <step time="46093.00" loaded="311312" inserted="307041" running="14727" waiting="20" ended="292314" arrived="292314" collisions="1960" teleports="0" halting="5482" stopped="154" meanWaitingTime="1.38" meanTravelTime="1170.37" meanSpeed="8.36" meanSpeedRelative="0.53" discarded="0" duration="686"/>
-    <step time="46094.00" loaded="311312" inserted="307059" running="14734" waiting="20" ended="292325" arrived="292325" collisions="1960" teleports="0" halting="5475" stopped="153" meanWaitingTime="1.38" meanTravelTi
+    <step time="46309.00" loaded="313664" inserted="309590" running="14666" waiting="18" ended="294924" arrived="294924" collisions="1990" teleports="0" halting="5796" stopped="155" meanWaitingTime="1.39" meanTravelTime="1170.35" meanSpeed="8.06" meanSpeedRelative="0.51" discarded="0" duration="738"/>
+    <step time="46310.00" loaded="313664" inserted="309608" running="14669" waiting="18" ended="294939" arrived="294939" collisions="1991" teleports="0" halting="5735" stopped="152" meanWaitingTime="1.39" meanTravelTime="1170.35" meanSpeed="8.05" meanSpeedRelative="0.51" discarded="0" duration="600"/>
+  
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -13,5 +13,5 @@ st_39600.00.xml.gz
 st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
-Warning: Vehicle 'h12f_6124'; junction collision with vehicle 'h12_11200_d4230', lane=':cluster_4213322099_cluster_322725257_4213322096_19_1', gap=-6.49, time=46090.00, stage=move.
-Warning: Vehicle 'bus_30300039.21' performs emergency stop at the end of lane '291082682#0_0' because of a red traffic light 
+Warning: No connection between stop 'ts_sw_116_117' and stop 'stop_8007540' found.
+Warning: Vehicle 'h12f_593_d1197' performs emergency braking on lane '607
