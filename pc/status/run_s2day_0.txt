@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T19:15:52
+﻿updated 2026-12-06T19:17:56
 sumo running: True
-    <step time="16343.00" loaded="25508" inserted="18343" running="1550" waiting="0" ended="16793" arrived="16793" collisions="59" teleports="0" halting="527" stopped="0" meanWaitingTime="0.60" meanTravelTime="1271.00" meanSpeed="9.75" meanSpeedRelative="0.59" discarded="0" duration="48"/>
-    <step time="16344.00" loaded="25508" inserted="18343" running="1550" waiting="0" ended="16793" arrived="16793" collisions="59" teleports="0" halting="532" stopped="0" meanWaitingTime="0.60" meanTravelTime="1271.00" meanSpeed="9.67" meanSpeedRelative="0.58" discarded="0" duration="227"/>
-    <step time="16345.00" loaded="25508" inserted="18344" ru
+    <step time="17451.00" loaded="26650" inserted="19574" running="1454" waiting="0" ended="18120" arrived="18120" collisions="67" teleports="0" halting="412" stopped="0" meanWaitingTime="0.60" meanTravelTime="1275.06" meanSpeed="10.62" meanSpeedRelative="0.63" discarded="0" duration="130"/>
+    <step time="17452.00" loaded="26650" inserted="19575" running="1454" waiting="0" ended="18121" arrived="18121" collisions="67" teleports="0" halting="412" stopped="0" meanWaitingTime="0.60" meanTravelTime="1275.12" meanSpeed="10.58" meanSpeedRelative="0.63" discarded="0" duration="60"/>
+    <step time="17453.00" loaded="26650" inserted="19577" running="1455" waiting="0" ended="18122" arrived="18122" collisions="67" teleports="0" halting="419" stopped="0" meanWaitingTime="0.60" meanTravelTime="1275.07" meanSpeed="10.52" m
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -13,5 +13,5 @@ st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: Vehicle 'h04_68'; junction collision with vehicle 'h04_44', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.47, time=15587.00, stage=move.
-Warning: Vehicle 'h03_1188' performs e
+Warning: Vehicle 'h04_911'; junction collision with vehicle 'h04_1071', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.27, time=17281.00, stage=move.
+Warning: Vehicle 'h04f_26'; junction collision with vehicle 'h04f_1307', lane=':5648718756_0_1', gap=-6.23, time=1
