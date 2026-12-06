@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T03:05:34
+﻿updated 2026-12-07T03:07:40
 sumo running: True
-    <step time="62458.00" loaded="532053" inserted="528832" running="18609" waiting="5" ended="510223" arrived="510223" collisions="3904" teleports="0" halting="7793" stopped="149" meanWaitingTime="1.44" meanTravelTime="1163.45" meanSpeed="7.58" meanSpeedRelative="0.49" discarded="0" duration="597"/>
-    <step time="62459.00" loaded="532053" inserted="528848" running="18615" waiting="5" ended="510233" arrived="510233" collisions="3904" teleports="0" halting="7850" stopped="149" meanWaitingTime="1.44" meanTravelTime="1163.46" meanSpeed="7.55" meanSpeedRelative="0.48" discarded="0" duration="598"/>
-    <step time="62460.00" loaded="532053" inserted="528864" running="18593"
+    <step time="62661.00" loaded="535157" inserted="531965" running="18735" waiting="3" ended="513230" arrived="513230" collisions="3929" teleports="0" halting="7500" stopped="135" meanWaitingTime="1.43" meanTravelTime="1163.77" meanSpeed="7.67" meanSpeedRelative="0.49" discarded="0" duration="749"/>
+    <step time="62662.00" loaded="535157" inserted="531988" running="18744" waiting="4" ended="513244" arrived="513244" collisions="3929" teleports="0" halting="7453" stopped="134" meanWaitingTime="1.43" meanTravelTime="1163.77" meanSpeed="7.69" meanSpeedRelative="0.49" discarded="0" duration="652"/>
+    <step time="62663.00" loaded="535157" inserted="532012" running="18754" waiting="4" ended="513258" arrived="513258" collisions="3929" teleports="0" halting="7460" stopped="133" meanWaitingTime="1.43" m
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -22,5 +22,5 @@ st_55800.00.xml.gz
 st_57600.00.xml.gz
 st_59400.00.xml.gz
 st_61200.00.xml.gz
-Warning: Vehicle 'h16_14666' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=62455.00.
-Warning: Vehicle 'bus_30300108.26' performs emergency stop at the end of lane '53259881#2_0' because of a red traffic light (decel=0.0
+Warning: No connection between stop 'stop_8002402' and stop 'stop_8002403' found.
+Warning: Vehicl
