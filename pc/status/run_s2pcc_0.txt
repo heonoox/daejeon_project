@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T15:28:09
+﻿updated 2026-12-06T15:30:13
 sumo running: True
-    <step time="54106.00" loaded="405124" inserted="401461" running="13746" waiting="11" ended="387715" arrived="387715" collisions="15" teleports="0" halting="5398" stopped="139" meanWaitingTime="1.33" meanTravelTime="1180.44" meanSpeed="7.97" meanSpeedRelative="0.51" discarded="0" duration="587"/>
-    <step time="54107.00" loaded="405124" inserted="401476" running="13754" waiting="11" ended="387722" arrived="387722" collisions="15" teleports="0" halting="5442" stopped="138" meanWaitingTime="1.33" meanTravelTime="1180.42" meanSpeed="7.98" meanSpeedRelative="0.51" discarded="0" duration="511"/>
-    <step time="54108.00" loaded="405124" inserted="401484" running="13747" waiting="12" ended="387737" arrived="387737" collisions="15" teleports="0" halting="5444" stopped="138" meanWaitingTime="1.33" meanTravelTime="1180.41" meanSpeed="7.98" mea
+    <step time="54351.00" loaded="410956" inserted="405088" running="14360" waiting="10" ended="390728" arrived="390728" collisions="32" teleports="0" halting="5509" stopped="160" meanWaitingTime="1.33" meanTravelTime="1179.92" meanSpeed="8.05" meanSpeedRelative="0.52" discarded="0" duration="549"/>
+    <step time="54352.00" loaded="410956" inserted="405096" running="14360" waiting="10" ended="390736" arrived="390736" collisions="32" teleports="0" halting="5487" stopped="160" meanWaitingTime="1.33" meanTravelTime="1179.92" meanSpeed="8.06" meanSpeedRelative="0.52" discarded="0" duration="492"/>
+    <step time="54353.00" loaded="410956" inserted="405104" running="14356" waiting="10" ended="390748" arrived="390748" collisions="32" teleports="0" halting="5513" stopped="161" meanWaitingTime="1.33" meanTravelTime="1179.90" meanSpeed="8.07" meanSpeedRelative="0.52"
 st_54000.00.xml.gz
-Warning: Vehicle 'bus_30300145.29' performs emergency stop at the end of lane '38141837#21_0' because of a red traffic light (decel=0.00, offset=4.00), time=54106.00.
-Warning: Vehicle 'bus_30300145.29' performs emergency stop at the end of 
+Warning: No connection between stop 'stop_8002419' and stop 'stop_8001166' found.
+Warning: Vehicle 'h14f_
