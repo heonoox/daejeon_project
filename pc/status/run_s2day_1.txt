@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T01:09:15
+﻿updated 2026-12-07T01:11:20
 sumo running: True
-    <step time="50359.00" loaded="362211" inserted="356851" running="14194" waiting="0" ended="342657" arrived="342657" collisions="2425" teleports="0" halting="5703" stopped="157" meanWaitingTime="1.56" meanTravelTime="1177.63" meanSpeed="8.02" meanSpeedRelative="0.51" discarded="0" duration="600"/>
-    <step time="50360.00" loaded="362211" inserted="356859" running="14192" waiting="0" ended="342667" arrived="342667" collisions="2426" teleports="0" halting="5678" stopped="153" meanWaitingTime="1.56" meanTravelTime="1177.63" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="367"/>
-    <step time="50361.00" loaded="362211" inserted="356867" running="14188" waiting="0" ended="342679" arrived="342679" collisions="242
+    <step time="50576.00" loaded="364538" inserted="359417" running="14247" waiting="2" ended="345170" arrived="345170" collisions="2446" teleports="0" halting="5379" stopped="133" meanWaitingTime="1.55" meanTravelTime="1178.38" meanSpeed="8.25" meanSpeedRelative="0.52" discarded="0" duration="391"/>
+    <step time="50577.00" loaded="364538" inserted="359429" running="14246" waiting="2" ended="345183" arrived="345183" collisions="2447" teleports="0" halting="5406" stopped="133" meanWaitingTime="1.55" meanTravelTime="1178.37" meanSpeed="8.24" meanSpeedRelative="0.52" discarded="0" duration="416"/>
+    <step time="50578.00" loaded="364538" inserted="359440" running="14247" waiting="2" ended="345193" arrived="345193" collisions="2447
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -15,5 +15,6 @@ st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
 st_48600.00.xml.gz
-Warning: Vehicle 'bus_30300039.20' performs emergency stop at the end of lane '924368313#2_1' because of a red traffic light (decel=0.00, offset=4.00), time=50359.00.
-Warning: Vehicle 'bus_30300039.20' performs emergency stop
+st_50400.00.xml.gz
+Warning: No connection between stop 'stop_8001296' and stop 'stop_8001192' found.
+Warning: No connection between stop 'ts_sw_117_118' and st
