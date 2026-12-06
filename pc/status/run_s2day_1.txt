@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T03:36:40
+﻿updated 2026-12-07T03:38:45
 sumo running: True
-    <step time="65033.00" loaded="571955" inserted="568617" running="19310" waiting="13" ended="549307" arrived="549307" collisions="4286" teleports="0" halting="8177" stopped="131" meanWaitingTime="1.42" meanTravelTime="1166.78" meanSpeed="7.45" meanSpeedRelative="0.48" discarded="0" duration="1038"/>
-    <step time="65034.00" loaded="571955" inserted="568632" running="19309" waiting="13" ended="549323" arrived="549323" collisions="4286" teleports="0" halting="8187" stopped="134" meanWaitingTime="1.42" meanTravelTime="1166.79" meanSpeed="7.46" meanSpeedRelative="0.48" discarded="0" duration="825"/>
-    <step time="65035.00" loaded="571955" inserted="568643" run
+    <step time="65154.00" loaded="574921" inserted="570499" running="19296" waiting="9" ended="551203" arrived="551203" collisions="4309" teleports="0" halting="7703" stopped="151" meanWaitingTime="1.42" meanTravelTime="1167.14" meanSpeed="7.79" meanSpeedRelative="0.50" discarded="0" duration="1028"/>
+    <step time="65155.00" loaded="574921" inserted="570516" running="19301" waiting="9" ended="551215" arrived="551215" collisions="4309" teleports="0" halting="7707" stopped="148" meanWaitingTime="1.42" meanTravelTime="1167.13" meanSpeed="7.77" meanSpeedRelative="0.50" discarded="0" duration="759"/>
+    <step time="65156.00" loaded="574921" inserted="570527" running="19298" waiting="9" ended="551229" arrived="551229" collisions="4309" teleports="0" halting="7711" stopped="152" meanWaitingTime=
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -24,5 +24,5 @@ st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
-Warning: Vehicle 'h17_17062'; collision with vehicle 'h17f_2117', lane='674242764_3', gap=-6.45, time=65044.00, stage=move.
-Warning: Vehicle 'bus_30300071.57' performs emergency stop at the end of lane '775652370_1' because of a red traffic light (decel=0.00, offset=4.
+Warning: No connection between stop 'stop_8002721' and stop 'ts_tr_223_224' found.
+War
