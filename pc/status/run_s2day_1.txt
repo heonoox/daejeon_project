@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T05:37:11
+﻿updated 2026-12-07T05:39:15
 sumo running: True
-    <step time="72182.00" loaded="653961" inserted="651685" running="10531" waiting="12" ended="641154" arrived="641154" collisions="5194" teleports="0" halting="4185" stopped="170" meanWaitingTime="1.39" meanTravelTime="1190.58" meanSpeed="8.05" meanSpeedRelative="0.51" discarded="0" duration="381"/>
-    <step time="72183.00" loaded="653961" inserted="651693" running="10532" waiting="12" ended="641161" arrived="641161" collisions="5194" teleports="0" halting="4225" stopped="173" meanWaitingTime="1.39" meanTravelTime="1190.59" meanSpeed="8.04" meanSpeedRelative="0.51" discarded="0" duration="313"/>
-    <step time="7218
+    <step time="72506.00" loaded="655326" inserted="654028" running="10151" waiting="9" ended="643877" arrived="643877" collisions="5213" teleports="0" halting="3984" stopped="154" meanWaitingTime="1.40" meanTravelTime="1191.33" meanSpeed="8.16" meanSpeedRelative="0.51" discarded="0" duration="401"/>
+    <step time="72507.00" loaded="655326" inserted="654039" running="10154" waiting="9" ended="643885" arrived="643885" collisions="5213" teleports="0" halting="4001" stopped="152" meanWaitingTime="1.40" meanTravelTime="1191.32" meanSpeed="8.16" meanSpeedRelative="0.51" discarded="0" duration="394"/>
+    <step time="72508.00" loaded="655326" inserted="654049" running="10157" waiting="9" ended="643892" arrived="643892" collisions="5213" teleports="0" halting="4024" stopped="152" mea
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -28,5 +28,5 @@ st_66600.00.xml.gz
 st_68400.00.xml.gz
 st_70200.00.xml.gz
 st_72000.00.xml.gz
-Warning: Vehicle 'bus_30300127.35' performs emergency stop at the end of lane '43011574#2_2' because of a red traffic light (decel=0.00, offset=4.00), time=72190.00.
-Warning: Vehicle 'bus_30300127.35' performs emergency stop at the end of lane '43011574#2_2' because of a red traffic light (decel=0.00, offset=4.00), time=72191.
+Warning: Vehicle 'bus_30300037.103' performs emergency braking on lane ':cluster_8046185992_cluster_10221622283_10221622297_1243167000_317557146_#4more_14_0' with decel=7.00, wished=4.00, severity=1.00, time=72430.00.
+Warning: Vehicle 'h19_16115'; junction collision with vehicle 'h20_546', lane=':cluster_1259
