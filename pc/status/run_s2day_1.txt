@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T00:58:54
+﻿updated 2026-12-07T01:00:58
 sumo running: True
-    <step time="49179.00" loaded="348535" inserted="343320" running="14414" waiting="1" ended="328906" arrived="328906" collisions="2277" teleports="0" halting="5744" stopped="139" meanWaitingTime="1.58" meanTravelTime="1175.02" meanSpeed="7.77" meanSpeedRelative="0.50" discarded="0" duration="620"/>
-    <step time="49180.00" loaded="348535" inserted="343330" running="14414" waiting="1" ended="328916" arrived="328916" collisions="2278" teleports="0" halting="5705" stopped="135" meanWaitingTime="1.58" meanTravelTime="1175.02" meanSpeed="7.79" meanSpeedRelative="0.50" discarded="0" duration="428"/>
-    <step time="49181.00" loaded="348535" inserted="343336" running="14407" waiting="2" ended="328929" arrived="328929" collisions="2278" telepo
+    <step time="49410.00" loaded="350833" inserted="345957" running="14267" waiting="1" ended="331690" arrived="331690" collisions="2316" teleports="0" halting="5522" stopped="148" meanWaitingTime="1.58" meanTravelTime="1175.72" meanSpeed="8.12" meanSpeedRelative="0.52" discarded="0" duration="589"/>
+    <step time="49411.00" loaded="350833" inserted="345971" running="14274" waiting="1" ended="331697" arrived="331697" collisions="2316" teleports="0" halting="5525" stopped="149" meanWaitingTime="1.58" meanTravelTime="1175.71" meanSpeed="8.10" meanSpeedRelative="0.52" discarded="0" duration="657"/>
+    <step time
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -15,5 +15,5 @@ st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
 st_48600.00.xml.gz
-Warning: Vehicle 'bus_30300108.15' performs emergency stop at the end of lane '53259881#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=49175.00.
-Warning: Vehicle 'bus_30300108.15' perf
+Warning: Vehicle 'bus_30300108.15' performs emergency stop at the end of lane '53259881#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=49412.00.
+Warning: Vehicle 'bus_30300037.42' performs emergency stop at t
