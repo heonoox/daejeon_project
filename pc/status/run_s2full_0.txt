@@ -1,13 +1,13 @@
-﻿updated 2026-12-06T18:01:13
+﻿updated 2026-12-06T18:03:17
 sumo running: True
-    <step time="24079.00" loaded="46274" inserted="39266" running="6678" waiting="0" ended="32588" arrived="32588" collisions="99" teleports="0" halting="2538" stopped="71" meanWaitingTime="0.82" meanTravelTime="1125.81" meanSpeed="8.85" meanSpeedRelative="0.54" discarded="0" duration="365"/>
-    <step time="24080.00" loaded="46274" inserted="39271" running="6676" waiting="0" ended="32595" arrived="32595" collisions="99" teleports="0" halting="2263" stopped="69" meanWaitingTime="0.82" meanTravelTime="1125.79" meanSpeed="8.92" meanSpeedRelative="0.55" discarded="0" duration="296"/>
-    <step time="24081.00" loaded="46274" inserted="39275" running="6677" waiting="0" ended="32598" arrived="32598" collisions="99" 
+    <step time="24482.00" loaded="48556" inserted="41602" running="6873" waiting="1" ended="34729" arrived="34729" collisions="111" teleports="0" halting="2542" stopped="104" meanWaitingTime="0.81" meanTravelTime="1116.12" meanSpeed="8.71" meanSpeedRelative="0.54" discarded="0" duration="359"/>
+    <step time="24483.00" loaded="48556" inserted="41609" running="6871" waiting="0" ended="34738" arrived="34738" collisions="111" teleports="0" halting="2529" stopped="103" meanWaitingTime="0.81" meanTravelTime="1116.03" meanSpeed="8.74" meanSpeedRelative="0.54" discarded="0" duration="360"/>
+    <step time="24484.00" loaded="48556" inserted="41611" running="6867" 
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
-Warning: Vehicle 'bus_30300088.2' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=23807.00.
-Warning: Vehicle 'bus_30300088.2' performs emergency stop at the end of lane '43011506#0_0' becaus
+Warning: Vehicle 'h06f_3801'; junction collision with vehicle 'h06_6245', lane=':5648718756_0_1', gap=-6.44, time=24348.00, stage=move.
+Warning: Vehicle 'h06f_1366'; junction collision with vehicle 'h06_6596', lane=':cluster_10185405078_10185405079_1563588621_312218945_18_0', gap=-6.38, ti
