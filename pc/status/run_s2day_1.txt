@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T04:24:34
+﻿updated 2026-12-07T04:26:38
 sumo running: True
-    <step time="67668.00" loaded="610808" inserted="608333" running="19026" waiting="11" ended="589307" arrived="589307" collisions="4715" teleports="0" halting="8256" stopped="130" meanWaitingTime="1.42" meanTravelTime="1172.89" meanSpeed="7.36" meanSpeedRelative="0.47" discarded="0" duration="1714"/>
-    <step time="67669.00" loaded="610808" inserted="608342" running="19019" waiting="11" ended="589323" arrived="589323" collisions="4715" teleports="0" halting="8317" stopped="124" meanWaitingTime="1.42" meanTravelTime="1172.90" meanSpeed="7.35" meanSpeedRelative="0.47" discarded="0" duration="1598"/>
-    <step time="67670.00" loaded="610808" inserted="608355" running="
+    <step time="67789.00" loaded="613732" inserted="610150" running="18897" waiting="9" ended="591253" arrived="591253" collisions="4735" teleports="0" halting="7973" stopped="137" meanWaitingTime="1.42" meanTravelTime="1173.24" meanSpeed="7.50" meanSpeedRelative="0.48" discarded="0" duration="1532"/>
+    <step time="67790.00" loaded="613732" inserted="610157" running="18889" waiting="9" ended="591268" arrived="591268" collisions="4735" teleports="0" halting="7960" stopped="132" meanWaitingTime="1.42" meanTravelTime="1173.27" meanSpeed="7.49" meanSpeedRelative="0.48" discarded="0" duration="1354"/>
+    <step time="67791.00" loaded="613732" inserted="610172" running="18888" waiting="9" ended="591284" arrived="591284" collisions="4735" teleports="0" halting="7961" stopped="130" meanWaitingTime="1.42" meanTravelTime="1173.27" meanSpeed=
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -25,5 +25,5 @@ st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: Vehicle 'h18f_3782_d12' performs emergency braking on lane ':cluster_10614047177_1298415118_4632162118_8289795290_2_0' with decel=9.00, wished=4.50, severity=1.00, time=67606.00.
-Warning: No connection be
+Warning: Vehicle 'bus_30300046.39' performs emergency stop at the end of lane '924392587#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=67788.00.
+Warning: No connectio
