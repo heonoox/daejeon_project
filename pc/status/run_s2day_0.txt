@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T19:32:34
+﻿updated 2026-12-06T19:34:39
 sumo running: True
-    <step time="23328.00" loaded="42410" inserted="34798" running="5869" waiting="2" ended="28929" arrived="28929" collisions="113" teleports="0" halting="1895" stopped="65" meanWaitingTime="0.79" meanTravelTime="1155.18" meanSpeed="9.59" meanSpeedRelative="0.59" discarded="0" duration="274"/>
-    <step time="23329.00" loaded="42410" inserted="34800" running="5864" waiting="2" ended="28936" arrived="28936" collisions="113" teleports="0" halting="1921" stopped="66" meanWaitingTime="0.79" meanTravelTime="1155.29" meanSpeed="9.56" meanSpeedRelative="0.59" discarded="0" duration="194"/>
-    <step time="23330.00" loaded="42410" inserted="34808" running="58
+    <step time="23730.00" loaded="44716" inserted="37171" running="6353" waiting="1" ended="30818" arrived="30818" collisions="121" teleports="0" halting="2006" stopped="63" meanWaitingTime="0.82" meanTravelTime="1136.74" meanSpeed="9.39" meanSpeedRelative="0.58" discarded="0" duration="226"/>
+    <step time="23731.00" loaded="44716" inserted="37176" running="6353" waiting="1" ended="30823" arrived="30823" collisions="121" teleports="0" halting="2021" stopped="65" meanWaitingTime="0.82" meanTravelTime="1136.74" meanSpeed="9.39" meanSpeedRelative="0.58" discarded="0" duration="331"/>
+    <step time="23732.00" loaded="44716" inserted="37181" running="6351" waiting="1" ended="30830" arrived="30830" collisions="121" teleports="0" halting="2043" stopped="68" meanWaitingTime="0.82" meanTravelTime="1136.62" meanSpeed="9.41" meanSpeedRelative="0.58"
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -12,9 +12,10 @@ st_1800.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
 st_21600.00.xml.gz
+st_23400.00.xml.gz
 st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: No connection between stop 'stop_8005997' and stop 'stop_8005996' found.
-Warning: Vehicle 'h06_4376'; junction collision with vehicle 'h06_
+Warning: Vehicle 'bus_30300088.2' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=23729.00.
+War
