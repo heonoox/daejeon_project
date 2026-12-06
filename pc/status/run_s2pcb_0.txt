@@ -1,0 +1,8 @@
+﻿updated 2026-12-06T15:15:44
+sumo running: True
+    <step time="54120.00" loaded="408098" inserted="401691" running="13822" waiting="10" ended="387869" arrived="387869" collisions="17" teleports="0" halting="5298" stopped="136" meanWaitingTime="1.33" meanTravelTime="1180.41" meanSpeed="8.05" meanSpeedRelative="0.52" discarded="0" duration="452"/>
+    <step time="54121.00" loaded="408098" inserted="401708" running="13827" waiting="10" ended="387881" arrived="387881" collisions="17" teleports="0" halting="5136" stopped="137" meanWaitingTime="1.33" meanTravelTime="1180.41" meanSpeed="8.09" meanSpeedRelative="0.52" discarded="0" duration="447"/>
+    <step time="54122.00" loaded="408098" inserted="401726" running="13826" waiting="10" ended="387900" arrived="387900" collisi
+st_54000.00.xml.gz
+Warning: Vehicle 'bus_30300145.29' performs emergency stop at the end of lane '38141837#21_0' because of a red traffic light (decel=0.00, offset=4.00), time=54106.00.
+Warning: Vehicle 'bus_30300145.29' performs emergency stop at the end o

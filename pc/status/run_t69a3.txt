@@ -1,2 +1,2 @@
-﻿updated 2026-12-06T15:13:40
-sumo running: False
+﻿updated 2026-12-06T15:15:44
+sumo running: True
