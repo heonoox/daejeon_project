@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T18:07:25
+﻿updated 2026-12-06T18:09:29
 sumo running: True
-    <step time="25231.00" loaded="54020" inserted="46249" running="7322" waiting="0" ended="38927" arrived="38927" collisions="138" teleports="0" halting="2775" stopped="92" meanWaitingTime="0.80" meanTravelTime="1108.86" meanSpeed="8.64" meanSpeedRelative="0.55" discarded="0" duration="682"/>
-    <step time="25232.00" loaded="54020" inserted="46263" running="7328" waiting="0" ended="38935" arrived="38935" collisions="138" teleports="0" halting="2780" stopped="91" meanWaitingTime="0.80" meanTravelTime="1108.84" meanSpeed="8.62" meanSpeedRelative="0.55" discarded="0" duration="465"/>
-    <step time="25233.00" loaded="54020" inserted="46280" running="7340" waiting="0" ended="38940" arrived="38940" collisions="138" teleports="0" halting="2802" stopped="87" meanWaitingTime="0.80" meanTravelTime="1108.84" meanSpeed="8.58
+    <step time="25426.00" loaded="56896" inserted="49035" running="8891" waiting="0" ended="40144" arrived="40144" collisions="146" teleports="0" halting="3377" stopped="94" meanWaitingTime="0.80" meanTravelTime="1107.02" meanSpeed="8.23" meanSpeedRelative="0.54" discarded="0" duration="352"/>
+    <step time="25427.00" loaded="56896" inserted="49048" running="8896" waiting="0" ended="40152" arrived="40152" collisions="146" teleports="0" halting="3381" stopped="93" meanWaitingTime="0.80" meanTravelTime="1106.93" meanSpeed="8.21" meanSpeedRelative="0.54" discarded="0" duration="818"/>
+    <step time="25428.
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,5 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: No connection between stop 'stop_8007271' and stop 'stop_8007518' found.
-Warning: Vehicle 'h06f_2832_d42'; junction collisio
+Warning: Vehicle 'bus_30300063.1' performs emergency stop at the end of lane '-754812536#4_0' because of a red traffic light (decel=0.00, offset=4.00), time=25369.00.
+Warning: Vehicle 'bus_30300063.1' performs emergency stop 
