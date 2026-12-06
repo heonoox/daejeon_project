@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T00:44:21
+﻿updated 2026-12-07T00:46:26
 sumo running: True
-    <step time="47593.00" loaded="329928" inserted="324639" running="14577" waiting="13" ended="310062" arrived="310062" collisions="2118" teleports="0" halting="5719" stopped="172" meanWaitingTime="1.44" meanTravelTime="1172.60" meanSpeed="8.21" meanSpeedRelative="0.52" discarded="0" duration="741"/>
-    <step time="47594.00" loaded="329928" inserted="324651" running="14575" waiting="13" ended="310076" arrived="310076" collisions="2118" teleports="0" halting="5714" stopped="171" meanWaitingTime="1.44" meanTravelTime="1172.58" meanSpeed="8.20" meanSpeedRelative="0.52" discarded="0" duration="474"/>
-    <step time="47595.00" loaded="329928" inserted="324671" running=
+    <step time="47823.00" loaded="332248" inserted="327371" running="14493" waiting="2" ended="312878" arrived="312878" collisions="2145" teleports="0" halting="5510" stopped="150" meanWaitingTime="1.62" meanTravelTime="1173.12" meanSpeed="8.25" meanSpeedRelative="0.52" discarded="0" duration="490"/>
+    <step time="47824.00" loaded="332248" inserted="327377" running="14486" waiting="2" ended="312891" arrived="312891" collisions="2145" teleports="0" halting="5520" stopped="150" meanWaitingTime="1.62" meanTravelTime="1173.12" meanSpeed="8.25" meanSpeedRelative="0.52" discarded="0" duration="421"/>
+    <step time="47825.00" loaded="332248" inserted="327386"
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -14,5 +14,5 @@ st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
-Warning: Vehicle 'h13_8525_d15056'; junction collision with vehicle 'h13_9166_d4853', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.27, time=47572.00, stage=move.
-Warning: No connection between stop 'st
+Warning: Vehicle 'h13_13341_d6860'; junction collision with vehicle 'h12_9068', lane=':5648718756_0_3', gap=-6.27, time=47810.00, stage=move.
+Warning: Vehicle 'h13f_8815'; junction collision with vehicle 'h12_5055_d9982', lane=':564871875
