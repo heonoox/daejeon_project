@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T21:16:09
+﻿updated 2026-12-06T21:18:18
 sumo running: True
-    <step time="28838.00" loaded="105683" inserted="98748" running="18466" waiting="9" ended="80282" arrived="80282" collisions="3" teleports="0" halting="6832" stopped="155" meanWaitingTime="0.82" meanTravelTime="1039.85" meanSpeed="8.22" meanSpeedRelative="0.53" discarded="0" duration="1062"/>
-    <step time="28839.00" loaded="105683" inserted="98771" running="18477" waiting="10" ended="80294" arrived="80294" collisions="3" teleports="0" halting="6864" stopped="155" meanWaitingTime="0.82" meanTravelTime="1039.89" meanSpeed="8.20" meanSpeedRelative="0.53" discarded="0" duration="1200"/>
-    <step time="28840.00" loaded="105683" inserted="98789" running="18484" waiting="11" ended="80305" arrived="80305" collisions="3" teleports="0" halting="6829" stopped="160" meanWaitingTime="0.82" meanTravelTime="1039.90" meanSpeed="8.20" meanSpeedRelative="0.53
+    <step time="28948.00" loaded="108961" inserted="100432" running="18583" waiting="9" ended="81849" arrived="81849" collisions="19" teleports="0" halting="7599" stopped="134" meanWaitingTime="0.82" meanTravelTime="1040.64" meanSpeed="7.74" meanSpeedRelative="0.50" discarded="0" duration="648"/>
+    <step time="28949.00" loaded="108961" inserted="100453" running="18589" waiting="10" ended="81864" arrived="81864" collisions="20" teleports="0" halting="7629" stopped="133" meanWaitingTime="0.82" meanTravelTime="1040.58" meanSpeed="7.73" meanSpeedRelative="0.49" discarded="0" duration="1008"/>
+    <step time="28950.00" loaded="108961" inserted="100471" running="18593" waiting="9" ended="81878" arrived="81878" collisions="20" teleports="0" halting="7552" stopped="135" meanWaitingTime="0.82" meanTravelTime="1040.61" meanSpeed="7.73" meanSpeedRelat
 st_28800.00.xml.gz
-Warning: Not using public transport line 'bus_30300073' for routing persons. It has less than two usable stops.
-Warning: Not usin
+Warning: Vehicle 'bus_30300045.2' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=28939.00.
+Warning: Vehicle 'bus_30300045.2'
