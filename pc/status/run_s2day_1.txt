@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T21:18:18
+﻿updated 2026-12-06T21:20:22
 sumo running: True
-    <step time="28948.00" loaded="108961" inserted="100432" running="18583" waiting="9" ended="81849" arrived="81849" collisions="19" teleports="0" halting="7599" stopped="134" meanWaitingTime="0.82" meanTravelTime="1040.64" meanSpeed="7.74" meanSpeedRelative="0.50" discarded="0" duration="648"/>
-    <step time="28949.00" loaded="108961" inserted="100453" running="18589" waiting="10" ended="81864" arrived="81864" collisions="20" teleports="0" halting="7629" stopped="133" meanWaitingTime="0.82" meanTravelTime="1040.58" meanSpeed="7.73" meanSpeedRelative="0.49" discarded="0" duration="1008"/>
-    <step time="28950.00" loaded="108961" inserted="100471" running="18593" waiting="9" ended="81878" arrived="81878" collisions="20" teleports="0" halting="7552" stopped="135" meanWaitingTime="0.82" meanTravelTime="1040.61" meanSpeed="7.73" meanSpeedRelat
+    <step time="29058.00" loaded="108961" inserted="102271" running="18798" waiting="9" ended="83473" arrived="83473" collisions="26" teleports="0" halting="6884" stopped="156" meanWaitingTime="0.82" meanTravelTime="1041.79" meanSpeed="8.32" meanSpeedRelative="0.53" discarded="0" duration="1089"/>
+    <step time="29059.00" loaded="108961" inserted="102290" running="18805" waiting="9" ended="83485" arrived="83485" collisions="26" teleports="0" halting="6902" stopped="153" meanWaitingTime="0.82" meanTravelTime="1041.84" meanSpeed="8.31" meanSpeedRelative="0.53" discarded="0" duration="965"/>
+    <step time="29060.00" loaded="108961" inserted="102303" running="18806" waiting="8" ended="83497" arrived="8
 st_28800.00.xml.gz
-Warning: Vehicle 'bus_30300045.2' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=28939.00.
-Warning: Vehicle 'bus_30300045.2'
+Warning: Vehicle 'h07_17399'; junction collision with vehicle 'h07f_4875', lane=':11483511524_4_0', gap=-6.45, time=29040.00, stage=move.
+Warning: Vehicle 'h07_14123' performs emergency braking on la
