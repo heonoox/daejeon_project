@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T03:15:56
+﻿updated 2026-12-07T03:18:01
 sumo running: True
-    <step time="63394.00" loaded="547541" inserted="543405" running="19051" waiting="4" ended="524354" arrived="524354" collisions="4030" teleports="0" halting="7330" stopped="154" meanWaitingTime="1.42" meanTravelTime="1164.66" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="581"/>
-    <step time="63395.00" loaded="547541" inserted="543420" running="19058" waiting="5" ended="524362" arrived="524362" collisions="4031" teleports="0" halting="7349" stopped="152" meanWaitingTime="1.42" meanTravelTime="1164.67" meanSpeed="8.00" meanSpeedRelative="0.51" discarded="0" duration="619"/>
-    
+    <step time="63583.00" loaded="550747" inserted="546452" running="19187" waiting="5" ended="527265" arrived="527265" collisions="4059" teleports="0" halting="7815" stopped="140" meanWaitingTime="1.42" meanTravelTime="1164.57" meanSpeed="7.66" meanSpeedRelative="0.49" discarded="0" duration="721"/>
+    <step time="63584.00" loaded="550747" inserted="546472" running="19189" waiting="5" ended="527283" arrived="527283" collisions="4059" teleports="0" halting="7855" stopped="135" meanWaitingTime="1.42" meanTravelTime="1164.58" meanSpeed="7.66" meanSpeedRelative="0.49" discarded="0" duration="664"/>
+    <step time="63585.00" loaded="550747" inserted="546479" running="19182" waiting="5" ended="527297" arrived="527297" collisions="4061" teleports="0" halting="7832" stopped="139" meanWaitingTime="1.42" meanTravelTime="1164.58" meanSpeed="7.68" meanSpeedRelative="0.49
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -23,5 +23,5 @@ st_57600.00.xml.gz
 st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
-Warning: No connection between stop 'stop_8002973' and stop 'ts_sw_119_118' found.
-Warning: Vehicle 'bu
+Warning: Vehicle 'bus_30300045.23'; junction collision with vehicle 'h16f_5171', lane=':cluster_4849256859_6313584580_6313584584_6313584586_#3more_6_0', gap=-0.01, time=63556.00, stage=move.
+Warning:
