@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T06:20:47
+﻿updated 2026-12-07T06:22:51
 sumo running: True
-    <step time="79718.00" loaded="702602" inserted="702199" running="7650" waiting="0" ended="694549" arrived="694549" collisions="5663" teleports="0" halting="2920" stopped="155" meanWaitingTime="1.45" meanTravelTime="1201.51" meanSpeed="8.50" meanSpeedRelative="0.52" discarded="0" duration="163"/>
-    <step time="79719.00" loaded="702602" inserted="702200" running="7643" waiting="0" ended="694557" arrived="694557" collisions="5663" teleports="0" halting="2959" stopped="157" meanWaitingTime="1.45" meanTravelTime="1201.51" meanSpeed="8.48" meanSpeedRelative="0.52" discarded="0" duration="342"/>
-    <step time="79720.00" loaded="702602" inserted="702204" running="7641" waiting="0" ended="694563" arrived="694563" collisions="5663" teleports="0" haltin
+    <step time="80126.00" loaded="704504" inserted="704189" running="7308" waiting="2" ended="696881" arrived="696881" collisions="5675" teleports="0" halting="2830" stopped="191" meanWaitingTime="1.45" meanTravelTime="1201.95" meanSpeed="8.58" meanSpeedRelative="0.53" discarded="0" duration="412"/>
+    <step time="80127.00" loaded="704504" inserted="704192" running="7303" waiting="2" ended="696889" arrived="696889" collisions="5675" teleports="0" halting="2834" stopped="191" meanWaitingTime="1.45" meanTravelTime="1201.95" meanSpeed="8.58" meanSpeedRelative="0.53" discarded="0" duration="282"/>
+    <step time="80128.00" loaded="704504" inserted="704197" running="7301" waiting="2" ended="696896" arrived="696896" collisions="5675" teleports="0" halting="2836" stopped="188" meanWaitingTime="1.45" meanTravelTime="1201.95" m
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -32,5 +32,5 @@ st_73800.00.xml.gz
 st_75600.00.xml.gz
 st_77400.00.xml.gz
 st_79200.00.xml.gz
-Warning: Vehicle 'h22_148'; collision with vehicle 'h22_270_d1322', lane='1117613942_1', gap=-6.42, time=79549.00, stage=move.
-Warning: Vehicle 'h21f_4469'; junction collision with vehicle 'h22_262', lane=':5648718756_0_1',
+Warning: Vehicle 'bus_30300047.61'; collision with vehicle 'bus_30300159.49', lane='888665465#0_0', gap=-3.18, time=79839.00, stage=move.
+Warning: Vehicle 'bus_3030
