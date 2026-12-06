@@ -1,10 +1,10 @@
-﻿updated 2026-12-06T22:41:29
+﻿updated 2026-12-06T22:43:33
 sumo running: True
-    <step time="33427.00" loaded="174576" inserted="168190" running="17251" waiting="13" ended="150939" arrived="150939" collisions="632" teleports="0" halting="7277" stopped="128" meanWaitingTime="0.92" meanTravelTime="1114.46" meanSpeed="7.55" meanSpeedRelative="0.48" discarded="0" duration="461"/>
-    <step time="33428.00" loaded="174576" inserted="168201" running="17250" waiting="13" ended="150951" arrived="150951" collisions="632" teleports="0" halting="7296" stopped="131" meanWaitingTime="0.92" meanTravelTime="1114.50" meanSpeed="7.55" meanSpeedRelative="0.48" discarded="0" duration="299"/>
-    <step time="33429.00" loaded="174576" inserted="168212" running="172
+    <step time="33644.00" loaded="176995" inserted="170813" running="16957" waiting="15" ended="153856" arrived="153856" collisions="655" teleports="0" halting="6941" stopped="154" meanWaitingTime="0.92" meanTravelTime="1118.57" meanSpeed="7.89" meanSpeedRelative="0.50" discarded="0" duration="581"/>
+    <step time="33645.00" loaded="176995" inserted="170832" running="16961" waiting="15" ended="153871" arrived="153871" collisions="655" teleports="0" halting="6949" stopped="155" meanWaitingTime="0.92" meanTravelTime="1118.59" meanSpeed="7.89" meanSpeedRelative="0.50" discarded="0" duration="693"/>
+    <step time="33646.00" loaded="176995" inserted="170839" running="16954
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
-Warning: Vehicle 'bus_30300055.9' performs emergency stop at the end of lane '-774603107#7_0' because of a red traffic light (decel=0.00, offset=4.00), time=33372.00.
-Warning: Vehicle 'bus_30300055.9' performs emergency stop at the end of lane '-774603107#7_0' because of a red traffic light (decel=
+Warning: Vehicle 'bus_30300040.10'; junction collision with vehicle 'h07_16152', lane=':8947769169_1_2', gap=-4.06, time=33624.00, stage=move.
+Warning: Vehicle 'h08f_9851'; junction collision with vehicle 'h08_14689', lane=':cluster_5313632196_62612026
