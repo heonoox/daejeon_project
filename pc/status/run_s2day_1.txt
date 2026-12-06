@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T02:03:08
+﻿updated 2026-12-07T02:05:26
 sumo running: True
-    <step time="56464.00" loaded="439354" inserted="435661" running="16294" waiting="9" ended="419367" arrived="419367" collisions="3134" teleports="0" halting="6504" stopped="159" meanWaitingTime="1.52" meanTravelTime="1171.64" meanSpeed="7.85" meanSpeedRelative="0.50" discarded="0" duration="538"/>
-    <step time="56465.00" loaded="439354" inserted="435675" running="16299" waiting="9" ended="419376" arrived="419376" collisions="3135" teleports="0" halting="6486" stopped="159" meanWaitingTime="1.52" meanTravelTime="1171.64" meanSpeed="7.84" meanSpeedRelative="0.50" discarded="0" duration="481"/>
-    <step time="56466.00" loaded="439354" inserted="4
+    <step time="56708.00" loaded="442237" inserted="439238" running="16323" waiting="9" ended="422915" arrived="422915" collisions="3165" teleports="0" halting="5853" stopped="147" meanWaitingTime="1.52" meanTravelTime="1171.01" meanSpeed="8.32" meanSpeedRelative="0.54" discarded="0" duration="546"/>
+    <step time="56709.00" loaded="442237" inserted="439251" running="16320" waiting="10" ended="422931" arrived="422931" collisions="3165" teleports="0" halting="5864" stopped="145" meanWaitingTime="1.52" meanTravelTime="1171.02" meanSpeed="8.33" meanSpeedRelative="0.54" discarded="0" duration="675"/>
+    <step time="56710.00" loaded="442237" inserted="439265"
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -19,5 +19,5 @@ st_50400.00.xml.gz
 st_52200.00.xml.gz
 st_54000.00.xml.gz
 st_55800.00.xml.gz
-Warning: Vehicle 'bus_30300003.14' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=56463.00.
-Warning: Vehicle 'bus_30300041.35'; collision with vehicle 'bus_30300090.32', lane='481846693#1_0', gap=-0.37, time=56463.00, stage
+Warning: Vehicle 'bus_30300041.42' performs emergency stop at the end of lane '885012091_3' because of a red traffic light (decel=0.00, offset=4.00), time=56654.00.
+Warn
