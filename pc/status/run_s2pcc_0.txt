@@ -1,12 +1,12 @@
-﻿updated 2026-12-06T16:42:35
+﻿updated 2026-12-06T16:44:39
 sumo running: True
-    <step time="61307.00" loaded="513962" inserted="511040" running="18391" waiting="8" ended="492649" arrived="492649" collisions="870" teleports="0" halting="7034" stopped="179" meanWaitingTime="1.32" meanTravelTime="1163.24" meanSpeed="7.98" meanSpeedRelative="0.51" discarded="0" duration="492"/>
-    <step time="61308.00" loaded="513962" inserted="511054" running="18391" waiting="7" ended="492663" arrived="492663" collisions="870" teleports="0" halting="7042" stopped="184" meanWaitingTime="1.32" meanTravelTime="1163.24" meanSpeed="7.98" meanSpeedRelative="0.51" discarded="0" duration="494"/>
-    <step time="61309.00" loaded="513962" inserted="511073" running="18393" waiting="6" ended="492680" arrived="492680" collisions="870" teleports="0" halting="7075" stopped="189" meanWai
+    <step time="61484.00" loaded="517085" inserted="513817" running="18405" waiting="8" ended="495412" arrived="495412" collisions="891" teleports="0" halting="7420" stopped="145" meanWaitingTime="1.33" meanTravelTime="1163.25" meanSpeed="7.73" meanSpeedRelative="0.50" discarded="0" duration="753"/>
+    <step time="61485.00" loaded="517085" inserted="513833" running="18405" waiting="9" ended="495428" arrived="495428" collisions="891" teleports="0" halting="7448" stopped="140" meanWaitingTime="1.33" meanTravelTime="1163.24" meanSpeed="7.71" meanSpeedRelative="0.50" discarded="0" duration="667"/>
+    <step time="61486.00" loaded="517085" inserted="513846" running="18410" waiting="9" ended="495436" arrived="495436" collisions="892" teleports="0" halt
 st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
 st_59400.00.xml.gz
 st_61200.00.xml.gz
-Warning: Vehicle 'bus_30300039.28' performs emergency stop at the end of lane '41014465_1' because of a red traffic light (decel=0.00, offset=4.00), time=61313.00.
-Warning: Vehicle 'bu
+Warning: Vehicle 'h16_11139' performs emergency braking on lane '774536564_2' with decel=9.00, wished=4.50, severity=1.00, time=61492.00.
+Warning: Vehicle 'bus_30300101.33' performs emergency braking on lane ':12012316275_0_0' with decel=7.00, wished=4.00, sever
