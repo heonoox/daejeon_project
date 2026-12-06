@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T05:26:48
+﻿updated 2026-12-07T05:28:52
 sumo running: True
-    <step time="71384.00" loaded="647515" inserted="645028" running="11071" waiting="11" ended="633957" arrived="633957" collisions="5114" teleports="0" halting="4241" stopped="148" meanWaitingTime="1.39" meanTravelTime="1188.70" meanSpeed="8.10" meanSpeedRelative="0.52" discarded="0" duration="1028"/>
-    <step time="71385.00" loaded="647515" inserted="645038" running="11066" waiting="11" ended="633972" arrived="633972" collisions="5114" teleports="0" halting="4260" stopped="147" meanWaitingTime="1.39" meanTravelTime="1188.71" meanSpeed="8.06" meanSpeedRelative="0.52" discarded="0" duration="1351"/>
-    <step time="71386.00" loaded="647515" inserted="645044" running="11064" waiting="11" ended="633980" arrived="633980" collisions="5114" teleports="0" halting="4282" stopped="150" meanWaitingTime="1.39" meanTravelTime="1188.71" meanSpeed="8.05" meanSpeedRelative="0.52" discarded="0" durat
+    <step time="71520.00" loaded="647515" inserted="646224" running="10962" waiting="12" ended="635262" arrived="635262" collisions="5130" teleports="0" halting="4098" stopped="154" meanWaitingTime="1.39" meanTravelTime="1189.21" meanSpeed="7.78" meanSpeedRelative="0.50" discarded="0" duration="788"/>
+    <step time="71521.00" loaded="647515" inserted="646230" running="10961" waiting="14" ended="635269" arrived="635269" collisions="5130" teleports="0" halting="3929" stopped="157" meanWaitingTime="1.39" meanTravelTime="1189.20" meanSpeed="7.89" meanSpeedRelative="0.51" discarded="0" duration="954"/>
+    <step tim
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -27,5 +27,5 @@ st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
 st_70200.00.xml.gz
-Warning: Vehicle 'bus_30300108.34' performs emergency stop at the end of lane '53259881#0_1' because of a red traffic light (decel=0.00, offset=4.00), time=71382.00.
-Warn
+Warning: Vehicle 'bus_30300037.89' performs emergency stop at the end of lane '487342106#3_0' because of a red traffic light (decel=0.00, offset=4.00), time=71525.00.
+Warning: No connection between edge '774546693#2' and edge 'tr_236_237' f
