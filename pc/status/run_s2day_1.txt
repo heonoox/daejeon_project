@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T04:03:39
+﻿updated 2026-12-07T04:05:43
 sumo running: True
-    <step time="66520.00" loaded="593079" inserted="591257" running="19433" waiting="5" ended="571824" arrived="571824" collisions="4545" teleports="0" halting="8333" stopped="137" meanWaitingTime="1.44" meanTravelTime="1169.75" meanSpeed="7.44" meanSpeedRelative="0.48" discarded="0" duration="791"/>
-    <step time="66521.00" loaded="593079" inserted="591268" running="19430" waiting="5" ended="571838" arrived="571838" collisions="4545" teleports="0" halting="8340" stopped="140" meanWaitingTime="1.44" meanTravelTime="1169.75" meanSpeed="7.41" meanSpeedRelative="0.48" discarded="0" duration="1722"/>
-    <step time="66522.00" loaded="593079
+    <step time="66628.00" loaded="596011" inserted="592902" running="19356" waiting="6" ended="573546" arrived="573546" collisions="4559" teleports="0" halting="7856" stopped="131" meanWaitingTime="1.43" meanTravelTime="1170.13" meanSpeed="7.63" meanSpeedRelative="0.49" discarded="0" duration="739"/>
+    <step time="66629.00" loaded="596011" inserted="592915" running="19351" waiting="7" ended="573564" arrived="573564" collisions="4559" teleports="0" halting="7903" stopped="123" meanWaitingTime="1.43" meanTravelTime="1170.15" meanSpeed="7.62" meanSpeedRelative="0.49" discarded="0" duration="1125"/>
+    <step time="66630.00" loaded="596011" inserted="592921" running="19347" waiting="7" ended="573574" arrived="573574" collisions="4559" tel
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -24,5 +24,6 @@ st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
-Warning: Teleporting person 'pb159320x' from vehicle destination edge '774536571' to intended destination edge '1533154479#2' time=66482.00
-Warning: Vehicle 'h18f_70
+st_66600.00.xml.gz
+Warning: Vehicle 'bus_30300062.37' performs emergency stop at the end of lane '979941404#4_0' because of a red traffic light (decel=0.00, offset=4.00), time=66579.00.
+Warning: Vehicle 'bus_30300062.37' performs emergency stop at the end of lane '979941404#4_0' because of a red traffic light (decel=0.00, offset=4.00), time=66
