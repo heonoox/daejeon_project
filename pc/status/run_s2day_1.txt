@@ -1,9 +1,9 @@
-﻿updated 2026-12-06T21:55:45
+﻿updated 2026-12-06T21:57:49
 sumo running: True
-    <step time="30963.00" loaded="140856" inserted="132955" running="19978" waiting="17" ended="112977" arrived="112977" collisions="253" teleports="0" halting="7515" stopped="142" meanWaitingTime="0.88" meanTravelTime="1070.86" meanSpeed="7.85" meanSpeedRelative="0.50" discarded="0" duration="1086"/>
-    <step time="30964.00" loaded="140856" inserted="132978" running="19982" waiting="18" ended="112996" arrived="112996" collisions="253" teleports="0" halting="7539" stopped="139" meanWaitingTime="0.88" meanTravelTime="1070.83" meanSpeed="7.89" meanSpeedRelative="0.50" discarded="0" duration="1146"/>
-    <step time="30965.00" loaded="140856" inserted="132986" running="19979" waiting="18" ended
+    <step time="31071.00" loaded="140856" inserted="134633" running="20061" waiting="18" ended="114572" arrived="114572" collisions="260" teleports="0" halting="7800" stopped="145" meanWaitingTime="0.88" meanTravelTime="1072.09" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="1258"/>
+    <step time="31072.00" loaded="140856" inserted="134647" running="20064" waiting="18" ended="114583" arrived="114583" collisions="261" teleports="0" halting="7848" stopped="146" meanWaitingTime="0.88" meanTravelTime="1072.08" meanSpeed="8.00" meanSpeedRelative="0.51" discarded="0" duration="1083"/>
+    <step time="31073.00" loaded="140856" inserted="134659" running="20058" waiting="18" ended="114601" arrived="114601" collisions="261" teleports="0" halting="7858" stopp
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 Warning: No connection between edge '774546693#2' and edge 'tr_232_233' found.
-Warning: Vehicle 'h08_11546'; junction collision with vehicle 'h08_10160_d138
+Warning: No connection between edge '774546693#2' 
