@@ -3,7 +3,7 @@
 # 사용: python3 person_times.py 출력.csv.gz tripinfo조각:시작:끝 [...]   (마지막 조각은 못 끝난 승객도 포함)
 import sys, re, gzip, csv
 OUT = sys.argv[1]; parts = [(p.rsplit(':', 2)[0], float(p.rsplit(':', 2)[1]), float(p.rsplit(':', 2)[2])) for p in sys.argv[2:]]
-w = csv.writer(gzip.open(OUT, 'wt', encoding='utf-8')); w.writerow(['id', 'elderly', 'depart', 'duration', 'wait', 'rides', 'lines', 'done'])
+fo = gzip.open(OUT, 'wt', encoding='utf-8'); w = csv.writer(fo); w.writerow(['id', 'elderly', 'depart', 'duration', 'wait', 'rides', 'lines', 'done'])
 n = 0
 for k, (f, a, b) in enumerate(parts):
     last = k == len(parts) - 1; cur = None
@@ -21,4 +21,4 @@ for k, (f, a, b) in enumerate(parts):
                 w.writerow([g['id'], int(g.get('type') == 'elderly'), dep, dur, g.get('waitingTime', 0), len(lines), '|'.join(lines), done]); n += 1
     except EOFError:
         print('조각 끝이 잘림(멈춘 실행):', f)
-print('승객', n)
+fo.close(); print('승객', n)
