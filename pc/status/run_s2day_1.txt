@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T03:57:27
+﻿updated 2026-12-07T03:59:31
 sumo running: True
-    <step time="66168.00" loaded="590036" inserted="585854" running="19413" waiting="14" ended="566441" arrived="566441" collisions="4494" teleports="0" halting="7976" stopped="137" meanWaitingTime="1.44" meanTravelTime="1169.10" meanSpeed="7.54" meanSpeedRelative="0.49" discarded="0" duration="985"/>
-    <step time="66169.00" loaded="590036" inserted="585874" running="19415" waiting="12" ended="566459" arrived="566459" collisions="4494" teleports="0" halting="7990" stopped="136" meanWaitingTime="1.44" meanTravelTime="1169.10" meanSpeed="7.52" meanSpeedRelative="0.49" discarded="0" duration="1249"/>
-    <step time="66170.00" loaded="590036" inserted="585886" running="19412" waiting="12" ended="566474" arrived="5664
+    <step time="66276.00" loaded="590036" inserted="587539" running="19420" waiting="8" ended="568119" arrived="568119" collisions="4501" teleports="0" halting="7707" stopped="169" meanWaitingTime="1.44" meanTravelTime="1169.16" meanSpeed="7.79" meanSpeedRelative="0.51" discarded="0" duration="985"/>
+    <step time="66277.00" loaded="590036" inserted="587557" running="19423" waiting="8" ended="568134" arrived="568134" collisions="4501" teleports="0" halting="7714" stopped="171" meanWaitingTime="1.44" meanTravelTime="1169.15" meanSpeed="7.78" meanSpeedRelative="0.50" discarded="0" duration="948"/>
+    <step time="66278.00" loaded="590036" inserted="587562" running="19416" waiting="8" ended="568146" arrived="568146" collisions="4501" teleports="0" h
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -24,5 +24,5 @@ st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
-Warning: No connection between edge '66642155#3' and edge 'sw_119_120' found.
-Warning: No connectio
+Warning: Vehicle 'bus_30300155.30'; junction collision with vehicle 'h18f_1420', lane=':5648718756_0_0', gap=-5.97, time=66285.00, stage=move.
+Warning: Vehicle 'bus_30300037.71' performs emergency stop at the end of lane '774
