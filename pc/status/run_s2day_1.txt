@@ -1,0 +1,8 @@
+﻿updated 2026-12-06T21:16:09
+sumo running: True
+    <step time="28838.00" loaded="105683" inserted="98748" running="18466" waiting="9" ended="80282" arrived="80282" collisions="3" teleports="0" halting="6832" stopped="155" meanWaitingTime="0.82" meanTravelTime="1039.85" meanSpeed="8.22" meanSpeedRelative="0.53" discarded="0" duration="1062"/>
+    <step time="28839.00" loaded="105683" inserted="98771" running="18477" waiting="10" ended="80294" arrived="80294" collisions="3" teleports="0" halting="6864" stopped="155" meanWaitingTime="0.82" meanTravelTime="1039.89" meanSpeed="8.20" meanSpeedRelative="0.53" discarded="0" duration="1200"/>
+    <step time="28840.00" loaded="105683" inserted="98789" running="18484" waiting="11" ended="80305" arrived="80305" collisions="3" teleports="0" halting="6829" stopped="160" meanWaitingTime="0.82" meanTravelTime="1039.90" meanSpeed="8.20" meanSpeedRelative="0.53
+st_28800.00.xml.gz
+Warning: Not using public transport line 'bus_30300073' for routing persons. It has less than two usable stops.
+Warning: Not usin
