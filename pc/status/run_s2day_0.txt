@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T20:05:40
+﻿updated 2026-12-06T20:07:44
 sumo running: True
-    <step time="26776.00" loaded="76743" inserted="68781" running="15431" waiting="3" ended="53350" arrived="53350" collisions="262" teleports="0" halting="5602" stopped="119" meanWaitingTime="0.80" meanTravelTime="1041.72" meanSpeed="8.52" meanSpeedRelative="0.54" discarded="0" duration="678"/>
-    <step time="26777.00" loaded="76743" inserted="68796" running="15436" waiting="2" ended="53360" arrived="53360" collisions="262" teleports="0" halting="5602" stopped="120" meanWaitingTime="0.80" meanTravelTime="1041.71" meanSpeed="8.53" meanSpeedRelative="0.54" discarded="0" duration="1159"/>
-    <step time="26778.00" loaded="76743" inserted="68809" running="15435" waiting="2" ended="53374" arrived="53374" collisions="262" teleports="0" halting="5625" stopped="118" meanWaitingTime="0.80" meanTravelTime="1041.68" meanSpeed="8.53" meanSpeedRelative="0.5
+    <step time="26900.00" loaded="76743" inserted="70516" running="15705" waiting="3" ended="54811" arrived="54811" collisions="274" teleports="0" halting="5502" stopped="123" meanWaitingTime="0.81" meanTravelTime="1037.80" meanSpeed="8.59" meanSpeedRelative="0.54" discarded="0" duration="1060"/>
+    <step time="26901.00" loaded="76743" inserted="70529" running="15701" waiting="2" ended="54828" arrived="54828" collisions="274" teleports="0" halting="5492" stopped="129" meanWaitingTime="0.81" meanTravelTime="1037.72" meanSpeed="8.59" meanSpeedRelative="0.54" discarded="0" duration="983"/>
+    <step time="26902.00" loaded="76743" inserted="70543" running="15706" waiting="2" ended="54837" arrived="54837" collisions="274" teleports="0" halting="5537" stopped="132" meanWaitingTime="0.81" meanTravelTime="1037.65" meanSpeed="8.58" meanSpeedRelative="0.54
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -18,5 +18,5 @@ st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: Vehicle 'h07_7557_d12162' performs emergency braking on lane '-37786085_3' with decel=9.00, wished=4.50, severity=1.00, time=26733.00.
-Warning: Vehicle 'h07_7557_d1
+Warning: Vehicle 'h07_11850_d620'; collision with vehicle 'h07_5575', lane='145085494#0_0', gap=-6.37, time=26893.00, stage=move.
+Warning: Vehicle 'h07f_5283_d5146'; junction collision with vehicle 'h07f_11616_d14049', lane=':cluster_
