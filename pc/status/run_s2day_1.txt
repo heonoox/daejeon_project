@@ -1,9 +1,9 @@
-﻿updated 2026-12-06T22:14:28
+﻿updated 2026-12-06T22:16:32
 sumo running: True
-    <step time="31761.00" loaded="153557" inserted="145616" running="20137" waiting="17" ended="125479" arrived="125479" collisions="353" teleports="0" halting="7697" stopped="148" meanWaitingTime="0.90" meanTravelTime="1084.83" meanSpeed="8.04" meanSpeedRelative="0.51" discarded="0" duration="1734"/>
-    <step time="31762.00" loaded="153557" inserted="145629" running="20137" waiting="16" ended="125492" arrived="125492" collisions="353" teleports="0" halting="7718" stopped="148" meanWaitingTime="0.90" meanTravelTime="1084.83" meanSpeed="8.05" meanSpeedRelative="0.51" discarded="0" duration="1358"/>
-    <step time="31763.00" loaded="153
+    <step time="31855.00" loaded="153557" inserted="147107" running="20153" waiting="19" ended="126954" arrived="126954" collisions="364" teleports="0" halting="7897" stopped="141" meanWaitingTime="0.90" meanTravelTime="1086.88" meanSpeed="7.96" meanSpeedRelative="0.51" discarded="0" duration="1353"/>
+    <step time="31856.00" loaded="153557" inserted="147125" running="20150" waiting="19" ended="126975" arrived="126975" collisions="364" teleports="0" halting="7923" stopped="142" meanWaitingTime="0.90" meanTravelTime="1086.87" meanSpeed="7.96" meanSpeedRelative="0.51" discarded="0" duration="1064"/>
+    <step time="31857.00" loaded="153557" inserted="147147" running="20166" waiting="19" ended="126981" arrived="126981" collisions="364" teleports="0" halting="7973" stopped="149" meanWaitingTime="0.90" meanTravelTime="1086.86" 
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: Vehicle 'h08_15248_d10521'; junction collision with vehicle 'h08f_12059_d15635', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_24_0', gap=-6.41, time=31751.00, stage=move.
-Warning: No connection between e
+Warning: No connection between edge '774546693#2' and edge 'tr_232_233' found.
+Warning: No connection between edge '774546693#2' and
