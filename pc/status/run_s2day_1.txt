@@ -1,11 +1,11 @@
-﻿updated 2026-12-06T22:49:50
+﻿updated 2026-12-06T22:51:55
 sumo running: True
-    <step time="34281.00" loaded="184075" inserted="178467" running="15958" waiting="10" ended="162509" arrived="162509" collisions="753" teleports="0" halting="6435" stopped="144" meanWaitingTime="1.04" meanTravelTime="1131.46" meanSpeed="7.73" meanSpeedRelative="0.49" discarded="0" duration="356"/>
-    <step time="34282.00" loaded="184075" inserted="178473" running="15947" waiting="9" ended="162526" arrived="162526" collisions="753" teleports="0" halting="6480" stopped="145" meanWaitingTime="1.04" meanTravelTime="1131.44" meanSpeed="7.72" meanSpeedRelative="0.49" discarded="0" duration="478"/>
-    <step time="34283.00" loaded="184075" inserted="178483" running="15937" waiting="9" ended="162546" arrived="162546" collisions="753" teleports="0" halting="6490" stopped="144" meanWaitingTime="1.04" meanTravelTime="1131.47" meanSpeed="7.72" meanSpeedRelative="0.49" discard
+    <step time="34499.00" loaded="186338" inserted="180941" running="15489" waiting="9" ended="165452" arrived="165452" collisions="775" teleports="0" halting="6163" stopped="150" meanWaitingTime="1.08" meanTravelTime="1136.32" meanSpeed="7.91" meanSpeedRelative="0.50" discarded="0" duration="355"/>
+    <step time="34500.00" loaded="186338" inserted="180953" running="15441" waiting="9" ended="165512" arrived="165512" collisions="776" teleports="0" halting="6009" stopped="145" meanWaitingTime="1.08" meanTravelTime="1136.48" meanSpeed="7.93" meanSpeedRelative="0.50" discarded="0" duration="647"/>
+    <step time="34501.00" loaded="186338" inserted="180964" running="15438
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
-Warning: Vehicle 'bus_30300094.9' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=34282.00.
-Warning: Veh
+Warning: Vehicle 'h09_632_d7161'; junction collision with vehicle 'h09_7167', lane=':cluster_370798251_559368567_10_0', gap=-6.35, time=34452.00, stage=move.
+Warning: Vehi
