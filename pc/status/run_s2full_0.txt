@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T18:32:14
+﻿updated 2026-12-06T18:34:18
 sumo running: True
-    <step time="26957.00" loaded="79950" inserted="71342" running="15850" waiting="2" ended="55492" arrived="55492" collisions="259" teleports="0" halting="5805" stopped="122" meanWaitingTime="0.81" meanTravelTime="1035.45" meanSpeed="8.48" meanSpeedRelative="0.53" discarded="0" duration="1245"/>
-    <step time="26958.00" loaded="79950" inserted="71358" running="15857" waiting="2" ended="55501" arrived="55501" collisions="259" teleports="0" halting="5816" stopped="118" meanWaitingTime="0.81" meanTravelTime="1035.43" meanSpeed="8.49" meanSpeedRelative="0.53" discarded="0" duration="764"/>
-    <step time="26959.00" loaded="79950" inserted="71365" running="15849" waiting="3" ended="55516" arrived="55516" collisions="259" teleports="0" halting="5810" stopped="115" meanWaitingTime="0.81" meanTravelTime="1035.46" meanSpeed="8.4
+    <step time="27081.00" loaded="79950" inserted="73134" running="16211" waiting="2" ended="56923" arrived="56923" collisions="268" teleports="0" halting="6138" stopped="117" meanWaitingTime="0.81" meanTravelTime="1032.33" meanSpeed="8.31" meanSpeedRelative="0.52" discarded="0" duration="885"/>
+    <step time="27082.00" loaded="79950" inserted="73142" running="16212" waiting="2" ended="56930" arrived="56930" collisions="268" teleports="0" halting="6166" stopped="114" meanWaitingTime="0.81" meanTravelTime="1032.28" meanSpeed="8.29" meanSpeedRelative="0.52" discarded="0" duration="894"/>
+    <step time="27083.00" loaded="79950" inserted="73152" running="16211" waiting="4" ended="56941" arrived="56941" collisions="268" teleports="0" halting="6188" stopped="112" meanWaitingTime="0.81" meanTravelTime="1032.
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,6 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: Invalid arrivalPos 58.00 given for person 'pb22258x' walking to edge '41014447#0'. Using edge end instead.
-Warning: Vehicle 'h07_4075' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, t
+st_27000.00.xml.gz
+Warning: No connection between edge '1239558222#1' and edge 'sw_120_121' found.
+Warning: Vehicle 'h07_15322_d8612'; junction collision wi
