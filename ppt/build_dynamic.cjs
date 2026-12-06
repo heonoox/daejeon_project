@@ -1,4 +1,4 @@
-// 동적 분석(SUMO) 8장. 자료: 브랜치 claude/optimistic-euler-gia3ob sim_reports/SUMO_1_결과_1205.md · SUMO_2_준비_1206.md · sumo1_pc9_1206/person_times.csv.gz
+// 동적 분석(SUMO) 9장. 자료: 브랜치 claude/optimistic-euler-gia3ob sim_reports/SUMO_1_결과_1205.md · SUMO_2_준비_1206.md · sumo1_pc9_1206/person_times.csv.gz
 // 실행: NODE_PATH=<pptxgenjs> node ppt/build_dynamic.cjs
 const pptxgen = require("pptxgenjs");
 const { applyTheme } = require("/root/.claude/skills/synced/e93c29a1-ce0d-4b8c-a47c-a07f8457ffd8_8930bb7a-4f1a-4d3e-9921-e978842a9bf0/pptx/scripts/apply_theme.js");
@@ -76,6 +76,28 @@ const big = (s, x, y, w, num, label, col) => {
   });
   band(s, "같은 조건", "정적 분석과 같은 승차 실측 · 정원 57명 · 노인 0.7 m/s  →  ①과 ②의 차이는 노선 변경에서만 나온다");
   s.addNotes("동적 분석은 SUMO로 대전의 하루를 실제 도로 위에서 다시 움직인 것입니다. 승객 53만 4천 명은 교통카드 실측 경로를 그대로 쓰고, 그중 노약자 10만 2천 명은 0.7 m/s로 걷습니다. 승용차 69만 대가 같은 도로를 달리고, 신호는 UTIC와 연계한 실제 신호, 버스전용차로 113구간도 넣었습니다. 버스 정원은 57명이라 꽉 차면 다음 차를 기다립니다. 30분 기다리면 다른 노선을 다시 찾고, 40분 넘게 기다린 사람은 포기한 것으로 기록합니다. 지금 노선으로 돌린 ①은 끝났고, 지선 2개와 감차 4개 노선을 넣은 ②는 같은 조건으로 돌리고 있습니다.");
+}
+
+// 1-2. ①과 ②는 무엇이 다른가
+{
+  const s = slide("①과 ②, 같은 하루에서 노선만 바꿨다", "① 지금 대전 노선 그대로  vs  ② 우리 개편안 (감차 4개 노선 + 지선 2개)  ·  나머지는 모두 같다");
+  const hd = (t, f) => ({ text: t, options: { bold: true, color: H.lt1, fill: { color: f || H.dk2 }, align: "center" } });
+  const R = [
+    ["버스 노선", "지금 노선 그대로", "201 · 106 · 605 · 706번 배차를 늘림 + 석교 · 산성 지선 2개"],
+    ["배차", "201번 8분 · 106번 11분 · 605번 11분 · 706번 15분", "9분 · 13분 · 13분 · 17분, 지선 8분 (05:30~23:30)"],
+    ["하루 버스 운행", "6,528회", "7,025회 (감차 −47 · 지선 +544)"],
+    ["버스 대수", "지금 그대로", "4개 노선 −14대 → 석교 6 + 산성 7 + 예비 1 (새 버스 0대)"],
+    ["승객", "534,096명 (교통카드 실측)", "같은 534,096명 + 지선 이용 예측 노약자 1,962회"],
+    ["노약자 경로", "① 시간표에서 가장 빠른 길", "② 시간표에서 다시 고름 (지선을 억지로 태우지 않음)"],
+  ];
+  s.addTable([[hd(""), hd("① 지금", H.accent3), hd("② 개편안", H.accent2)],
+    ...R.map(([k, a, b]) => [{ text: k, options: { bold: true, color: H.dk2 } }, { text: a, options: { align: "center" } }, { text: b, options: { bold: true, color: H.dk1, align: "center" } }])], {
+    x: 0.5, y: 1.6, w: 12.3, colW: [2.0, 4.3, 6.0], rowH: [0.48, 0.58, 0.58, 0.58, 0.58, 0.58, 0.58], fontSize: 14, fontFace: "Malgun Gothic", color: H.dk1, valign: "middle",
+    border: { type: "solid", pt: 0.5, color: "DDE3E8" }, fill: { color: H.lt1 }, margin: [0, 0.12, 0, 0.12], autoPage: false });
+  T(s, [{ text: "같은 것  ", options: { bold: true, color: C.text2 } }, { text: "승용차 69만 대 · 실제 신호 · 버스전용차로 · 정원(버스 57 · 트램 305 · 지하철 474) · 실행 규칙(30분 다시 찾기 · 40분 포기) · 시드", options: { color: C.text1 } }],
+    { x: 0.5, y: 5.75, w: 12.3, h: 0.35, fontSize: 13 });
+  band(s, "그래서", "①과 ②의 차이 = 노선 개편 효과  ·  ① 완료 · ② 실행 중 (끝나면 같은 지표로 비교)", 6.2);
+  s.addNotes("①과 ②는 같은 대전의 하루입니다. ①은 지금 노선을 그대로 돌렸고, ②는 우리 개편안을 넣었습니다. ②에서는 201, 106, 605, 706번의 배차를 각각 9분, 13분, 13분, 17분으로 늘려 버스 14대를 빼고, 그 버스로 석교 지선 6대, 산성 지선 7대를 8분마다 돌리고 1대는 예비로 둡니다. 새 버스는 없습니다. 하루 운행은 감차로 47회 줄고 지선이 544회 늘어 6,528회에서 7,025회가 됩니다. 승객은 같은 53만 4천 명이고, ②에만 정적 모형이 예측한 지선 이용 노약자 1,962회를 더했습니다. 노약자는 바뀐 시간표에서 가장 빠른 길을 다시 고르고, 지선을 억지로 태우지는 않습니다. 승용차, 신호, 정원, 실행 규칙은 모두 같아서 두 결과의 차이를 노선 개편 효과로 읽을 수 있습니다.");
 }
 
 // 2. 실측과 맞나
