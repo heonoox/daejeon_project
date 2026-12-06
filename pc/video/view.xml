@@ -17,7 +17,7 @@
         <entry color="invisible" name="airway"/>
       </colorScheme>
     </edges>
-    <vehicles vehicleMode="0" vehicleScaleMode="0" vehicleQuality="1" vehicle_minSize="1.00" vehicle_exaggeration="2.50" vehicle_constantSize="1" vehicle_constantSizeSelected="0" showBlinker="0"/>
+    <vehicles vehicleMode="0" vehicleScaleMode="0" vehicleQuality="1" vehicle_minSize="1.00" vehicle_exaggeration="6.00" vehicle_constantSize="0" vehicle_constantSizeSelected="0" showBlinker="0"/>
     <polys poly_minSize="0.00" poly_exaggeration="1.00" poly_constantSize="0"/>
   </scheme>
 </viewsettings>

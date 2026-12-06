@@ -20,7 +20,7 @@ for i in range(N):
     for veh in traci.vehicle.getIDList():
         if veh in done: continue
         done.add(veh)
-        c = next((c for p, c in COL if veh.startswith(p)), (150, 150, 150, 200))
+        c = next((c for p, c in COL if veh.startswith(p)), (185, 185, 185, 140))
         traci.vehicle.setColor(veh, c)
     traci.gui.screenshot(v, F + r'\f_%04d.png' % i)
     traci.simulationStep()
