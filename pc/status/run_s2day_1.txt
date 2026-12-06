@@ -1,13 +1,13 @@
-﻿updated 2026-12-06T23:23:07
+﻿updated 2026-12-06T23:25:12
 sumo running: True
-    <step time="38260.00" loaded="226466" inserted="221106" running="12032" waiting="0" ended="209074" arrived="209074" collisions="1265" teleports="0" halting="4333" stopped="152" meanWaitingTime="1.24" meanTravelTime="1170.44" meanSpeed="8.42" meanSpeedRelative="0.54" discarded="0" duration="387"/>
-    <step time="38261.00" loaded="226466" inserted="221112" running="12029" waiting="0" ended="209083" arrived="209083" collisions="1265" teleports="0" halting="4350" stopped="156" meanWaitingTime="1.24" meanTravelTime="1170.46" meanSpeed="8.41" meanSpeedRelative="0.53" discarded="0" duration="352"/>
-    <step ti
+    <step time="38517.00" loaded="230426" inserted="223692" running="11923" waiting="2" ended="211769" arrived="211769" collisions="1293" teleports="0" halting="4830" stopped="146" meanWaitingTime="1.24" meanTravelTime="1171.31" meanSpeed="7.92" meanSpeedRelative="0.50" discarded="0" duration="464"/>
+    <step time="38518.00" loaded="230426" inserted="223702" running="11926" waiting="2" ended="211776" arrived="211776" collisions="1293" teleports="0" halting="4822" stopped="143" meanWaitingTime="1.24" meanTravelTime="1171.29" meanSpeed="7.90" meanSpeedRelative="0.50" discarded="0" duration="538"/>
+    <step time="38519.00" loaded="230426" inserted="223714" running="11924" waiting="2" ended="211790" arrived="211790" collisions="1293" teleports="0" halting="4817" stopped="140" meanWaitingTime="1.24" meanTravelTime="11
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
 st_36000.00.xml.gz
 st_37800.00.xml.gz
-Warning: Vehicle 'h10_3840' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=38156.00.
-Warning: Vehicle 'h10_1329'; collision with vehicle 'h10f_8200', la
+Warning: Vehicle 'h10_2237' performs emergency braking on lane '26179257_1' with decel=9.00, wished=4.50, severity=1.00, time=38495.00.
+Warning: Vehicle 'h10_6683'; junction collision with vehicle 'h10f_3184', 
