@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T06:29:06
+﻿updated 2026-12-07T06:31:11
 sumo running: True
-    <step time="81419.00" loaded="711215" inserted="710534" running="6705" waiting="3" ended="703829" arrived="703829" collisions="5731" teleports="0" halting="2469" stopped="153" meanWaitingTime="1.44" meanTravelTime="1204.08" meanSpeed="8.76" meanSpeedRelative="0.54" discarded="0" duration="237"/>
-    <step time="81420.00" loaded="711215" inserted="710541" running="6707" waiting="2" ended="703834" arrived="703834" collisions="5731" teleports="0" halting="2474" stopped="153" meanWaitingTime="1.44" meanTravelTime="1204.09" meanSpeed="8.73" meanSpeedRelative="0.54" discarded="0" duration="439"/>
-    <step time="81421.00" loaded="711215" inserted="710546" running="6703" waiting="1" ended="703843" arrived="703843" col
+    <step time="81854.00" loaded="713190" inserted="712623" running="6609" waiting="0" ended="706014" arrived="706014" collisions="5745" teleports="0" halting="2326" stopped="163" meanWaitingTime="1.44" meanTravelTime="1204.81" meanSpeed="8.97" meanSpeedRelative="0.55" discarded="0" duration="343"/>
+    <step time="81855.00" loaded="713190" inserted="712633" running="6614" waiting="0" ended="706019" arrived="706019" collisions="5745" teleports="0" halting="2334" stopped="165" meanWaitingTime="1.44" meanTravelTime="1204.81" meanSpeed="8.95" meanSpeedRelative="0.55" discarded="0" duration="427"/>
+    <step time="81856.00" loaded="713190" inserted="712639" running="6615" waiting="1" ended="706024" arrived="706024" collisions="5745" teleports="0" halting="2335" stopped="167" meanWaitingTime="1.44" meanTravelTime="1204.82" meanSpeed="8.93" meanSpeedRelat
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -33,5 +33,5 @@ st_75600.00.xml.gz
 st_77400.00.xml.gz
 st_79200.00.xml.gz
 st_81000.00.xml.gz
-Warning: Vehicle 'h22f_3365'; junction collision with vehicle 'h22_6764_d340', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.29, time=81241.00, stage=move.
-Warning
+Warning: No connection between stop 'stop_8002720' and stop 'stop_8001296' found.
+Warning: Vehicle 'h22_601' performs emergency braking on lane '1288729487_1' with decel=9.00, wished=4.50, severity=1.00, time=81780.0
