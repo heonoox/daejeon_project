@@ -1,11 +1,11 @@
-﻿updated 2026-12-06T16:32:14
+﻿updated 2026-12-06T16:34:18
 sumo running: True
-    <step time="60423.00" loaded="501324" inserted="497004" running="18167" waiting="8" ended="478837" arrived="478837" collisions="761" teleports="0" halting="6881" stopped="143" meanWaitingTime="1.33" meanTravelTime="1164.17" meanSpeed="7.92" meanSpeedRelative="0.51" discarded="0" duration="661"/>
-    <step time="60424.00" loaded="501324" inserted="497018" running="18167" waiting="9" ended="478851" arrived="478851" collisions="762" teleports="0" halting="6932" stopped="151" meanWaitingTime="1.33" meanTravelTime="1164.18" meanSpeed="7.91" meanSpeedRelative="0.51" discarded="0" duration="503"/>
-    <step time="60425.00" loaded="501324" inserted="497031" running="18168" waiting="8" ended="478863" arriv
+    <step time="60600.00" loaded="504419" inserted="499747" running="18235" waiting="8" ended="481512" arrived="481512" collisions="793" teleports="0" halting="7051" stopped="138" meanWaitingTime="1.33" meanTravelTime="1163.93" meanSpeed="7.68" meanSpeedRelative="0.49" discarded="0" duration="729"/>
+    <step time="60601.00" loaded="504419" inserted="499767" running="18246" waiting="8" ended="481521" arrived="481521" collisions="793" teleports="0" halting="6850" stopped="143" meanWaitingTime="1.33" meanTravelTime="1163.92" meanSpeed="7.74" meanSpeedRelative="0.50" discarded="0" duration="659"/>
+    <step time="60602.00" loaded="504419" inserted="4997
 st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
 st_59400.00.xml.gz
-Warning: Vehicle 'bus_30300037.90' performs emergency stop at the end of lane '774889158#2_2' because of a red traffic light (decel=0.00, offset=4.00), time=60419.00.
-Warning: Vehicle 'bus_30300037.90' performs emergency stop at the end of lane '774889158#2_2' because of a red traffic light (decel=0.00, offset=4.00
+Warning: Vehicle 'bus_30300127.27' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0.00, offset=4.00), time=60598.00.
+Warning: Vehicle 'bus_30300127.27' performs emergency stop at the en
