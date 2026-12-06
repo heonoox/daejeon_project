@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T05:16:25
+﻿updated 2026-12-07T05:18:29
 sumo running: True
-    <step time="70723.00" loaded="640787" inserted="639433" running="11590" waiting="11" ended="627843" arrived="627843" collisions="5068" teleports="0" halting="4486" stopped="108" meanWaitingTime="1.40" meanTravelTime="1186.08" meanSpeed="7.78" meanSpeedRelative="0.49" discarded="0" duration="573"/>
-    <step time="70724.00" loaded="640787" inserted="639444" running="11595" waiting="11" ended="627849" arrived="627849" collisions="5068" teleports="0" halting="4495" stopped="116" meanWaitingTime="1.40" meanTravelTime="1186.08" meanSpeed="7.87" meanSpeedRelative="0.50" discarded="0" duration="860"/>
-    <step time="70725.00" loaded="640787" inserted="639449" r
+    <step time="70844.00" loaded="642478" inserted="640478" running="11536" waiting="11" ended="628942" arrived="628942" collisions="5081" teleports="0" halting="4530" stopped="175" meanWaitingTime="1.40" meanTravelTime="1186.48" meanSpeed="7.94" meanSpeedRelative="0.50" discarded="0" duration="780"/>
+    <step time="70845.00" loaded="642478" inserted="640488" running="11535" waiting="11" ended="628953" arrived="628953" collisions="5081" teleports="0" halting="4543" stopped="170" meanWaitingTime="1.40" meanTravelTime="1186.48" meanSpeed="7.95" meanSpeedRelative="0.50" discarded="0" duration="1529"/>
+    <step time="70846.00" loaded="642478" inserted="640495" running="11531" waiting="11" ended="628964" arrived="628964" collisions="5081" teleports="0" halting="4547" stopped="163" meanWaitingTime="1.40" meanTravelTime="11
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -27,5 +27,5 @@ st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
 st_70200.00.xml.gz
-Warning: Vehicle 'bus_30300064.54' performs emergency stop at the end of lane '-754812536#4_0' because of a red traffic light (decel=0.00, offset=4.00), time=70718.00.
-Warning: No connection b
+Warning: No connection between edge '774546693#2' and edge 'tr_236_237' found.
+Warning: Vehicle 'bus_30300127.27' performs emergency stop at the end of lane '43011506#0_0' bec
