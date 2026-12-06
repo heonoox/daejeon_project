@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T18:17:46
+﻿updated 2026-12-06T18:19:50
 sumo running: True
-    <step time="26034.00" loaded="65445" inserted="57800" running="12566" waiting="2" ended="45234" arrived="45234" collisions="178" teleports="0" halting="4959" stopped="106" meanWaitingTime="0.80" meanTravelTime="1074.94" meanSpeed="7.84" meanSpeedRelative="0.51" discarded="0" duration="890"/>
-    <step time="26035.00" loaded="65445" inserted="57812" running="12568" waiting="2" ended="45244" arrived="45244" collisions="178" teleports="0" halting="4951" stopped="107" meanWaitingTime="0.80" meanTravelTime="1074.81" meanSpeed="7.82" meanSpeedRelative="0.51" discarded="0" duration="397"/>
-    <step time="26036.00" loaded="65445" inserted="57826" 
+    <step time="26172.00" loaded="68364" inserted="59868" running="13281" waiting="1" ended="46587" arrived="46587" collisions="192" teleports="0" halting="4786" stopped="96" meanWaitingTime="0.80" meanTravelTime="1067.23" meanSpeed="8.41" meanSpeedRelative="0.55" discarded="0" duration="738"/>
+    <step time="26173.00" loaded="68364" inserted="59883" running="13286" waiting="1" ended="46597" arrived="46597" collisions="192" teleports="0" halting="4837" stopped="99" meanWaitingTime="0.80" meanTravelTime="1067.24" meanSpeed="8.38" meanSpeedRelative="0.54" discarded="0" duration="1005"/>
+    <step time="26174.00" loaded="68364" inse
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
@@ -10,5 +10,5 @@ st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
 st_25200.00.xml.gz
-Warning: Vehicle 'bus_30300088.5' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=26029.00.
-Warning: Vehicle 'bus_30300088.5' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.
+Warning: Vehicle 'bus_30300042.2'; collision with vehicle 'h07_3288', lane='966971414#2_2', gap=-2.87, time=26165.00, stage=move.
+Warning: Vehicle 'h06_11147' performs emergency braking on lane ':cluster_13956670063_13956670064_14066028228_14066028229_25_0' with decel=9.00, wished=4
