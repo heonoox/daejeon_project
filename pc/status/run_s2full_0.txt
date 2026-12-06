@@ -1,13 +1,13 @@
-﻿updated 2026-12-06T18:03:17
+﻿updated 2026-12-06T18:05:21
 sumo running: True
-    <step time="24482.00" loaded="48556" inserted="41602" running="6873" waiting="1" ended="34729" arrived="34729" collisions="111" teleports="0" halting="2542" stopped="104" meanWaitingTime="0.81" meanTravelTime="1116.12" meanSpeed="8.71" meanSpeedRelative="0.54" discarded="0" duration="359"/>
-    <step time="24483.00" loaded="48556" inserted="41609" running="6871" waiting="0" ended="34738" arrived="34738" collisions="111" teleports="0" halting="2529" stopped="103" meanWaitingTime="0.81" meanTravelTime="1116.03" meanSpeed="8.74" meanSpeedRelative="0.54" discarded="0" duration="360"/>
-    <step time="24484.00" loaded="48556" inserted="41611" running="6867" 
+    <step time="24898.00" loaded="50874" inserted="44053" running="6992" waiting="2" ended="37061" arrived="37061" collisions="125" teleports="0" halting="2425" stopped="85" meanWaitingTime="0.81" meanTravelTime="1110.83" meanSpeed="9.18" meanSpeedRelative="0.57" discarded="0" duration="337"/>
+    <step time="24899.00" loaded="50874" inserted="44064" running="6997" waiting="1" ended="37067" arrived="37067" collisions="125" teleports="0" halting="2443" stopped="88" meanWaitingTime="0.81" meanTravelTime="1110.79" meanSpeed="9.17" meanSpeedRelative="0.57" discarded="0" duration="232"/>
+    <step time="24900.00" loaded="50874" inserted="44073" running="6996" waiting="2" ended="37077" arrived="37077" collisions="125" teleports="0" halting="2369" stopped="87" meanWaitingTime="0.81" meanTravelTime=
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
-Warning: Vehicle 'h06f_3801'; junction collision with vehicle 'h06_6245', lane=':5648718756_0_1', gap=-6.44, time=24348.00, stage=move.
-Warning: Vehicle 'h06f_1366'; junction collision with vehicle 'h06_6596', lane=':cluster_10185405078_10185405079_1563588621_312218945_18_0', gap=-6.38, ti
+Warning: Vehicle 'h06f_3460'; junction collision with vehicle 'h06f_6383', lane=':cluster_8954523238_8954523246_9_0', gap=-6.37, time=24693.00, stage=move.
+Warning: No connection between stop 'stop_8002974' and stop 'ts_sw_117_118' found.
