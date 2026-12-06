@@ -1,12 +1,13 @@
-﻿updated 2026-12-06T17:57:04
+﻿updated 2026-12-06T17:59:09
 sumo running: True
-    <step time="23271.00" loaded="41616" inserted="34466" running="5836" waiting="2" ended="28630" arrived="28630" collisions="68" teleports="0" halting="1831" stopped="52" meanWaitingTime="0.79" meanTravelTime="1162.02" meanSpeed="9.63" meanSpeedRelative="0.60" discarded="0" duration="351"/>
-    <step time="23272.00" loaded="41616" inserted="34470" running="5836" waiting="2" ended="28634" arrived="28634" collisions="68" teleports="0" halting="1849" stopped="51" meanWaitingTime="0.79" meanTravelTime="1162.00" meanSpeed="9.62" meanSpeedRelative="0.60" discarded="0" duration="339"/>
-    <step time="23273.00" loaded="41616" inserted="34478" running="5835" waiting="2" ended="28643" arrived="28643" c
+    <step time="23675.00" loaded="43910" inserted="36829" running="6291" waiting="2" ended="30538" arrived="30538" collisions="84" teleports="0" halting="2015" stopped="64" meanWaitingTime="0.82" meanTravelTime="1141.53" meanSpeed="9.63" meanSpeedRelative="0.60" discarded="0" duration="185"/>
+    <step time="23676.00" loaded="43910" inserted="36838" running="6297" waiting="1" ended="30541" arrived="30541" collisions="84" teleports="0" halting="2029" stopped="63" meanWaitingTime="0.82" meanTravelTime="1141.49" meanSpeed="9.60" meanSpeedRelative="0.60" discarded="0" duration="295"/>
+    <step time="23677.00" loaded="43910" inserted="36844" running="6293" waiting="1" ended="30551" arrived="30551" collisio
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
 st_21600.00.xml.gz
-Warning: Vehicle 'h06_548' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=23121.00.
-Warning: Vehicle 'h06_4282' performs emergency bra
+st_23400.00.xml.gz
+Warning: Vehicle 'h06f_4511'; junction collision with vehicle 'h06f_5498', lane=':5650482608_0_0', gap=-6.49, time=23500.00, stage=move.
+Warning: Vehicle 'h06_4056' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, ti
