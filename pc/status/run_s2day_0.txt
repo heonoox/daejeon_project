@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T19:20:00
+﻿updated 2026-12-06T19:22:12
 sumo running: True
-    <step time="18532.00" loaded="28109" inserted="20895" running="1507" waiting="0" ended="19388" arrived="19388" collisions="73" teleports="0" halting="470" stopped="0" meanWaitingTime="0.60" meanTravelTime="1276.01" meanSpeed="9.82" meanSpeedRelative="0.60" discarded="0" duration="42"/>
-    <step time="18533.00" loaded="28109" inserted="20896" running="1507" waiting="0" ended="19389" arrived="19389" collisions="73" teleports="0" halting="477" stopped="0" meanWaitingTime="0.60" meanTravelTime="1276.03" meanSpeed="9.84" meanSpeedRelative="0.60" discarded="0" duration="87"/>
-    <step time="18534.00" loaded="28109" inserted="2089
+    <step time="19738.00" loaded="29501" inserted="22274" running="1358" waiting="0" ended="20916" arrived="20916" collisions="78" teleports="0" halting="421" stopped="0" meanWaitingTime="0.60" meanTravelTime="1271.41" meanSpeed="10.16" meanSpeedRelative="0.62" discarded="0" duration="48"/>
+    <step time="19739.00" loaded="29501" inserted="22277" running="1359" waiting="0" ended="20918" arrived="20918" collisions="78" teleports="0" halting="424" stopped="0" meanWaitingTime="0.60" meanTravelTime="1271.60" meanSpeed="10.13" meanSpeedRelative="0.62" discarded="0" duration="169"/>
+    <step time="19740.00" loaded="29501" inserted="22278" running="1359" waiting="0" ended="20919" arrived="20919" collisions="78" tele
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
