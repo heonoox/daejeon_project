@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T04:01:35
+﻿updated 2026-12-07T04:03:39
 sumo running: True
-    <step time="66411.00" loaded="593079" inserted="589552" running="19324" waiting="6" ended="570228" arrived="570228" collisions="4532" teleports="0" halting="7394" stopped="145" meanWaitingTime="1.44" meanTravelTime="1169.55" meanSpeed="7.93" meanSpeedRelative="0.51" discarded="0" duration="1239"/>
-    <step time="66412.00" loaded="593079" inserted="589562" running="19318" waiting="7" ended="570244" arrived="570244" collisions="4532" teleports="0" halting="7425" stopped="147" meanWaitingTime="1.44" meanTravelTime="1169.56" meanSpeed="7.93" meanSpeedRelative="0.51" discarded="0" duration="1165"/>
-    <step time="66413.00" loaded="593079" inserted="589578" running="19322" waiting="8" ended="570256" arrived="570256" collisions="4532" teleports="0" halting="7473" stopped="150" meanWaitingTime="1.44" meanTravelTime="1169.56" meanSpeed="7.95" meanSpeedRelativ
+    <step time="66520.00" loaded="593079" inserted="591257" running="19433" waiting="5" ended="571824" arrived="571824" collisions="4545" teleports="0" halting="8333" stopped="137" meanWaitingTime="1.44" meanTravelTime="1169.75" meanSpeed="7.44" meanSpeedRelative="0.48" discarded="0" duration="791"/>
+    <step time="66521.00" loaded="593079" inserted="591268" running="19430" waiting="5" ended="571838" arrived="571838" collisions="4545" teleports="0" halting="8340" stopped="140" meanWaitingTime="1.44" meanTravelTime="1169.75" meanSpeed="7.41" meanSpeedRelative="0.48" discarded="0" duration="1722"/>
+    <step time="66522.00" loaded="593079
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -24,5 +24,5 @@ st_59400.00.xml.gz
 st_61200.00.xml.gz
 st_63000.00.xml.gz
 st_64800.00.xml.gz
-Warning: No connection between edge '-792431457#1' and edge 'sw_113_114' found.
-Warning: Vehicle 'bus_30300045.22'; collision
+Warning: Teleporting person 'pb159320x' from vehicle destination edge '774536571' to intended destination edge '1533154479#2' time=66482.00
+Warning: Vehicle 'h18f_70
