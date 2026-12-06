@@ -1,4 +1,4 @@
-// 동적 분석(SUMO) 9장. 자료: 브랜치 claude/optimistic-euler-gia3ob sim_reports/SUMO_1_결과_1205.md · SUMO_2_준비_1206.md · sumo1_pc9_1206/person_times.csv.gz
+// 동적 분석(SUMO) 본문 6장 + 부록 4장. 자료: 브랜치 claude/optimistic-euler-gia3ob sim_reports/SUMO_1_결과_1205.md · SUMO_2_준비_1206.md · sumo1_pc9_1206/person_times.csv.gz
 // 실행: NODE_PATH=<pptxgenjs> node ppt/build_dynamic.cjs
 const pptxgen = require("pptxgenjs");
 const { applyTheme } = require("/root/.claude/skills/synced/e93c29a1-ce0d-4b8c-a47c-a07f8457ffd8_8930bb7a-4f1a-4d3e-9921-e978842a9bf0/pptx/scripts/apply_theme.js");
@@ -116,69 +116,24 @@ const big = (s, x, y, w, num, label, col) => {
   s.addNotes("먼저 SUMO가 실제 대전을 얼마나 따라가는지 확인했습니다. 버스 구간 속도를 교통포털 평일 실측과 나눠 보면 하루 내내 1 근처, 실측의 플러스마이너스 20% 안입니다. 정적 분석에서 속도 기준으로 쓴 102번은 낮 시간 0.92에서 1.06으로 실측과 거의 같습니다. 하루 탑승도 정적 분석 수요의 95%가 SUMO에서 실제로 탔습니다. 다만 화물차와 택시 없이 승용차만 넣어서 도로는 실측보다 덜 막힙니다. 그래서 SUMO 버스 시간은 실제보다 조금 짧게 나오는 보수적인 값입니다.");
 }
 
-// 3. 탑승이 뒤로 밀린다
+// 3. 정적 분석 가정 vs SUMO ① (짧게)
 {
-  const s = slide("출근 시간엔 버스가 꽉 차서, 승객이 뒤 시간으로 밀린다", "시간대별 버스·철도 탑승  SUMO ÷ 정적 (정적 = 교통카드 수요를 정원 없이 그대로 실은 값)");
-  const lab = HRS(6, 22).map((h) => h + "시");
-  const v = [0.77, 0.76, 0.79, 1.01, 1.05, 0.99, 0.95, 0.99, 0.98, 0.93, 0.92, 0.91, 0.90, 1.22, 1.15, 1.06, 1.13];
-  s.addChart(pres.ChartType.bar, [{ name: "SUMO ÷ 정적", labels: lab, values: v }], Object.assign(chartBase(), {
-    x: 0.5, y: 1.6, w: 8.2, h: 4.2, barDir: "col", chartColors: [H.accent1], valAxisMinVal: 0, valAxisMaxVal: 1.4, dataLabelFormatCode: "0.00", valAxisLabelFormatCode: "0.0",
-    title: "1보다 작으면 그 시간에 못 탐, 크면 밀려서 탐", dataLabelFontSize: 9, catAxisLabelFontSize: 10, showLegend: false }));
-  big(s, 9.0, 1.6, 3.8, "0.76~0.79", "06~08시: 만차라 그 시간에 못 탐", C.accent4);
-  big(s, 9.0, 3.2, 3.8, "1.06~1.22", "19~22시: 밀린 퇴근 승객이 뒤늦게 탐", C.accent2);
-  big(s, 9.0, 4.8, 3.8, "정원 57명", "정적에는 없고 SUMO에만 있는 차이", C.accent1);
-  band(s, "정적이 못 본 것", "같은 수요라도 정원이 차면 '언제 타느냐'가 바뀐다  →  감차 노선은 이 시간대를 봐야 한다");
-  s.addNotes("시간대별로 SUMO에서 실제로 탄 횟수를 정적 수요로 나눴습니다. 출근 시간 6시부터 8시는 0.76에서 0.79로, 수요의 4분의 1 가까이가 그 시간에 타지 못합니다. 버스가 정원 57명으로 꽉 차기 때문입니다. 반대로 19시부터 22시는 1을 넘습니다. 퇴근 시간에 못 탄 승객이 뒤늦게 타는 것입니다. 정적 분석은 정원이 없어 보지 못한 차이입니다. 그래서 감차 노선은 출퇴근 시간대를 따로 봐야 합니다.");
-}
-
-// 4. 만차
-{
-  const s = slide("정원을 넘는 노선은 SUMO에서 매번 만차가 된다", "57명이 꽉 찬 운행 (꽉 찬 시각 기준, 하루 1,491회)  ·  정적 예측 vs SUMO");
-  const lab = HRS(6, 22).map((h) => h + "시");
-  const v = [4, 94, 96, 96, 61, 40, 78, 75, 87, 129, 181, 192, 189, 98, 39, 24, 7];
-  s.addChart(pres.ChartType.bar, [{ name: "만차 운행", labels: lab, values: v }], Object.assign(chartBase(), {
-    x: 0.5, y: 1.6, w: 6.6, h: 4.2, barDir: "col", chartColors: [H.accent4], title: "57명 만차 운행 (회)", dataLabelFontSize: 9, catAxisLabelFontSize: 9, showLegend: false, valAxisLabelFormatCode: "#,##0" }));
+  const s = slide("정적 분석 가정, SUMO ①에서 보니", "지금 노선 하루를 정원 57명 · 실제 도로로 움직였을 때  ·  자세한 그래프는 부록 A~D");
   const hd = (t) => ({ text: t, options: { bold: true, color: H.lt1, fill: { color: H.dk2 }, align: "center" } });
-  const rows = [["102번 07시", "102명", "57명", "1,514 → 857"], ["102번 08시", "131명", "57명", "1,985 → 1,203"], ["102번 09시", "72명", "57명", "1,268 → 1,055"],
-                ["605번 07시", "74명", "57명", "786 → 659"], ["605번 08시", "78명", "57명", "866 → 694"]];
-  s.addTable([[hd("노선 · 시간"), hd("정적 1대 최대"), hd("SUMO 1대 최대"), hd("탑승 정적 → SUMO")],
-    ...rows.map((r) => r.map((t, j) => ({ text: t, options: { align: j ? "center" : "left", bold: j === 2, color: j === 2 ? H.accent4 : H.dk1 } })))], {
-    x: 7.4, y: 1.6, w: 5.4, colW: [1.35, 1.25, 1.25, 1.55], rowH: 0.5, fontSize: 13, fontFace: "Malgun Gothic", valign: "middle",
-    border: { type: "solid", pt: 0.5, color: "DDE3E8" }, fill: { color: H.lt1 }, margin: [0, 0.08, 0, 0.08], autoPage: false });
-  T(s, "정적 분석에서 정원을 넘던 102 · 605번 출근 시간은 SUMO에서 모든 운행이 57명 만차다. 넘친 승객은 다음 차를 기다리거나 다른 노선을 다시 찾는다.", { x: 7.4, y: 4.75, w: 5.4, h: 1.1, fontSize: 13, color: C.accent3 });
-  band(s, "② 확인", "605번은 감차 노선(11 → 13분)  →  ②에서 출근 시간 만차 · 못 탄 사람이 얼마나 느는지가 핵심 지표");
-  s.addNotes("정원 57명이 꽉 찬 운행은 하루 1,491회입니다. 퇴근 시간 16시부터 18시, 출근 시간 7시부터 9시에 몰립니다. 정적 분석에서 1대에 102명, 131명이 탄다고 나온 102번 출근 시간은 SUMO에서 모든 운행이 57명 만차이고, 탑승은 1,985회에서 1,203회로 줄어듭니다. 605번도 같습니다. 605번은 우리가 배차를 11분에서 13분으로 늘리는 감차 노선이라, ②에서 출근 시간 만차와 못 탄 사람이 얼마나 느는지가 가장 중요한 확인 지표입니다.");
-}
-
-// 5. 기다림
-{
-  const s = slide("노약자는 평균 9.5분 기다리고, 11%는 20분 넘게 기다린다", "SUMO ① 승객별 기다린 시간 (끝까지 간 노약자 98,844명)  ·  정적 분석 가정 = 배차 ÷ 2");
-  const lab = HRS(6, 23).map((h) => h + "시");
-  const v = [8.8, 5.1, 5.7, 6.6, 6.6, 6.3, 6.9, 6.8, 6.9, 7.1, 7.4, 7.3, 6.4, 6.6, 6.0, 6.4, 6.7, 5.7];
-  s.addChart(pres.ChartType.bar, [{ name: "노약자 기다린 시간 (중앙값, 분)", labels: lab, values: v }], Object.assign(chartBase(), {
-    x: 0.5, y: 1.6, w: 8.2, h: 4.2, barDir: "col", chartColors: [H.accent1], title: "노약자 기다린 시간 중앙값 (출발 시각별, 분)", dataLabelFontSize: 9, catAxisLabelFontSize: 9, showLegend: false, dataLabelFormatCode: "0.0" }));
-  big(s, 9.0, 1.6, 3.8, "6.8분", "기다린 시간 중앙값 (평균 9.5분)", C.accent1);
-  big(s, 9.0, 3.2, 3.8, "11.4%", "20분 넘게 기다린 노약자", C.accent2);
-  big(s, 9.0, 4.8, 3.8, "5,767명", "40분 넘게 기다리다 포기 (전체 1.1%)", C.accent4);
-  band(s, "② 확인", "지선 8분 배차면 정적 가정은 4분  →  SUMO에서 석교 · 산성 노약자가 실제로 몇 분 기다리는지 비교");
-  s.addNotes("정적 분석은 기다리는 시간을 배차의 절반으로 봤습니다. SUMO에서는 승객마다 실제로 기다린 시간을 잽니다. 지금 노선에서 끝까지 간 노약자 9만 8천여 명의 기다린 시간은 중앙값 6.8분, 평균 9.5분이고, 11.4%는 20분 넘게 기다렸습니다. 40분 넘게 기다리다 포기한 사람은 5,767명, 전체의 1.1%이고 퇴근 시간 17시부터 19시에 2,644명이 몰립니다. 대부분 버스가 꽉 차서 못 탄 사람입니다. ②에서는 지선 8분 배차, 정적 가정 4분이 실제로 몇 분이 되는지 석교와 산성 노약자로 비교합니다.");
-}
-
-// 6. 정시성
-{
-  const s = slide("버스 3대 중 1대는 시간표보다 10분 넘게 늦는다", "정류장 도착 시각  SUMO vs 실측 속도로 계산한 시각  ·  10분 넘게 늦은 비율");
-  const lab = HRS(6, 22).map((h) => h + "시");
-  const v = [4.3, 19.3, 30.7, 33.0, 33.2, 29.9, 29.3, 28.4, 29.7, 32.6, 30.3, 29.7, 33.5, 37.1, 34.5, 32.9, 34.1];
-  s.addChart(pres.ChartType.line, [{ name: "10분 넘게 늦음 (%)", labels: lab, values: v }], Object.assign(chartBase(), {
-    x: 0.5, y: 1.6, w: 8.2, h: 4.2, chartColors: [H.accent4], lineSize: 3, lineDataSymbolSize: 6, title: "10분 넘게 늦은 정류장 도착 (%)", dataLabelFontSize: 9, catAxisLabelFontSize: 9,
-    showLegend: false, valAxisMinVal: 0, valAxisMaxVal: 40, dataLabelFormatCode: "0", dataLabelPosition: "t" }));
-  card(s, 9.0, 1.6, 3.8, 4.2);
-  T(s, "출근 시간 가장 늦은 노선", { x: 9.25, y: 1.75, w: 3.4, h: 0.4, fontSize: 15, bold: true, color: C.text2 });
-  T(s, [["113번 09시", "+101분"], ["113번 08시", "+83분"], ["123번 09시", "+51분"], ["101번 09시", "+45분"], ["115번 08시", "+42분"]].map(([a, b]) =>
-    [{ text: a + "   ", options: {} }, { text: b, options: { bold: true, color: C.accent4, breakLine: true } }]).flat(), { x: 9.25, y: 2.25, w: 3.4, h: 2.2, fontSize: 15, paraSpaceAfter: 6 });
-  T(s, "교착 몇 곳에서 생긴 지연이 노선 끝까지 쌓인다. 늦음 중앙값은 낮 2~3.5분.", { x: 9.25, y: 4.6, w: 3.4, h: 1.1, fontSize: 12, color: C.accent3 });
-  band(s, "② 확인", "지선 한 바퀴(석교 44.6 · 산성 46.3분)가 막힘 속에서도 6 · 7대로 8분 배차를 지키는지");
-  s.addNotes("버스가 시간표대로 오는지도 봤습니다. 실측 속도로 계산한 도착 시각보다 10분 넘게 늦은 비율이 출근 시간부터 30% 안팎, 저녁에는 35% 안팎입니다. 버스 3대 중 1대꼴입니다. 늦음의 중앙값은 낮에 2분에서 3.5분이지만, 113번처럼 교착이 생기는 몇몇 노선은 출근 시간에 100분 가까이 늦고 그 지연이 노선 끝까지 쌓입니다. 정적 분석은 버스가 정확히 시간표대로 온다고 봤습니다. ②에서는 지선 한 바퀴가 막힘 속에서도 석교 6대, 산성 7대로 8분 배차를 지키는지 확인합니다.");
+  const ok = { text: "맞음", options: { bold: true, color: H.accent5, align: "center" } };
+  const lo = (t) => ({ text: t || "작게 봄", options: { bold: true, color: H.accent4, align: "center" } });
+  const R = [
+    ["버스 평균 속도 14.4 km/h", "버스 구간 속도가 실측의 ±20% 안", ok],
+    ["승객이 버스마다 고르게 나뉜다", "정원 57명 꽉 찬 운행 하루 1,491회 (출퇴근에 몰림)", lo()],
+    ["그 시간 승객은 그 시간에 탄다", "06~08시엔 수요의 0.77배만 탐 → 19~22시로 밀림", lo()],
+    ["버스가 시간표대로 온다", "3대 중 1대는 10분 넘게 늦음 (낮 30% 안팎)", lo()],
+    ["기다림 = 배차 ÷ 2", "노약자 실제 기다림 중앙값 6.8분 · 20분 넘게 11.4%", lo("작게 봤을 수 있음")],
+  ];
+  s.addTable([[hd("정적 분석 가정"), hd("SUMO ① 결과"), hd("판정")], ...R.map(([a, b, c]) => [{ text: a, options: { bold: true, color: H.dk2 } }, { text: b }, c])], {
+    x: 0.5, y: 1.6, w: 12.3, colW: [4.0, 6.0, 2.3], rowH: [0.5, 0.68, 0.68, 0.68, 0.68, 0.68], fontSize: 15, fontFace: "Malgun Gothic", color: H.dk1, valign: "middle",
+    border: { type: "solid", pt: 0.5, color: "DDE3E8" }, fill: { color: H.lt1 }, margin: [0, 0.12, 0, 0.12], autoPage: false });
+  band(s, "정리", "속도 가정은 믿을 수 있다  ·  혼잡 · 지연 · 기다림은 정적보다 크다  →  개편안은 같은 조건의 ②로 확인");
+  s.addNotes("정적 분석의 가정을 지금 노선으로 돌린 SUMO ①과 짧게 맞춰 봤습니다. 버스 평균 속도 14.4 km/h는 SUMO 버스 속도가 실측의 플러스마이너스 20% 안이라 맞습니다. 하지만 정적 분석은 승객이 버스마다 고르게 나뉘고 그 시간에 다 탄다고 봤는데, SUMO에서는 정원 57명이 꽉 찬 운행이 하루 1,491회이고, 출근 시간엔 수요의 0.77배만 타서 나머지는 뒤 시간으로 밀립니다. 버스도 3대 중 1대는 10분 넘게 늦고, 노약자가 실제로 기다린 시간은 중앙값 6.8분입니다. 정리하면 속도 가정은 믿을 수 있고, 혼잡과 지연, 기다림은 정적 분석보다 큽니다. 그래서 개편안은 같은 조건의 SUMO ②로 확인합니다.");
 }
 
 // 7. ② 무엇이 바뀌나
@@ -221,6 +176,72 @@ const big = (s, x, y, w, num, label, col) => {
     border: { type: "solid", pt: 0.5, color: "DDE3E8" }, fill: { color: H.lt1 }, margin: [0, 0.12, 0, 0.12], autoPage: false });
   band(s, "그래도", "①과 ②는 수요 · 도로 · 신호 · 규칙이 같아서, 두 결과의 '차이'는 노선 개편 효과로 읽을 수 있다");
   s.addNotes("동적 분석에도 한계가 있습니다. 승용차만 넣어 도로가 실측보다 덜 막히고, 그래서 버스 시간은 보수적으로 짧게 나옵니다. 08시 17분 대전역 트램 구간에서 SUMO가 한 번 멈춰 08시부터 다시 돌렸고, 그때 이동 중이던 승객 일부가 빠졌습니다. 몇몇 교착 지점에서 버스가 크게 늦습니다. 다른 노선을 다시 찾는 규칙은 같은 정류장 환승만 하고, 40분 넘게 기다린 사람은 뺐습니다. 하지만 ①과 ②는 수요, 도로, 신호, 규칙이 모두 같아서 두 결과의 차이는 노선 개편 효과로 읽을 수 있습니다.");
+}
+
+// 부록 (정적 vs ① 자세히)
+// 3. 탑승이 뒤로 밀린다
+{
+  const s = slide("부록 A · 출근 시간엔 버스가 꽉 차서, 승객이 뒤 시간으로 밀린다", "시간대별 버스·철도 탑승  SUMO ÷ 정적 (정적 = 교통카드 수요를 정원 없이 그대로 실은 값)");
+  const lab = HRS(6, 22).map((h) => h + "시");
+  const v = [0.77, 0.76, 0.79, 1.01, 1.05, 0.99, 0.95, 0.99, 0.98, 0.93, 0.92, 0.91, 0.90, 1.22, 1.15, 1.06, 1.13];
+  s.addChart(pres.ChartType.bar, [{ name: "SUMO ÷ 정적", labels: lab, values: v }], Object.assign(chartBase(), {
+    x: 0.5, y: 1.6, w: 8.2, h: 4.2, barDir: "col", chartColors: [H.accent1], valAxisMinVal: 0, valAxisMaxVal: 1.4, dataLabelFormatCode: "0.00", valAxisLabelFormatCode: "0.0",
+    title: "1보다 작으면 그 시간에 못 탐, 크면 밀려서 탐", dataLabelFontSize: 9, catAxisLabelFontSize: 10, showLegend: false }));
+  big(s, 9.0, 1.6, 3.8, "0.76~0.79", "06~08시: 만차라 그 시간에 못 탐", C.accent4);
+  big(s, 9.0, 3.2, 3.8, "1.06~1.22", "19~22시: 밀린 퇴근 승객이 뒤늦게 탐", C.accent2);
+  big(s, 9.0, 4.8, 3.8, "정원 57명", "정적에는 없고 SUMO에만 있는 차이", C.accent1);
+  band(s, "정적이 못 본 것", "같은 수요라도 정원이 차면 '언제 타느냐'가 바뀐다  →  감차 노선은 이 시간대를 봐야 한다");
+  s.addNotes("시간대별로 SUMO에서 실제로 탄 횟수를 정적 수요로 나눴습니다. 출근 시간 6시부터 8시는 0.76에서 0.79로, 수요의 4분의 1 가까이가 그 시간에 타지 못합니다. 버스가 정원 57명으로 꽉 차기 때문입니다. 반대로 19시부터 22시는 1을 넘습니다. 퇴근 시간에 못 탄 승객이 뒤늦게 타는 것입니다. 정적 분석은 정원이 없어 보지 못한 차이입니다. 그래서 감차 노선은 출퇴근 시간대를 따로 봐야 합니다.");
+}
+
+// 4. 만차
+{
+  const s = slide("부록 B · 정원을 넘는 노선은 SUMO에서 매번 만차가 된다", "57명이 꽉 찬 운행 (꽉 찬 시각 기준, 하루 1,491회)  ·  정적 예측 vs SUMO");
+  const lab = HRS(6, 22).map((h) => h + "시");
+  const v = [4, 94, 96, 96, 61, 40, 78, 75, 87, 129, 181, 192, 189, 98, 39, 24, 7];
+  s.addChart(pres.ChartType.bar, [{ name: "만차 운행", labels: lab, values: v }], Object.assign(chartBase(), {
+    x: 0.5, y: 1.6, w: 6.6, h: 4.2, barDir: "col", chartColors: [H.accent4], title: "57명 만차 운행 (회)", dataLabelFontSize: 9, catAxisLabelFontSize: 9, showLegend: false, valAxisLabelFormatCode: "#,##0" }));
+  const hd = (t) => ({ text: t, options: { bold: true, color: H.lt1, fill: { color: H.dk2 }, align: "center" } });
+  const rows = [["102번 07시", "102명", "57명", "1,514 → 857"], ["102번 08시", "131명", "57명", "1,985 → 1,203"], ["102번 09시", "72명", "57명", "1,268 → 1,055"],
+                ["605번 07시", "74명", "57명", "786 → 659"], ["605번 08시", "78명", "57명", "866 → 694"]];
+  s.addTable([[hd("노선 · 시간"), hd("정적 1대 최대"), hd("SUMO 1대 최대"), hd("탑승 정적 → SUMO")],
+    ...rows.map((r) => r.map((t, j) => ({ text: t, options: { align: j ? "center" : "left", bold: j === 2, color: j === 2 ? H.accent4 : H.dk1 } })))], {
+    x: 7.4, y: 1.6, w: 5.4, colW: [1.35, 1.25, 1.25, 1.55], rowH: 0.5, fontSize: 13, fontFace: "Malgun Gothic", valign: "middle",
+    border: { type: "solid", pt: 0.5, color: "DDE3E8" }, fill: { color: H.lt1 }, margin: [0, 0.08, 0, 0.08], autoPage: false });
+  T(s, "정적 분석에서 정원을 넘던 102 · 605번 출근 시간은 SUMO에서 모든 운행이 57명 만차다. 넘친 승객은 다음 차를 기다리거나 다른 노선을 다시 찾는다.", { x: 7.4, y: 4.75, w: 5.4, h: 1.1, fontSize: 13, color: C.accent3 });
+  band(s, "② 확인", "605번은 감차 노선(11 → 13분)  →  ②에서 출근 시간 만차 · 못 탄 사람이 얼마나 느는지가 핵심 지표");
+  s.addNotes("정원 57명이 꽉 찬 운행은 하루 1,491회입니다. 퇴근 시간 16시부터 18시, 출근 시간 7시부터 9시에 몰립니다. 정적 분석에서 1대에 102명, 131명이 탄다고 나온 102번 출근 시간은 SUMO에서 모든 운행이 57명 만차이고, 탑승은 1,985회에서 1,203회로 줄어듭니다. 605번도 같습니다. 605번은 우리가 배차를 11분에서 13분으로 늘리는 감차 노선이라, ②에서 출근 시간 만차와 못 탄 사람이 얼마나 느는지가 가장 중요한 확인 지표입니다.");
+}
+
+// 5. 기다림
+{
+  const s = slide("부록 C · 노약자는 평균 9.5분 기다리고, 11%는 20분 넘게 기다린다", "SUMO ① 승객별 기다린 시간 (끝까지 간 노약자 98,844명)  ·  정적 분석 가정 = 배차 ÷ 2");
+  const lab = HRS(6, 23).map((h) => h + "시");
+  const v = [8.8, 5.1, 5.7, 6.6, 6.6, 6.3, 6.9, 6.8, 6.9, 7.1, 7.4, 7.3, 6.4, 6.6, 6.0, 6.4, 6.7, 5.7];
+  s.addChart(pres.ChartType.bar, [{ name: "노약자 기다린 시간 (중앙값, 분)", labels: lab, values: v }], Object.assign(chartBase(), {
+    x: 0.5, y: 1.6, w: 8.2, h: 4.2, barDir: "col", chartColors: [H.accent1], title: "노약자 기다린 시간 중앙값 (출발 시각별, 분)", dataLabelFontSize: 9, catAxisLabelFontSize: 9, showLegend: false, dataLabelFormatCode: "0.0" }));
+  big(s, 9.0, 1.6, 3.8, "6.8분", "기다린 시간 중앙값 (평균 9.5분)", C.accent1);
+  big(s, 9.0, 3.2, 3.8, "11.4%", "20분 넘게 기다린 노약자", C.accent2);
+  big(s, 9.0, 4.8, 3.8, "5,767명", "40분 넘게 기다리다 포기 (전체 1.1%)", C.accent4);
+  band(s, "② 확인", "지선 8분 배차면 정적 가정은 4분  →  SUMO에서 석교 · 산성 노약자가 실제로 몇 분 기다리는지 비교");
+  s.addNotes("정적 분석은 기다리는 시간을 배차의 절반으로 봤습니다. SUMO에서는 승객마다 실제로 기다린 시간을 잽니다. 지금 노선에서 끝까지 간 노약자 9만 8천여 명의 기다린 시간은 중앙값 6.8분, 평균 9.5분이고, 11.4%는 20분 넘게 기다렸습니다. 40분 넘게 기다리다 포기한 사람은 5,767명, 전체의 1.1%이고 퇴근 시간 17시부터 19시에 2,644명이 몰립니다. 대부분 버스가 꽉 차서 못 탄 사람입니다. ②에서는 지선 8분 배차, 정적 가정 4분이 실제로 몇 분이 되는지 석교와 산성 노약자로 비교합니다.");
+}
+
+// 6. 정시성
+{
+  const s = slide("부록 D · 버스 3대 중 1대는 시간표보다 10분 넘게 늦는다", "정류장 도착 시각  SUMO vs 실측 속도로 계산한 시각  ·  10분 넘게 늦은 비율");
+  const lab = HRS(6, 22).map((h) => h + "시");
+  const v = [4.3, 19.3, 30.7, 33.0, 33.2, 29.9, 29.3, 28.4, 29.7, 32.6, 30.3, 29.7, 33.5, 37.1, 34.5, 32.9, 34.1];
+  s.addChart(pres.ChartType.line, [{ name: "10분 넘게 늦음 (%)", labels: lab, values: v }], Object.assign(chartBase(), {
+    x: 0.5, y: 1.6, w: 8.2, h: 4.2, chartColors: [H.accent4], lineSize: 3, lineDataSymbolSize: 6, title: "10분 넘게 늦은 정류장 도착 (%)", dataLabelFontSize: 9, catAxisLabelFontSize: 9,
+    showLegend: false, valAxisMinVal: 0, valAxisMaxVal: 40, dataLabelFormatCode: "0", dataLabelPosition: "t" }));
+  card(s, 9.0, 1.6, 3.8, 4.2);
+  T(s, "출근 시간 가장 늦은 노선", { x: 9.25, y: 1.75, w: 3.4, h: 0.4, fontSize: 15, bold: true, color: C.text2 });
+  T(s, [["113번 09시", "+101분"], ["113번 08시", "+83분"], ["123번 09시", "+51분"], ["101번 09시", "+45분"], ["115번 08시", "+42분"]].map(([a, b]) =>
+    [{ text: a + "   ", options: {} }, { text: b, options: { bold: true, color: C.accent4, breakLine: true } }]).flat(), { x: 9.25, y: 2.25, w: 3.4, h: 2.2, fontSize: 15, paraSpaceAfter: 6 });
+  T(s, "교착 몇 곳에서 생긴 지연이 노선 끝까지 쌓인다. 늦음 중앙값은 낮 2~3.5분.", { x: 9.25, y: 4.6, w: 3.4, h: 1.1, fontSize: 12, color: C.accent3 });
+  band(s, "② 확인", "지선 한 바퀴(석교 44.6 · 산성 46.3분)가 막힘 속에서도 6 · 7대로 8분 배차를 지키는지");
+  s.addNotes("버스가 시간표대로 오는지도 봤습니다. 실측 속도로 계산한 도착 시각보다 10분 넘게 늦은 비율이 출근 시간부터 30% 안팎, 저녁에는 35% 안팎입니다. 버스 3대 중 1대꼴입니다. 늦음의 중앙값은 낮에 2분에서 3.5분이지만, 113번처럼 교착이 생기는 몇몇 노선은 출근 시간에 100분 가까이 늦고 그 지연이 노선 끝까지 쌓입니다. 정적 분석은 버스가 정확히 시간표대로 온다고 봤습니다. ②에서는 지선 한 바퀴가 막힘 속에서도 석교 6대, 산성 7대로 8분 배차를 지키는지 확인합니다.");
 }
 
 (async () => {
