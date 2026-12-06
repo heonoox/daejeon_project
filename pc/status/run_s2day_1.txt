@@ -1,11 +1,11 @@
-﻿updated 2026-12-06T22:51:55
+﻿updated 2026-12-06T22:54:00
 sumo running: True
-    <step time="34499.00" loaded="186338" inserted="180941" running="15489" waiting="9" ended="165452" arrived="165452" collisions="775" teleports="0" halting="6163" stopped="150" meanWaitingTime="1.08" meanTravelTime="1136.32" meanSpeed="7.91" meanSpeedRelative="0.50" discarded="0" duration="355"/>
-    <step time="34500.00" loaded="186338" inserted="180953" running="15441" waiting="9" ended="165512" arrived="165512" collisions="776" teleports="0" halting="6009" stopped="145" meanWaitingTime="1.08" meanTravelTime="1136.48" meanSpeed="7.93" meanSpeedRelative="0.50" discarded="0" duration="647"/>
-    <step time="34501.00" loaded="186338" inserted="180964" running="15438
+    <step time="34730.00" loaded="190913" inserted="183584" running="15158" waiting="8" ended="168426" arrived="168426" collisions="802" teleports="0" halting="5873" stopped="135" meanWaitingTime="1.08" meanTravelTime="1140.69" meanSpeed="8.08" meanSpeedRelative="0.51" discarded="0" duration="511"/>
+    <step time="34731.00" loaded="190913" inserted="183594" running="15155" waiting="8" ended="168439" arrived="168439" collisions="802" teleports="0" halting="5869" stopped="130" meanWaitingTime="1.08" meanTravelTime="1140.74" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" duration="652"/>
+    <step time="34732.00" loaded="190913" inserted="183608" running="15163" waiting="8" ended="168445" arrived="168445" collisions="
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
-Warning: Vehicle 'h09_632_d7161'; junction collision with vehicle 'h09_7167', lane=':cluster_370798251_559368567_10_0', gap=-6.35, time=34452.00, stage=move.
-Warning: Vehi
+Warning: Vehicle 'bus_30300079.14' performs emergency stop at the end of lane '-883802466_0' because of a red traffic light (decel=0.00, offset=4.00), time=34728.00.
+Warning: Vehicle 'h09_6587' performs emergency braking on lane '28263468_1' with decel=9.00, wished=4.50, severi
