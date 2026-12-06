@@ -1,10 +1,10 @@
-﻿updated 2026-12-06T22:45:38
+﻿updated 2026-12-06T22:47:43
 sumo running: True
-    <step time="33847.00" loaded="179315" inserted="173295" running="16680" waiting="12" ended="156615" arrived="156615" collisions="685" teleports="0" halting="6779" stopped="152" meanWaitingTime="1.03" meanTravelTime="1122.45" meanSpeed="7.85" meanSpeedRelative="0.49" discarded="0" duration="482"/>
-    <step time="33848.00" loaded="179315" inserted="173307" running="16680" waiting="12" ended="156627" arrived="156627" collisions="685" teleports="0" halting="6771" stopped="151" meanWaitingTime="1.03" meanTravelTime="1122.44" meanSpeed="7.87" meanSpeedRelative="0.49" discarded="0" duration="917"/>
-    <step time="33849.00" loaded="179315" inserted="173326" running="16690" waiting="12" ended="156636" arrived="156636" collisions="685" teleports="0" halting="6767" stopped="153" meanWaitingTime="1.03" mean
+    <step time="34064.00" loaded="181655" inserted="175770" running="16153" waiting="13" ended="159617" arrived="159617" collisions="707" teleports="0" halting="6775" stopped="133" meanWaitingTime="1.03" meanTravelTime="1126.91" meanSpeed="7.57" meanSpeedRelative="0.48" discarded="0" duration="627"/>
+    <step time="34065.00" loaded="181655" inserted="175782" running="16151" waiting="13" ended="159631" arrived="159631" collisions="707" teleports="0" halting="6781" stopped="131" meanWaitingTime="1.03" meanTravelTime="1126.93" meanSpeed="7.58" meanSpeedRelative="0.48" discarded="0" duration="573"/>
+    <step time="34066.00" loaded="181655" inserted="175794" running="16153" waiting="12" ended="159641" arrived="159641" collisions="707" teleports="0" halting="6795" stopped="135" meanWaitingTime="1.03" meanTr
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
-Warning: Vehicle 'h09_1186'; junction collision with vehicle 'h09_7397_d712', lane=':cluster_13647471800_8946214763_7_0', gap=-6.44, time=33852.00, stage=move.
-Warning: Vehicle 'bus_303
+Warning: Vehicle 'h08f_586'; junction collision with vehicle 'h09_2838', lane=':cluster_13954750793_13954750797_2362619459_8578264051_0_0', gap=-6.28, time=33959.00, stage=move.
+Warning: Vehicle 'h09_10133_d607
