@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T01:25:49
+﻿updated 2026-12-07T01:27:55
 sumo running: True
-    <step time="52285.00" loaded="383404" inserted="379722" running="13976" waiting="11" ended="365746" arrived="365746" collisions="2641" teleports="0" halting="5381" stopped="157" meanWaitingTime="1.51" meanTravelTime="1178.81" meanSpeed="8.12" meanSpeedRelative="0.51" discarded="0" duration="282"/>
-    <step time="52286.00" loaded="383404" inserted="379733" running="13980" waiting="10" ended="365753" arrived="365753" collisions="2641" teleports="0" halting="5368" stopped="156" meanWaitingTime="1.51" meanTravelTime="1178.81" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="452"/>
-    <step time="52287.00" loaded="383404" inserted="379
+    <step time="52542.00" loaded="388123" inserted="382774" running="13828" waiting="11" ended="368946" arrived="368946" collisions="2658" teleports="0" halting="5391" stopped="159" meanWaitingTime="1.51" meanTravelTime="1179.10" meanSpeed="8.15" meanSpeedRelative="0.52" discarded="0" duration="292"/>
+    <step time="52543.00" loaded="388123" inserted="382787" running="13827" waiting="11" ended="368960" arrived="368960" collisions="2658" teleports="0" halting="5399" stopped="162" meanWaitingTime="1.51" meanTravelTime="1179.08" meanSpeed="8.14" meanSpeedRelative="0.52" discarded="0" duration="426"/>
+    <step time="52544.00" loaded="388123" inserted="382794" running="13823" waiting="12" ended="368971" arrived="368971" collisions="2658" teleports="0" halting="5436" stopped="165" meanWaitingTime="1.51" meanTravelTime="1
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -17,5 +17,5 @@ st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
-Warning: Vehicle 'bus_30300053.32' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=52221.00.
-Warning: Vehicle 'bus_30300053.32' performs eme
+Warning: No connection between stop 'stop_8002997' and stop 'stop_8002961' found.
+Warning: No
