@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T19:24:17
+﻿updated 2026-12-06T19:26:21
 sumo running: True
-    <step time="20901.00" loaded="30831" inserted="23704" running="1379" waiting="0" ended="22325" arrived="22325" collisions="82" teleports="0" halting="440" stopped="20" meanWaitingTime="0.63" meanTravelTime="1268.79" meanSpeed="9.50" meanSpeedRelative="0.57" discarded="0" duration="40"/>
-    <step time="20902.00" loaded="30831" inserted="23706" running="1381" waiting="0" ended="22325" arrived="22325" collisions="82" teleports="0" halting="446" stopped="19" meanWaitingTime="0.63" meanTravelTime="1268.79" meanSpeed="9.59" meanSpeedRelative="0.58" discarded="0" duration="42"/>
-    <step time="20903.00" loaded="30831" inserted="23708" ru
+    <step time="21880.00" loaded="33090" inserted="26187" running="2651" waiting="3" ended="23536" arrived="23536" collisions="84" teleports="0" halting="884" stopped="42" meanWaitingTime="0.65" meanTravelTime="1258.07" meanSpeed="8.56" meanSpeedRelative="0.59" discarded="0" duration="81"/>
+    <step time="21881.00" loaded="33090" inserted="26192" running="2655" waiting="3" ended="23537" arrived="23537" collisions="84" teleports="0" halting="908" stopped="40" meanWaitingTime="0.65" meanTravelTime="1258.05" meanSpeed="8.50" meanSpeedRelative="0.58" discarded="0" duration="54"/>
+    <step time="21882.00" loaded="33090" inserted="26197" running="2657" waiting="3" ended="23540"
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -11,9 +11,10 @@ st_16200.00.xml.gz
 st_1800.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
+st_21600.00.xml.gz
 st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: Vehicle 'h05_1756'; junction collision with vehicle 'h05f_2562', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.06, time=19822.00, stage=move.
-Warning: Vehicle 'h05_2655'; junction collision with vehicle 'h05f_3670', lane=':cluster_12599742068_125
+Warning: No connection between stop 'ts_sw_116_117' and stop 'stop_8007565' found.
+Warning: No conne
