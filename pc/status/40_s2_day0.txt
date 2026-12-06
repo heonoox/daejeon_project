@@ -18,3 +18,17 @@
 12-06 21:14:09 결과 복사 bus_rescue.csv 0MB
 12-06 21:14:09 결과 복사 run.out 0MB
 12-06 21:14:09 실행 1 state=C:\tram\pcrun\runs\s2day_0\st_28800.00.xml.gz seed=802
+12-07 06:47:02 실행 1 끝 t=89999 멈춤=False Warning: Vehicle 'h23_4873' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=88738.00. Warning: Vehicle 'h23_4592' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=88779.00.
+12-07 06:47:02 결과 복사 stops.xml.gz 11MB
+12-07 06:47:02 결과 조각 tripinfo.xml.gz 119MB -> 3 조각
+12-07 06:47:02 결과 복사 person_summary.xml.gz 1MB
+12-07 06:47:02 결과 복사 edgedata.xml 29MB
+12-07 06:47:02 결과 복사 edgedata_vdslink.xml 13MB
+12-07 06:47:02 결과 복사 stats.xml 0MB
+12-07 06:47:02 결과 복사 summary.xml 18MB
+12-07 06:47:02 결과 복사 person_removed.csv 0MB
+12-07 06:47:02 결과 복사 replan.csv 1MB
+12-07 06:47:02 결과 복사 removed.csv 1MB
+12-07 06:47:02 결과 복사 bus_rescue.csv 1MB
+12-07 06:47:02 결과 복사 run.out 0MB
+12-07 06:47:02 완료

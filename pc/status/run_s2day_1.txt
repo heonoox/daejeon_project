@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T06:45:44
-sumo running: True
-    <step time="89144.00" loaded="719387" inserted="719387" running="242" waiting="0" ended="719145" arrived="719145" collisions="5806" teleports="0" halting="119" stopped="42" meanWaitingTime="1.44" meanTravelTime="1221.72" meanSpeed="5.60" meanSpeedRelative="0.40" discarded="0" duration="32"/>
-    <step time="89145.00" loaded="719387" inserted="719387" running="242" waiting="0" ended="719145" arrived="719145" collisions="5806" teleports="0" halting="116" stopped="40" meanWaitingTime="1.44" meanTravelTime="1221.72" meanSpeed="5.51" meanSpeedRelative="0.40" discarded="0" duration="33"/>
-    <step time="89146.00" loaded="719387" inserted="719387" running="241"
+﻿updated 2026-12-07T06:47:48
+sumo running: False
+    <step time="89998.00" loaded="719387" inserted="719387" running="154" waiting="0" ended="719233" arrived="719233" collisions="5806" teleports="0" halting="69" stopped="19" meanWaitingTime="1.44" meanTravelTime="1222.63" meanSpeed="5.30" meanSpeedRelative="0.37" discarded="0" duration="32"/>
+    <step time="89999.00" loaded="719387" inserted="719387" running="153" waiting="0" ended="719234" arrived="719234" collisions="5806" teleports="0" halting="67" stopped="17" meanWaitingTime="1.44" meanTravelTime="1222.64" meanSpeed="5.18" meanSpeedRelative="0.36" discarded="0" duration="31"/>
+</summary>
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -37,5 +37,5 @@ st_82800.00.xml.gz
 st_84600.00.xml.gz
 st_86400.00.xml.gz
 st_88200.00.xml.gz
-Warning: Vehicle 'h23_3456' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00, time=87756.00.
-Warning: Vehicl
+DijkstraRouter answered 204476 queries and explored 106946.09 edges on average.
+DijkstraRouter spent 3130.74s answering queries (15.31ms on average).
