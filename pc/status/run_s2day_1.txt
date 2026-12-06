@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T06:24:55
+﻿updated 2026-12-07T06:27:02
 sumo running: True
-    <step time="80548.00" loaded="707475" inserted="706337" running="7139" waiting="3" ended="699198" arrived="699198" collisions="5694" teleports="0" halting="2790" stopped="157" meanWaitingTime="1.45" meanTravelTime="1202.72" meanSpeed="8.41" meanSpeedRelative="0.52" discarded="0" duration="313"/>
-    <step time="80549.00" loaded="707475" inserted="706344" running="7142" waiting="3" ended="699202" arrived="699202" collisions="5694" teleports="0" halting="2808" stopped="162" meanWaitingTime="1.45" meanTravelTime="1202.72" meanSpeed="8.44" meanSpeedRelative="0.52" discarded="0" duration="271"/>
-    <step time="80550.00" loaded="707475" inserted="706351" running="7142" waiting="3" ended="699209" arrived="699209" collisions="5694" teleports="0" halting="2715" stopped="153" mea
+    <step time="80997.00" loaded="709296" inserted="708468" running="6779" waiting="1" ended="701689" arrived="701689" collisions="5712" teleports="0" halting="2732" stopped="143" meanWaitingTime="1.44" meanTravelTime="1203.40" meanSpeed="8.26" meanSpeedRelative="0.51" discarded="0" duration="307"/>
+    <step time="80998.00" loaded="709296" inserted="708471" running="6775" waiting="1" ended="701696" arrived="701696" collisions="5712" teleports="0" halting="2733" stopped="144" meanWaitingTime="1.44" meanTravelTime="1203.41" meanSpeed="8.25" meanSpeedRelative="0.51" discarded="0" duration="373"/>
+    <step time="80999.00" loaded="709296" inserted="708476" running="6777" waiting="1" ended="701699" arrived="701699" collisions="5712" teleports="0" halting="2750" stopped="136" meanWaitingTime="1.44"
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -32,5 +32,6 @@ st_73800.00.xml.gz
 st_75600.00.xml.gz
 st_77400.00.xml.gz
 st_79200.00.xml.gz
-Warning: Vehicle 'h21_3005_d3799' performs emergency braking on lane '26179257_1' with decel=9.00, wished=4.50, severity=1.00, time=80382.00.
-Warning: Vehicle 'bus_30300041.64'; collision with vehicl
+st_81000.00.xml.gz
+Warning: Vehicle 'h21_10710'; junction collision with vehicle 'h22_3808', lane=':cluster_1563588625_312218938_4_1', gap=-6.20, time=80950.00, stage=move.
+Warning: Teleporting person 'pb258467x' from veh
