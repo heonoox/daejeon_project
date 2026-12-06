@@ -1,0 +1,1 @@
+﻿12-06 13:34:25 시작 gui=C:\Users\hunwo\AppData\Local\Programs\Python\Python313\Lib\site-packages\sumo\bin\sumo-gui.exe exists=True
