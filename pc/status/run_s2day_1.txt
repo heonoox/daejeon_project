@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T01:27:55
+﻿updated 2026-12-07T01:29:59
 sumo running: True
-    <step time="52542.00" loaded="388123" inserted="382774" running="13828" waiting="11" ended="368946" arrived="368946" collisions="2658" teleports="0" halting="5391" stopped="159" meanWaitingTime="1.51" meanTravelTime="1179.10" meanSpeed="8.15" meanSpeedRelative="0.52" discarded="0" duration="292"/>
-    <step time="52543.00" loaded="388123" inserted="382787" running="13827" waiting="11" ended="368960" arrived="368960" collisions="2658" teleports="0" halting="5399" stopped="162" meanWaitingTime="1.51" meanTravelTime="1179.08" meanSpeed="8.14" meanSpeedRelative="0.52" discarded="0" duration="426"/>
-    <step time="52544.00" loaded="388123" inserted="382794" running="13823" waiting="12" ended="368971" arrived="368971" collisions="2658" teleports="0" halting="5436" stopped="165" meanWaitingTime="1.51" meanTravelTime="1
+    <step time="52786.00" loaded="390430" inserted="385656" running="13741" waiting="11" ended="371915" arrived="371915" collisions="2687" teleports="0" halting="5592" stopped="144" meanWaitingTime="1.50" meanTravelTime="1179.02" meanSpeed="7.95" meanSpeedRelative="0.50" discarded="0" duration="360"/>
+    <step time="52787.00" loaded="390430" inserted="385664" running="13741" waiting="11" ended="371923" arrived="371923" collisions="2687" teleports="0" halting="5635" stopped="140" meanWaitingTime="1.50" meanTravelTime="1179.02" meanSpeed="7.92" meanSpeedRelative="0.50" discarded="0" duration="428"/>
+    <step time="52
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -17,5 +17,5 @@ st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
-Warning: No connection between stop 'stop_8002997' and stop 'stop_8002961' found.
-Warning: No
+Warning: Vehicle 'bus_30300004.19' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=52784.00.
+Warning: Vehicle 'bus_30300004.19' performs emergency stop at the end of lane '-468281987#2_0' because of a red
