@@ -1,9 +1,9 @@
-﻿updated 2026-12-06T15:44:42
+﻿updated 2026-12-06T15:46:46
 sumo running: True
-    <step time="55887.00" loaded="431161" inserted="427384" running="16093" waiting="14" ended="411291" arrived="411291" collisions="230" teleports="0" halting="5959" stopped="124" meanWaitingTime="1.31" meanTravelTime="1173.89" meanSpeed="8.17" meanSpeedRelative="0.52" discarded="0" duration="569"/>
-    <step time="55888.00" loaded="431161" inserted="427397" running="16094" waiting="15" ended="411303" arrived="411303" collisions="230" teleports="0" halting="5990" stopped="125" meanWaitingTime="1.31" meanTravelTime="1173.89" meanSpeed="8.15" meanSpeedRelative="0.52" discarded="0" duration="798"/>
-    <step time="55889.00" loaded="431161" inserted="427413" running="16103" waiting="15"
+    <step time="56090.00" loaded="433923" inserted="430233" running="16131" waiting="13" ended="414102" arrived="414102" collisions="249" teleports="0" halting="6244" stopped="150" meanWaitingTime="1.31" meanTravelTime="1173.63" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" duration="660"/>
+    <step time="56091.00" loaded="433923" inserted="430249" running="16132" waiting="13" ended="414117" arrived="414117" collisions="249" teleports="0" halting="6278" stopped="148" meanWaitingTime="1.31" meanTravelTime="1173.65" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" duration="429"/>
+    <step time="56092.00" loaded="433923" inserted="430261" running="16132" waiting="13" ended="414129" arrived="414129" collisions="249" teleports="0" halting="6291" stopped="151" meanWaitingTime="1.31" meanTravelTime="1
 st_54000.00.xml.gz
 st_55800.00.xml.gz
-Warning: Vehicle 'h15_2058'; junction collision with vehicle 'h15_6514', lane=':cluster_5859908451_cluster_11341314552_11952286130_11952286143_11952286144_#2more_18_0', gap=-6.22, time=55878.00, stage=move.
-Wa
+Warning: Vehicle 'bus_30300088.41' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=56015.00.
+Warning: Vehicle 'h15f_8296_d17701'; junction collision with vehicle 'h15f_513_d10243', lane=':cluster_278191530_89478294
