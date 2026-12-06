@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T05:03:59
+﻿updated 2026-12-07T05:06:04
 sumo running: True
-    <step time="69926.00" loaded="635757" inserted="632729" running="12885" waiting="11" ended="619844" arrived="619844" collisions="4999" teleports="0" halting="4980" stopped="154" meanWaitingTime="1.41" meanTravelTime="1182.05" meanSpeed="8.08" meanSpeedRelative="0.51" discarded="0" duration="898"/>
-    <step time="69927.00" loaded="635757" inserted="632742" running="12891" waiting="11" ended="619851" arrived="619851" collisions="4999" teleports="0" halting="5015" stopped="159" meanWaitingTime="1.41" meanTravelTime="1182.04" meanSpeed="8.09" meanSpeedRelative="0.51" discarded="0" duration="847"/>
-    <step time="69928.00" loaded="635757" inserted="632748" running="12888" waiting="11" ended="
+    <step time="70047.00" loaded="635757" inserted="633721" running="12595" waiting="11" ended="621126" arrived="621126" collisions="5006" teleports="0" halting="5373" stopped="160" meanWaitingTime="1.41" meanTravelTime="1182.56" meanSpeed="7.59" meanSpeedRelative="0.48" discarded="0" duration="767"/>
+    <step time="70048.00" loaded="635757" inserted="633726" running="12585" waiting="11" ended="621141" arrived="621141" collisions="5006" teleports="0" halting="5374" stopped="150" meanWaitingTime="1.41" meanTravelTime="1182.56" meanSpeed="7.59" meanSpeedRelative="0.48" discarded="0" duration="1503"/>
+    <step time="70049.00" loaded="635757" inserted="633735" running="12578" waiting="11" ended="621157" arrived="621157" collisions="5006" teleports="0" halting="5406" stopped="153" meanWaitingTime="1.41" meanTravelTime="1182.57" meanSpeed="7.58" meanSpeedRelative="0.48" di
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -26,5 +26,5 @@ st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_236_237' found.
-Wa
+Warning: Vehicle 'bus_30300108.33' performs emergency stop at the end of lane '53259881#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=70055.00.
+Warning: No con
