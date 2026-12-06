@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T19:36:43
+﻿updated 2026-12-06T19:38:49
 sumo running: True
-    <step time="24119.00" loaded="47072" inserted="39493" running="6731" waiting="0" ended="32762" arrived="32762" collisions="132" teleports="0" halting="2325" stopped="68" meanWaitingTime="0.82" meanTravelTime="1121.59" meanSpeed="9.22" meanSpeedRelative="0.57" discarded="0" duration="242"/>
-    <step time="24120.00" loaded="47072" inserted="39507" running="6733" waiting="0" ended="32774" arrived="32774" collisions="132" teleports="0" halting="2219" stopped="70" meanWaitingTime="0.82" meanTravelTime="1121.41" meanSpeed="9.20" meanSpeedRelative="0.57" discarded="0" duration="471"/>
-    <step time="24121.00" loaded="47072" inserted="39515" running="6735" waiting="0" ended="32780" arrived="32780" collisions="132" teleports="0" halting="2205" stopped="68" meanWaitingTime="0.82"
+    <step time="24508.00" loaded="49359" inserted="41764" running="6906" waiting="0" ended="34858" arrived="34858" collisions="146" teleports="0" halting="2058" stopped="65" meanWaitingTime="0.82" meanTravelTime="1114.73" meanSpeed="9.69" meanSpeedRelative="0.60" discarded="0" duration="240"/>
+    <step time="24509.00" loaded="49359" inserted="41767" running="6908" waiting="0" ended="34859" arrived="34859" collisions="146" teleports="0" halting="2081" stopped="65" meanWaitingTime="0.82" meanTravelTime="1114.78" meanSpeed="9.70" meanSpeedRelative="0.60" discarded="0" duration="297"/>
+    <step time="24510.00" loaded="49359" inserted="41771" running="6907" waiting="0" ended="34864" arrived="34864" collisions="
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -17,5 +17,5 @@ st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: Vehicle 'h06f_7475' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=24110.00.
-Warning: Vehicle 'h06_7114' performs emergency braking on lane '87137620#1_1' with decel=9.00, wished=4.50, severity
+Warning: No connection between stop 'stop_8007275' and stop 'stop_8002243' found.
+Warning: Vehicle 'h06_6756' performs emergency
