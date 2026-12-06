@@ -1,13 +1,14 @@
-﻿updated 2026-12-06T18:05:21
+﻿updated 2026-12-06T18:07:25
 sumo running: True
-    <step time="24898.00" loaded="50874" inserted="44053" running="6992" waiting="2" ended="37061" arrived="37061" collisions="125" teleports="0" halting="2425" stopped="85" meanWaitingTime="0.81" meanTravelTime="1110.83" meanSpeed="9.18" meanSpeedRelative="0.57" discarded="0" duration="337"/>
-    <step time="24899.00" loaded="50874" inserted="44064" running="6997" waiting="1" ended="37067" arrived="37067" collisions="125" teleports="0" halting="2443" stopped="88" meanWaitingTime="0.81" meanTravelTime="1110.79" meanSpeed="9.17" meanSpeedRelative="0.57" discarded="0" duration="232"/>
-    <step time="24900.00" loaded="50874" inserted="44073" running="6996" waiting="2" ended="37077" arrived="37077" collisions="125" teleports="0" halting="2369" stopped="87" meanWaitingTime="0.81" meanTravelTime=
+    <step time="25231.00" loaded="54020" inserted="46249" running="7322" waiting="0" ended="38927" arrived="38927" collisions="138" teleports="0" halting="2775" stopped="92" meanWaitingTime="0.80" meanTravelTime="1108.86" meanSpeed="8.64" meanSpeedRelative="0.55" discarded="0" duration="682"/>
+    <step time="25232.00" loaded="54020" inserted="46263" running="7328" waiting="0" ended="38935" arrived="38935" collisions="138" teleports="0" halting="2780" stopped="91" meanWaitingTime="0.80" meanTravelTime="1108.84" meanSpeed="8.62" meanSpeedRelative="0.55" discarded="0" duration="465"/>
+    <step time="25233.00" loaded="54020" inserted="46280" running="7340" waiting="0" ended="38940" arrived="38940" collisions="138" teleports="0" halting="2802" stopped="87" meanWaitingTime="0.80" meanTravelTime="1108.84" meanSpeed="8.58
 st_14400.00.xml.gz
 st_16200.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
 st_21600.00.xml.gz
 st_23400.00.xml.gz
-Warning: Vehicle 'h06f_3460'; junction collision with vehicle 'h06f_6383', lane=':cluster_8954523238_8954523246_9_0', gap=-6.37, time=24693.00, stage=move.
-Warning: No connection between stop 'stop_8002974' and stop 'ts_sw_117_118' found.
+st_25200.00.xml.gz
+Warning: No connection between stop 'stop_8007271' and stop 'stop_8007518' found.
+Warning: Vehicle 'h06f_2832_d42'; junction collisio
