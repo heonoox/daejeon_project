@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T04:55:41
+﻿updated 2026-12-07T04:57:45
 sumo running: True
-    <step time="69412.00" loaded="630716" inserted="628291" running="14225" waiting="10" ended="614066" arrived="614066" collisions="4959" teleports="0" halting="5939" stopped="150" meanWaitingTime="1.41" meanTravelTime="1179.22" meanSpeed="7.69" meanSpeedRelative="0.48" discarded="0" duration="909"/>
-    <step time="69413.00" loaded="630716" inserted="628305" running="14228" waiting="10" ended="614077" arrived="614077" collisions="4959" teleports="0" halting="5935" stopped="147" meanWaitingTime="1.41" meanTravelTime="1179.22" meanSpeed="7.70" meanSpeedRelative="0.49" discarded="0" duration="881"/>
-    <step time="69414.00" loaded="630716" inserted="628313" running="14227" waiting="10" ended="614086" arrived="614086" collisi
+    <step time="69534.00" loaded="632492" inserted="629351" running="13832" waiting="8" ended="615519" arrived="615519" collisions="4973" teleports="0" halting="5649" stopped="135" meanWaitingTime="1.41" meanTravelTime="1180.03" meanSpeed="7.86" meanSpeedRelative="0.50" discarded="0" duration="922"/>
+    <step time="69535.00" loaded="632492" inserted="629363" running="13826" waiting="8" ended="615537" arrived="615537" collisions="4973" teleports="0" halting="5609" stopped="131" meanWaitingTime="1.41" meanTravelTime="1180.02" meanSpeed="7.85" meanSpeedRelative="0.50" discarded="0" duration="1150"/>
+    <step time="69536.00" loaded="632492" inserted="629368" running="13825" waiting="
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -26,5 +26,5 @@ st_63000.00.xml.gz
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_236_237' found.
-Warning: No connection between edge '
+Warning: Vehicle 'bus_30300001.20' performs emergency stop at the end of lane '468281987#2_1' because of a red traffic light (decel=0.00, offset=4.00), time=69542.00.
+Warning: Vehicle 'bus_30300037.73' performs emergency stop at the end of lane '774889140#3_0' because of a red traffic light (decel=0.00, offs
