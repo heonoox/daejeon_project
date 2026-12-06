@@ -45,6 +45,16 @@ const slide = (title, sub) => {
   s.addText(sub, { placeholder: "body" });
   return s;
 };
+const HRS = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i).padStart(2, "0"));
+const big = (s, x, y, w, num, label, col) => {
+  card(s, x, y, w, 1.45);
+  T(s, num, { x: x + 0.25, y: y + 0.12, w: w - 0.4, h: 0.7, fontSize: 32, bold: true, color: col || C.accent1, valign: "middle" });
+  T(s, label, { x: x + 0.25, y: y + 0.85, w: w - 0.4, h: 0.5, fontSize: 13, color: C.text1 });
+};
+const band = (s, head, text) => {
+  s.addShape(pres.ShapeType.roundRect, { x: 0.5, y: 6.0, w: 12.3, h: 0.8, rectRadius: 0.1, fill: { color: C.text2 }, line: { type: "none" } });
+  T(s, [{ text: head + "  ", options: { bold: true, color: C.accent2 } }, { text, options: { color: C.background1 } }], { x: 0.8, y: 6.0, w: 11.7, h: 0.8, fontSize: 16, valign: "middle" });
+};
 pres.addSection({ title: "정적 분석" });
 
 // 1. 문제
@@ -120,6 +130,28 @@ pres.addSection({ title: "정적 분석" });
   T(s, "보행 신호 기준(일반 1.0, 노인보호구역 0.8 m/s)보다 느린 노인까지 놓치지 않으려고 0.7 m/s로 정했습니다.\n문제제기부터 대상 동 선정, 버스 넘침, 출퇴근 시간, SUMO까지 모두 0.7 m/s입니다.", { x: 4.0, y: 5.3, w: 8.5, h: 1.1, fontSize: 15, valign: "middle" });
   s.addNotes("노약자는 65세 이상으로 정했습니다. 노인 걷는 속도는 0.7 m/s, 15분 동안 걸을 수 있는 거리는 실제 길 630 m, 직선으로 485 m입니다. 지선 버스는 시속 14.4 km, 간선 버스는 대전교통포털 실측 구간 속도를 썼습니다. 보행 신호 기준보다 느린 노인까지 놓치지 않으려는 값이고, 정적 분석과 SUMO 모두 이 값으로 통일했습니다.");
 }
+
+// 3-1. 데이터 속 버스 속도 (교통포털 실측)
+{
+  // 실측: public/data/bus/route_segment_speed.json 평일, 노선마다 시간대 구간 속도 조화평균 → 125개 노선 분포 (ppt/대화_분석/전체노선_실측속도.py)
+  const s = slide("대전 버스는 실제로 시속 몇 km로 달리나", "교통포털 버스 통행속도 (평일 10일 평균)  ·  대전 전체 125개 노선  ·  기존 버스는 이 속도로 계산");
+  const lab = HRS(6, 23).map((h) => h + "시");
+  const SP = {
+    "상위 25% 노선": [23.1, 21.1, 19.3, 20.0, 20.0, 19.7, 19.6, 19.3, 19.2, 18.7, 18.4, 18.0, 17.7, 19.1, 19.7, 20.4, 21.8, 21.8],
+    "전체 노선 중앙값": [21.1, 18.6, 16.5, 17.4, 17.9, 17.9, 17.7, 17.5, 17.2, 16.8, 16.1, 15.7, 15.3, 17.0, 17.7, 18.6, 19.9, 20.0],
+    "하위 25% 노선": [19.7, 17.3, 15.4, 16.0, 16.5, 16.4, 16.4, 16.1, 15.8, 15.3, 14.8, 14.4, 14.0, 15.9, 16.7, 17.5, 18.9, 18.9],
+  };
+  s.addChart(pres.ChartType.line, Object.entries(SP).map(([name, values]) => ({ name, labels: lab, values })),
+    Object.assign(chartBase(), { x: 0.5, y: 1.6, w: 8.2, h: 4.2, chartColors: ["9FB3C2", H.accent1, "9FB3C2"], lineSize: 3, lineDataSymbolSize: 5, showValue: false,
+      valAxisMinVal: 10, valAxisMaxVal: 24, valAxisLabelFormatCode: "0", showLegend: true, legendPos: "t", legendFontSize: 12, title: "평일 시간대별 버스 속도 (km/h)", catAxisLabelFontSize: 10 }));
+  big(s, 9.0, 1.6, 3.8, "15.3", "가장 느린 퇴근 18시 (중앙값, km/h)", C.accent4);
+  big(s, 9.0, 3.2, 3.8, "16.5~17.9", "출근 08시 · 낮 09~14시 (km/h)", C.accent1);
+  big(s, 9.0, 4.8, 3.8, "16.5", "시간표 속도 141개 노선 중앙값", C.accent2);
+  band(s, "지선 14.4 km/h", "전체 노선 실측 · 시간표(16.5)보다 느린 값  →  지선 운행 시간을 넉넉하게 잡은 보수적인 계산");
+  s.addNotes("대전 버스가 실제로 몇 km로 달리는지 교통포털 버스 통행속도, 평일 10일 평균으로 봤습니다. 대전 전체 125개 노선의 시간대별 속도입니다. 가운데 선이 중앙값, 위아래 선이 상위와 하위 25% 노선입니다. 가장 느린 퇴근 18시가 시속 15.3 km, 출근 08시와 낮 시간은 16.5에서 17.9 km입니다. 노선 정보의 운행거리를 운행시간으로 나눈 시간표 속도는 정차까지 포함해 141개 노선 중앙값 16.5 km입니다. 정적 분석에서 기존 버스는 이 실측 구간 속도를 그대로 썼고, 새로 만드는 지선만 시속 14.4 km로 계산했습니다. 14.4는 전체 노선 실측과 시간표 속도보다 느린 값이라 지선 운행 시간을 넉넉하게 잡은 보수적인 계산입니다.");
+}
+
+
 
 // 4. 트램 수요 → 감차
 {
