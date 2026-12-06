@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T00:04:48
+﻿updated 2026-12-07T00:06:52
 sumo running: True
-    <step time="43362.00" loaded="280112" inserted="273988" running="12274" waiting="34" ended="261714" arrived="261714" collisions="1705" teleports="0" halting="4112" stopped="159" meanWaitingTime="1.26" meanTravelTime="1173.44" meanSpeed="8.68" meanSpeedRelative="0.56" discarded="0" duration="883"/>
-    <step time="43363.00" loaded="280112" inserted="274004" running="12281" waiting="33" ended="261723" arrived="261723" collisions="1705" teleports="0" halting="4095" stopped="162" meanWaitingTime="1.26" meanTravelTime="1173.43" meanSpeed="8.70" meanSpeedRelative="0.56" discarded="0" duration="541"/>
-    <step time="
+    <step time="43605.00" loaded="282579" inserted="276957" running="12627" waiting="33" ended="264330" arrived="264330" collisions="1727" teleports="0" halting="4628" stopped="162" meanWaitingTime="1.26" meanTravelTime="1172.85" meanSpeed="8.42" meanSpeedRelative="0.54" discarded="0" duration="312"/>
+    <step time="43606.00" loaded="282579" inserted="276968" running="12629" waiting="33" ended="264339" arrived="264339" collisions="1727" teleports="0" halting="4617" stopped="159" meanWaitingTime="1.26" meanTravelTime="1172.83" meanSpeed="8.43" meanSpeedRelative="0.54" discarded="0" duration="698"/>
+    <step time="43607.00" loaded="282579" inserted="276980" running="12630" waiting="33" ended="264350" arrived="26
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -12,5 +12,5 @@ st_37800.00.xml.gz
 st_39600.00.xml.gz
 st_41400.00.xml.gz
 st_43200.00.xml.gz
-Warning: Vehicle 'h11_11411' performs emergency braking on lane '41015703_2' with decel=9.00, wished=4.50, severity=1.00, time=43344.00.
-Warning: Vehicle 'h11_12179' performs emergency braking on lane '657116022#3-Add
+Warning: No connection between stop 'stop_8001167' and stop 'stop_8001166' found.
+Warning: Vehicle 'bus_30300108.11' performs emergency stop at the end of lane '53259881#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=4
