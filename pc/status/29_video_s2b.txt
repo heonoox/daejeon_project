@@ -1,1 +1,22 @@
 ﻿12-06 13:21:58 시작 gui=C:\Users\hunwo\AppData\Local\Programs\Python\Python313\Lib\site-packages\sumo\bin\sumo-gui.exe exists=True
+frame 0 30601.0
+frame 60 30661.0
+frame 120 30721.0
+frame 180 30781.0
+frame 240 30841.0
+frame 300 30901.0
+frame 360 30961.0
+frame 420 31021.0
+frame 480 31081.0
+frame 540 31141.0
+python.exe : IMAGEIO FFMPEG_WRITER WARNING: input image is not divisible by macro_block_size=8, resizing from (1590, 71
+4) to (1592, 720) to ensure video compatibility with most codecs and players. To prevent resizing, make your input imag
+e divisible by the macro_block_size or set the macro_block_size to 1 (risking incompatibility).
+At C:\tram\pcrun\pc\jobs\29_video_s2b.ps1:12 char:1
++ & $PY "$R\pc\video\record_s2.py" $R $GUI 2>&1 | Out-File -Append -Enc ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (IMAGEIO FFMPEG_...compatibility).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+영상 C:\tram\pcrun\pc\results\video\SUMO_2_출근_0830.mp4 21283089
+12-06 13:32:13 끝
