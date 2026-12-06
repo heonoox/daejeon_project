@@ -1,10 +1,10 @@
-﻿updated 2026-12-06T16:13:37
+﻿updated 2026-12-06T16:15:41
 sumo running: True
-    <step time="58777.00" loaded="476128" inserted="470895" running="17697" waiting="8" ended="453198" arrived="453198" collisions="532" teleports="0" halting="7167" stopped="148" meanWaitingTime="1.34" meanTravelTime="1166.89" meanSpeed="7.73" meanSpeedRelative="0.50" discarded="0" duration="485"/>
-    <step time="58778.00" loaded="476128" inserted="470912" running="17696" waiting="8" ended="453216" arrived="453216" collisions="532" teleports="0" halting="7148" stopped="149" meanWaitingTime="1.34" meanTravelTime="1166.89" meanSpeed="7.73" meanSpeedRelative="0.50" discarded="0" duration="575"/>
-    <step time="58779.00" loaded="476128" inserted="470934" running="17710" waiting="7" ended="453224" arrived="453224" collisions="532" teleports="0" halting="7168" stopped="147" meanWaitingTime="1.34" meanTravelTime="1166.88" m
+    <step time="58968.00" loaded="479262" inserted="473937" running="17718" waiting="8" ended="456219" arrived="456219" collisions="561" teleports="0" halting="6719" stopped="146" meanWaitingTime="1.34" meanTravelTime="1166.46" meanSpeed="7.99" meanSpeedRelative="0.52" discarded="0" duration="429"/>
+    <step time="58969.00" loaded="479262" inserted="473953" running="17721" waiting="8" ended="456232" arrived="456232" collisions="561" teleports="0" halting="6728" stopped="143" meanWaitingTime="1.34" meanTravelTime="1166.45" meanSpeed="7.97" meanSpeedRelative="0.52" discarded="0" duration="560"/>
+    <step t
 st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
-Warning: Vehicle 'h16f_3249'; junction collision with vehicle 'h16_9154_d27666', lane=':315808772_25_0', gap=-6.46, time=58782.00, stage=move.
-Warning: Vehicle 'bus_30300090.34' performs emergency stop at the end of lane '481846693#1_0' be
+Warning: Vehicle 'bus_30300040.69' performs emergency stop at the end of lane '38141837#19_0' because of a red traffic light (decel=0.00, offset=4.00), time=58953.00.
+Warning: Vehicle 'bus_30300040.69'
