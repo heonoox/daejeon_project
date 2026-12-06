@@ -1,8 +1,9 @@
-﻿updated 2026-12-06T15:42:36
+﻿updated 2026-12-06T15:44:42
 sumo running: True
-    <step time="55683.00" loaded="428244" inserted="424361" running="15823" waiting="14" ended="408538" arrived="408538" collisions="200" teleports="0" halting="5817" stopped="147" meanWaitingTime="1.32" meanTravelTime="1174.57" meanSpeed="8.25" meanSpeedRelative="0.53" discarded="0" duration="596"/>
-    <step time="55684.00" loaded="428244" inserted="424375" running="15819" waiting="13" ended="408556" arrived="408556" collisions="201" teleports="0" halting="5813" stopped="156" meanWaitingTime="1.32" meanTravelTime="1174.67" meanSpeed="8.26" meanSpeedRelative="0.53" discarded="0" duration="660"/>
-    <step time="55685.00" loaded="428244" inserted="424396" running="15830" waiting="13" ended="408566" arrived="408566" collisions="202" teleports="0" halting="5812" stopped="155" meanWaitingTime="1.32" meanTravelTime="1174.66" meanSpeed="8.27" meanSpeedRel
+    <step time="55887.00" loaded="431161" inserted="427384" running="16093" waiting="14" ended="411291" arrived="411291" collisions="230" teleports="0" halting="5959" stopped="124" meanWaitingTime="1.31" meanTravelTime="1173.89" meanSpeed="8.17" meanSpeedRelative="0.52" discarded="0" duration="569"/>
+    <step time="55888.00" loaded="431161" inserted="427397" running="16094" waiting="15" ended="411303" arrived="411303" collisions="230" teleports="0" halting="5990" stopped="125" meanWaitingTime="1.31" meanTravelTime="1173.89" meanSpeed="8.15" meanSpeedRelative="0.52" discarded="0" duration="798"/>
+    <step time="55889.00" loaded="431161" inserted="427413" running="16103" waiting="15"
 st_54000.00.xml.gz
-Warning: Vehicle 'bus_30300003.14' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=55686.00.
-Warning: Vehicle 'bus_30300039.20' performs emerge
+st_55800.00.xml.gz
+Warning: Vehicle 'h15_2058'; junction collision with vehicle 'h15_6514', lane=':cluster_5859908451_cluster_11341314552_11952286130_11952286143_11952286144_#2more_18_0', gap=-6.22, time=55878.00, stage=move.
+Wa
