@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T19:30:30
+﻿updated 2026-12-06T19:32:34
 sumo running: True
-    <step time="22897.00" loaded="38902" inserted="32216" running="5320" waiting="4" ended="26896" arrived="26896" collisions="98" teleports="0" halting="1706" stopped="48" meanWaitingTime="0.74" meanTravelTime="1185.39" meanSpeed="9.51" meanSpeedRelative="0.59" discarded="0" duration="167"/>
-    <step time="22898.00" loaded="38902" inserted="32220" running="5322" waiting="5" ended="26898" arrived="26898" collisions="98" teleports="0" halting="1712" stopped="45" meanWaitingTime="0.74" meanTravelTime="1185.37" meanSpeed="9.50" meanSpeedRelative="0.59" discarded="0" duration="179"/>
-    <step time="22899.00" loaded="40106" inserted="32225" running="5326" waiting="5" ended="26899" arrived="26899" collisions="98" teleports="0" halting="1711" stopped="47" meanWaitingTime="0.74" meanTravelTime="1185.33" m
+    <step time="23328.00" loaded="42410" inserted="34798" running="5869" waiting="2" ended="28929" arrived="28929" collisions="113" teleports="0" halting="1895" stopped="65" meanWaitingTime="0.79" meanTravelTime="1155.18" meanSpeed="9.59" meanSpeedRelative="0.59" discarded="0" duration="274"/>
+    <step time="23329.00" loaded="42410" inserted="34800" running="5864" waiting="2" ended="28936" arrived="28936" collisions="113" teleports="0" halting="1921" stopped="66" meanWaitingTime="0.79" meanTravelTime="1155.29" meanSpeed="9.56" meanSpeedRelative="0.59" discarded="0" duration="194"/>
+    <step time="23330.00" loaded="42410" inserted="34808" running="58
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -16,5 +16,5 @@ st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: Vehicle 'h06_1511' performs emergency braking on lane '1288729487_1' with decel=9.00, wished=4.50, severity=1.00, time=22352.00.
-Warning: No connection between stop 'stop_8002402' and stop 'stop_8002403' foun
+Warning: No connection between stop 'stop_8005997' and stop 'stop_8005996' found.
+Warning: Vehicle 'h06_4376'; junction collision with vehicle 'h06_
