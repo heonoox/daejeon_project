@@ -1,8 +1,8 @@
-﻿updated 2026-12-06T15:17:48
+﻿updated 2026-12-06T15:19:52
 sumo running: True
-    <step time="54351.00" loaded="410956" inserted="405088" running="14360" waiting="10" ended="390728" arrived="390728" collisions="32" teleports="0" halting="5509" stopped="160" meanWaitingTime="1.33" meanTravelTime="1179.92" meanSpeed="8.05" meanSpeedRelative="0.52" discarded="0" duration="544"/>
-    <step time="54352.00" loaded="410956" inserted="405096" running="14360" waiting="10" ended="390736" arrived="390736" collisions="32" teleports="0" halting="5487" stopped="160" meanWaitingTime="1.33" meanTravelTime="1179.92" meanSpeed="8.06" meanSpeedRelative="0.52" discarded="0" duration="487"/>
-    <step time="54353.00" loaded="410956" inserted="405104" running="14356" waiting="10" ended="390748" arrived="390748" collisions="32" teleports="0" halting="5513" stopped="161" meanWaitingTime="1.33" meanTravelTime="1179.90" meanSpeed="8.07" meanSpeedRelative="0.52"
+    <step time="54597.00" loaded="413797" inserted="408653" running="14859" waiting="11" ended="393794" arrived="393794" collisions="58" teleports="0" halting="6016" stopped="144" meanWaitingTime="1.32" meanTravelTime="1179.30" meanSpeed="7.80" meanSpeedRelative="0.50" discarded="0" duration="590"/>
+    <step time="54598.00" loaded="413797" inserted="408674" running="14867" waiting="11" ended="393807" arrived="393807" collisions="58" teleports="0" halting="6017" stopped="146" meanWaitingTime="1.32" meanTravelTime="1179.28" meanSpeed="7.79" meanSpeedRelative="0.50" discarded="0" duration="355"/>
+    <step time="54599.00" loaded="413797" inserted="408680" running="14862" waiting="10
 st_54000.00.xml.gz
-Warning: No connection between stop 'stop_8002419' and stop 'stop_8001166' found.
-Warning: Vehicle 'h14
+Warning: No connection between stop 'ts_sw_118_117' and stop 'stop_8001169' found.
+Warning: Vehicle 'h14_111_d14664'; junction co
