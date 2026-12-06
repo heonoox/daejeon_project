@@ -1,1 +1,11 @@
 ﻿12-06 13:07:30 시작 gui=C:\Users\hunwo\AppData\Local\Programs\Python\Python313\Lib\site-packages\sumo\bin\sumo-gui.exe exists=True
+python.exe : 
+At C:\tram\pcrun\pc\jobs\28_video_s2.ps1:9 char:1
++ & $PY -m pip install --quiet pillow imageio imageio-ffmpeg numpy 2>&1 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+12-06 13:07:35 패키지 설치 끝
