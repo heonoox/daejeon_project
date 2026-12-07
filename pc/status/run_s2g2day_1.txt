@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T10:42:25
+﻿updated 2026-12-07T10:44:30
 sumo running: True
-    <step time="27122.00" loaded="82531" inserted="73750" running="16129" waiting="0" ended="57621" arrived="57621" collisions="7" teleports="0" halting="5778" stopped="116" meanWaitingTime="0.81" meanTravelTime="1032.06" meanSpeed="8.36" meanSpeedRelative="0.53" discarded="0" duration="1305"/>
-    <step time="27123.00" loaded="82531" inserted="73762" running="16121" waiting="1" ended="57641" arrived="57641" collisions="7" teleports="0" halting="5773" stopped="116" meanWaitingTime="0.81" meanTravelTime="1032.01" meanSpeed="8.38" meanSpeedRelative="0.53" discarded="0" duration="1091"/>
-    <step time="27124.00" loaded="82531" inserted="73774" running="16121" waiting="0" ended="57653" arrived="
+    <step time="27246.00" loaded="82531" inserted="75565" running="16370" waiting="4" ended="59195" arrived="59195" collisions="18" teleports="0" halting="6090" stopped="92" meanWaitingTime="0.81" meanTravelTime="1030.51" meanSpeed="8.25" meanSpeedRelative="0.53" discarded="0" duration="892"/>
+    <step time="27247.00" loaded="82531" inserted="75577" running="16368" waiting="3" ended="59209" arrived="59209" collisions="18" teleports="0" halting="6109" stopped="96" meanWaitingTime="0.81" meanTravelTime="1030.48" meanSpeed="8.26" meanSpeedRelative="0.53" discarded="0" duration="939"/>
+    <step time="27248.00" loaded="82531" inserted="75588" running="16366" waiting="2" ended="59222" arrived="59222" collisions="18" teleports="0" halting="6103" stopped="96" meanWaitingTime="0.81" meanTravelTime="1030.48" meanSpeed="8.25" meanSpeedRel
 st_27000.00.xml.gz
-Warning: Vehicle 'h07f_1052' performs emergency braking on lane ':cluster_4849256859_6313584580_6313584584_6313584586_#3more_27_0' with decel=9.00, wished=4.50, severity=1.00, time=27105.00.
-Warning: Vehicle 'h07f_8621'; junction collision with vehicle 'h07_1024_d1044', lane=':clust
+Warning: Vehicle 'h07f_9534_d11536'; junction collision with vehicle 'h07_8368', lane=':320868229_7_0', gap=-6.29, time=27180.00, stage=move.
+Warning: Vehicle 'h06_10308' performs emergency b
