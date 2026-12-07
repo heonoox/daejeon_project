@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T09:37:59
+﻿updated 2026-12-07T09:40:04
 sumo running: True
-    <step time="24482.00" loaded="48198" inserted="41601" running="6889" waiting="2" ended="34712" arrived="34712" collisions="141" teleports="0" halting="2518" stopped="91" meanWaitingTime="0.82" meanTravelTime="1114.15" meanSpeed="8.87" meanSpeedRelative="0.54" discarded="0" duration="476"/>
-    <step time="24483.00" loaded="48198" inserted="41608" running="6891" waiting="1" ended="34717" arrived="34717" collisions="141" teleports="0" halting="2530" stopped="90" meanWaitingTime="0.82" meanTravelTime="1114.14" meanSpeed="8.89" meanSpeedRelative="0.54" discarded="0" duration="377"/>
-    <step time="24484.00" loaded="48198" inserted="41610" running="6884" waiting="1
+    <step time="24884.00" loaded="50516" inserted="43968" running="7025" waiting="3" ended="36943" arrived="36943" collisions="154" teleports="0" halting="2343" stopped="95" meanWaitingTime="0.81" meanTravelTime="1109.06" meanSpeed="9.28" meanSpeedRelative="0.57" discarded="0" duration="279"/>
+    <step time="24885.00" loaded="50516" inserted="43975" running="7024" waiting="1" ended="36951" arrived="36951" collisions="154" teleports="0" halting="2329" stopped="99" meanWaitingTime="0.81" meanTravelTime="1109.02" meanSpeed="9.27" meanSpeedRelative="0.57" discarded="0" duration="373"/>
+    <step time="24886.00" loaded="50516" inserted="43980" running="7020" waiting="1" ended="36960" arrived="36960" collisions="154" teleports="0" halting="2321" stopped="101" meanWaitingTime="0.81" meanTravelTime="1108.89" meanSpeed="9.29" meanSpe
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -17,5 +17,5 @@ st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: No connection between stop 'stop_8002973' and stop 'ts_sw_119_118' found.
-Warning: Vehicle 'h06_11260_d1558'; junction collision with vehicle 'h06_7371', lane=':3987517276_4_0', gap=-6.39, time=241
+Warning: Vehicle 'h06_8439' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=24864.00.
+Warning: Vehicle 'h06f_5207'; junction collision with vehicle 'h06_8708', lane=':clust
