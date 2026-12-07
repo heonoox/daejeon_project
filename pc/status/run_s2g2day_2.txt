@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T16:06:00
+﻿updated 2026-12-07T16:08:06
 sumo running: True
-    <step time="53936.00" loaded="404766" inserted="399153" running="13388" waiting="6" ended="385765" arrived="385765" collisions="2978" teleports="0" halting="5207" stopped="161" meanWaitingTime="1.45" meanTravelTime="1180.59" meanSpeed="8.03" meanSpeedRelative="0.51" discarded="0" duration="406"/>
-    <step time="53937.00" loaded="404766" inserted="399159" running="13386" waiting="6" ended="385773" arrived="385773" collisions="2978" teleports="0" halting="5205" stopped="158" meanWaitingTime="1.45" meanTravelTime="1180.61" meanSpeed="8.03" meanSpeedRelative="0.51" discarded="0" duration="360"/>
-    <step time="53938.00" loaded="404766" inserted="399
+    <step time="54166.00" loaded="407740" inserted="402396" running="13934" waiting="6" ended="388462" arrived="388462" collisions="2997" teleports="0" halting="5032" stopped="171" meanWaitingTime="1.45" meanTravelTime="1180.23" meanSpeed="8.33" meanSpeedRelative="0.54" discarded="0" duration="509"/>
+    <step time="54167.00" loaded="407740" inserted="402411" running="13937" waiting="6" ended="388474" arrived="388474" collisions="2997" teleports="0" halting="5036" stopped="174" meanWaitingTime="1.45" meanTravelTime="1180.22" meanSpeed="8.32" meanSpeedRelative="0.54" discarded="0" duration="523"/>
+    <step time="54168.00" loaded="407740" inserted="402424" running="13935" waiting="6" ended="388489" arrived="388489" collisions="2997" teleports="0" halting="5057" stopped="169" meanWaitingTime="1.45" meanTravelTime="1180.
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -17,5 +17,6 @@ st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
-Warning: Vehicle 'bus_30300002.43'; collision with vehicle 'h14_7966', lane='28420579#2_1', gap=-6.15, time=53907.00, stage=move.
-Warning: Vehicle 'h13_9360'; junction collision with vehicle 'h1
+st_54000.00.xml.gz
+Warning: Vehicle 'h14_13416' performs emergency braking on lane '774898352#1_3' with decel=9.00, wished=4.50, severity=1.00, time=54159.00.
+Warning: Vehicle 'h14_1283_d6191' performs emergency braking on lane '28889
