@@ -1,10 +1,10 @@
-﻿updated 2026-12-07T19:37:13
+﻿updated 2026-12-07T19:39:18
 sumo running: True
-    <step time="68405.00" loaded="622192" inserted="619568" running="19019" waiting="15" ended="600549" arrived="600549" collisions="603" teleports="0" halting="7494" stopped="140" meanWaitingTime="1.31" meanTravelTime="1175.11" meanSpeed="7.67" meanSpeedRelative="0.50" discarded="0" duration="1025"/>
-    <step time="68406.00" loaded="622192" inserted="619581" running="19018" waiting="15" ended="600563" arrived="600563" collisions="603" teleports="0" halting="7503" stopped="140" meanWaitingTime="1.31" meanTravelTime="1175.10" meanSpeed="7.69" meanSpeedRelative="0.50" discarded="0" duration="1138"/>
-    <step time="68407.00" loaded="6
+    <step time="68513.00" loaded="622192" inserted="620532" running="18444" waiting="7" ended="602088" arrived="602088" collisions="627" teleports="0" halting="7615" stopped="140" meanWaitingTime="1.32" meanTravelTime="1175.10" meanSpeed="7.69" meanSpeedRelative="0.49" discarded="0" duration="1020"/>
+    <step time="68514.00" loaded="622192" inserted="620541" running="18442" waiting="7" ended="602099" arrived="602099" collisions="627" teleports="0" halting="7621" stopped="142" meanWaitingTime="1.32" meanTravelTime="1175.11" meanSpeed="7.70" meanSpeedRelative="0.49" discarded="0" duration="1168"/>
+    <step time="68515.00" loaded="622192" inserted="620547" running="18434" waiting="7" ended="602113" arrived="602113" collisions="627" teleports="0" halting="7587" stopped="145" mea
 st_64800.00.xml.gz
 st_66600.00.xml.gz
 st_68400.00.xml.gz
-Warning: Vehicle 'bus_30300049.29' performs emergency stop at the end of lane '550127062_2' because of a red traffic light (decel=0.00, offset=4.00), time=68413.00.
-Warning: Vehicle 'bus_30300037.77' performs emergency stop at the end of lane '487342106#3_0' because of a red traffic light (decel=0.00,
+Warning: Vehicle 'bus_93000168.48' performs emergency stop at the end of lane '888670729_2' because of a red traffic light (decel=0.00, offset=4.00), time=68520.00.
+Warning:
