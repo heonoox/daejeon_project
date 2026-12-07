@@ -1,1 +1,9 @@
 ﻿12-07 11:42:30 시작
+12-07 11:42:35 찾아본 곳: C:\내 드라이브 | C:\My Drive | D:\내 드라이브 | D:\My Drive | E:\내 드라이브 | E:\My Drive | F:\내 드라이브 | F:\My Drive | G:\내 드라이브 | G:\My Drive | C:\Users\hunwo\Google Drive\내 드라이브 | C:\Users\hunwo\Google Drive\My Drive | C:\Users\hunwo\Google Drive | C:\Users\hunwo\My Drive | C:\Users\hunwo\내 드라이브
+12-07 11:42:35 구글 드라이브 폴더: G:\내 드라이브
+12-07 11:42:36 복사 C:\tram\pcrun\sumo\net.xml.gz -> G:\내 드라이브\트램시뮬\공통_도로망·신호·정류장 (56MB)
+12-07 11:42:37 복사 C:\tram\pcrun\sumo\cars_69low_24h.rou.xml.gz -> G:\내 드라이브\트램시뮬\공통_도로망·신호·정류장 (122MB)
+12-07 11:42:37 복사 C:\tram\pcrun\sumo\persons_s1_eldmodel_v5t.rou.xml.gz -> G:\내 드라이브\트램시뮬\1안_현재노선 (10MB)
+12-07 11:42:37 복사 C:\tram\pcrun\pc\s2\persons_s2g2_v5t.rou.xml.gz -> G:\내 드라이브\트램시뮬\2안_지선·감차 (10MB)
+12-07 11:42:37 복사 C:\tram\pcrun\pc\s2\persons_s2v_v5t.rou.xml.gz -> G:\내 드라이브\트램시뮬\2안_지선·감차 (11MB)
+12-07 11:42:37 끝
