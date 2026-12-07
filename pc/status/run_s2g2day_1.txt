@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T11:01:05
+﻿updated 2026-12-07T11:03:09
 sumo running: True
-    <step time="28227.00" loaded="96950" inserted="89823" running="17852" waiting="5" ended="71971" arrived="71971" collisions="101" teleports="0" halting="6606" stopped="133" meanWaitingTime="0.82" meanTravelTime="1028.84" meanSpeed="8.39" meanSpeedRelative="0.53" discarded="0" duration="1842"/>
-    <step time="28228.00" loaded="96950" inserted="89839" running="17854" waiting="5" ended="71985" arrived="71985" collisions="101" teleports="0" halting="6624" stopped="130" meanWaitingTime="0.82" meanTravelTime="1028.84" meanSpeed="8.37" meanSpeedRelative="0.53" discarded="0" duration="1296"/>
-    <step time="28229.00" loaded="96950" inserted="89858" running="17865" waiting="5" ended="71993" arrived="71993" collisions="101" teleports="0" halting="6671" stopped="135" meanWaitingTime="0.82" meanTravelTime="1028.86" meanSpeed
+    <step time="28337.00" loaded="99761" inserted="91411" running="17945" waiting="5" ended="73466" arrived="73466" collisions="109" teleports="0" halting="6278" stopped="127" meanWaitingTime="0.82" meanTravelTime="1029.67" meanSpeed="8.70" meanSpeedRelative="0.54" discarded="0" duration="1386"/>
+    <step time="28338.00" loaded="99761" inserted="91423" running="17943" waiting="5" ended="73480" arrived="73480" collisions="109" teleports="0" halting="6326" stopped="135" meanWaitingTime="0.82" meanTravelTime="1029.63" meanSpeed="8.70" meanSpeedRelative="0.54" discarded="0" duration="1137"/>
+    <step time="28339.00" loaded="99761" inserted="91438" running="17944" waiting="5" ended="73494" arrived="73494" collisions="109" teleports="0" halting="6368" stopped="137" meanWaitingTime="0.82" meanTravelTime="1029.65" meanSpeed="8.68" meanSpeedRelative="0.54" discard
 st_27000.00.xml.gz
-Warning: No connection between stop 'ts_sw_116_117' and stop 'stop_8001169' found.
-Warning: Vehicle 'h07f_3422'; junction collision with vehicle 'h07_
+Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_228_229' foun
