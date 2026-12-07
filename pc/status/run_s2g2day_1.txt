@@ -1,9 +1,9 @@
-﻿updated 2026-12-07T11:23:52
+﻿updated 2026-12-07T11:25:56
 sumo running: True
-    <step time="29433.00" loaded="115393" inserted="108334" running="19378" waiting="10" ended="88956" arrived="88956" collisions="251" teleports="0" halting="7842" stopped="136" meanWaitingTime="0.82" meanTravelTime="1046.14" meanSpeed="7.79" meanSpeedRelative="0.50" discarded="0" duration="847"/>
-    <step time="29434.00" loaded="115393" inserted="108349" running="19385" waiting="10" ended="88964" arrived="88964" collisions="251" teleports="0" halting="7859" stopped="133" meanWaitingTime="0.82" meanTravelTime="1046.10" meanSpeed="7.78" meanSpeedRelative="0.50" discarded="0" duration="965"/>
-    <step time="29435.00" loaded="115393" inserted="108364" running="19390" waiting="9" ended="88974" arrived="88974" collisions="251" teleports="0" halting="7869" stopped="130" meanWaitingTime="0.82" meanTravelTime="1046.13" meanSpee
+    <step time="29542.00" loaded="118521" inserted="110138" running="19434" waiting="13" ended="90704" arrived="90704" collisions="260" teleports="0" halting="7283" stopped="143" meanWaitingTime="0.82" meanTravelTime="1047.98" meanSpeed="8.17" meanSpeedRelative="0.52" discarded="0" duration="1151"/>
+    <step time="29543.00" loaded="118521" inserted="110158" running="19437" waiting="13" ended="90721" arrived="90721" collisions="260" teleports="0" halting="7319" stopped="141" meanWaitingTime="0.82" meanTravelTime="1048.02" meanSpeed="8.16" meanSpeedRelative="0.52" discarded="0" duration="1575"/>
+    <step time="29544.00" loaded="118521" inserted="110172" running="19443" waiting="12" ended="90729" arrived="90729" collisions="260" teleports="0" halting="7377" stopped="147" meanWaitingTime="0.82" meanTravelTime="1048.02" meanSpeed="8.14" meanSpeedRelative="
 st_27000.00.xml.gz
 st_28800.00.xml.gz
-Warning: Vehicle 'h07f_4404_d41' performs emergency braking on lane '657116022#3-AddedOnRampEdge_2' with decel=9.00, wished=4.50, severity=1.00, time=29423.00.
-Warning: Vehicle 'bus_30300145.8' performs emergency stop at the end of lane '38141837#19_0' because of a
+Warning: No connection between edge '-792431457#1' and edge 'sw_110_111' found.
+Warning: No connection between edge '774546693#2' and edge 'tr_228_
