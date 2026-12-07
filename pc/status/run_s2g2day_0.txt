@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T10:27:48
+﻿updated 2026-12-07T10:29:53
 sumo running: True
-    <step time="28128.00" loaded="96950" inserted="88362" running="17669" waiting="5" ended="70693" arrived="70693" collisions="371" teleports="0" halting="7008" stopped="129" meanWaitingTime="0.82" meanTravelTime="1027.89" meanSpeed="8.05" meanSpeedRelative="0.51" discarded="0" duration="1053"/>
-    <step time="28129.00" loaded="96950" inserted="88374" running="17665" waiting="5" ended="70709" arrived="70709" collisions="371" teleports="0" halting="7023" stopped="128" meanWaitingTime="0.82" meanTravelTime="1027.87" meanSpeed="8.02" meanSpeedRelative="0.50" discarded="0" duration="1302"/>
-    <step time="28130.00" loaded="96950" inserted="
+    <step time="28197.00" loaded="96950" inserted="89383" running="17836" waiting="2" ended="71547" arrived="71547" collisions="376" teleports="0" halting="6917" stopped="132" meanWaitingTime="0.82" meanTravelTime="1027.81" meanSpeed="8.18" meanSpeedRelative="0.51" discarded="0" duration="1297"/>
+    <step time="28198.00" loaded="96950" inserted="89403" running="17845" waiting="2" ended="71558" arrived="71558" collisions="376" teleports="0" halting="6948" stopped="129" meanWaitingTime="0.82" meanTravelTime="1027.80" meanSpeed="8.16" meanSpeedRelative="0.51" discarded="0" duration="1123"/>
+ 
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -19,5 +19,5 @@ st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: No connection between edge '1239558222#1' and edge 'sw_112_111' found.
-Warning: No connection between edge
+Warning: Invalid arrivalPos 66.40 given for person 'ps443034x' walking to edge '-774598935#8'. Using edge end instead.
+Warning: Invalid arrivalPos 66.40 given for person 'ps443227x' walking to edge '972224161#0'.
