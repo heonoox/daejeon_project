@@ -1,9 +1,9 @@
-﻿updated 2026-12-07T12:23:57
+﻿updated 2026-12-07T12:26:01
 sumo running: True
-    <step time="30599.00" loaded="134513" inserted="127080" running="19937" waiting="9" ended="107143" arrived="107143" collisions="232" teleports="0" halting="8070" stopped="149" meanWaitingTime="0.86" meanTravelTime="1066.45" meanSpeed="7.90" meanSpeedRelative="0.50" discarded="0" duration="1081"/>
-    <step time="30600.00" loaded="134513" inserted="127100" running="19881" waiting="12" ended="107219" arrived="107219" collisions="234" teleports="0" halting="7767" stopped="148" meanWaitingTime="0.86" meanTravelTime="1066.73" meanSpeed="7.93" meanSpeedRelative="0.50" discarded="0" duration="8276"/>
-    <step time="30601.00" loaded="134513" inserted="127120" running="19885" waiting="11" ended="107235" arrived="107235" collisions="234" teleports="0" halting="
+    <step time="30721.00" loaded="137713" inserted="129041" running="19950" waiting="13" ended="109091" arrived="109091" collisions="250" teleports="0" halting="7567" stopped="132" meanWaitingTime="0.86" meanTravelTime="1068.00" meanSpeed="7.73" meanSpeedRelative="0.49" discarded="0" duration="881"/>
+    <step time="30722.00" loaded="137713" inserted="129055" running="19949" waiting="14" ended="109106" arrived="109106" collisions="250" teleports="0" halting="7427" stopped="125" meanWaitingTime="0.86" meanTravelTime="1068.00" meanSpeed="7.82" meanSpeedRelative="0.50" discarded="0" duration="607"/>
+    <step time="30723.00" loaded="137713" inserted="129073" running="19956" waiting="12" ended="109117" arrived="109117" col
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: Vehicle 'bus_30300093.6' performs emergency stop at the end of lane '86579413#0_1' because of a red traffic light (decel=0.00, offset=4.00), time=30605.00.
-Warning: Vehicle 'bus_30300065.5' performs emergency stop a
+Warning: Vehicle 'bus_30300051.8' performs emergency stop at the end of lane '924392592#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=30707.00.
+Warning: Vehicle 'bus_30300051.8' performs emergency sto
