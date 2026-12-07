@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T11:59:07
+﻿updated 2026-12-07T12:01:11
 sumo running: True
-    <step time="29209.00" loaded="112159" inserted="104755" running="19113" waiting="6" ended="85642" arrived="85642" collisions="63" teleports="0" halting="6916" stopped="153" meanWaitingTime="0.84" meanTravelTime="1043.81" meanSpeed="8.34" meanSpeedRelative="0.53" discarded="0" duration="1186"/>
-    <step time="29210.00" loaded="112159" inserted="104769" running="19115" waiting="6" ended="85654" arrived="85654" collisions="63" teleports="0" halting="6904" stopped="148" meanWaitingTime="0.84" meanTravelTime="1043.88" meanSpeed="8.34" meanSpeedRelative="0.53" discarded="0" duration="817"/>
-    <step time="29211.00" loaded="112159" inserted="104786" running="19121" waiting="6" ended="85665" arrived="85665" collisions="63" teleports="0" halting="6899" stopped="152" meanWaitingTime
+    <step time="29333.00" loaded="115393" inserted="106722" running="19301" waiting="6" ended="87421" arrived="87421" collisions="81" teleports="0" halting="7473" stopped="123" meanWaitingTime="0.84" meanTravelTime="1045.09" meanSpeed="8.03" meanSpeedRelative="0.51" discarded="0" duration="1151"/>
+    <step time="29334.00" loaded="115393" inserted="106742" running="19303" waiting="6" ended="87439" arrived="87439" collisions="81" teleports="0" halting="7477" stopped="129" meanWaitingTime="0.84" meanTravelTime="1045.13" meanSpeed="8.02" meanSpeedRelative="0.51" discarded="0" duration="1089"/>
+    <step time="29335.00" loaded="115393" inserte
 st_28800.00.xml.gz
-Warning: Vehicle 'bus_30300054.9' performs emergency stop at the end of lane '-774603107#7_0' because of a red traffic light (decel=0.00, offset=4.00), time=29213.00.
-Warning: Vehicle 'bus_30300145.1' performs emergency stop at the end o
+Warning: Vehicle 'bus_30300145.1' performs emergency stop at the end of lane '-38141837#21_0' because of a red traffic light (decel=0.00, offset=4.00), time=29315.00.
+Warning: Vehicle 'bus_30300145.1' performs emergency stop at the end of lane '-38141837#21_0' because of a red traffic light (dece
