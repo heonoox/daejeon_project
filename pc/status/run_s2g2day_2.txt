@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T15:36:57
+﻿updated 2026-12-07T15:39:01
 sumo running: True
-    <step time="50464.00" loaded="362211" inserted="358084" running="14186" waiting="0" ended="343898" arrived="343898" collisions="2644" teleports="0" halting="5562" stopped="129" meanWaitingTime="1.50" meanTravelTime="1180.41" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="549"/>
-    <step time="50465.00" loaded="362211" inserted="358094" running="14183" waiting="0" ended="343911" arrived="343911" collisions="2644" teleports="0" halting="5569" stopped="126" meanWaitingTime="1.50" meanTravelTime="1180.40" meanSpeed="8.09" meanSpeedRelative="0.51" discarded="0" duration="575"/>
-    <step time="50466.00" 
+    <step time="50708.00" loaded="364538" inserted="360962" running="14228" waiting="1" ended="346734" arrived="346734" collisions="2663" teleports="0" halting="5258" stopped="143" meanWaitingTime="1.49" meanTravelTime="1181.08" meanSpeed="8.31" meanSpeedRelative="0.53" discarded="0" duration="358"/>
+    <step time="50709.00" loaded="364538" inserted="360971" running="14220" waiting="1" ended="346751" arrived="346751" collisions="2663" teleports="0" halting="5304" stopped="147" meanWaitingTime="1.49" meanTravelTime="1181.09" meanSpeed="8.30" meanSpeedRelative="0.53" discarded="0" duration="458"/>
+    <step time="50710.00" loaded="364538" inserted="360983" runnin
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -16,5 +16,5 @@ st_45000.00.xml.gz
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
-Warning: No connection between stop 'ts_tr_225_224' and stop 'stop_8002721' found.
-Warning: Vehicle 'h13f_5749' performs e
+Warning: No connection between stop 'stop_8002721' and stop 'stop_8005516' found.
+Warning: No c
