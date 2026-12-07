@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T15:22:24
+﻿updated 2026-12-07T15:24:28
 sumo running: True
-    <step time="48795.00" loaded="343927" inserted="338736" running="14302" waiting="5" ended="324434" arrived="324434" collisions="2496" teleports="0" halting="5559" stopped="143" meanWaitingTime="1.45" meanTravelTime="1177.29" meanSpeed="8.14" meanSpeedRelative="0.52" discarded="0" duration="534"/>
-    <step time="48796.00" loaded="343927" inserted="338750" running="14301" waiting="6" ended="324449" arrived="324449" collisions="2496" teleports="0" halting="5591" stopped="144" meanWaitingTime="1.45" meanTravelTime="1177.26" meanSpeed="8.11" meanSpeedRelative="0.52" discarded="0" duration="463"/>
-    <step time="48797.00" loaded="343927" inserted="338758" running="14298" waiting="6" ended="324460" arrived="324460" collisions="2497" teleports="0" halting="5651" stopped="148" meanWaitingTime="1.45" meanTravelTime="1177.26" meanSpeed="8.09" meanSpeedRel
+    <step time="49039.00" loaded="346223" inserted="341658" running="14442" waiting="5" ended="327216" arrived="327216" collisions="2520" teleports="0" halting="5816" stopped="144" meanWaitingTime="1.45" meanTravelTime="1177.63" meanSpeed="7.81" meanSpeedRelative="0.50" discarded="0" duration="393"/>
+    <step time="49040.00" loaded="346223" inserted="341668" running="14436" waiting="5" ended="327232" arrived="327232" collisions="2520" teleports="0" halting="5772" stopped="141" meanWaitingTime="1.45" meanTravelTime="1177.62" meanSpeed="7.82" meanSpeedRelative="0.50" discarded="0" duration="441"/>
+    <step time="49041.00" loaded="346223" inserted="341675" running="14433" waiting="5" ended="327242" arrived="327242" collisions="2520" teleports="0" halting="5750" stopped="144" meanWaitingTime="1.45" meanTravelTime="1177.61" meanSpeed="7.84" meanSpeedRelative="0.50" discarded="0" duration="38
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -15,5 +15,5 @@ st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
 st_48600.00.xml.gz
-Warning: No connection between stop 'ts_sw_117_118' and stop 'stop_8002973' found.
-Warning: Vehicle 'bus_30300040.43' performs emergency stop at the end of lane '86579413#0
+Warning: No connection between stop 'stop_8002997' and stop 'stop_8002961' found.
+Warning: Vehicle 'h13f_1543'; junction collision with vehicle 'h13_2269_d5035', lane=':8964537390_3_2', gap=-6.37, time=49
