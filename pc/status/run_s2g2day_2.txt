@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T15:47:19
+﻿updated 2026-12-07T15:49:24
 sumo running: True
-    <step time="51684.00" loaded="376377" inserted="372605" running="14160" waiting="3" ended="358445" arrived="358445" collisions="2771" teleports="0" halting="5690" stopped="126" meanWaitingTime="1.47" meanTravelTime="1181.35" meanSpeed="7.93" meanSpeedRelative="0.50" discarded="0" duration="494"/>
-    <step time="51685.00" loaded="376377" inserted="372616" running="14163" waiting="3" ended="358453" arrived="358453" collisions="2771" teleports="0" halting="5693" stopped="122" meanWaitingTime="1.47" meanTravelTime="1181.36" meanSpeed="7.94" meanSpeedRelative="0.50" discarded="0" duration="300"/>
-    <step time="51686.00" loaded="376377" inserted="372625" running="14160" waiting="4" ended="358465" arrived="358465" collisions="2772" teleports="0" halting="5738" stopped="126" meanWaitingTime="1.47" meanTravelTime="1181.3
+    <step time="51928.00" loaded="381022" inserted="375473" running="13976" waiting="5" ended="361497" arrived="361497" collisions="2803" teleports="0" halting="5271" stopped="155" meanWaitingTime="1.47" meanTravelTime="1181.49" meanSpeed="8.24" meanSpeedRelative="0.52" discarded="0" duration="456"/>
+    <step time="51929.00" loaded="381022" inserted="375485" running="13979" waiting="5" ended="361506" arrived="361506" collisions="2803" teleports="0" halting="5289" stopped="160" meanWaitingTime="1.47" meanTravelTime="1181.51" meanSpeed="8.24" meanSpeedRelative="0.52" discarded="0" duration="491"/>
+    <step time="51930.00" loaded="381022" inserted="375501" running="13986" waiting="4" ended="361515" arrived="361515" collisions="2803" teleports="0" halting="5239" stopped="158" meanWaitingTime="1.47" meanTravelTime="1181.52" meanSpeed="8.24" meanSpeedRelative="0
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -16,5 +16,5 @@ st_45000.00.xml.gz
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
-Warning: Vehicle 'h12_751_d343'; junction collision with vehicle 'h14f_6965', lane=':cluster_1563588625_312218938_6_0', gap=-5.86, time=51580.00, stage=move.
-Warning: No connection between stop 'stop_
+Warning: Vehicle 'bus_30300154.28'; collision with vehicle 'h13f_6384_d13667', lane='550122120#2-AddedOffRampEdge_7', gap=-48.19, time=51900.00, stage=move.
+Warning: Vehicle 'bus_30300154.29'; 
