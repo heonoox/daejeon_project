@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T09:42:08
+﻿updated 2026-12-07T09:44:14
 sumo running: True
-    <step time="25217.00" loaded="53662" inserted="46041" running="7216" waiting="0" ended="38825" arrived="38825" collisions="168" teleports="0" halting="2498" stopped="96" meanWaitingTime="0.80" meanTravelTime="1107.67" meanSpeed="9.33" meanSpeedRelative="0.58" discarded="0" duration="492"/>
-    <step time="25218.00" loaded="53662" inserted="46057" running="7226" waiting="0" ended="38831" arrived="38831" collisions="168" teleports="0" halting="2522" stopped="93" meanWaitingTime="0.80" meanTravelTime="1107.67" meanSpeed="9.25" meanSpeedRelative="0.58" discarded="0" duration="459"/>
-    <step time="25219.00" loaded="53662" inserted="46074" running="7238" waiting="0" ended="38836" arrived="38836" collisions="168" teleports="0" halting="2564" stopped="95" meanWaitingTime="0.80" meanTravelTime="1107.64" meanSpeed="9.18" meanSpeedRelative="0.57" discarded=
+    <step time="25426.00" loaded="56538" inserted="49034" running="8926" waiting="1" ended="40108" arrived="40108" collisions="175" teleports="0" halting="3368" stopped="94" meanWaitingTime="0.80" meanTravelTime="1105.09" meanSpeed="8.25" meanSpeedRelative="0.54" discarded="0" duration="642"/>
+    <step time="25427.00" loaded="56538" inserted="49048" running="8934" waiting="0" ended="40114" arrived="40114" collisions="175" teleports="0" halting="3376" stopped="95" meanWaitingTime="0.80" meanTravelTime="1105.08" meanSpeed="8.21" meanSpeedRelative="0.54" discarded="0" duration="807"/>
+    <step time="25
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -18,5 +18,5 @@ st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: Vehicle 'h06_4871_d979' performs emergency braking on lane '122211234#0_2' with decel=9.00, wished=4.50, severity=1.00, time=25182.00.
-Warning: Vehicle 'h06_8668'; junction collision with vehicle 'h06f_4695', lane=':cluster_3780612113_3780612114_53704298
+Warning: No connection between edge '493050622-AddedOffRampEdge' and edge 'sw_112_111' found.
+Warning: No connection between edge '774546693#2' and edge
