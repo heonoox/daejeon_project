@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T09:35:55
+﻿updated 2026-12-07T09:37:59
 sumo running: True
-    <step time="24093.00" loaded="45916" inserted="39345" running="6699" waiting="0" ended="32646" arrived="32646" collisions="129" teleports="0" halting="2049" stopped="70" meanWaitingTime="0.82" meanTravelTime="1122.08" meanSpeed="9.60" meanSpeedRelative="0.60" discarded="0" duration="388"/>
-    <step time="24094.00" loaded="45916" inserted="39350" running="6701" waiting="0" ended="32649" arrived="32649" collisions="129" teleports="0" halting="2085" stopped="73" meanWaitingTime="0.82" meanTravelTime="1122.06" meanSpeed="9.61" meanSpeedRelative="0.60" discarded="0" duration="135"/>
-    <step time="24095.00" loaded="45916" inserted="39351" running="6698" waiting="0" ended="32653" arrived="32653" collisions="129" teleports="0" halt
+    <step time="24482.00" loaded="48198" inserted="41601" running="6889" waiting="2" ended="34712" arrived="34712" collisions="141" teleports="0" halting="2518" stopped="91" meanWaitingTime="0.82" meanTravelTime="1114.15" meanSpeed="8.87" meanSpeedRelative="0.54" discarded="0" duration="476"/>
+    <step time="24483.00" loaded="48198" inserted="41608" running="6891" waiting="1" ended="34717" arrived="34717" collisions="141" teleports="0" halting="2530" stopped="90" meanWaitingTime="0.82" meanTravelTime="1114.14" meanSpeed="8.89" meanSpeedRelative="0.54" discarded="0" duration="377"/>
+    <step time="24484.00" loaded="48198" inserted="41610" running="6884" waiting="1
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -17,5 +17,5 @@ st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: Vehicle 'bus_30300088.2' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=23805.00.
-Warning: Vehicle 'bus_30300088.2' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.
+Warning: No connection between stop 'stop_8002973' and stop 'ts_sw_119_118' found.
+Warning: Vehicle 'h06_11260_d1558'; junction collision with vehicle 'h06_7371', lane=':3987517276_4_0', gap=-6.39, time=241
