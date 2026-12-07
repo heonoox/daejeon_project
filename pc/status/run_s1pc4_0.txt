@@ -1,5 +1,5 @@
-﻿updated 2026-12-07T19:41:24
-sumo running: True
+﻿updated 2026-12-07T22:33:55
+sumo running: False
     <step time="20674.00" loaded="29907" inserted="23415" running="1381" waiting="0" ended="22034" arrived="22034" collisions="38" teleports="0" halting="439" stopped="5" meanWaitingTime="0.62" meanTravelTime="1272.69" meanSpeed="9.76" meanSpeedRelative="0.60" discarded="0" duration="145"/>
     <step time="20675.00" loaded="29907" inserted="23415" running="1379" waiting="0" ended="22036" arrived="22036" collisions="38" teleports="0" halting="430" stopped="5" meanWaitingTime="0.62" meanTravelTime="1272.62" meanSpeed="9.82" meanSpeedRelative="0.60" discarded="0" duration="35"/>
     <step time="20676.00" loaded="29907" inserted="23416" running="1379" waiting="0" ended="22037" arrived="22037" collisions="38" teleports="0" halting="434" stopped="8" meanWaitingTime="0.62" meanTravelTime="1272.61" meanSpeed="9.87" meanSpeedRelat

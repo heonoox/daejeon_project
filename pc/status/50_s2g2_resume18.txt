@@ -1,2 +1,45 @@
 ﻿12-07 18:32:56 시작
 12-07 18:32:56 실행 3 state=C:\tram\pcrun\runs\s2g2day_2\st_64800.00.xml.gz seed=804
+12-07 19:49:04 실행 3 끝 t=68527 멈춤=False     raise FatalTraCIError("Connection closed by SUMO.") traci.exceptions.FatalTraCIError: Connection closed by SUMO.
+12-07 19:49:04 결과 복사 stops.xml.gz 1MB
+12-07 19:49:04 결과 복사 tripinfo.xml.gz 7MB
+12-07 19:49:04 결과 복사 person_summary.xml.gz 0MB
+12-07 19:49:04 결과 복사 edgedata.xml 2MB
+12-07 19:49:04 결과 복사 edgedata_vdslink.xml 1MB
+12-07 19:49:04 결과 복사 stats.xml 0MB
+12-07 19:49:04 결과 복사 summary.xml 1MB
+12-07 19:49:04 결과 복사 person_removed.csv 0MB
+12-07 19:49:04 결과 복사 replan.csv 0MB
+12-07 19:49:04 결과 복사 removed.csv 0MB
+12-07 19:49:04 결과 복사 bus_rescue.csv 0MB
+12-07 19:49:04 결과 복사 run.out 0MB
+12-07 19:49:04 실행 4 state=C:\tram\pcrun\runs\s2g2day_3\st_68400.00.xml.gz seed=805
+12-07 19:50:09 실행 4 끝 t=0 멈춤=False 
+12-07 19:50:09 결과 복사 run.out 0MB
+12-07 19:50:09 실행 5 state=C:\tram\pcrun\runs\s2g2day_3\st_68400.00.xml.gz seed=806
+12-07 19:51:14 실행 5 끝 t=0 멈춤=False 
+12-07 19:51:14 결과 복사 run.out 0MB
+12-07 19:51:14 실행 6 state=C:\tram\pcrun\runs\s2g2day_3\st_68400.00.xml.gz seed=807
+12-07 19:52:19 실행 6 끝 t=0 멈춤=False 
+12-07 19:52:19 결과 복사 run.out 0MB
+12-07 19:52:19 실행 7 state=C:\tram\pcrun\runs\s2g2day_3\st_68400.00.xml.gz seed=808
+12-07 19:53:24 실행 7 끝 t=0 멈춤=False 
+12-07 19:53:24 결과 복사 run.out 0MB
+12-07 19:53:24 실행 8 state=C:\tram\pcrun\runs\s2g2day_3\st_68400.00.xml.gz seed=809
+12-07 19:54:29 실행 8 끝 t=0 멈춤=False 
+12-07 19:54:29 결과 복사 run.out 0MB
+12-07 19:54:29 실행 9 state=C:\tram\pcrun\runs\s2g2day_3\st_68400.00.xml.gz seed=810
+12-07 19:55:34 실행 9 끝 t=0 멈춤=False 
+12-07 19:55:34 결과 복사 run.out 0MB
+12-07 19:55:34 실행 10 state=C:\tram\pcrun\runs\s2g2day_3\st_68400.00.xml.gz seed=811
+12-07 19:56:39 실행 10 끝 t=0 멈춤=False 
+12-07 19:56:39 결과 복사 run.out 0MB
+12-07 19:56:39 실행 11 state=C:\tram\pcrun\runs\s2g2day_3\st_68400.00.xml.gz seed=812
+12-07 19:57:44 실행 11 끝 t=0 멈춤=False 
+12-07 19:57:44 결과 복사 run.out 0MB
+12-07 19:57:44 실행 12 state=C:\tram\pcrun\runs\s2g2day_3\st_68400.00.xml.gz seed=813
+12-07 19:58:49 실행 12 끝 t=0 멈춤=False 
+12-07 19:58:49 결과 복사 run.out 0MB
+12-07 19:58:49 실행 13 state=C:\tram\pcrun\runs\s2g2day_3\st_68400.00.xml.gz seed=814
+12-07 19:59:54 실행 13 끝 t=0 멈춤=False 
+12-07 19:59:55 결과 복사 run.out 0MB
