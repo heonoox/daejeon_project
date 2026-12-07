@@ -1,12 +1,13 @@
-﻿updated 2026-12-07T13:51:06
+﻿updated 2026-12-07T13:53:10
 sumo running: True
-    <step time="37726.00" loaded="222490" inserted="215713" running="12328" waiting="3" ended="203385" arrived="203385" collisions="1430" teleports="0" halting="4920" stopped="162" meanWaitingTime="1.22" meanTravelTime="1170.00" meanSpeed="7.82" meanSpeedRelative="0.49" discarded="0" duration="295"/>
-    <step time="37727.00" loaded="222490" inserted="215723" running="12326" waiting="4" ended="203397" arrived="203397" collisions="1430" teleports="0" halting="4922" stopped="167" meanWaitingTime="1.22" meanTravelTime="1170.00" meanSpeed="7.84" meanSpeedRelative="0.49" discarded="0" duration="575"/>
-    <step time="37728.00" loaded="222490" inserted="215735" running="12331" waiting="3" ended="203404" arrived="203404" collisions="1430" teleports="0" h
+    <step time="37997.00" loaded="224453" inserted="218414" running="12223" waiting="0" ended="206191" arrived="206191" collisions="1456" teleports="0" halting="4941" stopped="160" meanWaitingTime="1.22" meanTravelTime="1172.04" meanSpeed="7.78" meanSpeedRelative="0.49" discarded="0" duration="439"/>
+    <step time="37998.00" loaded="224453" inserted="218426" running="12217" waiting="0" ended="206209" arrived="206209" collisions="1456" teleports="0" halting="4968" stopped="161" meanWaitingTime="1.22" meanTravelTime="1172.03" meanSpeed="7.80" meanSpeedRelative="0.50" discarded="0" duration="497"/>
+    <step time="37999.00" loaded="224453" inserted="218436" running="12221" waiting="0" ended="206215" arrived="206215" collisions="1458" teleports="0" halting="4986" stopped="161" meanWaitingTime="1.22" meanTravelTime="1172.02" 
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
 st_36000.00.xml.gz
-Warning: Vehicle 'bus_30300040.24'; junction collision with vehicle 'h10f_2493', lane=':3987517276_4_0', gap=-6.24, time=37671.00, stage=move.
-Warning: Vehicle 'h10_10161_d1834'; junction collision with vehicle 'h09_694_d6902', lane=':cluster_12599742068_12599742072_cluster_11952
+st_37800.00.xml.gz
+Warning: Vehicle 'h10_317'; collision with vehicle 'h09_7447_d4887', lane='966971414#2_2', gap=-3.24, time=37989.00, stage=move.
+Warning: Vehicle 'bus_30300066.8' performs emergency stop at the end of lane '-28874795#0_0' because of a r
