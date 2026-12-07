@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T10:59:01
+﻿updated 2026-12-07T11:01:05
 sumo running: True
-    <step time="28117.00" loaded="96950" inserted="88202" running="17654" waiting="5" ended="70548" arrived="70548" collisions="89" teleports="0" halting="6706" stopped="135" meanWaitingTime="0.82" meanTravelTime="1028.32" meanSpeed="8.27" meanSpeedRelative="0.52" discarded="0" duration="976"/>
-    <step time="28118.00" loaded="96950" inserted="88221" running="17663" waiting="5" ended="70558" arrived="70558" collisions="89" teleports="0" halting="6746" stopped="127" meanWaitingTime="0.82" meanTravelTime="1028.33" meanSpeed="8.25" meanSpeedRelative="0.52" discarded="0" duration="971"/>
-    <step time="28119.00" loaded="96950" inserted="88234" running="17669" waiting="5" ended="70565" arrived="70565" 
+    <step time="28227.00" loaded="96950" inserted="89823" running="17852" waiting="5" ended="71971" arrived="71971" collisions="101" teleports="0" halting="6606" stopped="133" meanWaitingTime="0.82" meanTravelTime="1028.84" meanSpeed="8.39" meanSpeedRelative="0.53" discarded="0" duration="1842"/>
+    <step time="28228.00" loaded="96950" inserted="89839" running="17854" waiting="5" ended="71985" arrived="71985" collisions="101" teleports="0" halting="6624" stopped="130" meanWaitingTime="0.82" meanTravelTime="1028.84" meanSpeed="8.37" meanSpeedRelative="0.53" discarded="0" duration="1296"/>
+    <step time="28229.00" loaded="96950" inserted="89858" running="17865" waiting="5" ended="71993" arrived="71993" collisions="101" teleports="0" halting="6671" stopped="135" meanWaitingTime="0.82" meanTravelTime="1028.86" meanSpeed
 st_27000.00.xml.gz
-Warning: Vehicle 'bus_30300003.0' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=28055.00.
-Warning: Vehicle 'bus_30300003.0' performs emergency stop at the end of lane '4
+Warning: No connection between stop 'ts_sw_116_117' and stop 'stop_8001169' found.
+Warning: Vehicle 'h07f_3422'; junction collision with vehicle 'h07_
