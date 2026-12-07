@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T09:54:36
+﻿updated 2026-12-07T09:56:41
 sumo running: True
-    <step time="26158.00" loaded="68006" inserted="59647" running="13182" waiting="2" ended="46465" arrived="46465" collisions="222" teleports="0" halting="4837" stopped="97" meanWaitingTime="0.80" meanTravelTime="1068.88" meanSpeed="8.42" meanSpeedRelative="0.54" discarded="0" duration="1288"/>
-    <step time="26159.00" loaded="68006" inserted="59668" running="13192" waiting="1" ended="46476" arrived="46476" collisions="222" teleports="0" halting="4852" stopped="94" meanWaitingTime="0.80" meanTravelTime="1068.83" meanSpeed="8.40" meanSpeedRelative="0.54" discarded="0" duration="914"/>
-    <step time="26160.00" loaded="68006" inserted="59689" running="13160" waiting="2" ended="46
+    <step time="26282.00" loaded="68006" inserted="61471" running="13704" waiting="1" ended="47767" arrived="47767" collisions="226" teleports="0" halting="5068" stopped="105" meanWaitingTime="0.80" meanTravelTime="1061.95" meanSpeed="8.21" meanSpeedRelative="0.53" discarded="0" duration="1025"/>
+    <step time="26283.00" loaded="68006" inserted="61489" running="13716" waiting="1" ended="47773" arrived="47773" collisions="226" teleports="0" halting="5072" stopped="103" meanWaitingTime="0.80" meanTravelTime="1061.88" meanSpeed="8.23" meanSpeedRelative="0.53" discarded="0" duration="1209"/>
+    <step time="26284.00" loaded="68006" inserted="61507" running="13728" waiting="1" ended="47779" arrived="47779" collisions="226" tele
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -18,5 +18,5 @@ st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: Vehicle 'bus_30300088.5' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=26155.00.
-Warning: Vehicle 'bus_30300088.5' performs emergency stop at the end of lane '43011506#0_0' because of
+Warning: Vehicle 'h07f_10160' performs emergency braking on lane '884091867#1_0' with decel=9.00, wished=4.50, severity=1.00, time=26260.00.
+Warning: No connection between edge '774546692#0' and edge 'sw_111_11
