@@ -1,9 +1,9 @@
-﻿updated 2026-12-07T12:28:05
+﻿updated 2026-12-07T12:30:10
 sumo running: True
-    <step time="30829.00" loaded="137713" inserted="130812" running="20058" waiting="12" ended="110754" arrived="110754" collisions="276" teleports="0" halting="8051" stopped="140" meanWaitingTime="0.86" meanTravelTime="1068.93" meanSpeed="7.78" meanSpeedRelative="0.50" discarded="0" duration="1333"/>
-    <step time="30830.00" loaded="137713" inserted="130827" running="20058" waiting="12" ended="110769" arrived="110769" collisions="276" teleports="0" halting="8024" stopped="136" meanWaitingTime="0.86" meanTravelTime="1068.93" meanSpeed="7.78" meanSpeedRelative="0.50" discarded="0" duration="989"/>
-    <step time="30831.00" loaded="137713" inserted="130839" running="20060" waiting="13" ended="110779" arrived="110779" collisions="276" teleports="0" halting="8009" stopped="139" meanWaitingTime="0.86" mea
+    <step time="30937.00" loaded="140856" inserted="132552" running="20113" waiting="11" ended="112439" arrived="112439" collisions="286" teleports="0" halting="7917" stopped="132" meanWaitingTime="0.86" meanTravelTime="1071.19" meanSpeed="7.98" meanSpeedRelative="0.51" discarded="0" duration="1089"/>
+    <step time="30938.00" loaded="140856" inserted="132569" running="20120" waiting="12" ended="112449" arrived="112449" collisions="286" teleports="0" halting="7973" stopped="134" meanWaitingTime="0.86" meanTravelTime="1071.22" meanSpeed="7.95" meanSpeedRelative="0.51" discarded="0" duration="713"/>
+    <step time="30939.00" loaded="140856" inserted="132577" running="20117" waiting="12" ended="112460" arrived="112460" collisions="287" teleports="0" halting="8041" stopped="135" meanWaitingTime="0.86" meanTravelTime="1071.22" meanSpeed="7.92" meanSpeedRelative="0.50" disc
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: Vehicle 'bus_30300040.6' performs emergency stop at the end of lane '676764927#0_2' because of a red traffic light (decel=0.00, offset=4.00), time=30831.00.
-Warning: Vehicle 'bus_69690112.2' performs emergency stop at the end of lane '972224212_2' because of a red traffic light (decel=0
+Warning: No connection between edge '774546693#2' and edge 'tr_232_233' found.
+Warning: Vehicle 'bu
