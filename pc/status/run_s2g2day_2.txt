@@ -1,9 +1,9 @@
-﻿updated 2026-12-07T12:38:27
+﻿updated 2026-12-07T12:40:32
 sumo running: True
-    <step time="31343.00" loaded="147129" inserted="138964" running="20106" waiting="17" ended="118858" arrived="118858" collisions="331" teleports="0" halting="8355" stopped="150" meanWaitingTime="0.87" meanTravelTime="1078.98" meanSpeed="7.59" meanSpeedRelative="0.48" discarded="0" duration="1338"/>
-    <step time="31344.00" loaded="147129" inserted="138980" running="20104" waiting="18" ended="118876" arrived="118876" collisions="331" teleports="0" halting="8409" stopped="149" meanWaitingTime="0.87" meanTravelTime="1079.00" meanSpeed="7.58" meanSpeedRelative="0.48" discarded="0" duration="1538"/>
-    <step time="31345.00" loaded="147129" inserted="138995" running="20102" waiting="18" ended="118893" arrived="118893" collisions="332" teleports="0" halting="8450" stopped="141" meanWaitingTime="0.87" meanTravelTime="1079.05" meanSpeed="7.56" meanSpee
+    <step time="31438.00" loaded="147129" inserted="140422" running="20151" waiting="12" ended="120271" arrived="120271" collisions="344" teleports="0" halting="8423" stopped="134" meanWaitingTime="0.87" meanTravelTime="1080.21" meanSpeed="7.69" meanSpeedRelative="0.49" discarded="0" duration="1755"/>
+    <step time="31439.00" loaded="147129" inserted="140435" running="20146" waiting="13" ended="120289" arrived="120289" collisions="344" teleports="0" halting="8429" stopped="140" meanWaitingTime="0.87" meanTravelTime="1080.19" meanSpeed="7.67" meanSpeedRelative="0.48" discarded="0" duration="1136"/>
+    <step time="31440.00" loaded="147129" inserted="140459" running="20114" waiting="11" ended="120345" arrived="120345" collisions="344" telep
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_227_228' found.
-Warning: Vehicle 'bus_30300047.5' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00
+Warning: No connection between edge '774546693#2' and edge 'tr_232_233' found.
+Warning: No connection between edge '774546693#2' and
