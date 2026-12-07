@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T15:49:24
+﻿updated 2026-12-07T15:51:29
 sumo running: True
-    <step time="51928.00" loaded="381022" inserted="375473" running="13976" waiting="5" ended="361497" arrived="361497" collisions="2803" teleports="0" halting="5271" stopped="155" meanWaitingTime="1.47" meanTravelTime="1181.49" meanSpeed="8.24" meanSpeedRelative="0.52" discarded="0" duration="456"/>
-    <step time="51929.00" loaded="381022" inserted="375485" running="13979" waiting="5" ended="361506" arrived="361506" collisions="2803" teleports="0" halting="5289" stopped="160" meanWaitingTime="1.47" meanTravelTime="1181.51" meanSpeed="8.24" meanSpeedRelative="0.52" discarded="0" duration="491"/>
-    <step time="51930.00" loaded="381022" inserted="375501" running="13986" waiting="4" ended="361515" arrived="361515" collisions="2803" teleports="0" halting="5239" stopped="158" meanWaitingTime="1.47" meanTravelTime="1181.52" meanSpeed="8.24" meanSpeedRelative="0
+    <step time="52186.00" loaded="383404" inserted="378513" running="13855" waiting="5" ended="364658" arrived="364658" collisions="2835" teleports="0" halting="5633" stopped="148" meanWaitingTime="1.46" meanTravelTime="1181.86" meanSpeed="7.93" meanSpeedRelative="0.50" discarded="0" duration="490"/>
+    <step time="52187.00" loaded="383404" inserted="378528" running="13858" waiting="5" ended="364670" arrived="364670" collisions="2836" teleports="0" halting="5633" stopped="146" meanWaitingTime="1.46" meanTravelTime="1181.86" meanSpeed="7.94" meanSpeedRelative="0.50" discarded="0" duration="676"/>
+    <step time="52188.00" loaded="383404" inserted="378543" running="13868" waiting="5" ended="364675" arrived="364675" collisions="2836" teleports="0" halting="5609" stopped
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -16,5 +16,5 @@ st_45000.00.xml.gz
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
-Warning: Vehicle 'bus_30300154.28'; collision with vehicle 'h13f_6384_d13667', lane='550122120#2-AddedOffRampEdge_7', gap=-48.19, time=51900.00, stage=move.
-Warning: Vehicle 'bus_30300154.29'; 
+Warning: Vehicle 'h13_13263' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=52161.00.
+Warning: Vehicle 'h14f_6965_d18652'; junction collision with vehicle 'h14f_2872_d8563', lane=':cluster_10185405078_10185405079_156
