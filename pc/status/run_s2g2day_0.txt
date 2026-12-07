@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T09:23:28
+﻿updated 2026-12-07T09:25:33
 sumo running: True
-    <step time="20552.00" loaded="30404" inserted="23299" running="1412" waiting="0" ended="21887" arrived="21887" collisions="81" teleports="0" halting="420" stopped="6" meanWaitingTime="0.62" meanTravelTime="1268.72" meanSpeed="9.91" meanSpeedRelative="0.62" discarded="0" duration="71"/>
-    <step time="20553.00" loaded="30404" inserted="23302" running="1415" waiting="0" ended="21887" arrived="21887" collisions="81" teleports="0" halting="417" stopped="7" meanWaitingTime="0.62" meanTravelTime="1268.72" meanSpeed="9.93" meanSpeedRelative="0.63" discarded="0" duration="129"/>
-    <step time="20554.00" loaded="30404" inserted="23304" running="1416" waiting="0" ended="21888" arrived="21888" collisions="81" teleports="0" halting="422" stopped="7" meanWaitingTime="0.62" meanTravelTime=
+    <step time="21714.00" loaded="33090" inserted="25223" running="1976" waiting="4" ended="23247" arrived="23247" collisions="84" teleports="0" halting="564" stopped="46" meanWaitingTime="0.64" meanTravelTime="1262.20" meanSpeed="9.31" meanSpeedRelative="0.64" discarded="0" duration="100"/>
+    <step time="21715.00" loaded="33090" inserted="25229" running="1977" waiting="4" ended="23252" arrived="23252" collisions="84" teleports="0" halting="558" stopped="43" meanWaitingTime="0.64" meanTravelTime="1262.25" meanSpeed="9.24" meanSpeedRelative="0.64" discarded="0" duration="174"/>
+    <st
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -11,9 +11,10 @@ st_16200.00.xml.gz
 st_1800.00.xml.gz
 st_18000.00.xml.gz
 st_19800.00.xml.gz
+st_21600.00.xml.gz
 st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: Vehicle 'h05_1756'; junction collision with vehicle 'h05f_2562', lane=':cluster_13854764091_13854764092_13854788609_276653885_#1more_13_3', gap=-6.06, time=19822.00, stage=move.
-Warning: Vehicle 'h05_2655'; junction collision with vehicle 'h05f_3670', lane=':cluster_12599742068_12
+Warning: No connection between stop 'ts_sw_116_117' and stop 'stop_8007565' found.
+Warning: No conn
