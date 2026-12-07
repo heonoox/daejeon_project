@@ -1,9 +1,10 @@
-﻿updated 2026-12-07T19:35:09
+﻿updated 2026-12-07T19:37:13
 sumo running: True
-    <step time="68310.00" loaded="619882" inserted="618075" running="18969" waiting="12" ended="599106" arrived="599106" collisions="592" teleports="0" halting="7873" stopped="138" meanWaitingTime="1.31" meanTravelTime="1174.90" meanSpeed="7.46" meanSpeedRelative="0.48" discarded="0" duration="804"/>
-    <step time="68311.00" loaded="619882" inserted="618083" running="18962" waiting="12" ended="599121" arrived="599121" collisions="592" teleports="0" halting="7835" stopped="138" meanWaitingTime="1.31" meanTravelTime="1174.90" meanSpeed="7.47" meanSpeedRelative="0.48" discarded="0" duration="747"/>
-    <step time="68312.00" loaded="619882" inserted="618104" running="18970" waiting="11" ended="599134" arriv
+    <step time="68405.00" loaded="622192" inserted="619568" running="19019" waiting="15" ended="600549" arrived="600549" collisions="603" teleports="0" halting="7494" stopped="140" meanWaitingTime="1.31" meanTravelTime="1175.11" meanSpeed="7.67" meanSpeedRelative="0.50" discarded="0" duration="1025"/>
+    <step time="68406.00" loaded="622192" inserted="619581" running="19018" waiting="15" ended="600563" arrived="600563" collisions="603" teleports="0" halting="7503" stopped="140" meanWaitingTime="1.31" meanTravelTime="1175.10" meanSpeed="7.69" meanSpeedRelative="0.50" discarded="0" duration="1138"/>
+    <step time="68407.00" loaded="6
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: Vehicle 'bus_30300066.26' performs emergency stop at the end of lane '-754812536#4_0' because of a red traffic light (decel=0.00, offset=4.00), time=68310.00.
-Warning: No connection between edge '774546693#2' and edge 'tr_2
+st_68400.00.xml.gz
+Warning: Vehicle 'bus_30300049.29' performs emergency stop at the end of lane '550127062_2' because of a red traffic light (decel=0.00, offset=4.00), time=68413.00.
+Warning: Vehicle 'bus_30300037.77' performs emergency stop at the end of lane '487342106#3_0' because of a red traffic light (decel=0.00,
