@@ -5,9 +5,10 @@ S=/tmp/claude-0/s/342109617645/scratchpad; L=$S/live43; mkdir -p $L
 cd /home/user/daejeon_project || exit 1
 git fetch -q --depth 1 origin sumo-pc-files || exit 1
 rm -rf $L/s2g2day_*; for f in $(git ls-tree -r --name-only FETCH_HEAD pc/results/s2g2day_live); do mkdir -p $L/$(dirname ${f#pc/results/s2g2day_live/}); git show FETCH_HEAD:$f > $L/${f#pc/results/s2g2day_live/}; done
-# 조각 경계: 실행 1이 있으면 실행 0이 멈춘 시각(상태 기록)부터
-cut=$(git show FETCH_HEAD:pc/status/43_s2g2_day0.txt | grep -oP '실행 0 끝 t=\K\d+' | tail -1)
-dirs=$L/s2g2day_0:0:${cut:-999999}; [ -d $L/s2g2day_1 ] && dirs="$dirs,$L/s2g2day_1:$cut:999999"
+# 조각 경계: 실행 k는 이전 실행이 멈춘 시각부터 자기가 멈춘 시각까지(merge_runs.py 규칙)
+dirs=; a=0
+for d in $(ls -d $L/s2g2day_* | sort -V); do k=${d##*_}; b=$(git show FETCH_HEAD:pc/status/43_s2g2_day0.txt | grep -oP "실행 $k 끝 t=\K\d+" | tail -1); dirs="$dirs${dirs:+,}$d:$a:${b:-999999}"; a=${b:-999999}; done
+echo "조각: $dirs"
 last=$(for d in $L/s2g2day_*; do tail -c 3000 $d/summary.xml 2>/dev/null | grep -oP 'time="\K\d+' | tail -1; done | sort -n | tail -1)
 h1=$(( ${last:-0} / 3600 - 1 ))   # 다 끝난 시간까지만
 cd sim_reports
