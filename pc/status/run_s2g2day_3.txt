@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T19:01:57
+﻿updated 2026-12-07T19:04:02
 sumo running: True
-    <step time="66373.00" loaded="593079" inserted="588980" running="19260" waiting="15" ended="569720" arrived="569720" collisions="217" teleports="0" halting="8188" stopped="140" meanWaitingTime="1.32" meanTravelTime="1170.32" meanSpeed="7.44" meanSpeedRelative="0.48" discarded="0" duration="843"/>
-    <step time="66374.00" loaded="593079" inserted="589003" running="19270" waiting="14" ended="569733" arrived="569733" collisions="217" teleports="0" halting="8237" stopped="138" meanWaitingTime="1.32" meanTravelTime="1170.32" meanSpeed="7.42" meanSpeedRelative="0.48" discarded="0" duration="861"/>
-    <step time="66375.00" loaded="593079" inserted="589017" running="19269" waiting="13" ended="569748" arrived="569748" collisions="217" teleports="0" halting="8230" st
+    <step time="66481.00" loaded="593079" inserted="590660" running="19314" waiting="12" ended="571346" arrived="571346" collisions="240" teleports="0" halting="7771" stopped="124" meanWaitingTime="1.32" meanTravelTime="1170.50" meanSpeed="7.47" meanSpeedRelative="0.49" discarded="0" duration="987"/>
+    <step time="66482.00" loaded="593079" inserted="590670" running="19306" waiting="12" ended="571364" arrived="571364" collisions="240" teleports="0" halting="7729" stopped="121" meanWaitingTime="1.32" meanTravelTime="1170.50" meanSpeed="7.50" meanSpeedRelative="0.49" discarded="0" duration="1336"/>
+    <step time="66483.00" loaded="593079" inserted="590687" running="19304" waiting="11" ended="571383" arrived="571383" collisions="241" teleports="0" halting="7719" stopped="127" meanWaitingTime="1.32" meanTravelTime="1170.50" meanSpeed="7.53" meanSpeedRelative="0.49" disc
 st_64800.00.xml.gz
-Warning: Vehicle 'bus_30300146.34' performs emergency stop at the end of lane '-1288018378#1_0' because there is no connection to the next edge (decel=0.00, offset=4.00), time=66279.00.
-Warning: Vehicle 'bus_30300146.34' performs emergency sto
+Warning: Vehicle 'bus_30300042.34' performs emergency stop at the end of lane '774632158#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=66482.00.
+Warning
