@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T14:05:37
+﻿updated 2026-12-07T14:07:41
 sumo running: True
-    <step time="39665.00" loaded="240194" inserted="234983" running="11666" waiting="2" ended="223317" arrived="223317" collisions="1625" teleports="0" halting="4377" stopped="181" meanWaitingTime="1.20" meanTravelTime="1178.99" meanSpeed="8.33" meanSpeedRelative="0.53" discarded="0" duration="617"/>
-    <step time="39666.00" loaded="240194" inserted="234998" running="11671" waiting="2" ended="223327" arrived="223327" collisions="1625" teleports="0" halting="4378" stopped="177" meanWaitingTime="1.20" meanTravelTime="1178.98" meanSpeed="8.32" meanSpeedRelative="0.53" discarded="0" duration="289"/>
-    <step time="39667.00" loaded="240194" inserted="235013" running="11672" waiting="1" ended="223341" arrived="223341" collisions="1625" teleports="0" halting="4404" stopped="175" meanWaitingTime="1.20" meanTravelTime="1178.96" meanSpeed="8.31" meanSpeedRelative="0.53" discarded="0" duration="538"/
+    <step time="39937.00" loaded="244311" inserted="237831" running="11729" waiting="8" ended="226102" arrived="226102" collisions="1642" teleports="0" halting="4116" stopped="155" meanWaitingTime="1.19" meanTravelTime="1178.81" meanSpeed="8.68" meanSpeedRelative="0.55" discarded="0" duration="385"/>
+    <step time="39938.00" loaded="244311" inserted="237836" running="11722" waiting="8" ended="226114" arrived="226114" collisions="1642" teleports="0" halting="4115" stopped="154" meanWaitingTime="1.19" meanTravelTime="1178.86" meanSpeed="8.71" meanSpeedRelative="0.55" discarded="0" duration="374"/>
+    <step time="39939.00" loaded="244311" inserted="237849" running="11727"
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -10,5 +10,5 @@ st_34200.00.xml.gz
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
-Warning: Vehicle 'bus_30300046.14' performs emergency stop at the end of lane '550127062_2' because of a red traffic light (decel=0.00, offset=4.00), time=39664.00.
-Warning: Vehicle 'bus_30300016.3' 
+Warning: No connection between stop 'stop_8002419' and stop 'stop_8001166' found.
+Warning: Vehicle 'h10_5113_d7934' pe
