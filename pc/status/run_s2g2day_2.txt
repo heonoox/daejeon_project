@@ -1,9 +1,9 @@
-﻿updated 2026-12-07T12:46:45
+﻿updated 2026-12-07T12:48:50
 sumo running: True
-    <step time="31681.00" loaded="150269" inserted="144248" running="20074" waiting="13" ended="124174" arrived="124174" collisions="372" teleports="0" halting="7809" stopped="129" meanWaitingTime="0.87" meanTravelTime="1083.60" meanSpeed="7.54" meanSpeedRelative="0.48" discarded="0" duration="1631"/>
-    <step time="31682.00" loaded="150269" inserted="144269" running="20086" waiting="12" ended="124183" arrived="124183" collisions="372" teleports="0" halting="7602" stopped="120" meanWaitingTime="0.87" meanTravelTime="1083.59" meanSpeed="7.66" meanSpeedRelative="0.49" discarded="0" duration="1989"/>
-    <step time="31683.00" loaded="150269" inserted="144287" running="20092" waiting="13" ended="124195" arrived="124195" collisions="372" teleports="0" halting="7481" stopped="122" meanWaitingTime="0.87" meanTravelTime="1083.56" meanSpeed="7.78
+    <step time="31762.00" loaded="153557" inserted="145635" running="20283" waiting="10" ended="125352" arrived="125352" collisions="383" teleports="0" halting="7932" stopped="154" meanWaitingTime="0.88" meanTravelTime="1084.27" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="1395"/>
+    <step time="31763.00" loaded="153557" inserted="145650" running="20284" waiting="10" ended="125366" arrived="125366" collisions="383" teleports="0" halting="7932" stopped="149" meanWaitingTime="0.88" meanTravelTime="1084.32" meanSpeed="8.00" meanSpeedRelative="0.51" discarded="0" duration="1352"/>
+    <step time="31764.00" loaded="153557" inserted="145664" running="20284" waiting="10" ended="125380" arrived="125380" collisions="383" teleports="0" halting="7951" stopped="140" meanWaitingTime="0.88" meanTravelTime="1084.34" meanSpeed="7.99" meanSpeedRelative="0.51" discar
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 Warning: No connection between edge '774546693#2' and edge 'tr_227_228' found.
-Warn
+Warning: Vehicle 'bus_30300145.10' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset
