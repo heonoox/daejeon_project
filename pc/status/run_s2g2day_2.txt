@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T15:34:52
+﻿updated 2026-12-07T15:36:57
 sumo running: True
-    <step time="50247.00" loaded="359909" inserted="355580" running="14121" waiting="2" ended="341459" arrived="341459" collisions="2631" teleports="0" halting="5753" stopped="143" meanWaitingTime="1.48" meanTravelTime="1179.66" meanSpeed="7.81" meanSpeedRelative="0.49" discarded="0" duration="735"/>
-    <step time="50248.00" loaded="359909" inserted="355591" running="14122" waiting="2" ended="341469" arrived="341469" collisions="2631" teleports="0" halting="5763" stopped="145" meanWaitingTime="1.48" meanTravelTime="1179.66" meanSpeed="7.81" meanSpeedRelative="0.49" discarded="0" duration="405"/>
-    <step time="50249.00"
+    <step time="50464.00" loaded="362211" inserted="358084" running="14186" waiting="0" ended="343898" arrived="343898" collisions="2644" teleports="0" halting="5562" stopped="129" meanWaitingTime="1.50" meanTravelTime="1180.41" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="549"/>
+    <step time="50465.00" loaded="362211" inserted="358094" running="14183" waiting="0" ended="343911" arrived="343911" collisions="2644" teleports="0" halting="5569" stopped="126" meanWaitingTime="1.50" meanTravelTime="1180.40" meanSpeed="8.09" meanSpeedRelative="0.51" discarded="0" duration="575"/>
+    <step time="50466.00" 
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -15,5 +15,6 @@ st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
 st_48600.00.xml.gz
-Warning: Vehicle 'h13_11817'; junction collision with vehicle 'h13f_1896_d4807', lane=':8971251518_0_2', gap=-6.26, time=50216.00, stage=move.
-Warning: No connection between stop 'stop_8070011' and stop
+st_50400.00.xml.gz
+Warning: No connection between stop 'ts_tr_225_224' and stop 'stop_8002721' found.
+Warning: Vehicle 'h13f_5749' performs e
