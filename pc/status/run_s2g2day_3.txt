@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T18:59:53
+﻿updated 2026-12-07T19:01:57
 sumo running: True
-    <step time="66251.00" loaded="590036" inserted="587162" running="19357" waiting="12" ended="567805" arrived="567805" collisions="204" teleports="0" halting="7427" stopped="130" meanWaitingTime="1.32" meanTravelTime="1169.88" meanSpeed="7.90" meanSpeedRelative="0.51" discarded="0" duration="722"/>
-    <step time="66252.00" loaded="590036" inserted="587174" running="19348" waiting="12" ended="567826" arrived="567826" collisions="204" teleports="0" halting="7461" stopped="135" meanWaitingTime="1.32" meanTravelTime="1169.89" meanSpeed="7.90" meanSpeedRelative="0.51" discarded="0" duration="1520"/>
-    <step time="66253.00" loaded="590036" inserted="587191" running="19357" waiting="10" ended="567834" arrived="567834" collisions="204" teleports="0" halting="7498" stopped="139" meanWaitingTime="1.3
+    <step time="66373.00" loaded="593079" inserted="588980" running="19260" waiting="15" ended="569720" arrived="569720" collisions="217" teleports="0" halting="8188" stopped="140" meanWaitingTime="1.32" meanTravelTime="1170.32" meanSpeed="7.44" meanSpeedRelative="0.48" discarded="0" duration="843"/>
+    <step time="66374.00" loaded="593079" inserted="589003" running="19270" waiting="14" ended="569733" arrived="569733" collisions="217" teleports="0" halting="8237" stopped="138" meanWaitingTime="1.32" meanTravelTime="1170.32" meanSpeed="7.42" meanSpeedRelative="0.48" discarded="0" duration="861"/>
+    <step time="66375.00" loaded="593079" inserted="589017" running="19269" waiting="13" ended="569748" arrived="569748" collisions="217" teleports="0" halting="8230" st
 st_64800.00.xml.gz
-Warning: Vehicle 'bus_30300146.34' performs emergency stop at the end of lane '-1288018378#1_0' because there is no connection to the next edge (decel=0.00, offset=4.00), time=66242.00.
-Warning: Vehicle 'bus_30300146.34' performs emergency stop at the e
+Warning: Vehicle 'bus_30300146.34' performs emergency stop at the end of lane '-1288018378#1_0' because there is no connection to the next edge (decel=0.00, offset=4.00), time=66279.00.
+Warning: Vehicle 'bus_30300146.34' performs emergency sto
