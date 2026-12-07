@@ -1,0 +1,30 @@
+﻿12-07 18:26:31 시작
+12-07 18:26:31 마지막 부팅: 12/07/2026 18:09:34 / 켜진 지 0시간 / 남은 메모리 15025MB
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Activating keepalive handle from process 24696.
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Opened keepalive file from process 24696.
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Opened file with user mode dispatch blocked: "\__drive_fs_keepalive"
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Finished event start with status 1 and flags: 0
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Returning actual mount point G
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Mounting successfully done.
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Link name matches the current one.
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Link created: "\DosDevices\G:"
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Link created: "\??\Volume{ebaa2df2-f21d-11f1-9d6c-8c882b12d11c}"
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Returning suggested name: "\DosDevices\G:"
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Mount manager is querying for desired drive letter. ForceDriveLetterAutoAssignment = 0
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Starting FCB garbage collector with 2000 ms interval.
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Mount entry found: \DosDevices\G: -> \Device\Volume{042dcf0d-1a8b-3c45-87b7-1a3469d2a54b}
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Found entry with matching device name: \Device\Volume{042dcf0d-1a8b-3c45-87b7-1a3469d2a54b}
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Finding mount entry; lockGlobal = 1; mount point = .
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: 7-1a3469d2a54b}"
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Mounting volume using MountPoint "\DosDevices\G:" device "\Device\Volume{042dcf0d-1a8b-3c45-87b
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Event start using mount ID: 1; device name: \Volume{042dcf0d-1a8b-3c45-87b7-1a3469d2a54b}.
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Inserted new mount entry.
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: ume{042dcf0d-1a8b-3c45-87b7-1a3469d2a54b}" created
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: SymbolicLink: "\DosDevices\Global\Volume{042dcf0d-1a8b-3c45-87b7-1a3469d2a54b}" -> "\Device\Vol
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: ; type: 8
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: \DosDevices\Global\Volume{042dcf0d-1a8b-3c45-87b7-1a3469d2a54b}"; mount point: "\DosDevices\G:"
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: disk device name: "\Device\Volume{042dcf0d-1a8b-3c45-87b7-1a3469d2a54b}"; symbolic link name: "
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Set volume security descriptor successfully.
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Creating disk device; mount point = G; mount ID = 1l
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: No mount entry found.
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Finding mount entry; lockGlobal = 0; mount point = \DosDevices\G:.
