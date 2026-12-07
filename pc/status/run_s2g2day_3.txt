@@ -1,9 +1,9 @@
-﻿updated 2026-12-07T19:06:06
+﻿updated 2026-12-07T19:08:11
 sumo running: True
-    <step time="66590.00" loaded="596011" inserted="592278" running="19305" waiting="10" ended="572973" arrived="572973" collisions="260" teleports="0" halting="7880" stopped="158" meanWaitingTime="1.32" meanTravelTime="1170.81" meanSpeed="7.70" meanSpeedRelative="0.50" discarded="0" duration="1255"/>
-    <step time="66591.00" loaded="596011" inserted="592297" running="19307" waiting="9" ended="572990" arrived="572990" collisions="260" teleports="0" halting="7858" stopped="157" meanWaitingTime="1.32" meanTravelTime="1170.81" meanSpeed="7.70" meanSpeedRelative="0.50" discarded="0" duration="772"/>
-    <step time="66592.00" loaded="596011" inserted="592311" running="19313" waiting="10" ended="572998" arrived="572998" collisions="260" teleport
+    <step time="66712.00" loaded="596011" inserted="594083" running="19137" waiting="14" ended="574946" arrived="574946" collisions="280" teleports="0" halting="8574" stopped="155" meanWaitingTime="1.32" meanTravelTime="1170.98" meanSpeed="7.15" meanSpeedRelative="0.46" discarded="0" duration="1426"/>
+    <step time="66713.00" loaded="596011" inserted="594098" running="19139" waiting="13" ended="574959" arrived="574959" collisions="280" teleports="0" halting="8571" stopped="153" meanWaitingTime="1.32" meanTravelTime="1170.98" meanSpeed="7.15" meanSpeedRelative="0.46" discarded="0" duration="953"/>
+    <step time="66714.00" loaded="596011" inserted="594107" running="19136" waiting="13" ended="5
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: Vehicle 'h17_16504_d6699' performs emergency braking on lane '25517895#1_0' with decel=9.00, wished=4.50, severity=1.00, time=66518.00.
-Warning: Vehicle 'h18f_1248'; junction collision with vehicle 'h18f_13340', lane=':cluster_4213322099_cluster_3
+Warning: Vehicle 'bus_30300040.81' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=66669.00.
+Warning: Vehicle 'bus_30300040.81' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (d
