@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T15:55:38
+﻿updated 2026-12-07T15:57:42
 sumo running: True
-    <step time="52674.00" loaded="388123" inserted="384357" running="13686" waiting="5" ended="370671" arrived="370671" collisions="2880" teleports="0" halting="5302" stopped="152" meanWaitingTime="1.46" meanTravelTime="1181.96" meanSpeed="8.25" meanSpeedRelative="0.52" discarded="0" duration="571"/>
-    <step time="52675.00" loaded="388123" inserted="384370" running="13688" waiting="6" ended="370682" arrived="370682" collisions="2880" teleports="0" halting="5331" stopped="154" meanWaitingTime="1.46" meanTravelTime="1181.94" meanSpeed="8.22" meanSpeedRelative="0.52" discarded="0" duration="384"/>
-    <step time="52676.00" loaded="388123" inserted="384381" running="13688" waiting="6" ended="370693" arrived="370693" collisions="2881" teleports="0" halting="5366" stopped="150" meanWaitingTime="1.46" meanTravelTime="1181.93" meanSpeed="8.20" meanSpe
+    <step time="52918.00" loaded="392807" inserted="387186" running="13487" waiting="2" ended="373699" arrived="373699" collisions="2900" teleports="0" halting="5387" stopped="143" meanWaitingTime="1.46" meanTravelTime="1181.89" meanSpeed="7.96" meanSpeedRelative="0.51" discarded="0" duration="527"/>
+    <step time="52919.00" loaded="392807" inserted="387196" running="13482" waiting="3" ended="373714" arrived="373714" collisions="2900" teleports="0" halting="5410" stopped="143" meanWaitingTime="1.46" meanTravelTime="1181.88" meanSpeed="7.94" meanSpeedRelative="0.51" discarded="0" duration="450"/>
+    <step time="52920.00" loaded="392807" inserted="387217" running="13457" waiting="5" ended="373760" arrived="373760" collisions="2901" teleports="0" halting="5216" stopped="146" meanWaitingTime="1.46" meanTravelTime="1182.04" meanSpeed="7.95" meanSpeedRelative="0.51" discarded="0" duration
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -17,5 +17,5 @@ st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
-Warning: Vehicle 'h14f_5166' performs emergency braking on lane '929117971#1_3' with decel=9.00, wished=4.50, severity=1.00, time=52658.00.
-Warning: Vehicle 'bus_30300041.41' 
+Warning: Vehicle 'bus_30300001.17' performs emergency stop at the end of lane '487342106#3_0' because of a red traffic light (decel=0.00, offset=4.00), time=52909.00.
+Warning: Vehicle 'bus_30300001.17' perform
