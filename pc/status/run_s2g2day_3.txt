@@ -1,9 +1,9 @@
-﻿updated 2026-12-07T19:28:56
+﻿updated 2026-12-07T19:31:00
 sumo running: True
-    <step time="67944.00" loaded="616782" inserted="612418" running="18854" waiting="13" ended="593564" arrived="593564" collisions="542" teleports="0" halting="7424" stopped="159" meanWaitingTime="1.31" meanTravelTime="1174.05" meanSpeed="7.74" meanSpeedRelative="0.50" discarded="0" duration="969"/>
-    <step time="67945.00" loaded="616782" inserted="612431" running="18855" waiting="15" ended="593576" arrived="593576" collisions="542" teleports="0" halting="7396" stopped="153" meanWaitingTime="1.31" meanTravelTime="1174.06" meanSpeed="7.73" meanSpeedRelative="0.50" discarded="0" duration="905"/>
-    <step time="67946.00" loaded="616782" inserted="612446" running="18855" waiting="13" ended="593591" arrived="593591" collisions="542" teleports="0" halting="7417" stopped="162" meanWaitingTime="1.31" meanTravelTime="1174.07"
+    <step time="68066.00" loaded="616782" inserted="614339" running="18982" waiting="11" ended="595357" arrived="595357" collisions="565" teleports="0" halting="7825" stopped="132" meanWaitingTime="1.31" meanTravelTime="1174.32" meanSpeed="7.51" meanSpeedRelative="0.49" discarded="0" duration="622"/>
+    <step time="68067.00" loaded="616782" inserted="614351" running="18982" waiting="11" ended="595369" arrived="595369" collisions="565" teleports="0" halting="7864" stopped="129" meanWaitingTime="1.31" meanTravelTime="1174.33" meanSpeed="7.50" meanSpeedRelative="0.49" discarded="0" duration="1206"/>
+    <step time="68068.00" loaded="616782" inserted="614364" running="18985" waiting="11" ended="595379" arrived="595379" collisions="565" teleports="0" halting="7872" stopped="121" meanWaitingT
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: Vehicle 'bus_30300094.22' performs emergency stop at the end of lane '-38141837#21_0' because of a red traffic light (decel=0.00, offset=4.00), time=67937.00.
-Warning: Vehicle 'bus_30300094.22' performs emergency stop at
+Warning: Vehicle 'h18_17650_d13750'; junction collision with vehicle 'h18_2947', lane=':3987517276_4_0', gap=-6.23, time=68061.00, stage=move.
+Warning: No con
