@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T12:15:41
+﻿updated 2026-12-07T12:17:45
 sumo running: True
-    <step time="30152.00" loaded="128118" inserted="119924" running="19776" waiting="13" ended="100148" arrived="100148" collisions="181" teleports="0" halting="7784" stopped="117" meanWaitingTime="0.85" meanTravelTime="1058.80" meanSpeed="7.87" meanSpeedRelative="0.50" discarded="0" duration="1007"/>
-    <step time="30153.00" loaded="128118" inserted="119941" running="19776" waiting="15" ended="100165" arrived="100165" collisions="181" teleports="0" halting="7810" stopped="117" meanWaitingTime="0.85" meanTravelTime="1058.84" meanSpeed="7.87" meanSpeedRelative="0.50" discarded="0" duration="834"/>
-    <step time="30154.00" loaded="128118" inserted="119962" running="19782" waiting="16" ended="100180" arrived="100180" collision
+    <step time="30260.00" loaded="128118" inserted="121629" running="19851" waiting="16" ended="101778" arrived="101778" collisions="190" teleports="0" halting="7428" stopped="154" meanWaitingTime="0.86" meanTravelTime="1061.22" meanSpeed="8.22" meanSpeedRelative="0.52" discarded="0" duration="1285"/>
+    <step time="30261.00" loaded="128118" inserted="121640" running="19844" waiting="16" ended="101796" arrived="101796" collisions="190" teleports="0" halting="7443" stopped="157" meanWaitingTime="0.86" meanTravelTime="1061.26" meanSpeed="8.21" meanSpeedRelative="0.52" discarded="0" duration="988"/>
+    <step time="30262.00" loaded="128118" inserted="121662" running="19849" waiting="15" ended="101813" arrived="101813" collisions="190" teleports="0" halting="7431" stopped="161" meanWaitingTime="0.86" meanTravelTime="1061.31" m
 st_28800.00.xml.gz
-Warning: Vehicle 'h08_5321'; junction collision with vehicle 'h08f_9045', lane=':12246886762_0_1', gap=-2.68, time=30135.00, stage=move.
-Warning: No con
+Warning: Vehicle 'h08f_7998_d486' performs emergency braking on lane ':499979855_5_1' with decel=9.00, wished=4.50, severity=1.00, time=30211.00.
+W
