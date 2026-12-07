@@ -1,0 +1,9 @@
+﻿12-07 10:11:11 시작 R=C:\tram\pcrun
+12-07 10:11:12 45번 끔 pid=29400
+12-07 10:11:12 찾은 실행 폴더 1개: s2g2day_0
+12-07 10:11:12 s2g2day_0 stops.xml.gz 524KB
+12-07 10:11:12 s2g2day_0 summary.xml 7749KB
+12-07 10:11:12 s2g2day_0 person_removed.csv 9KB
+12-07 10:11:12 s2g2day_0 replan.csv 34KB
+12-07 10:11:12 s2g2day_0 removed.csv 37KB
+12-07 10:11:12 s2g2day_0 bus_rescue.csv 13KB
