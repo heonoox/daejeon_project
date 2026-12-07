@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T09:29:43
+﻿updated 2026-12-07T09:31:47
 sumo running: True
-    <step time="22843.00" loaded="38902" inserted="31904" running="5247" waiting="3" ended="26657" arrived="26657" collisions="98" teleports="0" halting="1790" stopped="52" meanWaitingTime="0.74" meanTravelTime="1189.60" meanSpeed="9.20" meanSpeedRelative="0.58" discarded="0" duration="369"/>
-    <step time="22844.00" loaded="38902" inserted="31908" running="5245" waiting="3" ended="26663" arrived="26663" collisions="98" teleports="0" halting="1787" stopped="53" meanWaitingTime="0.74" meanTravelTime="1189.43" meanSpeed="9.19" meanSpeedRelative="0.58" discarded="0" duration="332"/>
-    <step time="22845.00" loaded="38902" inserted="31912" running="5244" waiting="3" ended="26668" arrived="26668" collisions="98" teleports="0" halting="1787" stopped="52" meanWaitingTime
+    <step time="23274.00" loaded="41258" inserted="34484" running="5840" waiting="2" ended="28644" arrived="28644" collisions="113" teleports="0" halting="1842" stopped="54" meanWaitingTime="0.79" meanTravelTime="1159.29" meanSpeed="9.57" meanSpeedRelative="0.60" discarded="0" duration="263"/>
+    <step time="23275.00" loaded="41258" inserted="34491" running="5843" waiting="2" ended="28648" arrived="28648" collisions="113" teleports="0" halting="1845" stopped="54" meanWaitingTime="0.79" meanTravelTime="1159.24" meanSpeed="9.52" meanSpeedRelative="0.60" discarded="0" duration="188"/>
+    <step time="23276.00" loaded="41258" inserted="34499" running="5846" waiting="2" ended
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -16,5 +16,5 @@ st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: Vehicle 'h06_1511' performs emergency braking on lane '1288729487_1' with decel=9.00, wished=4.50, severity=1.00, time=22352.00.
-Warning: No connection between stop 'stop_8002402' and stop 'stop_8002403' fou
+Warning: No connection between stop 'stop_8005997' and stop 'stop_8005996' found.
+Warning: Vehicle 'h06_4376'; junction collision with vehicle 'h06
