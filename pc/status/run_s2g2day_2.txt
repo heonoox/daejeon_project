@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T15:41:05
+﻿updated 2026-12-07T15:43:09
 sumo running: True
-    <step time="50952.00" loaded="369337" inserted="363946" running="14252" waiting="1" ended="349694" arrived="349694" collisions="2695" teleports="0" halting="5721" stopped="159" meanWaitingTime="1.49" meanTravelTime="1181.39" meanSpeed="7.92" meanSpeedRelative="0.50" discarded="0" duration="493"/>
-    <step time="50953.00" loaded="369337" inserted="363957" running="14256" waiting="1" ended="349701" arrived="349701" collisions="2695" teleports="0" halting="5762" stopped="161" meanWaitingTime="1.49" meanTravelTime="1181.45" meanSpeed="7.91" meanSpeedRelative="0.50" discarded="0" duration="383"/>
-    <step time="50954.00" loaded="369337" inserted="363969" running="14253" waiting="1" ended="349716" arr
+    <step time="51196.00" loaded="371671" inserted="366851" running="14252" waiting="2" ended="352599" arrived="352599" collisions="2718" teleports="0" halting="5494" stopped="149" meanWaitingTime="1.48" meanTravelTime="1181.53" meanSpeed="8.22" meanSpeedRelative="0.52" discarded="0" duration="448"/>
+    <step time="51197.00" loaded="371671" inserted="366866" running="14252" waiting="2" ended="352614" arrived="352614" collisions="2718" teleports="0" halting="5536" stopped="148" meanWaitingTime="1.48" meanTravelTime="1181.51" meanSpeed="8.20" meanSpeedRelative="0.52" discarded="0" duration="695"/>
+    <step time="51198.00" loaded="371671" inserted="366883" running="14255" waiting="1" ended="352628" arrived="352628" collisions="2718" teleport
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -16,5 +16,5 @@ st_45000.00.xml.gz
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
-Warning: Vehicle 'bus_30300154.26' performs emergency stop at the end of lane '550127057#2_2' because of a red traffic light (decel=0.00, offset=4.00), time=50954.00.
-Warning: Vehicle 'bus_30300154.26' performs emergency 
+Warning: Vehicle 'h13_8179'; junction collision with vehicle 'h14_1487', lane=':cluster_5313632196_6261202623_16_1', gap=-6.48, time=51142.00, stage=move.
+Warning: Vehicle 'bus_30300145.27' performs eme
