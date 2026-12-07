@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T15:05:47
+﻿updated 2026-12-07T15:07:51
 sumo running: True
-    <step time="46940.00" loaded="322991" inserted="317026" running="14678" waiting="15" ended="302348" arrived="302348" collisions="2274" teleports="0" halting="5347" stopped="147" meanWaitingTime="1.34" meanTravelTime="1174.44" meanSpeed="8.44" meanSpeedRelative="0.53" discarded="0" duration="394"/>
-    <step time="46941.00" loaded="322991" inserted="317040" running="14680" waiting="15" ended="302360" arrived="302360" collisions="2274" teleports="0" halting="5352" stopped="145" meanWaitingTime="1.34" meanTravelTime="1174.47" meanSpeed="8.45" meanSpeedRelative="0.53" discarded="0" duration="540"/>
-    <step time="
+    <step time="47156.00" loaded="325315" inserted="319558" running="14588" waiting="13" ended="304970" arrived="304970" collisions="2291" teleports="0" halting="5793" stopped="146" meanWaitingTime="1.36" meanTravelTime="1174.82" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" duration="590"/>
+    <step time="47157.00" loaded="325315" inserted="319568" running="14587" waiting="13" ended="304981" arrived="304981" collisions="2291" teleports="0" halting="5811" stopped="151" meanWaitingTime="1.36" meanTravelTime="1174.81" meanSpeed="8.05" meanSpeedRelative="0.51" discarded="0" duration="424"/>
+    <step time="47158.00" loaded="325315" inserted="319577" running="14584" waiting="12" ended="304993" 
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -14,5 +14,5 @@ st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
-Warning: Vehicle 'bus_30300045.13' performs emergency stop at the end of lane '493026838#1_1' because of a red traffic light (decel=0.00, offset=4.00), time=46857.00.
-Warning: Vehicle 'bu
+Warning: Vehicle 'h11_11613'; junction collision with vehicle 'h13f_941', lane=':5648718756_0_1', gap=-6.42, time=47130.00, stage=move.
+Warning: Vehicle 'h12_9712'; junction collision with vehicle 'h13f_8084', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.07, time=47132.00, stage=mo
