@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T16:16:26
+﻿updated 2026-12-07T16:18:30
 sumo running: True
-    <step time="55089.00" loaded="419206" inserted="415800" running="15314" waiting="3" ended="400486" arrived="400486" collisions="3110" teleports="0" halting="5765" stopped="141" meanWaitingTime="1.44" meanTravelTime="1177.66" meanSpeed="8.21" meanSpeedRelative="0.53" discarded="0" duration="512"/>
-    <step time="55090.00" loaded="419206" inserted="415810" running="15317" waiting="3" ended="400493" arrived="400493" collisions="3110" teleports="0" halting="5760" stopped="146" meanWaitingTime="1.44" meanTravelTime="1177.65" meanSpeed="8.22" meanSpeedRelative="0.53" discarded="0" duration="562"/>
-    <
+    <step time="55319.00" loaded="425003" inserted="419176" running="15499" waiting="4" ended="403677" arrived="403677" collisions="3143" teleports="0" halting="6298" stopped="142" meanWaitingTime="1.43" meanTravelTime="1176.60" meanSpeed="7.76" meanSpeedRelative="0.50" discarded="0" duration="520"/>
+    <step time="55320.00" loaded="425003" inserted="419204" running="15484" waiting="6" ended="403720" arrived="403720" collisions="3144" teleports="0" halting="6179" stopped="142" meanWaitingTime="1.43" meanTravelTime="1176.58" meanSpeed="7.79" meanSpeedRelative="0.50" discarded="0" duration="371"/>
+    <step time="55321.00" loaded="425003" inserted="419223" running="15495" waiting="6" ended="403728" arrived="403728" collisions="3144" teleports="0" halting="6123" stopped="1
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -18,5 +18,5 @@ st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
 st_54000.00.xml.gz
-Warning: Vehicle 'bus_30300108.17' performs emergency stop at the end of lane '468281987#2_1' because of a red traffic light (decel=0.00, offset=4.00), time=55101.00.
-Warning: V
+Warning: Vehicle 'bus_30300037.54' performs emergency stop at the end of lane '493026838#1_1' because of a red traffic light (decel=0.00, offset=4.00), time=55319.00.
+Warning: Vehicle 'bus_30300037.54' performs emergency stop at the end of lane '493026838#1_1' because
