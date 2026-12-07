@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T10:15:22
+﻿updated 2026-12-07T10:17:27
 sumo running: True
-    <step time="27412.00" loaded="85359" inserted="77888" running="16622" waiting="2" ended="61266" arrived="61266" collisions="309" teleports="0" halting="6256" stopped="115" meanWaitingTime="0.82" meanTravelTime="1027.90" meanSpeed="8.38" meanSpeedRelative="0.53" discarded="0" duration="1126"/>
-    <step time="27413.00" loaded="85359" inserted="77903" running="16621" waiting="2" ended="61282" arrived="61282" collisions="309" teleports="0" halting="6284" stopped="115" meanWaitingTime="0.82" meanTravelTime="1027.91" meanSpeed="8.37" meanSpeedRelative="0.53" discarded="0" duration="1030"/>
-    <step time="27414.00" loaded="85359" inserted="77924" running="1663
+    <step time="27536.00" loaded="88257" inserted="79720" running="16874" waiting="6" ended="62846" arrived="62846" collisions="315" teleports="0" halting="6100" stopped="115" meanWaitingTime="0.82" meanTravelTime="1026.87" meanSpeed="8.64" meanSpeedRelative="0.54" discarded="0" duration="1063"/>
+    <step time="27537.00" loaded="88257" inserted="79737" running="16875" waiting="6" ended="62862" arrived="62862" collisions="315" teleports="0" halting="6131" stopped="119" meanWaitingTime="0.82" meanTravelTime="1026.81" meanSpeed="8.61" meanSpeedRelative="0.54" discarded="0" duration="880"/>
+    <step time="27538.00" loaded="88257" inserted="7
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -19,5 +19,5 @@ st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: No connection between edge '774546692#0' and edge 'sw_116_117' found.
-Warning: No connection between edge '774546692#0' and edge 'sw_109_110'
+Warning: No connection between edge '928793620#1' and edge 'sw_106_107' found.
+Warning: No connection between edge '928793620#1'
