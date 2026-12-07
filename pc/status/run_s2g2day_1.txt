@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T10:44:30
+﻿updated 2026-12-07T10:46:34
 sumo running: True
-    <step time="27246.00" loaded="82531" inserted="75565" running="16370" waiting="4" ended="59195" arrived="59195" collisions="18" teleports="0" halting="6090" stopped="92" meanWaitingTime="0.81" meanTravelTime="1030.51" meanSpeed="8.25" meanSpeedRelative="0.53" discarded="0" duration="892"/>
-    <step time="27247.00" loaded="82531" inserted="75577" running="16368" waiting="3" ended="59209" arrived="59209" collisions="18" teleports="0" halting="6109" stopped="96" meanWaitingTime="0.81" meanTravelTime="1030.48" meanSpeed="8.26" meanSpeedRelative="0.53" discarded="0" duration="939"/>
-    <step time="27248.00" loaded="82531" inserted="75588" running="16366" waiting="2" ended="59222" arrived="59222" collisions="18" teleports="0" halting="6103" stopped="96" meanWaitingTime="0.81" meanTravelTime="1030.48" meanSpeed="8.25" meanSpeedRel
+    <step time="27371.00" loaded="85359" inserted="77314" running="16568" waiting="4" ended="60746" arrived="60746" collisions="27" teleports="0" halting="5856" stopped="120" meanWaitingTime="0.81" meanTravelTime="1028.52" meanSpeed="8.52" meanSpeedRelative="0.54" discarded="0" duration="1004"/>
+    <step time="27372.00" loaded="85359" inserted="77331" running="16572" waiting="3" ended="60759" arrived="60759" collisions="27" teleports="0" halting="5833" stopped="118" meanWaitingTime="0.81" meanTravelTime="1028.50" meanSpeed="8.55" meanSpeedRelative="0.54" discarded="0" duration="954"/>
+    <step time="27373.00" loaded="85359" inserted="77344" running="16568"
 st_27000.00.xml.gz
-Warning: Vehicle 'h07f_9534_d11536'; junction collision with vehicle 'h07_8368', lane=':320868229_7_0', gap=-6.29, time=27180.00, stage=move.
-Warning: Vehicle 'h06_10308' performs emergency b
+Warning: Vehicle 'h07_8616' performs emergency braking on lane ':cluster_11891044554_11891044559_11891044564_11891044566_#4more_28_0' with decel=9.00, wished=4.50, severity=1.00, time=27351.00.
+Warning: Vehicle 'bus_30300040.13' performs emergency stop at the end of lane '38141837#19_0' because of a r
