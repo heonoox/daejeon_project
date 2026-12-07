@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T15:03:43
+﻿updated 2026-12-07T15:05:47
 sumo running: True
-    <step time="46723.00" loaded="320643" inserted="314468" running="14754" waiting="16" ended="299714" arrived="299714" collisions="2245" teleports="0" halting="5845" stopped="144" meanWaitingTime="1.34" meanTravelTime="1173.97" meanSpeed="8.00" meanSpeedRelative="0.51" discarded="0" duration="500"/>
-    <step time="46724.00" loaded="320643" inserted="314479" running="14748" waiting="17" ended="299731" arrived="299731" collisions="2245" teleports="0" halting="5880" stopped="143" meanWaitingTime="1.34" meanTravelTime="1173.97" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="362"/>
-    <step time="46725.00" loaded="320643" inserted="314490" running="14748" waiting="17" ended="299742" arrived="299742" collisions="2245" teleports="0" halting="5818" stopped="141" meanWaitingTime="1.34" meanTravelTime="1173.98" mea
+    <step time="46940.00" loaded="322991" inserted="317026" running="14678" waiting="15" ended="302348" arrived="302348" collisions="2274" teleports="0" halting="5347" stopped="147" meanWaitingTime="1.34" meanTravelTime="1174.44" meanSpeed="8.44" meanSpeedRelative="0.53" discarded="0" duration="394"/>
+    <step time="46941.00" loaded="322991" inserted="317040" running="14680" waiting="15" ended="302360" arrived="302360" collisions="2274" teleports="0" halting="5352" stopped="145" meanWaitingTime="1.34" meanTravelTime="1174.47" meanSpeed="8.45" meanSpeedRelative="0.53" discarded="0" duration="540"/>
+    <step time="
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -13,5 +13,6 @@ st_39600.00.xml.gz
 st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
-Warning: Vehicle 'bus_30300037.49' performs emergency stop at the end of lane '885012091_0' because of a red traffic light (decel=0.00, offset=4.00), time=46712.00.
-Warning: V
+st_46800.00.xml.gz
+Warning: Vehicle 'bus_30300045.13' performs emergency stop at the end of lane '493026838#1_1' because of a red traffic light (decel=0.00, offset=4.00), time=46857.00.
+Warning: Vehicle 'bu
