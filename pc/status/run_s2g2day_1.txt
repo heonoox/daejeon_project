@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T10:46:34
+﻿updated 2026-12-07T10:48:40
 sumo running: True
-    <step time="27371.00" loaded="85359" inserted="77314" running="16568" waiting="4" ended="60746" arrived="60746" collisions="27" teleports="0" halting="5856" stopped="120" meanWaitingTime="0.81" meanTravelTime="1028.52" meanSpeed="8.52" meanSpeedRelative="0.54" discarded="0" duration="1004"/>
-    <step time="27372.00" loaded="85359" inserted="77331" running="16572" waiting="3" ended="60759" arrived="60759" collisions="27" teleports="0" halting="5833" stopped="118" meanWaitingTime="0.81" meanTravelTime="1028.50" meanSpeed="8.55" meanSpeedRelative="0.54" discarded="0" duration="954"/>
-    <step time="27373.00" loaded="85359" inserted="77344" running="16568"
+    <step time="27495.00" loaded="85359" inserted="79137" running="16845" waiting="7" ended="62292" arrived="62292" collisions="34" teleports="0" halting="6406" stopped="121" meanWaitingTime="0.81" meanTravelTime="1026.82" meanSpeed="8.27" meanSpeedRelative="0.52" discarded="0" duration="881"/>
+    <step time="27496.00" loaded="85359" inserted="79147" running="16842" waiting="7" ended="62305" arrived="62305" collisions="34" teleports="0" halting="6426" stopped="121" meanWaitingTime="0.81" meanTravelTime="1026.81" meanSpeed="8.26" meanSpeedRelative="0.52" discarded="0" duration="824"/>
+    <step time="27497.00" loaded="85359" inserted="79163" running="16845" waiting="7" ended="62318" arrived="62318" collisions="34" teleports="0" halting="6436" stopped="1
 st_27000.00.xml.gz
-Warning: Vehicle 'h07_8616' performs emergency braking on lane ':cluster_11891044554_11891044559_11891044564_11891044566_#4more_28_0' with decel=9.00, wished=4.50, severity=1.00, time=27351.00.
-Warning: Vehicle 'bus_30300040.13' performs emergency stop at the end of lane '38141837#19_0' because of a r
+Warning: Vehicle 'h07f_1526'; junction collision with vehicle 'h07_4521', lane=':5648718756_0_3', gap=-6.16, time=27402.00, stage=move.
+Warning: Vehicle 'h06f_3277_d404'; junction collision with vehicle 'h07_7792', lane=':5648718756_0_1', gap=-6.29, ti
