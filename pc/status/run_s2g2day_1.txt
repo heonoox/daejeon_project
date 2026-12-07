@@ -1,9 +1,9 @@
-﻿updated 2026-12-07T11:25:56
+﻿updated 2026-12-07T11:28:01
 sumo running: True
-    <step time="29542.00" loaded="118521" inserted="110138" running="19434" waiting="13" ended="90704" arrived="90704" collisions="260" teleports="0" halting="7283" stopped="143" meanWaitingTime="0.82" meanTravelTime="1047.98" meanSpeed="8.17" meanSpeedRelative="0.52" discarded="0" duration="1151"/>
-    <step time="29543.00" loaded="118521" inserted="110158" running="19437" waiting="13" ended="90721" arrived="90721" collisions="260" teleports="0" halting="7319" stopped="141" meanWaitingTime="0.82" meanTravelTime="1048.02" meanSpeed="8.16" meanSpeedRelative="0.52" discarded="0" duration="1575"/>
-    <step time="29544.00" loaded="118521" inserted="110172" running="19443" waiting="12" ended="90729" arrived="90729" collisions="260" teleports="0" halting="7377" stopped="147" meanWaitingTime="0.82" meanTravelTime="1048.02" meanSpeed="8.14" meanSpeedRelative="
+    <step time="29651.00" loaded="118521" inserted="111826" running="19467" waiting="15" ended="92359" arrived="92359" collisions="274" teleports="0" halting="7549" stopped="123" meanWaitingTime="0.82" meanTravelTime="1049.95" meanSpeed="7.95" meanSpeedRelative="0.50" discarded="0" duration="1114"/>
+    <step time="29652.00" loaded="118521" inserted="111836" running="19456" waiting="14" ended="92380" arrived="92380" collisions="274" teleports="0" halting="7541" stopped="124" meanWaitingTime="0.82" meanTravelTime="1049.97" meanSpeed="7.97" meanSpeedRelative="0.51" discarded="0" duration="1293"/>
+    <step time="29653.00" loaded="118521" inserted="111856" running="19455" waiting="15" ended="92401" arrived="92401" collisions="274" teleports="0" halting="7540" stopped="124" meanWaitingTime="0.82" meanTravelTime="1049.93" meanSpeed="7.99" meanSpeedRelative="0.
 st_27000.00.xml.gz
 st_28800.00.xml.gz
-Warning: No connection between edge '-792431457#1' and edge 'sw_110_111' found.
-Warning: No connection between edge '774546693#2' and edge 'tr_228_
+Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
+Warning: Vehicle 'bus_30300057.4' performs emergency stop at the end of lane '-77
