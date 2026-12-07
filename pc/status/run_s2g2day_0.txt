@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T09:58:45
+﻿updated 2026-12-07T10:00:49
 sumo running: True
-    <step time="26420.00" loaded="70988" inserted="63517" running="14193" waiting="3" ended="49324" arrived="49324" collisions="234" teleports="0" halting="4662" stopped="112" meanWaitingTime="0.80" meanTravelTime="1054.85" meanSpeed="8.84" meanSpeedRelative="0.57" discarded="0" duration="1081"/>
-    <step time="26421.00" loaded="70988" inserted="63531" running="14198" waiting="2" ended="49333" arrived="49333" collisions="234" teleports="0" halting="4645" stopped="111" meanWaitingTime="0.80" meanTravelTime="1054.79" meanSpeed="8.85" meanSpeedRelative="0.57" discarded="0" duration="647"/>
-    <step time="26422.00" loaded="70988" inserted="63542" running="14200" waiting="2" ended="49342" arrived=
+    <step time="26544.00" loaded="73863" inserted="65345" running="14644" waiting="1" ended="50701" arrived="50701" collisions="244" teleports="0" halting="5435" stopped="111" meanWaitingTime="0.80" meanTravelTime="1049.30" meanSpeed="8.24" meanSpeedRelative="0.53" discarded="0" duration="931"/>
+    <step time="26545.00" loaded="73863" inserted="65352" running="14643" waiting="1" ended="50709" arrived="50709" collisions="244" teleports="0" halting="5465" stopped="110" meanWaitingTime="0.80" meanTravelTime="1049.28" meanSpeed="8.24" meanSpeedRelative="0.53" discarded="0" duration="599"/>
+    <step time="26546.00" loaded="73863" inserted="65362" running="14638" waiting="1" ended="50724" arrived="50724" colli
 st_0.00.xml.gz
 st_10800.00.xml.gz
 st_12600.00.xml.gz
@@ -18,5 +18,5 @@ st_3600.00.xml.gz
 st_5400.00.xml.gz
 st_7200.00.xml.gz
 st_9000.00.xml.gz
-Warning: No connection between edge '66642155#2' and edge 'tr_209_210' found.
-Warning: No connection between stop 'stop_8002720' and stop 
+Warning: No connection between stop 'ts_sw_118_117' and stop 'stop_8007541' found.
+Warning: Vehicle 'h07_2364' performs emergency braking on lane '28889900#0_
