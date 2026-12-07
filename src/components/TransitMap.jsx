@@ -87,15 +87,12 @@ const WELFARE_CENTERS_URL = '/data/welfare/daejeon_welfare_centers.geojson'
 const PARKS_URL = '/data/park/daejeon_parks.geojson'
 // 대전광역시 전통시장 현황(2022.6.30, 공공데이터포털) - 좌표는 OSM 주소/이름 매칭 추정(approx=true면 대략 위치)
 
-const SCHOOLS_URL = '/data/facilities/daejeon_schools.geojson'
 const MARKETS_URL = '/data/facilities/daejeon_markets.geojson'
 const GOVERNMENT_OFFICES_URL = '/data/facilities/daejeon_government_offices.geojson'
-const POSTPARTUM_CENTERS_URL = '/data/facilities/daejeon_postpartum_centers.geojson'
 const LARGE_RETAIL_STORES_URL = '/data/facilities/daejeon_large_retail_stores.geojson'
 
 const BUSWAY_OFFICIAL_URL = '/data/bus/busway_official.geojson'
 
-const BUILDINGS_URL = '/data/buildings/daejeon_buildings_official.geojson'
 
 const ROAD_SEGMENT_VOLUME_URL = '/data/traffic/road_segment_volume.geojson'
 // 환승센터 계획 - build_transfer_centers.cjs (2030 대전광역시 도시교통정비 기본계획)
@@ -149,12 +146,9 @@ const LAYER_ITEMS = [
   { id: 'welfareFacilities', label: '장애인 편의시설(공식)', color: '#c084fc', group: '인구·시설' },
   { id: 'welfareCenters', label: '복지시설(공식)', color: '#f472b6', group: '인구·시설' },
   { id: 'parks', label: '도시공원(5개구)', color: '#4ade80', group: '인구·시설' },
-  { id: 'schools', label: '학교(공식)', color: '#818cf8', group: '인구·시설' },
   { id: 'markets', label: '전통시장(공식)', color: '#fb923c', group: '인구·시설' },
   { id: 'governmentOffices', label: '관공서(공식)', color: '#94a3b8', group: '인구·시설' },
-  { id: 'postpartumCenters', label: '산후조리원(공식)', color: '#fb7185', group: '인구·시설' },
   { id: 'largeRetailStores', label: '대형마트·백화점·쇼핑몰(공식)', color: '#eab308', group: '인구·시설' },
-  { id: 'buildings', label: '건물(공식)', color: '#aab2bd', group: '인구·시설' },
 
   { id: 'stopCentrality', label: '정류장 중심성(연결)', color: '#a3e635', group: '분석·기타' },
   { id: 'stopBetweenness', label: '정류장 중심성(매개)', color: '#dc2626', group: '분석·기타' },
@@ -1046,18 +1040,6 @@ function bindWelfareCenterPopup(feature, layer) {
   )
 }
 
-// 지방행정인허가데이터개방시스템(LOCALDATA) 산후조리업 현황 - 영업중인 7개만
-function bindPostpartumCenterPopup(feature, layer) {
-  const p = feature.properties || {}
-  const capacity =
-    p.capacityInfants != null || p.capacityMothers != null
-      ? `<br/>정원: 영유아 ${p.capacityInfants ?? '-'}명 · 산모 ${p.capacityMothers ?? '-'}명`
-      : ''
-  layer.bindPopup(
-    `<strong>${p.name}</strong><br/>${p.address || ''}<br/>${p.phone || '전화번호 정보 없음'}${capacity}`
-  )
-}
-
 // 지방행정인허가데이터개방시스템(LOCALDATA) 대규모점포 현황 - 전통시장
 // 레이어와 겹치는 건 뺌(build_large_retail_stores.py)
 function bindLargeRetailStorePopup(feature, layer) {
@@ -1201,15 +1183,6 @@ function bindBuswayOfficialPopup(feature, layer) {
       `공식 거리: ${p.officialKm}km<br/>` +
       `${p.note || ''}`
   )
-}
-
-function getBuildingStyle() {
-  return {
-    color: '#777f89',
-    weight: 0.6,
-    fillColor: '#aab2bd',
-    fillOpacity: 0.55,
-  }
 }
 
 // ==========================================
@@ -2495,7 +2468,7 @@ function MapLegend({
         </div>
 
         <div className="legend-note">
-          정류소·시설은 확대 레벨 14, 건물은 15부터 표시됩니다.
+          정류소·시설은 확대 레벨 14부터 표시됩니다.
         </div>
       </div>
     </div>
@@ -3038,7 +3011,6 @@ export default function TransitMap() {
   const [welfareFacilities, setWelfareFacilities] = useState(null)
   const [welfareCenters, setWelfareCenters] = useState(null)
   const [parks, setParks] = useState(null)
-  const [schools, setSchools] = useState(null)
   const [markets, setMarkets] = useState(null)
   const [transferCenters, setTransferCenters] = useState(null)
   const [hubCandidates, setHubCandidates] = useState(null)
@@ -3047,10 +3019,8 @@ export default function TransitMap() {
   const [roadSegmentVolumeData, setRoadSegmentVolumeData] = useState(null)
   const [tramRidershipBase, setTramRidershipData] = useState(null)
   const [governmentOffices, setGovernmentOffices] = useState(null)
-  const [postpartumCenters, setPostpartumCenters] = useState(null)
   const [largeRetailStores, setLargeRetailStores] = useState(null)
   const [buswayOfficial, setBuswayOfficial] = useState(null)
-  const [buildingsOfficial, setBuildingsOfficial] = useState(null)
   const [subwayDay, setSubwayDay] = useState('월')
   const [subwayClockMin, setSubwayClockMin] = useState(8 * 60)
   const [subwayLineShape, setSubwayLineShape] = useState(null)
@@ -3258,15 +3228,12 @@ export default function TransitMap() {
   useOptionalGeoJSON(WELFARE_FACILITIES_URL, '장애인 편의시설(공식)', setWelfareFacilities)
   useOptionalGeoJSON(WELFARE_CENTERS_URL, '복지시설(공식)', setWelfareCenters)
   useOptionalGeoJSON(PARKS_URL, '도시공원(5개구)', setParks)
-  useOptionalGeoJSON(SCHOOLS_URL, '학교', setSchools)
   useOptionalGeoJSON(MARKETS_URL, '전통시장', setMarkets)
   useOptionalGeoJSON(TRANSFER_CENTERS_URL, '환승센터(계획)', setTransferCenters)
   useOptionalGeoJSON(HUB_CANDIDATES_URL, '허브 후보지', setHubCandidates)
   useOptionalGeoJSON(GOVERNMENT_OFFICES_URL, '행정기관', setGovernmentOffices)
-  useOptionalGeoJSON(POSTPARTUM_CENTERS_URL, '산후조리원', setPostpartumCenters)
   useOptionalGeoJSON(LARGE_RETAIL_STORES_URL, '대형마트·백화점·쇼핑몰', setLargeRetailStores)
   useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용도로(공식 구간)', setBuswayOfficial)
-  useOptionalGeoJSON(BUILDINGS_URL, '건물(공식)', setBuildingsOfficial)
   useOptionalGeoJSON(SUBWAY_LINE_SHAPE_URL, '지하철 선형', setSubwayLineShape)
   useOptionalGeoJSON(TRAM_LINE_SHAPE_URL, '트램 선형', setTramLineShape)
   useOptionalGeoJSON(BUS_LINE_SHAPE_URL, '버스 노선 선형 인덱스', setBusLineShape)
@@ -4503,15 +4470,6 @@ export default function TransitMap() {
             />
 
             <SimpleLayerPane
-              name="schoolsPane"
-              zIndex={458}
-              visible={layers.schools && zoom >= POINT_MIN_ZOOM}
-              data={schools}
-              pointToLayer={createFacilityMarker('#818cf8')}
-              onEachFeature={bindFacilityPopup}
-            />
-
-            <SimpleLayerPane
               name="marketsPane"
               zIndex={459}
               visible={layers.markets && zoom >= POINT_MIN_ZOOM}
@@ -4578,29 +4536,12 @@ export default function TransitMap() {
             />
 
             <SimpleLayerPane
-              name="postpartumCentersPane"
-              zIndex={461}
-              visible={layers.postpartumCenters && zoom >= POINT_MIN_ZOOM}
-              data={postpartumCenters}
-              pointToLayer={createFacilityMarker('#fb7185')}
-              onEachFeature={bindPostpartumCenterPopup}
-            />
-
-            <SimpleLayerPane
               name="largeRetailStoresPane"
               zIndex={462}
               visible={layers.largeRetailStores && zoom >= POINT_MIN_ZOOM}
               data={largeRetailStores}
               pointToLayer={createFacilityMarker('#eab308')}
               onEachFeature={bindLargeRetailStorePopup}
-            />
-
-            <SimpleLayerPane
-              name="buildingPane"
-              zIndex={455}
-              visible={layers.buildings && zoom >= 15}
-              data={buildingsOfficial}
-              style={getBuildingStyle}
             />
 
             <SimpleLayerPane
