@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T16:43:28
+﻿updated 2026-12-07T16:45:32
 sumo running: True
-    <step time="57706.00" loaded="456838" inserted="453894" running="16571" waiting="5" ended="437323" arrived="437323" collisions="3410" teleports="0" halting="6411" stopped="138" meanWaitingTime="1.41" meanTravelTime="1169.63" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="472"/>
-    <step time="57707.00" loaded="456838" inserted="453918" running="16582" waiting="4" ended="437336" arrived="437336" collisions="3410" teleports="0" halting="6406" stopped="139" meanWaitingTime="1.41" meanTravelTime="1169.63" meanSpeed="8.00" meanSpeedRelative="0.51" discarded="0" duration="921"/>
-    <step time="57708.00" loaded="456838" inserted="453931" running="16577" waiting="4" ended="437354" arrived="437
+    <step time="57896.00" loaded="459995" inserted="456853" running="16755" waiting="3" ended="440098" arrived="440098" collisions="3426" teleports="0" halting="6518" stopped="164" meanWaitingTime="1.41" meanTravelTime="1169.03" meanSpeed="8.05" meanSpeedRelative="0.51" discarded="0" duration="489"/>
+    <step time="57897.00" loaded="459995" inserted="456872" running="16764" waiting="3" ended="440108" arrived="440108" collisions="3426" teleports="0" halting="6550" stopped="170" meanWaitingTime="1.41" meanTravelTime="1169.02" meanSpeed="8.04" meanSpeedRelative="0.51" discarded="0" duration="531"/>
+    <step time="57898.00" loaded="459995" inserted="456884" running="16766"
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -20,5 +20,5 @@ st_52200.00.xml.gz
 st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
-Warning: No connection between stop 'stop_8002974' and stop 'ts_sw_119_118' found.
-Warning: Vehicle 'h15_6423' performs emergency braking on lane ':cluster_412126344_5370429886_9065210685_15_0' with decel=9.00, wished=4.50, severity=1.
+Warning: Vehicle 'bus_30300053.52' performs emergency stop at the end of lane '33545842#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=57863.00.
+Warning: Vehicle 'h15_12100' performs emergency braking on lane '28263468_1' with 
