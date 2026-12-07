@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T11:03:09
+﻿updated 2026-12-07T11:05:13
 sumo running: True
-    <step time="28337.00" loaded="99761" inserted="91411" running="17945" waiting="5" ended="73466" arrived="73466" collisions="109" teleports="0" halting="6278" stopped="127" meanWaitingTime="0.82" meanTravelTime="1029.67" meanSpeed="8.70" meanSpeedRelative="0.54" discarded="0" duration="1386"/>
-    <step time="28338.00" loaded="99761" inserted="91423" running="17943" waiting="5" ended="73480" arrived="73480" collisions="109" teleports="0" halting="6326" stopped="135" meanWaitingTime="0.82" meanTravelTime="1029.63" meanSpeed="8.70" meanSpeedRelative="0.54" discarded="0" duration="1137"/>
-    <step time="28339.00" loaded="99761" inserted="91438" running="17944" waiting="5" ended="73494" arrived="73494" collisions="109" teleports="0" halting="6368" stopped="137" meanWaitingTime="0.82" meanTravelTime="1029.65" meanSpeed="8.68" meanSpeedRelative="0.54" discard
+    <step time="28447.00" loaded="99761" inserted="92983" running="18035" waiting="5" ended="74948" arrived="74948" collisions="123" teleports="0" halting="7107" stopped="138" meanWaitingTime="0.82" meanTravelTime="1030.62" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="1212"/>
+    <step time="28448.00" loaded="99761" inserted="92996" running="18034" waiting="5" ended="74962" arrived="74962" collisions="123" teleports="0" halting="7144" stopped="139" meanWaitingTime="0.82" meanTravelTime="1030.62" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="1039"/>
+    <step time="28449.00" loaded="99761" inserted="93015" running="18042" waiting="6" ended="74973" arrived="74973" collisions="123" teleports="0" halting="7163" stopped="139" meanWaitingTime="0.82" meanTravelTime="1030.72" meanSpeed="7.98" meanSpeedRelative="0.51" discarded="0" duration=
 st_27000.00.xml.gz
 Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warning: No connection between edge '774546693#2' and edge 'tr_228_229' foun
+Warning: Vehicle 'bus_30300145.7' performs emergency stop at the end of lan
