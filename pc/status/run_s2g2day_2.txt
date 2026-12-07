@@ -1,12 +1,12 @@
-﻿updated 2026-12-07T13:42:48
+﻿updated 2026-12-07T13:44:53
 sumo running: True
-    <step time="36641.00" loaded="210709" inserted="205011" running="13424" waiting="2" ended="191587" arrived="191587" collisions="1309" teleports="0" halting="4947" stopped="156" meanWaitingTime="1.20" meanTravelTime="1161.95" meanSpeed="8.36" meanSpeedRelative="0.52" discarded="0" duration="518"/>
-    <step time="36642.00" loaded="210709" inserted="205024" running="13430" waiting="2" ended="191594" arrived="191594" collisions="1309" teleports="0" halting="4970" stopped="154" meanWaitingTime="1.20" meanTravelTime="1161.95" meanSpeed="8.36" meanSpeedRelative="0.52" discarded="0" duration="410"/>
-    <step time="36643.00" loaded="210709" inserted="205035" running="13429" waiting="2" ended="191606" arrived="191606" collisions="1309" telep
+    <step time="36912.00" loaded="214662" inserted="207723" running="13167" waiting="1" ended="194556" arrived="194556" collisions="1356" teleports="0" halting="4830" stopped="173" meanWaitingTime="1.19" meanTravelTime="1164.74" meanSpeed="8.42" meanSpeedRelative="0.53" discarded="0" duration="422"/>
+    <step time="36913.00" loaded="214662" inserted="207730" running="13166" waiting="1" ended="194564" arrived="194564" collisions="1356" teleports="0" halting="4875" stopped="177" meanWaitingTime="1.19" meanTravelTime="1164.72" meanSpeed="8.42" meanSpeedRelative="0.53" discarded="0" duration="475"/>
+    <step time="36914.00" loaded="214662" inserted="207738" running="13170" waiting="1" ended="194568" arrived="194568" collisions="1356" teleports="0" halting="4908" stopped="172" meanWaitingTime="1.19" meanTravelTime="1
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
 st_36000.00.xml.gz
-Warning: Vehicle 'bus_30300108.5' performs emergency stop at the end of lane '53259881#2_1' because of a red traffic light (decel=0.00, offset=4.00), time=36639.00.
-Warning: Vehicle 'bus_30300108.5' performs emergency stop at the end of lane '53259881#2_1' because of a red traffic light (decel=0.00, 
+Warning: No connection between stop 'stop_8002402' and stop 'stop_8002403' found.
+Warning: Vehicle 'bus_30300055.18' performs emergency b
