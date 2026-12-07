@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T16:58:03
+﻿updated 2026-12-07T17:00:07
 sumo running: True
-    <step time="59049.00" loaded="478904" inserted="475234" running="17711" waiting="2" ended="457523" arrived="457523" collisions="3559" teleports="0" halting="6924" stopped="151" meanWaitingTime="1.40" meanTravelTime="1166.46" meanSpeed="7.81" meanSpeedRelative="0.51" discarded="0" duration="449"/>
-    <step time="59050.00" loaded="478904" inserted="475255" running="17721" waiting="2" ended="457534" arrived="457534" collisions="3559" teleports="0" halting="6967" stopped="149" meanWaitingTime="1.40" meanTravelTime="1166.45" meanSpeed="7.78" meanSpeedRelative="0.50" discarded="0" duration="620"/>
-    <step time="59051.
+    <step time="59238.00" loaded="481988" inserted="478132" running="17693" waiting="4" ended="460439" arrived="460439" collisions="3573" teleports="0" halting="6746" stopped="142" meanWaitingTime="1.40" meanTravelTime="1166.13" meanSpeed="8.07" meanSpeedRelative="0.52" discarded="0" duration="562"/>
+    <step time="59239.00" loaded="481988" inserted="478145" running="17688" waiting="4" ended="460457" arrived="460457" collisions="3573" teleports="0" halting="6754" stopped="143" meanWaitingTime="1.40" meanTravelTime="1166.12" meanSpeed="8.06" meanSpeedRelative="0.52" discarded="0" duration="655"/>
+    <step time="59240.00" loaded="481988" inserted="478160" running="17684" waiting="5" ended="460476" arrived="460476" collisions="3573" teleports="0" halting="6759" stopped="147" meanWaitingTime="1.40" meanTravelTime="1166.12" meanSpeed="8.05" meanSpeedRelative="0.52" discarded="0" 
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -20,5 +20,5 @@ st_52200.00.xml.gz
 st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
-Warning: Vehicle 'h16_5090'; junction collision with vehicle 'h15_1090_d22059', lane=':473404097_8_0', gap=-6.32, time=59028.00, stage=move.
-Warning: No connection between stop
+Warning: Vehicle 'h16f_4114_d849'; junction collision with vehicle 'h16f_9331', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.27, time=59232.00, stage=move.
+Wa
