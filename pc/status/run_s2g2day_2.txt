@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T17:27:08
+﻿updated 2026-12-07T17:29:12
 sumo running: True
-    <step time="61666.00" loaded="519747" inserted="516610" running="18450" waiting="4" ended="498160" arrived="498160" collisions="3927" teleports="0" halting="7808" stopped="135" meanWaitingTime="1.36" meanTravelTime="1162.42" meanSpeed="7.51" meanSpeedRelative="0.48" discarded="0" duration="560"/>
-    <step time="61667.00" loaded="519747" inserted="516629" running="18454" waiting="3" ended="498175" arrived="498175" collisions="3927" teleports="0" halting="7856" stopped="138" meanWaitingTime="1.36" meanTravelTime="1162.41" meanSpeed="7.52" meanSpeedRelative="0.48" discarded="0" duration="620"/>
-    <step time="61668.00" loaded="519747" inserted="516639" running="18451" waiting="3" ended="498188" arrived="498188" collisions="3927" teleports="0" halting="7886" stopped="139" m
+    <step time="61856.00" loaded="522798" inserted="519543" running="18543" waiting="4" ended="501000" arrived="501000" collisions="3952" teleports="0" halting="7429" stopped="123" meanWaitingTime="1.36" meanTravelTime="1162.47" meanSpeed="7.72" meanSpeedRelative="0.50" discarded="0" duration="817"/>
+    <step time="61857.00" loaded="522798" inserted="519561" running="18548" waiting="4" ended="501013" arrived="501013" collisions="3952" teleports="0" halting="7430" stopped="124" meanWaitingTime="1.36" meanTravelTime="1162.46" meanSpeed="7.72" meanSpeedRelative="0.50" discarded="0" duration="593"/>
+    <step time="61858.00" loaded="522798" inserted="519575" running="18553" waiting="5" ended="501022" arrived="501022" collisions="3952" teleport
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -22,5 +22,5 @@ st_55800.00.xml.gz
 st_57600.00.xml.gz
 st_59400.00.xml.gz
 st_61200.00.xml.gz
-Warning: No connection between stop 'stop_8007274' and stop 'stop_8007273' found.
-Warning: No connection between stop 'stop_8001877' and stop 
+Warning: Vehicle 'bus_30300108.26' performs emergency stop at the end of lane '53259881#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=61850.00.
+Warning: Vehicle 'h16f_5911'; junction collision with vehicle 'h17_13048_d64', lane=':cluster_318361311_473403869_10_0', gap=-6.41, tim
