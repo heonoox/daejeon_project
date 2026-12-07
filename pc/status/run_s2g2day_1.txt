@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T10:50:44
+﻿updated 2026-12-07T10:52:49
 sumo running: True
-    <step time="27619.00" loaded="88257" inserted="80912" running="17017" waiting="6" ended="63895" arrived="63895" collisions="46" teleports="0" halting="6145" stopped="136" meanWaitingTime="0.82" meanTravelTime="1026.88" meanSpeed="8.52" meanSpeedRelative="0.54" discarded="0" duration="868"/>
-    <step time="27620.00" loaded="88257" inserted="80930" running="17018" waiting="6" ended="63912" arrived="63912" collisions="46" teleports="0" halting="6111" stopped="140" meanWaitingTime="0.82" meanTravelTime="1026.95" meanSpeed="8.51" meanSpeedRelative="0.54" discarded="0" duration="1035"/>
-    <step time="27621.00" loaded="88257" inserted="80941" running="17022" waiting="6" ended="63919" arrived="63919" collisions="46" teleports="0" halting="6103" stopped="141" meanWaitingTime="0.82" meanTravelTime="1026.94" meanSpeed="8.51" meanSpeedRelative="0.54" discarded="0
+    <step time="27744.00" loaded="91169" inserted="82745" running="17148" waiting="6" ended="65597" arrived="65597" collisions="53" teleports="0" halting="6379" stopped="121" meanWaitingTime="0.82" meanTravelTime="1027.55" meanSpeed="8.53" meanSpeedRelative="0.54" discarded="0" duration="1482"/>
+    <step time="27745.00" loaded="91169" inserted="82766" running="17155" waiting="7" ended="65611" arrived="65611" collisions="53" teleports="0" halting="6346" stopped="118" meanWaitingTime="0.82" meanTravelTime="1027.54" meanSpeed="8.51" meanSpeedRelative="0.54" discarded="0" duration="1234"/>
+    <step time="27746.00" loaded="91169" inserted="82779" running="17158" waiting="5" e
 st_27000.00.xml.gz
-Warning: Vehicle 'bus_93000168.4' performs emergency stop at the end of lane '550127057#0_4' because of a red traffic light (decel=0.00, offset=4.00), time=27607.00.
-Warning: Vehicle 'bus_
+Warning: Vehicle 'bus_30300001.4' performs emergency stop at the end of lane '38141837#19_0' because of a red traffic light (decel=0.00, offset=4.00), time=27746.00.
+Warning: Vehicle 'bus_30300001.4' performs emergency 
