@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T17:18:50
+﻿updated 2026-12-07T17:20:54
 sumo running: True
-    <step time="60920.00" loaded="510424" inserted="504785" running="18310" waiting="3" ended="486475" arrived="486475" collisions="3824" teleports="0" halting="7089" stopped="160" meanWaitingTime="1.38" meanTravelTime="1163.56" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="928"/>
-    <step time="60921.00" loaded="510424" inserted="504803" running="18311" waiting="2" ended="486492" arrived="486492" collisions="3824" teleports="0" halting="7084" stopped="161" meanWaitingTime="1.38" meanTravelTime="1163.57" meanSpeed="7.81" meanSpeedRelative="0.50" discarded="0" duration="546"/>
-    <step time="60922.00" loaded="510424" inserted="504824" running="18326" waiting="2" ended="486498" arrived="486498" collisions="3824" teleports="0" halting="7121" stopped="158" meanWaitingTime="1.38"
+    <step time="61110.00" loaded="510424" inserted="507899" running="18513" waiting="3" ended="489386" arrived="489386" collisions="3845" teleports="0" halting="6992" stopped="154" meanWaitingTime="1.37" meanTravelTime="1163.14" meanSpeed="8.03" meanSpeedRelative="0.52" discarded="0" duration="600"/>
+    <step time="61111.00" loaded="510424" inserted="507917" running="18518" waiting="2" ended="489399" arrived="489399" collisions="3845" teleports="0" halting="7010" stopped="153" meanWaitingTime="1.37" meanTravelTime="1163.13" meanSpeed="8.02" meanSpeedRelative="0.52" discarded="0" duration="631"/>
+    <step time="61112.00" loaded="510424" inserted="507931" running="18520" waiting="3" ended="489411" arrived="489411" collisions="3845" teleports="0" halting="7023
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -21,5 +21,5 @@ st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
 st_59400.00.xml.gz
-Warning: Vehicle 'h16_7271_d17481' performs emergency braking on lane ':cluster_11773758818_11773758821_11773758825_11773758829_#4more_18_0' with decel=9.00, wished=4.50, severity=1.00, time=60887.00.
-Warning: Vehicle 'h16f_7
+Warning: No connection between stop 'stop_8002403' and stop 'stop_8002402' found.
+Warning: Vehicle 'bus_30300045.18'; collision with vehicle 'h16f_6206', lane='1427331078#4_0', 
