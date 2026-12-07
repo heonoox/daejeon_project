@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T15:43:09
+﻿updated 2026-12-07T15:45:15
 sumo running: True
-    <step time="51196.00" loaded="371671" inserted="366851" running="14252" waiting="2" ended="352599" arrived="352599" collisions="2718" teleports="0" halting="5494" stopped="149" meanWaitingTime="1.48" meanTravelTime="1181.53" meanSpeed="8.22" meanSpeedRelative="0.52" discarded="0" duration="448"/>
-    <step time="51197.00" loaded="371671" inserted="366866" running="14252" waiting="2" ended="352614" arrived="352614" collisions="2718" teleports="0" halting="5536" stopped="148" meanWaitingTime="1.48" meanTravelTime="1181.51" meanSpeed="8.20" meanSpeedRelative="0.52" discarded="0" duration="695"/>
-    <step time="51198.00" loaded="371671" inserted="366883" running="14255" waiting="1" ended="352628" arrived="352628" collisions="2718" teleport
+    <step time="51440.00" loaded="373984" inserted="369689" running="14192" waiting="5" ended="355497" arrived="355497" collisions="2756" teleports="0" halting="5643" stopped="128" meanWaitingTime="1.48" meanTravelTime="1181.40" meanSpeed="7.99" meanSpeedRelative="0.50" discarded="0" duration="362"/>
+    <step time="51441.00" loaded="373984" inserted="369699" running="14189" waiting="5" ended="355510" arrived="355510" collisions="2756" teleports="0" halting="5656" stopped="130" meanWaitingTime="1.48" meanTravelTime="1181.39" meanSpeed="8.00" meanSpeedRelative="0.51" discarded="0" duration="519"/>
+    <step time="51442.00" loaded="373984" inserted="369712" running="14196" waiting="5" ended="355516" arrived="355516" collisions="2756" teleports="0" halting="5650" stopped="128" meanW
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -16,5 +16,5 @@ st_45000.00.xml.gz
 st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
-Warning: Vehicle 'h13_8179'; junction collision with vehicle 'h14_1487', lane=':cluster_5313632196_6261202623_16_1', gap=-6.48, time=51142.00, stage=move.
-Warning: Vehicle 'bus_30300145.27' performs eme
+Warning: No connection between stop 'stop_8007540' and stop 'ts_sw_116_117' found.
+Warning: Vehicle 'h13_8257_d5167' performs 
