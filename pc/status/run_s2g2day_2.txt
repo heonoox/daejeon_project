@@ -1,12 +1,12 @@
-﻿updated 2026-12-07T13:49:02
+﻿updated 2026-12-07T13:51:06
 sumo running: True
-    <step time="37455.00" loaded="218626" inserted="213053" running="12546" waiting="1" ended="200507" arrived="200507" collisions="1398" teleports="0" halting="4943" stopped="163" meanWaitingTime="1.18" meanTravelTime="1168.49" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" duration="293"/>
-    <step time="37456.00" loaded="218626" inserted="213065" running="12551" waiting="1" ended="200514" arrived="200514" collisions="1398" teleports="0" halting="4938" stopped="159" meanWaitingTime="1.18" meanTravelTime="1168.49" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" duration="567"/>
-    <step time="37457.00" loaded="218626" inserted="213076" running="12553"
+    <step time="37726.00" loaded="222490" inserted="215713" running="12328" waiting="3" ended="203385" arrived="203385" collisions="1430" teleports="0" halting="4920" stopped="162" meanWaitingTime="1.22" meanTravelTime="1170.00" meanSpeed="7.82" meanSpeedRelative="0.49" discarded="0" duration="295"/>
+    <step time="37727.00" loaded="222490" inserted="215723" running="12326" waiting="4" ended="203397" arrived="203397" collisions="1430" teleports="0" halting="4922" stopped="167" meanWaitingTime="1.22" meanTravelTime="1170.00" meanSpeed="7.84" meanSpeedRelative="0.49" discarded="0" duration="575"/>
+    <step time="37728.00" loaded="222490" inserted="215735" running="12331" waiting="3" ended="203404" arrived="203404" collisions="1430" teleports="0" h
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
 st_36000.00.xml.gz
-Warning: Vehicle 'bus_30300053.6' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=37458.00.
-Warning: Vehicle 'bus_30300053.6' performs emergency stop at the end of lane '-44291630#0_0' because of a red tr
+Warning: Vehicle 'bus_30300040.24'; junction collision with vehicle 'h10f_2493', lane=':3987517276_4_0', gap=-6.24, time=37671.00, stage=move.
+Warning: Vehicle 'h10_10161_d1834'; junction collision with vehicle 'h09_694_d6902', lane=':cluster_12599742068_12599742072_cluster_11952
