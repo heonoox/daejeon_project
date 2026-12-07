@@ -1,9 +1,9 @@
-﻿updated 2026-12-07T19:08:11
+﻿updated 2026-12-07T19:10:15
 sumo running: True
-    <step time="66712.00" loaded="596011" inserted="594083" running="19137" waiting="14" ended="574946" arrived="574946" collisions="280" teleports="0" halting="8574" stopped="155" meanWaitingTime="1.32" meanTravelTime="1170.98" meanSpeed="7.15" meanSpeedRelative="0.46" discarded="0" duration="1426"/>
-    <step time="66713.00" loaded="596011" inserted="594098" running="19139" waiting="13" ended="574959" arrived="574959" collisions="280" teleports="0" halting="8571" stopped="153" meanWaitingTime="1.32" meanTravelTime="1170.98" meanSpeed="7.15" meanSpeedRelative="0.46" discarded="0" duration="953"/>
-    <step time="66714.00" loaded="596011" inserted="594107" running="19136" waiting="13" ended="5
+    <step time="66834.00" loaded="599024" inserted="595941" running="19126" waiting="14" ended="576815" arrived="576815" collisions="302" teleports="0" halting="8132" stopped="152" meanWaitingTime="1.32" meanTravelTime="1171.36" meanSpeed="7.42" meanSpeedRelative="0.48" discarded="0" duration="1271"/>
+    <step time="66835.00" loaded="599024" inserted="595954" running="19124" waiting="14" ended="576830" arrived="576830" collisions="302" teleports="0" halting="8136" stopped="149" meanWaitingTime="1.32" meanTravelTime="1171.36" meanSpeed="7.42" meanSpeedRelative="0.48" discarded="0" duration="1052"/>
+    <step time="66836.00" loaded="599024" inserted="595965" run
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: Vehicle 'bus_30300040.81' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=66669.00.
-Warning: Vehicle 'bus_30300040.81' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (d
+Warning: Vehicle 'bus_30300047.38' performs emergency stop at the end of lane '1090351510#4_0' because of a red traffic light (decel=0.00, offset=4.00), time=66840.00.
+Warning: Vehicle 'bus_30300048.23' performs emergency stop at the end of lane '7
