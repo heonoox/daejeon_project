@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T18:35:01
+﻿updated 2026-12-07T18:37:05
 sumo running: True
-    <step time="64852.00" loaded="568920" inserted="565875" running="19476" waiting="5" ended="546399" arrived="546399" collisions="18" teleports="0" halting="7942" stopped="154" meanWaitingTime="1.33" meanTravelTime="1166.12" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="1313"/>
-    <step time="64853.00" loaded="568920" inserted="565890" running="19474" waiting="5" ended="546416" arrived="546416" collisions="18" teleports="0" halting="7946" stopped="148" meanWaitingTime="1.33" meanTravelTime="1166.12" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="1352"/>
-    <s
+    <step time="64933.00" loaded="571955" inserted="567136" running="19430" waiting="8" ended="547706" arrived="547706" collisions="34" teleports="0" halting="7947" stopped="130" meanWaitingTime="1.33" meanTravelTime="1166.51" meanSpeed="7.80" meanSpeedRelative="0.49" discarded="0" duration="1300"/>
+    <step time="64934.00" loaded="571955" inserted="567150" running="19435" waiting="8" ended="547715" arrived="547715" collisions="34" teleports="0" halting="7967" stopped="136" meanWaitingTime="1.33" meanTravelTime="1166.51" meanSpeed="7.77" meanSpeedRelative="0.49" discarded="0" duration="1258"/>
+    <step time="64935.00" loaded="571955" inserted="567163" running="19432" waiting="9" ended="547731" arrived="547731" collisions="34" teleports="0" halting="7952" stopped="133" meanWaitingTime="1.33" meanTravelTi
 st_64800.00.xml.gz
-Warning: Vehicle 'h17_15793' performs emergency braking on lane '26179257_1' with decel=9.00, wished=4.50, severity=1.00, time=64847.00.
-Warning: Vehicle 'h17_11626' performs emergency braking on lane ':clust
+Warning: Vehicle 'bus_30300053.47' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=64943.00.
+Warning: Vehicle 'bus_30300040.59' performs emergency stop at the end of lane '468281987#2_1' because of a red traffic light (decel=0.00, offset=4.00), 
