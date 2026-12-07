@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T12:19:49
+﻿updated 2026-12-07T12:21:53
 sumo running: True
-    <step time="30382.00" loaded="131347" inserted="123606" running="19924" waiting="11" ended="103682" arrived="103682" collisions="213" teleports="0" halting="7991" stopped="138" meanWaitingTime="0.86" meanTravelTime="1063.75" meanSpeed="7.76" meanSpeedRelative="0.50" discarded="0" duration="1276"/>
-    <step time="30383.00" loaded="131347" inserted="123626" running="19926" waiting="11" ended="103700" arrived="103700" collisions="213" teleports="0" halting="7988" stopped="135" meanWaitingTime="0.86" meanTravelTime="1063.73" meanSpeed="7.77" meanSpeedRelative="0.50" discarded="0" duration="1368"/>
-    <step time="30384.00" loaded="131347" inserted="123641" running="19923" waiting="11" ended="103718" arrived="103718" collisions="213" teleports="0" halting="8014" stopped="138" meanW
+    <step time="30491.00" loaded="131347" inserted="125363" running="19866" waiting="10" ended="105497" arrived="105497" collisions="226" teleports="0" halting="7616" stopped="132" meanWaitingTime="0.86" meanTravelTime="1064.97" meanSpeed="8.02" meanSpeedRelative="0.51" discarded="0" duration="1221"/>
+    <step time="30492.00" loaded="131347" inserted="125383" running="19875" waiting="11" ended="105508" arrived="105508" collisions="226" teleports="0" halting="7552" stopped="132" meanWaitingTime="0.86" meanTravelTime="1065.00" meanSpeed="8.03" meanSpeedRelative="0.51" discarded="0" duration="632"/>
+    <step ti
 st_28800.00.xml.gz
-Warning: Vehicle 'h08_6728'; junction collision with vehicle 'h08_8201', lane=':cluster_5859908451_cluster_11341314552_11952286130_11952286143_11952286144_#2more_18_0', gap=-6.14, time=30348.00, stage=move.
-Warning: Vehicle 'bus_30300062.1' performs emergency brakin
+Warning: Vehicle 'bus_30300155.5' performs emergency stop at the end of lane '1488548302#0_3' because of a red traffic light (decel=0.00, offset=4.00), time=30497.00.
+Warni
