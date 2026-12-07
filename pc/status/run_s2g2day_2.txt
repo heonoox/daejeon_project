@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T16:01:51
+﻿updated 2026-12-07T16:03:56
 sumo running: True
-    <step time="53434.00" loaded="397474" inserted="393319" running="13298" waiting="8" ended="380021" arrived="380021" collisions="2936" teleports="0" halting="5005" stopped="161" meanWaitingTime="1.45" meanTravelTime="1181.73" meanSpeed="8.30" meanSpeedRelative="0.53" discarded="0" duration="333"/>
-    <step time="53435.00" loaded="397474" inserted="393329" running="13297" waiting="8" ended="380032" arrived="380032" collisions="2936" teleports="0" halting="5040" stopped="159" meanWaitingTime="1.45" meanTravelTime="1181.72" meanSpeed="8.28" meanSpeedRelative="0.53" discarded="0" duration="436"/>
-    <step time="53436.00" loaded="397474" inserted="393336" running="13296" waiting="8" ended="380040" arri
+    <step time="53692.00" loaded="399778" inserted="396272" running="13288" waiting="5" ended="382984" arrived="382984" collisions="2953" teleports="0" halting="4971" stopped="143" meanWaitingTime="1.45" meanTravelTime="1181.17" meanSpeed="8.36" meanSpeedRelative="0.53" discarded="0" duration="436"/>
+    <step time="53693.00" loaded="399778" inserted="396291" running="13299" waiting="6" ended="382992" arrived="382992" collisions="2954" teleports="0" halting="4989" stopped="138" meanWaitingTime="1.45" meanTravelTime="1181.17" meanSpeed="8.36" meanSpeedRelative="0.53" discarded="0" duration="540"/>
+    <step time=
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -17,5 +17,5 @@ st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
-Warning: No connection between stop 'stop_8001169' and stop 'ts_sw_118_117' found.
-Warning: Vehicle 'h14f_5410_d17152' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00,
+Warning: Vehicle 'bus_30300127.20' performs emergency stop at the end of lane '33545842#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=53592.00.
+Warning: Vehicle 'bus_30300127.20' performs emergency stop at the end of lane '33545842#0_0' because of a
