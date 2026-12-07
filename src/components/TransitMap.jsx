@@ -1292,6 +1292,20 @@ function getBusPosition(lineCoords, shape, elapsedMin) {
     const position = offsetRightOfTravel(rawPosition, segment[0], segment[segment.length - 1], BUS_LANE_OFFSET_M)
     return { position, fromStopId, toStopId, stopSeqIndex: i, estSpeedKmh }
   }
+  // 정류소 목록이 선형 끝까지 안 가는 노선(704 · B2 · A2 등 12개)은 마지막
+  // 정류소 뒤 선형(회차 후 돌아오는 길)에서 버스가 사라졌음 - 남은 시간 동안
+  // 선형 끝까지 거리 비례로 이어서 움직인다
+  const last = stopOffsetMin.length - 1
+  const lastIdx = stopIndex[last]
+  const tailSpan = shape.totalMin - stopOffsetMin[last]
+  if (elapsedMin > stopOffsetMin[last] && elapsedMin <= shape.totalMin && tailSpan > 0 && lastIdx < lineCoords.length - 1) {
+    const segment = lineCoords.slice(lastIdx)
+    const distM = pathLengthMeters(segment)
+    const frac = (elapsedMin - stopOffsetMin[last]) / tailSpan
+    const position = offsetRightOfTravel(pointAtDistanceAlong(segment, distM * frac), segment[0], segment[segment.length - 1], BUS_LANE_OFFSET_M)
+    const estSpeedKmh = Math.round((distM / 1000 / (tailSpan / 60)) * 10) / 10
+    return { position, fromStopId: stopIds[last], toStopId: stopIds[0], stopSeqIndex: last, estSpeedKmh }
+  }
   return null
 }
 
