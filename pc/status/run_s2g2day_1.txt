@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T11:05:13
+﻿updated 2026-12-07T11:07:18
 sumo running: True
-    <step time="28447.00" loaded="99761" inserted="92983" running="18035" waiting="5" ended="74948" arrived="74948" collisions="123" teleports="0" halting="7107" stopped="138" meanWaitingTime="0.82" meanTravelTime="1030.62" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="1212"/>
-    <step time="28448.00" loaded="99761" inserted="92996" running="18034" waiting="5" ended="74962" arrived="74962" collisions="123" teleports="0" halting="7144" stopped="139" meanWaitingTime="0.82" meanTravelTime="1030.62" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="1039"/>
-    <step time="28449.00" loaded="99761" inserted="93015" running="18042" waiting="6" ended="74973" arrived="74973" collisions="123" teleports="0" halting="7163" stopped="139" meanWaitingTime="0.82" meanTravelTime="1030.72" meanSpeed="7.98" meanSpeedRelative="0.51" discarded="0" duration=
+    <step time="28557.00" loaded="102682" inserted="94527" running="18093" waiting="4" ended="76434" arrived="76434" collisions="136" teleports="0" halting="7319" stopped="120" meanWaitingTime="0.82" meanTravelTime="1032.30" meanSpeed="7.94" meanSpeedRelative="0.50" discarded="0" duration="1024"/>
+    <step time="28558.00" loaded="102682" inserted="94539" running="18091" waiting="4" ended="76448" arrived="76448" collisions="136" teleports="0" halting="7315" stopped="117" meanWaitingTime="0.82" meanTravelTime="1032.33" meanSpeed="7.94" meanSpeedRelative="0.50" discarded="0" duration="844"/>
+    <step time="28559.00" loaded="102682" inserted="94554" running="18096" waiting="4" ended="76458" arrived="76458" collisions="136" teleports="0" halting="7364" stopped="124" meanWaitingTime="0.82" meanTravelTime="1032.32" meanSpeed="7.93" meanSpeedRel
 st_27000.00.xml.gz
 Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warning: Vehicle 'bus_30300145.7' performs emergency stop at the end of lan
+Warning: Vehicle 'bus_30300065.4' performs emergency stop at the end of lane '-754812536#6_0' because of a red traffic light (decel=0.00, offset=4.00), time=28548
