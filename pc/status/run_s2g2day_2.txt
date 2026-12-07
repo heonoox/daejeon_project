@@ -1,10 +1,10 @@
-﻿updated 2026-12-07T13:07:29
+﻿updated 2026-12-07T13:09:33
 sumo running: True
-    <step time="32683.00" loaded="165147" inserted="159353" running="19742" waiting="15" ended="139611" arrived="139611" collisions="545" teleports="0" halting="7954" stopped="136" meanWaitingTime="0.89" meanTravelTime="1098.07" meanSpeed="7.93" meanSpeedRelative="0.50" discarded="0" duration="714"/>
-    <step time="32684.00" loaded="165147" inserted="159368" running="19741" waiting="16" ended="139627" arrived="139627" collisions="545" teleports="0" halting="7941" stopped="129" meanWaitingTime="0.89" meanTravelTime="1098.02" meanSpeed="7.92" meanSpeedRelative="0.49" discarded="0" duration="583"/>
-    <step time="32685.00" loaded
+    <step time="32886.00" loaded="167501" inserted="161771" running="18916" waiting="16" ended="142855" arrived="142855" collisions="590" teleports="0" halting="7654" stopped="125" meanWaitingTime="0.92" meanTravelTime="1103.24" meanSpeed="7.85" meanSpeedRelative="0.49" discarded="0" duration="744"/>
+    <step time="32887.00" loaded="167501" inserted="161784" running="18917" waiting="16" ended="142867" arrived="142867" collisions="590" teleports="0" halting="7667" stopped="127" meanWaitingTime="0.92" meanTravelTime="1103.24" meanSpeed="7.85" meanSpeedRelative="0.49" discarded="0" duration="371"/>
+    <step time="32888.00" loaded="167501" inserted="161796" running="18917" waiting="16" ended="142879" arrived="142879" collisions="590" teleports="0" halting="766
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
-Warning: Vehicle 'h08f_2213' performs emergency braking on lane ':cluster_4347033850_4347033853_13_0' with decel=9.00, wished=4.50, severity=1.00, time=32681.00.
-Wa
+Warning: Vehicle 'bus_30300065.6' performs emergency stop at the end of lane '1306183424_1' because of a red traffic light (decel=0.00, offset=4.00), time=32878.00.
+Warning: Vehicle 'bus_30300065.6' performs emergency stop at the end of lane '1306183424_1' because of a red traffic light (decel=0.00, offset=4.00), time=
