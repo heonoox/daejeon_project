@@ -1,9 +1,9 @@
-﻿updated 2026-12-07T12:36:23
+﻿updated 2026-12-07T12:38:27
 sumo running: True
-    <step time="31249.00" loaded="144029" inserted="137475" running="20180" waiting="15" ended="117295" arrived="117295" collisions="316" teleports="0" halting="7939" stopped="117" meanWaitingTime="0.86" meanTravelTime="1077.17" meanSpeed="7.93" meanSpeedRelative="0.51" discarded="0" duration="1150"/>
-    <step time="31250.00" loaded="144029" inserted="137497" running="20187" waiting="16" ended="117310" arrived="117310" collisions="316" teleports="0" halting="7944" stopped="118" meanWaitingTime="0.86" meanTravelTime="1077.14" meanSpeed="7.92" meanSpeedRelative="0.50" discarded="0" duration="1602"/>
-    <step time="31251.00" loaded="144029" ins
+    <step time="31343.00" loaded="147129" inserted="138964" running="20106" waiting="17" ended="118858" arrived="118858" collisions="331" teleports="0" halting="8355" stopped="150" meanWaitingTime="0.87" meanTravelTime="1078.98" meanSpeed="7.59" meanSpeedRelative="0.48" discarded="0" duration="1338"/>
+    <step time="31344.00" loaded="147129" inserted="138980" running="20104" waiting="18" ended="118876" arrived="118876" collisions="331" teleports="0" halting="8409" stopped="149" meanWaitingTime="0.87" meanTravelTime="1079.00" meanSpeed="7.58" meanSpeedRelative="0.48" discarded="0" duration="1538"/>
+    <step time="31345.00" loaded="147129" inserted="138995" running="20102" waiting="18" ended="118893" arrived="118893" collisions="332" teleports="0" halting="8450" stopped="141" meanWaitingTime="0.87" meanTravelTime="1079.05" meanSpeed="7.56" meanSpee
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: Vehicle 'bus_30300073.4' performs emergency stop at the end of lane '25323976#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=31255.00.
-Warning: No connection between edge '774546693#2' and ed
+Warning: No connection between edge '774546693#2' and edge 'tr_227_228' found.
+Warning: Vehicle 'bus_30300047.5' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00
