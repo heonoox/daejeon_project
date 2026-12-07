@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T12:13:36
+﻿updated 2026-12-07T12:15:41
 sumo running: True
-    <step time="30029.00" loaded="124969" inserted="117949" running="19739" waiting="10" ended="98210" arrived="98210" collisions="158" teleports="0" halting="7917" stopped="129" meanWaitingTime="0.85" meanTravelTime="1055.34" meanSpeed="7.83" meanSpeedRelative="0.50" discarded="0" duration="874"/>
-    <step time="30030.00" loaded="124969" inserted="117966" running="19740" waiting="10" ended="98226" arrived="98226" collisions="158" teleports="0" halting="7802" stopped="130" meanWaitingTime="0.85" meanTravelTime="1055.40" meanSpeed="7.84" meanSpeedRelative="0.50" discarded="0" duration="1136"/>
-    <step time="30031.00" loaded="124969" inserted="117978" running="19735" waiting="11" ended="98243" arrived="98243" collisions="158" teleports="0" halting="7769" stopped="131" meanWaitingTime="0.85" meanTravelTime="1055.35" meanSpeed="7.85" meanSpeedRelative="0.5
+    <step time="30152.00" loaded="128118" inserted="119924" running="19776" waiting="13" ended="100148" arrived="100148" collisions="181" teleports="0" halting="7784" stopped="117" meanWaitingTime="0.85" meanTravelTime="1058.80" meanSpeed="7.87" meanSpeedRelative="0.50" discarded="0" duration="1007"/>
+    <step time="30153.00" loaded="128118" inserted="119941" running="19776" waiting="15" ended="100165" arrived="100165" collisions="181" teleports="0" halting="7810" stopped="117" meanWaitingTime="0.85" meanTravelTime="1058.84" meanSpeed="7.87" meanSpeedRelative="0.50" discarded="0" duration="834"/>
+    <step time="30154.00" loaded="128118" inserted="119962" running="19782" waiting="16" ended="100180" arrived="100180" collision
 st_28800.00.xml.gz
-Warning: Vehicle 'bus_30300066.0' performs emergency stop at the end of lane '-754812536#4_0' because of a red traffic light (decel=0.00, offset=4.00), time=30035.00.
-Warn
+Warning: Vehicle 'h08_5321'; junction collision with vehicle 'h08f_9045', lane=':12246886762_0_1', gap=-2.68, time=30135.00, stage=move.
+Warning: No con
