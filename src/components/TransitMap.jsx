@@ -759,9 +759,11 @@ function bindBusinessPopup(feature, layer) {
 }
 
 function bindPopulationPopup(feature, layer) {
-  const p = feature.properties || {}
+  layer.bindPopup(populationPopupHtml(feature.properties || {}))
+}
 
-  layer.bindPopup(
+function populationPopupHtml(p) {
+  return (
     `<strong>${p.gu ? `${p.gu} ${p.dong}` : '행정동 정보 없음'}</strong><br/>` +
       `집계구 ${p.oaCode}<br/>` +
       `총인구: ${p.totalPop != null ? p.totalPop.toLocaleString() : '정보 없음'}명<br/>` +
@@ -2949,6 +2951,35 @@ function useOptionalGeoJSON(url, label, setData) {
 
 // 레이어 켜짐(visible) + 데이터 로드됨(data) 조건을 한 번에 처리 -
 // 지도 곳곳에서 반복되던 {visible && data && (<GeoJSON .../>)}를 압축
+// 점이 GeoJSON 폴리곤(Polygon/MultiPolygon) 안에 있는지 - 레이캐스팅
+function pointInRing(x, y, ring) {
+  let inside = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i]
+    const [xj, yj] = ring[j]
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside
+  }
+  return inside
+}
+function pointInFeature(x, y, geom) {
+  const polys = geom?.type === 'Polygon' ? [geom.coordinates] : geom?.type === 'MultiPolygon' ? geom.coordinates : []
+  return polys.some((rings) => pointInRing(x, y, rings[0]) && !rings.slice(1).some((h) => pointInRing(x, y, h)))
+}
+
+// 노인 수(집계구) 팝업: preferCanvas라 위 Pane의 canvas가 클릭을 가로채서,
+// 지도 클릭 위치로 집계구를 직접 찾아 띄운다
+function OaClickPopup({ enabled, data }) {
+  const map = useMapEvents({
+    click(e) {
+      if (!enabled || !data) return
+      const { lng, lat } = e.latlng
+      const f = data.features.find((ft) => pointInFeature(lng, lat, ft.geometry))
+      if (f) L.popup().setLatLng(e.latlng).setContent(populationPopupHtml(f.properties || {})).openOn(map)
+    },
+  })
+  return null
+}
+
 function GeoJSONLayer({ visible, data, ...props }) {
   if (!visible || !data) return null
   return <GeoJSON data={data} {...props} />
@@ -4216,6 +4247,7 @@ export default function TransitMap() {
                 style={getElderlyCountOaStyle}
                 onEachFeature={bindPopulationPopup}
               />
+              <OaClickPopup enabled={layers.elderlyCountOa} data={populationData} />
               <GeoJSONLayer
                 key="elderly-count-dong-layer"
                 visible={layers.elderlyCountDong}
