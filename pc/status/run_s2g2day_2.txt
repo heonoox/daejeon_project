@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T12:17:45
+﻿updated 2026-12-07T12:19:49
 sumo running: True
-    <step time="30260.00" loaded="128118" inserted="121629" running="19851" waiting="16" ended="101778" arrived="101778" collisions="190" teleports="0" halting="7428" stopped="154" meanWaitingTime="0.86" meanTravelTime="1061.22" meanSpeed="8.22" meanSpeedRelative="0.52" discarded="0" duration="1285"/>
-    <step time="30261.00" loaded="128118" inserted="121640" running="19844" waiting="16" ended="101796" arrived="101796" collisions="190" teleports="0" halting="7443" stopped="157" meanWaitingTime="0.86" meanTravelTime="1061.26" meanSpeed="8.21" meanSpeedRelative="0.52" discarded="0" duration="988"/>
-    <step time="30262.00" loaded="128118" inserted="121662" running="19849" waiting="15" ended="101813" arrived="101813" collisions="190" teleports="0" halting="7431" stopped="161" meanWaitingTime="0.86" meanTravelTime="1061.31" m
+    <step time="30382.00" loaded="131347" inserted="123606" running="19924" waiting="11" ended="103682" arrived="103682" collisions="213" teleports="0" halting="7991" stopped="138" meanWaitingTime="0.86" meanTravelTime="1063.75" meanSpeed="7.76" meanSpeedRelative="0.50" discarded="0" duration="1276"/>
+    <step time="30383.00" loaded="131347" inserted="123626" running="19926" waiting="11" ended="103700" arrived="103700" collisions="213" teleports="0" halting="7988" stopped="135" meanWaitingTime="0.86" meanTravelTime="1063.73" meanSpeed="7.77" meanSpeedRelative="0.50" discarded="0" duration="1368"/>
+    <step time="30384.00" loaded="131347" inserted="123641" running="19923" waiting="11" ended="103718" arrived="103718" collisions="213" teleports="0" halting="8014" stopped="138" meanW
 st_28800.00.xml.gz
-Warning: Vehicle 'h08f_7998_d486' performs emergency braking on lane ':499979855_5_1' with decel=9.00, wished=4.50, severity=1.00, time=30211.00.
-W
+Warning: Vehicle 'h08_6728'; junction collision with vehicle 'h08_8201', lane=':cluster_5859908451_cluster_11341314552_11952286130_11952286143_11952286144_#2more_18_0', gap=-6.14, time=30348.00, stage=move.
+Warning: Vehicle 'bus_30300062.1' performs emergency brakin
