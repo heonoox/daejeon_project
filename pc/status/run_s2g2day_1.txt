@@ -1,9 +1,9 @@
-﻿updated 2026-12-07T11:28:01
+﻿updated 2026-12-07T11:30:05
 sumo running: True
-    <step time="29651.00" loaded="118521" inserted="111826" running="19467" waiting="15" ended="92359" arrived="92359" collisions="274" teleports="0" halting="7549" stopped="123" meanWaitingTime="0.82" meanTravelTime="1049.95" meanSpeed="7.95" meanSpeedRelative="0.50" discarded="0" duration="1114"/>
-    <step time="29652.00" loaded="118521" inserted="111836" running="19456" waiting="14" ended="92380" arrived="92380" collisions="274" teleports="0" halting="7541" stopped="124" meanWaitingTime="0.82" meanTravelTime="1049.97" meanSpeed="7.97" meanSpeedRelative="0.51" discarded="0" duration="1293"/>
-    <step time="29653.00" loaded="118521" inserted="111856" running="19455" waiting="15" ended="92401" arrived="92401" collisions="274" teleports="0" halting="7540" stopped="124" meanWaitingTime="0.82" meanTravelTime="1049.93" meanSpeed="7.99" meanSpeedRelative="0.
+    <step time="29747.00" loaded="121805" inserted="113373" running="19601" waiting="14" ended="93772" arrived="93772" collisions="285" teleports="0" halting="8246" stopped="131" meanWaitingTime="0.83" meanTravelTime="1051.25" meanSpeed="7.62" meanSpeedRelative="0.48" discarded="0" duration="1826"/>
+    <step time="29748.00" loaded="121805" inserted="113393" running="19608" waiting="14" ended="93785" arrived="93785" collisions="285" teleports="0" halting="8269" stopped="129" meanWaitingTime="0.83" meanTravelTime="1051.27" meanSpeed="7.60" meanSpeedRelative="0.48" discarded="0" duration="1160"/>
+    <step time="29749.00" loaded="121805" inserted="113412" runnin
 st_27000.00.xml.gz
 st_28800.00.xml.gz
-Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
-Warning: Vehicle 'bus_30300057.4' performs emergency stop at the end of lane '-77
+Warning: Vehicle 'bus_30300108.1' performs emergency stop at the end of lane '53259881#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=29752.00.
+Warning: Vehicle 'h07_5157_d9915'; junction collision with vehi
