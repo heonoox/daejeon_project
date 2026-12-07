@@ -18,3 +18,18 @@
 12-07 10:39:33 결과 복사 bus_rescue.csv 0MB
 12-07 10:39:33 결과 복사 run.out 0MB
 12-07 10:39:33 실행 1 state=C:\tram\pcrun\runs\s2g2day_0\st_27000.00.xml.gz seed=802
+12-07 11:50:35 실행 1 시뮬레이션 시간 30279 에서 10분째 멈춤 -> 끄고 다시
+12-07 11:50:40 실행 1 끝 t=30279 멈춤=True Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found. Warning: No connection between edge '774546693#2' and edge 'tr_203_202' found.
+12-07 11:50:40 결과 복사 stops.xml.gz 0MB
+12-07 11:50:40 결과 복사 tripinfo.xml.gz 6MB
+12-07 11:50:40 결과 복사 person_summary.xml.gz 0MB
+12-07 11:50:40 결과 복사 edgedata.xml 1MB
+12-07 11:50:40 결과 복사 edgedata_vdslink.xml 1MB
+12-07 11:50:40 결과 복사 stats.xml 0MB
+12-07 11:50:40 결과 복사 summary.xml 1MB
+12-07 11:50:40 결과 복사 person_removed.csv 0MB
+12-07 11:50:40 결과 복사 replan.csv 0MB
+12-07 11:50:40 결과 복사 removed.csv 0MB
+12-07 11:50:40 결과 복사 bus_rescue.csv 0MB
+12-07 11:50:40 결과 복사 run.out 0MB
+12-07 11:50:40 실행 2 state=C:\tram\pcrun\runs\s2g2day_1\st_28800.00.xml.gz seed=803
