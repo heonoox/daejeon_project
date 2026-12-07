@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T17:06:20
+﻿updated 2026-12-07T17:08:25
 sumo running: True
-    <step time="59795.00" loaded="491479" inserted="486954" running="17945" waiting="2" ended="469009" arrived="469009" collisions="3638" teleports="0" halting="7070" stopped="151" meanWaitingTime="1.39" meanTravelTime="1165.31" meanSpeed="7.79" meanSpeedRelative="0.50" discarded="0" duration="924"/>
-    <step time="59796.00" loaded="491479" inserted="486965" running="17936" waiting="2" ended="469029" arrived="469029" collisions="3638" teleports="0" halting="7141" stopped="156" meanWaitingTime="1.39" meanTravelTime="1165.31" meanSpeed="7.77" meanSpeedRelative="0.50" discarded="0" duration="512"/>
- 
+    <step time="59984.00" loaded="494636" inserted="490005" running="18127" waiting="4" ended="471878" arrived="471878" collisions="3669" teleports="0" halting="7368" stopped="136" meanWaitingTime="1.39" meanTravelTime="1164.86" meanSpeed="7.64" meanSpeedRelative="0.49" discarded="0" duration="499"/>
+    <step time="59985.00" loaded="494636" inserted="490025" running="18133" waiting="4" ended="471892" arrived="471892" collisions="3669" teleports="0" halting="7368" stopped="134" meanWaitingTime="1.38" meanTravelTime="1164.85" meanSpeed="7.63" meanSpeedRelative="0.49" discarded="0" duration="422"/>
+    <step time="59986.00" loaded="494636" inserted="490031" running="18129" waiting="4" ended="471902" arrived="471902" collisions="3669" teleports="0" halting="7396" stopped="138" meanWaitingTime="1.38" meanTravelTime="1164.85" meanSpeed="7.63" meanSpeedRelative=
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -21,5 +21,5 @@ st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
 st_59400.00.xml.gz
-Warning: Vehicle 'bus_30300108.24' performs emergency stop at the end of lane '53259881#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=59787.00.
-Warning: No connection between stop 'sto
+Warning: Vehicle 'h16_4003'; junction collision with vehicle 'h16_6657', lane=':cluster_8954523238_8954523246_12_0', gap=-6.37, time=59987.00, stage=move.
+Warning: V
