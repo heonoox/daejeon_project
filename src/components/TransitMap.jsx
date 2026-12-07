@@ -750,7 +750,8 @@ function getBusinessStyle(feature) {
 function bindBusinessPopup(feature, layer) {
   const p = feature.properties || {}
   layer.bindPopup(
-    `집계구 ${p.oaCode}<br/>` +
+    `<strong>${p.gu ? `${p.gu} ${p.dong}` : '행정동 정보 없음'}</strong><br/>` +
+      `집계구 ${p.oaCode}<br/>` +
       `사업체수: ${p.businessCount != null ? p.businessCount.toLocaleString() : '정보 없음'}개<br/>` +
       `종사자수: ${p.employeeCount != null ? p.employeeCount.toLocaleString() : '정보 없음'}명<br/>` +
       `사업체당 평균 종사자: ${p.employeesPerBusiness ?? '정보 없음'}명`
@@ -761,7 +762,8 @@ function bindPopulationPopup(feature, layer) {
   const p = feature.properties || {}
 
   layer.bindPopup(
-    `집계구 ${p.oaCode}<br/>` +
+    `<strong>${p.gu ? `${p.gu} ${p.dong}` : '행정동 정보 없음'}</strong><br/>` +
+      `집계구 ${p.oaCode}<br/>` +
       `총인구: ${p.totalPop != null ? p.totalPop.toLocaleString() : '정보 없음'}명<br/>` +
       `65세 이상: ${p.elderlyPop != null ? p.elderlyPop.toLocaleString() : '정보 없음'}명<br/>` +
       `고령인구 비율: ${p.elderlyRatio != null ? `${p.elderlyRatio}%` : '정보 없음'}` +
