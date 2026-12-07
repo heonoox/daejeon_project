@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T14:07:41
+﻿updated 2026-12-07T14:09:45
 sumo running: True
-    <step time="39937.00" loaded="244311" inserted="237831" running="11729" waiting="8" ended="226102" arrived="226102" collisions="1642" teleports="0" halting="4116" stopped="155" meanWaitingTime="1.19" meanTravelTime="1178.81" meanSpeed="8.68" meanSpeedRelative="0.55" discarded="0" duration="385"/>
-    <step time="39938.00" loaded="244311" inserted="237836" running="11722" waiting="8" ended="226114" arrived="226114" collisions="1642" teleports="0" halting="4115" stopped="154" meanWaitingTime="1.19" meanTravelTime="1178.86" meanSpeed="8.71" meanSpeedRelative="0.55" discarded="0" duration="374"/>
-    <step time="39939.00" loaded="244311" inserted="237849" running="11727"
+    <step time="40221.00" loaded="246405" inserted="240783" running="11751" waiting="11" ended="229032" arrived="229032" collisions="1654" teleports="0" halting="4286" stopped="180" meanWaitingTime="1.19" meanTravelTime="1179.52" meanSpeed="8.60" meanSpeedRelative="0.54" discarded="0" duration="479"/>
+    <step time="40222.00" loaded="246405" inserted="240793" running="11751" waiting="11" ended="229042" arrived="229042" collisions="1654" teleports="0" halting="4315" stopped="184" meanWaitingTime="1.19" meanTravelTime="1179.50" meanSpeed="8.58" meanSpeedRelative="0.54" discarded="0" duration="408"/>
+    <step time="40223.00" loaded="246405" inserted="240806" running="11756" waiting="11" ended="229050" arrived="229050" collisions="1654" teleports="0" halting="4346"
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -10,5 +10,5 @@ st_34200.00.xml.gz
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
-Warning: No connection between stop 'stop_8002419' and stop 'stop_8001166' found.
-Warning: Vehicle 'h10_5113_d7934' pe
+Warning: Vehicle 'bus_30300108.8' performs emergency stop at the end of lane '53259881#2_0' because of a red traffic light (decel=-4.00, offset=3.00), time=40215.00.
+Warning: Vehicle 'bus_30300108.8' performs emergency stop at the end of lane '53259881#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=402
