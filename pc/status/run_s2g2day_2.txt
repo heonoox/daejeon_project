@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T16:08:06
+﻿updated 2026-12-07T16:10:10
 sumo running: True
-    <step time="54166.00" loaded="407740" inserted="402396" running="13934" waiting="6" ended="388462" arrived="388462" collisions="2997" teleports="0" halting="5032" stopped="171" meanWaitingTime="1.45" meanTravelTime="1180.23" meanSpeed="8.33" meanSpeedRelative="0.54" discarded="0" duration="509"/>
-    <step time="54167.00" loaded="407740" inserted="402411" running="13937" waiting="6" ended="388474" arrived="388474" collisions="2997" teleports="0" halting="5036" stopped="174" meanWaitingTime="1.45" meanTravelTime="1180.22" meanSpeed="8.32" meanSpeedRelative="0.54" discarded="0" duration="523"/>
-    <step time="54168.00" loaded="407740" inserted="402424" running="13935" waiting="6" ended="388489" arrived="388489" collisions="2997" teleports="0" halting="5057" stopped="169" meanWaitingTime="1.45" meanTravelTime="1180.
+    <step time="54410.00" loaded="410598" inserted="405970" running="14496" waiting="7" ended="391474" arrived="391474" collisions="3022" teleports="0" halting="5597" stopped="154" meanWaitingTime="1.45" meanTravelTime="1179.86" meanSpeed="8.16" meanSpeedRelative="0.52" discarded="0" duration="650"/>
+    <step time="54411.00" loaded="410598" inserted="405983" running="14498" waiting="7" ended="391485" arrived="391485" collisions="3022" teleports="0" halting="5628" stopped="152" meanWaitingTime="1.45" meanTravelTime="1179.85" meanSpeed="8.16" meanSpeedRelative="0.52" discarded="0" duration="365"/>
+    <step time="54412.00" loaded="410598" inserted="405994" running="14496" waiting="6" ended="391498" arrived="391498" collisions="3022" teleports="0" halting="5633" stopped="154" meanWaitingTime="1.45" meanTravelTime="1179.85" meanSpeed="8.14" meanSpeedRelative=
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -18,5 +18,5 @@ st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
 st_54000.00.xml.gz
-Warning: Vehicle 'h14_13416' performs emergency braking on lane '774898352#1_3' with decel=9.00, wished=4.50, severity=1.00, time=54159.00.
-Warning: Vehicle 'h14_1283_d6191' performs emergency braking on lane '28889
+Warning: Vehicle 'h14_11519'; junction collision with vehicle 'h15_895', lane=':13647050482_0_1', gap=-5.38, time=54403.00, stage=move.
+Warning: Vehicle 'bus_30300040.61' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffi
