@@ -1,13 +1,13 @@
-﻿updated 2026-12-07T13:57:19
+﻿updated 2026-12-07T13:59:24
 sumo running: True
-    <step time="38553.00" loaded="230426" inserted="224050" running="12032" waiting="1" ended="212018" arrived="212018" collisions="1532" teleports="0" halting="4435" stopped="153" meanWaitingTime="1.21" meanTravelTime="1175.71" meanSpeed="8.17" meanSpeedRelative="0.52" discarded="0" duration="285"/>
-    <step time="38554.00" loaded="230426" inserted="224058" running="12030" waiting="1" ended="212028" arrived="212028" collisions="1532" teleports="0" halting="4426" stopped="152" meanWaitingTime="1.21" meanTravelTime="1175.71" meanSpeed="8.23" meanSpeedRelative="0.52" discarded="0" duration="393"/>
-    <step time="38555.00" loaded="230426" inserted="224070" running="12034" waiting="1" ended="212036" arrived="212036" collisions="1532" teleports="0" halting="4411" stopped="156" meanWaitingTime="1.21" meanTravelTime="1175.70" meanSpeed="8.27" meanSpe
+    <step time="38838.00" loaded="232434" inserted="226858" running="11879" waiting="1" ended="214979" arrived="214979" collisions="1571" teleports="0" halting="4666" stopped="157" meanWaitingTime="1.21" meanTravelTime="1177.24" meanSpeed="8.12" meanSpeedRelative="0.51" discarded="0" duration="319"/>
+    <step time="38839.00" loaded="232434" inserted="226866" running="11873" waiting="1" ended="214993" arrived="214993" collisions="1571" teleports="0" halting="4646" stopped="156" meanWaitingTime="1.21" meanTravelTime="1177.21" meanSpeed="8.11" meanSpeedRelative="0.51" discarded="0" duration="453"/>
+    <step time="38840.00" loaded="232434" inserted="226884" running="11886" waiting="0" ended="214998" arrived="214998" collisions="1571" teleports="0" halting="4612" stopped="157" meanWaitingTime="1
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
 st_34200.00.xml.gz
 st_36000.00.xml.gz
 st_37800.00.xml.gz
-Warning: Vehicle 'bus_30300108.7' performs emergency stop at the end of lane '53259881#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=38551.00.
-Warning: Vehicle 'bus_30300047.12' performs emerge
+Warning: Vehicle 'bus_30300043.18'; junction collision with vehicle 'bus_30300090.14', lane=':cluster_4849256859_6313584580_6313584584_6313584586_#3more_0_0', gap=-14.50, time=38791.00, stage=move.
+Warning: Vehicle 'bus_30300037.44'; collision with vehicle '
