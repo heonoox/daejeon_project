@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T15:07:51
+﻿updated 2026-12-07T15:09:55
 sumo running: True
-    <step time="47156.00" loaded="325315" inserted="319558" running="14588" waiting="13" ended="304970" arrived="304970" collisions="2291" teleports="0" halting="5793" stopped="146" meanWaitingTime="1.36" meanTravelTime="1174.82" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" duration="590"/>
-    <step time="47157.00" loaded="325315" inserted="319568" running="14587" waiting="13" ended="304981" arrived="304981" collisions="2291" teleports="0" halting="5811" stopped="151" meanWaitingTime="1.36" meanTravelTime="1174.81" meanSpeed="8.05" meanSpeedRelative="0.51" discarded="0" duration="424"/>
-    <step time="47158.00" loaded="325315" inserted="319577" running="14584" waiting="12" ended="304993" 
+    <step time="47386.00" loaded="327634" inserted="322270" running="14592" waiting="11" ended="307678" arrived="307678" collisions="2327" teleports="0" halting="5730" stopped="141" meanWaitingTime="1.40" meanTravelTime="1174.88" meanSpeed="7.97" meanSpeedRelative="0.50" discarded="0" duration="370"/>
+    <step time="47387.00" loaded="327634" inserted="322283" running="14593" waiting="10" ended="307690" arrived="307690" collisions="2327" teleports="0" halting="5743" stopped="145" meanWaitingTime="1.40" meanTravelTime="1174.92" meanSpeed="7.98" meanSpeedRelative="0.50" discarded="0" duration="854"/>
+    <step time="47388.00" loaded="327634" inserte
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -14,5 +14,5 @@ st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
-Warning: Vehicle 'h11_11613'; junction collision with vehicle 'h13f_941', lane=':5648718756_0_1', gap=-6.42, time=47130.00, stage=move.
-Warning: Vehicle 'h12_9712'; junction collision with vehicle 'h13f_8084', lane=':cluster_12599742068_12599742072_cluster_11952286235_8947572959_28_0', gap=-6.07, time=47132.00, stage=mo
+Warning: Vehicle 'h12f_5893' performs emergency braking on lane '972224190#1_2' with decel=9.00, wished=4.50, severity=1.00, time=47349.00.
+Warning: Vehicle 'h12f_1254'; junction collision with vehicle 'h13f_7814', lane
