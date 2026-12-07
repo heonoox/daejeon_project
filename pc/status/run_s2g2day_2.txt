@@ -1,10 +1,11 @@
-﻿updated 2026-12-07T13:21:59
+﻿updated 2026-12-07T13:24:04
 sumo running: True
-    <step time="34188.00" loaded="184075" inserted="177297" running="16316" waiting="10" ended="160981" arrived="160981" collisions="815" teleports="0" halting="7073" stopped="154" meanWaitingTime="0.99" meanTravelTime="1130.97" meanSpeed="7.49" meanSpeedRelative="0.47" discarded="0" duration="547"/>
-    <step time="34189.00" loaded="184075" inserted="177320" running="16329" waiting="10" ended="160991" arrived="160991" collisions="815" teleports="0" halting="7112" stopped="161" meanWaitingTime="0.99" meanTravelTime="1130.95" meanSpeed="7.48" meanSpeedRelative="0.47" discarded="0" duration="522"/>
-    <step time="34190.00" loaded="184075" inserted="177331" running="16330" waiting="10" ended="161001" arrived="161001" collisions="815" teleports="0" halting="7074" stopped
+    <step time="34405.00" loaded="186338" inserted="179919" running="15924" waiting="11" ended="163995" arrived="163995" collisions="850" teleports="0" halting="6144" stopped="144" meanWaitingTime="0.99" meanTravelTime="1136.05" meanSpeed="7.88" meanSpeedRelative="0.50" discarded="0" duration="535"/>
+    <step time="34406.00" loaded="186338" inserted="179933" running="15924" waiting="11" ended="164009" arrived="164009" collisions="850" teleports="0" halting="6142" stopped="138" meanWaitingTime="0.99" meanTravelTime="1136.05" meanSpeed="7.93" meanSpeedRelative="0.51" discarded="0" duration="561"/>
+    <step time="34407.00" loaded="186338" inserted="179948" running="15924" waiting="11" ended="164024" arrived="164024" collisions="850" teleports="0" halting="6180" stopped=
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
-Warning: Vehicle 'h09_3452_d599'; junction collision with vehicle 'h08_17983', lane=':cluster_13647471800_8946214763_7_0', gap=-6.24, time=34174.00, stage=move.
-Warning: No connection between stop 'ts_tr_225_224' and stop 'st
+st_34200.00.xml.gz
+Warning: Vehicle 'h09_12889_d1493'; junction collision with vehicle 'h09_6961', lane=':8971251518_0_2', gap=-5.95, time=34405.00, stage=move.
+Warning: Vehicle 'bus_30300037.36' performs eme
