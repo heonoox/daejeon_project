@@ -1,7 +1,8 @@
-﻿updated 2026-12-07T10:40:18
+﻿updated 2026-12-07T10:42:25
 sumo running: True
-    </random_number>
-
-</sumoConfiguration>
-Warning: Not using public transport line 'bus_30300090' for routing persons. It has less than two usable stops.
-Warning: Not using public transport line 'bus_3
+    <step time="27122.00" loaded="82531" inserted="73750" running="16129" waiting="0" ended="57621" arrived="57621" collisions="7" teleports="0" halting="5778" stopped="116" meanWaitingTime="0.81" meanTravelTime="1032.06" meanSpeed="8.36" meanSpeedRelative="0.53" discarded="0" duration="1305"/>
+    <step time="27123.00" loaded="82531" inserted="73762" running="16121" waiting="1" ended="57641" arrived="57641" collisions="7" teleports="0" halting="5773" stopped="116" meanWaitingTime="0.81" meanTravelTime="1032.01" meanSpeed="8.38" meanSpeedRelative="0.53" discarded="0" duration="1091"/>
+    <step time="27124.00" loaded="82531" inserted="73774" running="16121" waiting="0" ended="57653" arrived="
+st_27000.00.xml.gz
+Warning: Vehicle 'h07f_1052' performs emergency braking on lane ':cluster_4849256859_6313584580_6313584584_6313584586_#3more_27_0' with decel=9.00, wished=4.50, severity=1.00, time=27105.00.
+Warning: Vehicle 'h07f_8621'; junction collision with vehicle 'h07_1024_d1044', lane=':clust

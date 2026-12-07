@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-07T10:39:50.459633+09:00 by Eclipse SUMO sumo 1.28.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="net.xml.gz"/>
+        <route-files value="C:\tram\pcrun\pc\video\schedule_s2.rou.xml,cars_69low_24h.rou.xml.gz,C:\tram\pcrun\pc\s2\persons_s2g2_v5t.rou.xml.gz"/>
+        <additional-files value="bus_stops_v5.add.xml,rail_vtypes_s1.add.xml,rail_stops.add.xml,tls_inc.add.xml,tls_fix.add.xml,tls_joined.add.xml,tls_back.add.xml,edgedata.add.xml,tls_opp.add.xml,tls_real.add.xml,buslane_safe.add.xml,edgedata_vdslink.add.xml"/>
+        <load-state value="C:\tram\pcrun\runs\s2g2day_0\st_27000.00.xml.gz"/>
+    </input>
+
+    <output>
+        <output-prefix value="C:\tram\pcrun\runs\s2g2day_1\"/>
+        <summary-output value="summary.xml"/>
+        <person-summary-output value="person_summary.xml.gz"/>
+        <tripinfo-output value="tripinfo.xml.gz"/>
+        <tripinfo-output.write-unfinished value="true"/>
+        <stop-output value="stops.xml.gz"/>
+        <statistic-output value="stats.xml"/>
+        <save-state.period value="1800"/>
+        <save-state.period.keep value="6"/>
+        <save-state.prefix value="st"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="90000"/>
+    </time>
+
+    <processing>
+        <ignore-junction-blocker value="20"/>
+        <ignore-route-errors value="true"/>
+        <collision.action value="warn"/>
+        <time-to-teleport value="1800"/>
+        <time-to-teleport.ride value="-1"/>
+        <time-to-impatience value="30"/>
+        <pedestrian.model value="nonInteracting"/>
+    </processing>
+
+    <routing>
+        <device.rerouting.probability value="0.5"/>
+        <device.rerouting.period value="300"/>
+        <device.rerouting.adaptation-steps value="18"/>
+        <device.rerouting.threads value="3"/>
+    </routing>
+
+    <report>
+        <log value="micro.log"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <traci_server>
+        <remote-port value="53440"/>
+    </traci_server>
+
+    <random_number>
+        <seed value="802"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<summary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/summary_file.xsd">
+    <step time="27000.00" loaded="79592" inserted="71980" running="15799" waiting="5" ended="56181" arrived="56181" collisions="0" teleports="0" halting="6143" stopped="107" meanWaitingTime="0.81" meanTravelTime="1034.24" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="5338"/>
+    <step time="27001.00" loaded="79592" inserted="72003" running="15806" waiting="4" ended="56197" arrived="56197" collisions="0" teleports="0" halting="5958" stopped="107" meanWaitingTime="0.81" meanTravelTime="1034.19" meanSpeed="8.13" meanSpeedRelative="0.52" discarded="0" duration="957"/>
+    <step time="27002.00" loaded="79592" inserted="72011" running="15801" waiting="4" ended="56210" arrived="56210" collisions="0" teleports="0" halting="5890" stopped="106" meanWaitingTime="0.81" meanTravelTime="1034.18" meanSpeed="8.17" meanSpeedRelative="0.52" discarded="0" duration="1014"/>
+    <step time="27003.00" loaded="79592" inserted="72032" running="15811" waiting="4" ended="56221" arrived="56221" collisions="0" teleports="0" halting="5802" stopped="108" meanWaitingTime="0.81" meanTravelTime="1034.08" meanSpeed="8.21" meanSpeedRelative="0.52" discarded="0" duration="1193"/>
+    <step time="27004.00" loaded="79592" inserted="72045" running="15813" waiting="5" ended="56232" arrived="56232" collisions="0" teleports="0" halting="5785" stopped="110" meanWaitingTime="0.81" meanTravelTime="1034.07" meanSpeed="8.26" meanSpeedRelative="0.52" discarded="0" duration="725"/>
+    <step time="27005.00" loaded="79592" inserted="72063" running="15817" waiting="5" ended="56246" arrived="56246" collisions="0" teleports="0" halting="5741" stopped="114" meanWaitingTime="0.81" meanTravelTime="1034.05" meanSpeed="8.31" meanSpeedRelative="0.53" discarded="0" duration="1459"/>
+    <step time="27006.00" loaded="79592" inserted="72077" running="15823" waiting="2" ended="56254" arrived="56254" collisions="0" teleports="0" halting="5766" stopped="113" meanWaitingTime="0.81" meanTravelTime="1034.08" meanSpeed="8.36" meanSpeedRelative="0.53" discarded="0" duration="1079"/>
+    <step time="27007.00" loaded="79592" inserted="72098" running="15832" waiting="3" ended="56266" arrived="56266" collisions="0" teleports="0" halting="5792" stopped="116" meanWaitingTime="0.81" meanTravelTime="1034.13" meanSpeed="8.39" meanSpeedRelative="0.53" discarded="0" duration="1073"/>
+    <step time="27008.00" loaded="79592" inserted="72120" running="15848" waiting="3" ended="56272" arrived="56272" collisions="1" teleports="0" halting="5792" stopped="118" meanWaitingTime="0.81" meanTravelTime="1034.14" meanSpeed="8.40" meanSpeedRelative="0.53" discarded="0" duration="1134"/>
+    <step time="27009.00" loaded="79592" inserted="72136" running="15854" waiting="3" ended="56282" arrived="56282" collisions="1" teleports="0" halting="5813" stopped="118" meanWaitingTime="0.81" meanTravelTime="1034.13" meanSpeed="8.41" meanSpeedRelative="0.53" discarded="0" duration="650"/>
+    <step time="27010.00" loaded="79592" inserted="72152" running="15858" waiting="4" ended="56294" arrived="56294" collisions="1" teleports="0" halting="5804" stopped="121" meanWaitingTime="0.81" meanTravelTime="1034.10" meanSpeed="8.41" meanSpeedRelative="0.53" discarded="0" duration="1137"/>
+    <step time="27011.00" loaded="79592" inserted="72168" running="15867" waiting="4" ended="56301" arrived="56301" collisions="1" teleports="0" halting="5812" stopped="121" meanWaitingTime="0.81" meanTravelTime="1034.10" meanSpeed="8.40" meanSpeedRelative="0.53" discarded="0" duration="1293"/>
+    <step time="27012.00" loaded="79592" inserted="72190" running="15878" waiting="4" ended="56312" arrived="56312" collisions="1" teleports="0" halting="5831" stopped="122" meanWaitingTime="0.81" meanTravelTime="1034.06" meanSpeed="8.39" meanSpeedRelative="0.53" discarded="0" duration="626"/>
+    <step time="27013.00" loaded="79592" inserted="72207" running="15887" waiting="4" ended="56320" arrived="56320" collisions="1" teleports="0" halting="5836" stopped="122" meanWaitingTime="0.81" meanTravelTime="1034.06" meanSpeed="8.36" meanSpeedRelative="0.53" discarded="0" duration="1253"/>
+    <step time="27014.00" loaded="79592" inserted="72225" running="15895" waiting="3" ended="56330" arrived="56330" collisions="1" teleports="0" halting="5869" stopped="120" meanWaitingTime="0.81" meanTravelTime="1034.04" meanSpeed="8.34" meanSpeedRelative="0.53" discarded="0" duration="887"/>
+    <step time="27015.00" loaded="79592" inserted="72240" running="15901" waiting="3" ended="56339" arrived="56339" collisions="1" teleports="0" halting="5831" stopped="119" meanWaitingTime="0.81" meanTravelTime="1034.08" meanSpeed="8.33" meanSpeedRelative="0.53" discarded="0" duration="677"/>
+    <step time="27016.00" loaded="79592" inserted="72254" running="15904" waiting="2" ended="56350" arrived="56350" collisions="1" teleports="0" halting="5846" stopped="124" meanWaitingTime="0.81" meanTravelTime="1034.04" meanSpeed="8.32" meanSpeedRelative="0.53" discarded="0" duration="1103"/>
+    <step time="27017.00" loaded="79592" inserted="72269" running="15910" waiting="1" ended="56359" arrived="56359" collisions="1" teleports="0" halting="5876" stopped="128" meanWaitingTime="0.81" meanTravelTime="1033.98" meanSpeed="8.30" meanSpeedRelative="0.53" discarded="0" duration="871"/>
+    <step time="27018.00" loaded="79592" inserted="72280" running="15914" waiting="1" ended="56366" arrived="56366" collisions="1" teleports="0" halting="5951" stopped="131" meanWaitingTime="0.81" meanTravelTime="1034.01" meanSpeed="8.29" meanSpeedRelative="0.53" discarded="0" duration="971"/>
+    <step time="27019.00" loaded="79592" inserted="72292" running="15918" waiting="1" ended="56374" arrived="56374" collisions="1" teleports="0" halting="6015" stopped="135" meanWaitingTime="0.81" meanTravelTime="1034.02" meanSpeed="8.28" meanSpeedRelative="0.52" discarded="0" duration="1180"/>
+    <step time="27020.00" loaded="79592" inserted="72305" running="15920" waiting="1" ended="56385" arrived="56385" collisions="1" teleports="0" halting="5983" stopped="138" meanWaitingTime="0.81" meanTravelTime="1034.02" meanSpeed="8.27" meanSpeedRelative="0.52" discarded="0" duration="1379"/>
+    <step time="27021.00" loaded="79592" inserted="72325" running="15925" waiting="1" ended="56400" arrived="56400" collisions="1" teleports="0" halting="5988" stopped="138" meanWaitingTime="0.81" meanTravelTime="1034.04" meanSpeed="8.26" meanSpeedRelative="0.52" discarded="0" duration="784"/>
+    <step time="27022.00" loaded="79592" inserted="72345" running="15932" waiting="1" ended="56413" arrived="56413" collisions="1" teleports="0" halting="6000" stopped="143" meanWaitingTime="0.81" meanTravelTime="1033.95" meanSpeed="8.24" meanSpeedRelative="0.52" discarded="0" duration="1002"/>
+    <step time="27023.00" loaded="79592" inserted="72365" running="15941" waiting="1" ended="56424" arrived="56424" collisions="1" teleports="0" halting="6025" stopped="137" meanWaitingTime="0.81" meanTravelTime="1033.89" meanSpeed="8.22" meanSpeedRelative="0.52" discarded="0" duration="971"/>
+    <step time="27024.00" loaded="79592" inserted="72374" running="15941" waiting="0" ended="56433" arrived="56433" collisions="1" teleports="0" halting="6084" stopped="132" meanWaitingTime="0.81" meanTravelTime="1033.86" meanSpeed="8.19" meanSpeedRelative="0.52" discarded="0" duration="818"/>
+    <step time="27025.00" loaded="79592" inserted="72390" running="15945" waiting="0" ended="56445" arrived="56445" collisions="1" teleports="0" halting="6124" stopped="128" meanWaitingTime="0.81" meanTravelTime="1033.85" meanSpeed="8.18" meanSpeedRelative="0.52" discarded="0" duration="1008"/>
+    <step time="27026.00" loaded="79592" inserted="72402" running="15946" waiting="0" ended="56456" arrived="56456" collisions="1" teleports="0" halting="6172" stopped="126" meanWaitingTime="0.81" meanTravelTime="1033.80" meanSpeed="8.17" meanSpeedRelative="0.52" discarded="0" duration="901"/>
+    <step time="27027.00" loaded="79592" inserted="72415" running="15954" waiting="0" ended="56461" arrived="56461" collisions="1" teleports="0" halting="6191" stopped="120" meanWaitingTime="0.81" meanTravelTime="1033.80" meanSpeed="8.14" meanSpeedRelative="0.52" discarded="0" duration="1050"/>
+    <step time="27028.00" loaded="79592" inserted="72427" running="15955" waiting="0" ended="56472" arrived="56472" collisions="1" teleports="0" halting="6227" stopped="121" meanWaitingTime="0.81" meanTravelTime="1033.75" meanSpeed="8.13" meanSpeedRelative="0.52" discarded="0" duration="1083"/>
+    <step time="27029.00" loaded="79592" inserted="72446" running="15958" waiting="0" ended="56488" arrived="56488" collisions="1" teleports="0" halting="6234" stopped="120" meanWaitingTime="0.81" meanTravelTime="1033.74" meanSpeed="8.11" meanSpeedRelative="0.51" discarded="0" duration="697"/>
+    <step time="27030.00" loaded="79592" inserted="72462" running="15957" waiting="0" ended="56505" arrived="56505" collisions="1" teleports="0" halting="6167" stopped="112" meanWaitingTime="0.81" meanTravelTime="1033.63" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="887"/>
+    <step time="27031.00" loaded="79592" inserted="72480" running="15965" waiting="0" ended="56515" arrived="56515" collisions="1" teleports="0" halting="6164" stopped="116" meanWaitingTime="0.81" meanTravelTime="1033.64" meanSpeed="8.10" meanSpeedRelative="0.51" discarded="0" duration="722"/>
+    <step time="27032.00" loaded="79592" inserted="72502" running="15977" waiting="1" ended="56525" arrived="56525" collisions="2" teleports="0" halting="6169" stopped="113" meanWaitingTime="0.81" meanTravelTime="1033.65" meanSpeed="8.11" meanSpeedRelative="0.51" discarded="0" duration="1342"/>
+    <step time="27033.00" loaded="79592" inserted="72517" running="15986" waiting="1" ended="56531" arrived="56531" collisions="2" teleports="0" halting="6197" stopped="118" meanWaitingTime="0.81" meanTravelTime="1033.63" meanSpeed="8.11" meanSpeedRelative="0.51" discarded="0" duration="1023"/>
+    <step time="27034.00" loaded="79592" inserted="72528" running="15985" waiting="2" ended="56543" arrived="56543" collisions="2" teleports="0" halting="6256" stopped="121" meanWaitingTime="0.81" meanTravelTime="1033.60" meanSpeed="8.11" meanSpeedRelative="0.51" discarded="0" duration="754"/>
+    <step time="27035.00" loaded="79592" inserted="72538" running="15983" waiting="1" ended="56555" arrived="56555" collisions="2" teleports="0" halting="6267" stopped="125" meanWaitingTime="0.81" meanTravelTime="1033.57" meanSpeed="8.12" meanSpeedRelative="0.51" discarded="0" duration="897"/>
+    <step time="27036.00" loaded="79592" inserted="72559" running="15998" waiting="1" ended="56561" arrived="56561" collisions="2" teleports="0" halting="6313" stopped="121" meanWaitingTime="0.81" meanTravelTime="1033.63" meanSpeed="8.11" meanSpeedRelative="0.51" discarded="0" duration="1140"/>
+    <step time="27037.00" loaded="79592" inserted="72573" running="16000" waiting="1" ended="56573" arrived="56573" collisions="2" teleports="0" halting="6332" stopped="119" meanWaitingTime="0.81" meanTravelTime="1033.68" meanSpeed="8.09" meanSpeedRelative="0.51" discarded="0" duration="887"/>
+    <step time="27038.00" loaded="79592" inserted="72591" running="16006" waiting="1" ended="56585" arrived="56585" collisions="2" teleports="0" halting="6346" stopped="118" meanWaitingTime="0.81" meanTravelTime="1033.68" meanSpeed="8.07" meanSpeedRelative="0.51" discarded="0" duration="713"/>
+    <step time="27039.00" loaded="79592" inserted="72615" running="16012" waiting="0" ended="56603" arrived="56603" collisions="2" teleports="0" halting="6387" stopped="113" meanWaitingTime="0.81" meanTravelTime="1033.69" meanSpeed="8.04" meanSpeedRelative="0.51" discarded="0" duration="1154"/>
+    <step time="27040.00" loaded="79592" inserted="72622" running="16008" waiting="0" ended="56614" arrived="56614" collisions="2" teleports="0" halting="5958" stopped="110" meanWaitingTime="0.81" meanTravelTime="1033.64" meanSpeed="8.09" meanSpeedRelative="0.51" discarded="0" duration="899"/>
+    <step time="27041.00" loade
