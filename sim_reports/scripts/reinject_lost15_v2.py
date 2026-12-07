@@ -6,6 +6,7 @@
 #  4) 배정 안 된 빠진 승객: 다음에 탈 정류장에서 15:00부터 기다림(정류장 대기·걷는 중)
 #  새 id = 원래 id + '~15'(환경변수 T0·SUF로 다른 시각에도 씀: 18:00이면 T0=64800 SUF=18, 승객 파일은 쉼표로 여러 개). 노약자 표시(type="elderly")는 원래 승객 그대로
 #  2차: 모자란 차는 조건을 넓혀 다시 배정 / 3차: 그래도 모자라면 보충 승객(fill15_, 그 차의 실제 하차 기록 정류장에 내림, 개인 분석에서는 뺌)
+#  OFFS=정류장 시각표 json 을 주면 끊긴 실행 정류장 기록이 T0 전에 끝나도(재부팅) 차 위치를 시각표로 앞당겨 씀
 #  5) 15:00~15:11에 도착해 끊긴 실행에 기록이 있는 승객은 기록 그대로(탄 차 번호·시각) 넣음
 # 사용: python3 reinject_lost15_v2.py <lost15.json> <② 승객 파일> <① tripinfo.xml.gz> <imputed15.csv.gz> <s2c_1 stops.xml.gz> <schedule_s2.rou.xml> <출력 rou.xml> <배정 결과 json> <s2c_1 tripinfo.xml.gz>
 import sys, json, re, gzip, csv, collections
@@ -26,10 +27,19 @@ try:
         g = dict(re.findall(r'(\w+)="([^"]*)"', l)); ev[g['id']].append((float(g['started']), g['busStop'], int(g['initialPersons']) + int(g['loadedPersons']) - int(g['unloadedPersons']), int(g['unloadedPersons'])))
 except EOFError: pass
 veh = {}  # 차 -> (노선 경로 id, 지금까지 선 정류장 수 k, 차 안 인원)
+OM = json.load(open(os.environ['OFFS'], encoding='utf-8')) if os.environ.get('OFFS') else None
 for v, e in ev.items():
     e.sort(); b = [x for x in e if x[0] <= T0]
-    if not b or len(b) == len(e) or b[-1][2] <= 0 or v not in VR: continue
-    veh[v] = (VR[v], len(b), b[-1][2])
+    if not b or b[-1][2] <= 0 or v not in VR: continue
+    if OM is None:   # 정류장 기록이 T0 뒤까지 있음: T0 뒤 기록이 있어야 운행 중
+        if len(b) == len(e): continue
+        veh[v] = (VR[v], len(b), b[-1][2]); continue
+    # 끊긴 실행 기록이 T0 전에 끝남(18:00 재부팅): 노선 끝까지 안 갔고 마지막 정류장 뒤로 정류장 시각표(OFFS)만큼 더 갔다고 봄
+    st = RS.get(VR[v], []); line = v.rsplit('.', 1)[0]; kk = len(b)
+    if kk >= len(st) or T0 - b[-1][0] > 3600: continue
+    o0 = OM.get('%s|%s' % (line, st[kk - 1]))
+    while o0 is not None and kk < len(st) - 1 and OM.get('%s|%s' % (line, st[kk])) is not None and OM['%s|%s' % (line, st[kk])] - o0 <= T0 - b[-1][0]: kk += 1
+    veh[v] = (VR[v], kk, b[-1][2])
 # 2) 빠진 승객 계획
 P = {}
 PTXT = read_all(PERS)
