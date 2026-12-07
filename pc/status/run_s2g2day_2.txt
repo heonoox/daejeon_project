@@ -1,9 +1,9 @@
-﻿updated 2026-12-07T13:01:16
+﻿updated 2026-12-07T13:03:20
 sumo running: True
-    <step time="32276.00" loaded="160006" inserted="153927" running="20509" waiting="14" ended="133418" arrived="133418" collisions="477" teleports="0" halting="8268" stopped="125" meanWaitingTime="0.88" meanTravelTime="1092.48" meanSpeed="7.79" meanSpeedRelative="0.49" discarded="0" duration="2036"/>
-    <step time="32277.00" loaded="160006" inserted="153949" running="20517" waiting="14" ended="133432" arrived="133432" collisions="477" teleports="0" halting="8302" stopped="122" meanWaitingTime="0.88" meanTravelTime="1092.55" meanSpeed="7.78" meanSpeedRelative="0.49" discarded="0" duration="2455"/>
-    <step time="32278.00" loaded="160006" inserted="153966" running="20516" waiting="15" ended="133450" arrived="133450" collisions="477" teleports="0" halting="8327" stopped="121" meanWaitingT
+    <step time="32357.00" loaded="162745" inserted="155258" running="20573" waiting="12" ended="134685" arrived="134685" collisions="489" teleports="0" halting="8368" stopped="148" meanWaitingTime="0.88" meanTravelTime="1094.01" meanSpeed="7.63" meanSpeedRelative="0.49" discarded="0" duration="1444"/>
+    <step time="32358.00" loaded="162745" inserted="155271" running="20577" waiting="12" ended="134694" arrived="134694" collisions="489" teleports="0" halting="8380" stopped="141" meanWaitingTime="0.88" meanTravelTime="1094.02" meanSpeed="7.62" meanSpeedRelative="0.49" discarded="0" duration="1379"/>
+    <step time="32359.00" loaded="162745" inserted="155288" running="20578" waiting="12" ended="134710" arrived="134710" collisions="489" teleports="0" halting="8429" stopped="137" meanWaitingTime="0.88" meanTravelTime="1094.0
 st_28800.00.xml.gz
 st_30600.00.xml.gz
-Warning: Vehicle 'bus_30300108.2' performs emergency stop at the end of lane '53259881#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=32272.00.
-Warning: Vehicle 'bus_30300094.0' performs emergency stop 
+Warning: No connection between edge '774546693#2' and edge 'tr_227_228' found.
+Warning: Vehicle 'bus_30300093.3' performs emergency stop at the end of lan
