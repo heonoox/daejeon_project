@@ -127,7 +127,6 @@ const LAYER_ITEMS = [
   { id: 'majorRoad', label: '주요도로', color: '#ed8546', group: '도로·지형' },
   { id: 'secondaryRoad', label: '보조간선도로', color: '#f2b84b', group: '도로·지형' },
   { id: 'localRoad', label: '일반도로', color: '#b8c2cc', group: '도로·지형' },
-  { id: 'busway', label: '버스전용차로', color: '#00a9a0', group: '도로·지형' },
 
   { id: 'elderlyCountOa', label: '노인 수', color: '#a78bfa', group: '인구·시설' },
   { id: 'hospitals', label: '병원', color: '#60a5fa', group: '인구·시설' },
@@ -3236,7 +3235,6 @@ export default function TransitMap() {
   useOptionalGeoJSON(PHARMACIES_URL, '약국(공식)', setPharmacies)
   useOptionalGeoJSON(WELFARE_CENTERS_URL, '복지시설(공식)', setWelfareCenters)
   useOptionalGeoJSON(MARKETS_URL, '전통시장', setMarkets)
-  useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용도로(공식 구간)', setBuswayOfficial)
   useOptionalGeoJSON(SUBWAY_LINE_SHAPE_URL, '지하철 선형', setSubwayLineShape)
   useOptionalGeoJSON(TRAM_LINE_SHAPE_URL, '트램 선형', setTramLineShape)
   useOptionalGeoJSON(BUS_LINE_SHAPE_URL, '버스 노선 선형 인덱스', setBusLineShape)
