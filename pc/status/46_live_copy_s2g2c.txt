@@ -84,3 +84,22 @@
 12-07 12:41:13 s2g2day_2 replan.csv 8KB
 12-07 12:41:13 s2g2day_2 removed.csv 96KB
 12-07 12:41:13 s2g2day_2 bus_rescue.csv 42KB
+12-07 13:11:13 찾은 실행 폴더 3개: s2g2day_0,s2g2day_1,s2g2day_2
+12-07 13:11:13 s2g2day_0 stops.xml.gz 716KB
+12-07 13:11:13 s2g2day_0 summary.xml 8046KB
+12-07 13:11:13 s2g2day_0 person_removed.csv 9KB
+12-07 13:11:13 s2g2day_0 replan.csv 42KB
+12-07 13:11:13 s2g2day_0 removed.csv 61KB
+12-07 13:11:13 s2g2day_0 bus_rescue.csv 21KB
+12-07 13:11:13 s2g2day_1 stops.xml.gz 432KB
+12-07 13:11:13 s2g2day_1 summary.xml 961KB
+12-07 13:11:13 s2g2day_1 person_removed.csv 0KB
+12-07 13:11:13 s2g2day_1 replan.csv 8KB
+12-07 13:11:13 s2g2day_1 removed.csv 93KB
+12-07 13:11:13 s2g2day_1 bus_rescue.csv 36KB
+12-07 13:11:13 s2g2day_2 stops.xml.gz 712KB
+12-07 13:11:13 s2g2day_2 summary.xml 1258KB
+12-07 13:11:13 s2g2day_2 person_removed.csv 3KB
+12-07 13:11:13 s2g2day_2 replan.csv 52KB
+12-07 13:11:13 s2g2day_2 removed.csv 170KB
+12-07 13:11:13 s2g2day_2 bus_rescue.csv 85KB
