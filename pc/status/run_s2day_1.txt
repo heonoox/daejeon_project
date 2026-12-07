@@ -1,4 +1,4 @@
-﻿updated 2026-12-07T15:30:41
+﻿updated 2026-12-07T15:32:46
 sumo running: True
     <step time="89998.00" loaded="719387" inserted="719387" running="154" waiting="0" ended="719233" arrived="719233" collisions="5806" teleports="0" halting="69" stopped="19" meanWaitingTime="1.44" meanTravelTime="1222.63" meanSpeed="5.30" meanSpeedRelative="0.37" discarded="0" duration="32"/>
     <step time="89999.00" loaded="719387" inserted="719387" running="153" waiting="0" ended="719234" arrived="719234" collisions="5806" teleports="0" halting="67" stopped="17" meanWaitingTime="1.44" meanTravelTime="1222.64" meanSpeed="5.18" meanSpeedRelative="0.36" discarded="0" duration="31"/>
