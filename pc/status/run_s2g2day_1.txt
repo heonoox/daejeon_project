@@ -1,9 +1,9 @@
-﻿updated 2026-12-07T11:15:35
+﻿updated 2026-12-07T11:17:39
 sumo running: True
-    <step time="28982.00" loaded="108961" inserted="100995" running="18577" waiting="8" ended="82418" arrived="82418" collisions="188" teleports="0" halting="6897" stopped="155" meanWaitingTime="0.82" meanTravelTime="1041.41" meanSpeed="8.11" meanSpeedRelative="0.52" discarded="0" duration="596"/>
-    <step time="28983.00" loaded="108961" inserted="101014" running="18577" waiting="7" ended="82437" arrived="82437" collisions="188" teleports="0" halting="6893" stopped="152" meanWaitingTime="0.82" meanTravelTime="1041.38" meanSpeed="8.13" meanSpeedRelative="0.52" discarded="0" duration="1102"/>
-    <step time="28984.00" loaded="108961" inserted="101029" running="18572" waiting="8" ended="82457" arrived="82457" collisions="188" teleports="0" halting="6906" stopped="148" meanWaitingTime="0.82" meanTravelTime="1041.32
+    <step time="29092.00" loaded="108961" inserted="102851" running="18921" waiting="7" ended="83930" arrived="83930" collisions="206" teleports="0" halting="7807" stopped="127" meanWaitingTime="0.82" meanTravelTime="1042.63" meanSpeed="7.68" meanSpeedRelative="0.49" discarded="0" duration="1044"/>
+    <step time="29093.00" loaded="108961" inserted="102866" running="18921" waiting="7" ended="83945" arrived="83945" collisions="206" teleports="0" halting="7826" stopped="125" meanWaitingTime="0.82" meanTravelTime="1042.60" meanSpeed="7.67" meanSpeedRelative="0.49" discarded="0" duration="915"/>
+    <step time
 st_27000.00.xml.gz
 st_28800.00.xml.gz
-Warning: Vehicle 'bus_30300040.16' performs emergency stop at the end of lane '-468281987#2_0' because of a red traffic light (decel=0.00, offset=4.00), time=28990.00.
-Warning: Vehicle 'bus_30300088.9' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=28990.00.
+Warning: No connection between edge '774546693#2' and edge 'tr_228_229' found.
+Warning: Vehicle 'bus_30300127.6' performs emergency stop at the end of lane '9
