@@ -1,10 +1,10 @@
-﻿updated 2026-12-07T13:17:50
+﻿updated 2026-12-07T13:19:55
 sumo running: True
-    <step time="33740.00" loaded="179315" inserted="171969" running="16900" waiting="16" ended="155069" arrived="155069" collisions="748" teleports="0" halting="7113" stopped="151" meanWaitingTime="0.92" meanTravelTime="1122.09" meanSpeed="7.60" meanSpeedRelative="0.48" discarded="0" duration="665"/>
-    <step time="33741.00" loaded="179315" inserted="171976" running="16894" waiting="16" ended="155082" arrived="155082" collisions="748" teleports="0" halting="7067" stopped="151" meanWaitingTime="0.92" meanTravelTime="1122.17" meanSpeed="7.61" meanSpeedRelative="0.48" discarded="0" duration="531"/>
-    <step time="33742.00" loaded="179315" inserted="171984" running="16891" waiting="17" ended="155093" arrived="155093" collisions="749" teleports="0" halting="7046" stopped="153" meanWaitingTime="0.92" meanTravelTime="1122.21" meanSpeed="7.62" meanSpeedRelative="0.48" discarded="0" duration="698"/>
+    <step time="33958.00" loaded="181655" inserted="174520" running="16534" waiting="13" ended="157986" arrived="157986" collisions="785" teleports="0" halting="6872" stopped="152" meanWaitingTime="0.99" meanTravelTime="1125.82" meanSpeed="7.66" meanSpeedRelative="0.48" discarded="0" duration="463"/>
+    <step time="33959.00" loaded="181655" inserted="174528" running="16532" waiting="15" ended="157996" arrived="157996" collisions="786" teleports="0" halting="6875" stopped="144" meanWaitingTime="0.99" meanTravelTime="1125.79" meanSpeed="7.65" meanSpeedRelative="0.48" discarded="0" duration="371"/>
+  
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
-Warning: Vehicle 'bus_30300153.16' performs emergency stop at the end of lane '1306183424_1' because of a red traffic light (decel=0.00, offset=4.00), time=33740.00.
-Warning: Vehicle 'bus_30300053.3' performs emergency stop at the end of lane '-44291630#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=33740.00.
+Warning: No connection between stop 'stop_8002720' and stop 'ts_tr_223_224' found.
+Warning: Vehicle 'h08_19384'; collision with vehicle 'feeder_sanseong_back.23', lane='-774603107#
