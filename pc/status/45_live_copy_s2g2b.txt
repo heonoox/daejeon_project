@@ -1,0 +1,4 @@
+﻿12-07 10:09:07 시작 R=C:\tram\pcrun
+12-07 10:09:07 44번 끔 pid=37868
+12-07 10:09:07 찾은 실행 폴더 1개: s2g2day_0
+12-07 10:09:07 오류: Cannot bind argument to parameter 'Path' because it is null.
