@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T18:51:35
+﻿updated 2026-12-07T18:53:39
 sumo running: True
-    <step time="65749.00" loaded="583937" inserted="579426" running="19417" waiting="7" ended="560009" arrived="560009" collisions="147" teleports="0" halting="8462" stopped="138" meanWaitingTime="1.32" meanTravelTime="1168.68" meanSpeed="7.27" meanSpeedRelative="0.47" discarded="0" duration="924"/>
-    <step time="65750.00" loaded="583937" inserted="579439" running="19419" waiting="8" ended="560020" arrived="560020" collisions="147" teleports="0" halting="8401" stopped="136" meanWaitingTime="1.32" meanTravelTime="1168.68" meanSpeed="7.29" meanSpeedRelative="0.47" discarded="0" duration="1091"/>
-    <step time="65751.00" loaded="583937" inserted="579454" running="19420" waiting="7" ended="560034" arrived="560034" collisions="147" teleports="0" halting="8365" stopped="133" meanWaitingTime="1.32" meanTravelTime="1168.68" meanSpeed="7.30" meanSpeedRelati
+    <step time="65872.00" loaded="583937" inserted="581311" running="19346" waiting="8" ended="561965" arrived="561965" collisions="160" teleports="0" halting="8125" stopped="138" meanWaitingTime="1.32" meanTravelTime="1168.83" meanSpeed="7.38" meanSpeedRelative="0.48" discarded="0" duration="863"/>
+    <step time="65873.00" loaded="583937" inserted="581328" running="19349" waiting="8" ended="561979" arrived="561979" collisions="160" teleports="0" halting="8137" stopped="136" meanWaitingTime="1.32" meanTravelTime="1168.84" meanSpeed="7.37" meanSpeedRelative="0.48" discarded="0" duration="933"/>
+    <step time="65874.00" load
 st_64800.00.xml.gz
-Warning: Vehicle 'bus_30300088.52' performs emergency stop at the end of lane '43011506#0_0' because of a red traffic light (decel=0.00, offset=4.00), time=65762.00.
-Warning: Vehicle 'bus_30300088.52' performs emergency s
+Warning: Vehicle 'h18f_1108'; junction collision with vehicle 'h18_3841', lane=':cluster_5313632196_6261202623_16_1', gap=-6.36, time=65853.00, stage=move.
+Warning: Vehicle 'h18_1626' performs emergency braking
