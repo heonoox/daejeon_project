@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T16:53:50
+﻿updated 2026-12-07T16:55:56
 sumo running: True
-    <step time="58655.00" loaded="472618" inserted="468974" running="17575" waiting="2" ended="451399" arrived="451399" collisions="3509" teleports="0" halting="6337" stopped="150" meanWaitingTime="1.40" meanTravelTime="1166.84" meanSpeed="8.16" meanSpeedRelative="0.53" discarded="0" duration="620"/>
-    <step time="58656.00" loaded="472618" inserted="468993" running="17574" waiting="1" ended="451419" arrived="451419" collisions="3509" teleports="0" halting="6334" stopped="149" meanWaitingTime="1.40" meanTravelTime="1166.83" meanSpeed="8.19" meanSpeedRelative="0.53" discarded="0" duration="532"/>
-    <step time="58657.00" loaded="472618" inserted="469012" running="17575" waiting="2" ended="451437" arrived="451437" collisions="3509" teleports="0" halting="6346" stopped="153" meanWaitingTime="1.40" meanTravelTime="1166.83
+    <step time="58859.00" loaded="475770" inserted="472233" running="17655" waiting="2" ended="454578" arrived="454578" collisions="3534" teleports="0" halting="6568" stopped="163" meanWaitingTime="1.40" meanTravelTime="1166.77" meanSpeed="8.15" meanSpeedRelative="0.52" discarded="0" duration="710"/>
+    <step time="58860.00" loaded="475770" inserted="472250" running="17541" waiting="2" ended="454709" arrived="454709" collisions="3537" teleports="0" halting="6407" stopped="159" meanWaitingTime="1.40" meanTravelTime="1166.99" meanSpeed="8.23" meanSpeedRelative="0.53" discarded="0" duration="635"/>
+    <step time="58861.00" loaded="475770" inserted="472263"
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -20,5 +20,5 @@ st_52200.00.xml.gz
 st_54000.00.xml.gz
 st_55800.00.xml.gz
 st_57600.00.xml.gz
-Warning: Vehicle 'bus_30300049.34' performs emergency stop at the end of lane '668460554#2_4' because of a red traffic light (decel=0.00, offset=4.00), time=58584.00.
-Warning: Vehicle 'bus_30300049.34' performs emergency stop at the end of lane '668460554#2_4' because of a red traffic light (decel=0.
+Warning: No connection between stop 'stop_8002973' and stop 'ts_sw_119_118' found.
+Warning: Vehicle 'h16_5321_d25410'; junction collision with vehicle 'h15_12690_d16241', lane=':5648718756_0_3', gap
