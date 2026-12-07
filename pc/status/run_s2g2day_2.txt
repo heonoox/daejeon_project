@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T15:12:00
+﻿updated 2026-12-07T15:14:06
 sumo running: True
-    <step time="47629.00" loaded="329928" inserted="325088" running="14593" waiting="10" ended="310495" arrived="310495" collisions="2366" teleports="0" halting="5581" stopped="123" meanWaitingTime="1.41" meanTravelTime="1175.45" meanSpeed="8.19" meanSpeedRelative="0.52" discarded="0" duration="406"/>
-    <step time="47630.00" loaded="329928" inserted="325103" running="14598" waiting="10" ended="310505" arrived="310505" collisions="2366" teleports="0" halting="5486" stopped="118" meanWaitingTime="1.41" meanTravelTime="1175.45" meanSpeed="8.22" meanSpeedRelative="0.52" discarded="0" duration="594"/>
-    <step time="47631.00" loaded="329928" inserted="325115" running="14592" waiting="9" ended="310523" arrived="310523" collisions="2366" teleports="0" halting="5489" stopped="120" meanWaitingTime="1.41" meanTravelTime="1175.44" 
+    <step time="47860.00" loaded="332248" inserted="327811" running="14503" waiting="10" ended="313308" arrived="313308" collisions="2396" teleports="0" halting="4953" stopped="158" meanWaitingTime="1.41" meanTravelTime="1176.20" meanSpeed="8.82" meanSpeedRelative="0.56" discarded="0" duration="512"/>
+    <step time="47861.00" loaded="332248" inserted="327824" running="14507" waiting="9" ended="313317" arrived="313317" collisions="2396" teleports="0" halting="4950" stopped="158" meanWaitingTime="1.41" meanTravelTime="1176.19" meanSpeed="8.81" meanSpeedRelative="0.55" discarded="0" duration="524"/>
+    <step time="47862.00" loade
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -14,5 +14,5 @@ st_41400.00.xml.gz
 st_43200.00.xml.gz
 st_45000.00.xml.gz
 st_46800.00.xml.gz
-Warning: Vehicle 'h13_1119' performs emergency braking on lane '28889900#0_1' with decel=9.00, wished=4.50, severity=1.00, time=47586.00.
-Warning: No connection between stop 'stop_8001296' and stop 'stop_8002720' fo
+Warning: Vehicle 'bus_30300093.26' performs emergency stop at the end of lane '-979815150#3_0' because of a red traffic light (decel=0.00, offset=4.00), time=47845.00.
+Warning: Vehicle 'bu
