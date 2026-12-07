@@ -1,0 +1,2 @@
+﻿12-07 18:32:56 시작
+12-07 18:32:56 실행 3 state=C:\tram\pcrun\runs\s2g2day_2\st_64800.00.xml.gz seed=804
