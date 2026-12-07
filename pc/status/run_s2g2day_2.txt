@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T14:16:00
+﻿updated 2026-12-07T14:18:04
 sumo running: True
-    <step time="41032.00" loaded="254784" inserted="249362" running="12120" waiting="12" ended="237242" arrived="237242" collisions="1712" teleports="0" halting="4884" stopped="150" meanWaitingTime="1.20" meanTravelTime="1178.26" meanSpeed="7.97" meanSpeedRelative="0.51" discarded="0" duration="547"/>
-    <step time="41033.00" loaded="254784" inserted="249371" running="12119" waiting="12" ended="237252" arrived="237252" collisions="1712" teleports="0" halting="4897" stopped="148" meanWaitingTime="1.20" meanTravelTime="1178.26" meanSpeed="7.99" meanSpeedRelative="0.51" discarded="0" duration="374"/>
-    <step time="41034.00" loaded="254784" inserted="249380" running="12114" waiting="12" ended="237266" arrived="237266" collisions="1712" teleports="0" halting="4890" stopped="150" meanWaitingT
+    <step time="41316.00" loaded="258921" inserted="252342" running="12144" waiting="13" ended="240198" arrived="240198" collisions="1725" teleports="0" halting="4426" stopped="150" meanWaitingTime="1.20" meanTravelTime="1177.68" meanSpeed="8.46" meanSpeedRelative="0.54" discarded="0" duration="546"/>
+    <step time="41317.00" loaded="258921" inserted="252351" running="12145" waiting="13" ended="240206" arrived="240206" collisions="1725" teleports="0" halting="4491" stopped="153" meanWaitingTime="1.20" meanTravelTime="1177.68" meanSpeed="8.44" meanSpeedRelative="0.54" discarded="0" duration="596"/>
+    <step time="41318.00" loaded="258921" inserted="252365" running="12150" waiting="13" ended="240215" arrived="240215" collisions="1725" teleports="0" halti
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -10,5 +10,5 @@ st_34200.00.xml.gz
 st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
-Warning: Vehicle 'bus_30300094.8'; collision with vehicle 'h11_2919', lane='-25521607#4_0', gap=-6.00, time=40840.00, stage=move.
-Warning: Vehicle 'bus_30300041.11'; collision with vehicle 'bus_30300046.12', lane='29377003#2_0', gap=
+Warning: No connection between stop 'stop_8002873' and stop 'ts_tr_223_222' found.
+Warning: Vehicle 'h11_457'; junction collision with vehicle 'h11f_5198_d15633', lane=':cluster_5313632196_6261202623_16_1', gap=-
