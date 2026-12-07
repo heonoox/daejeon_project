@@ -28,3 +28,16 @@
 12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Creating disk device; mount point = G; mount ID = 1l
 12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: No mount entry found.
 12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Finding mount entry; lockGlobal = 0; mount point = \DosDevices\G:.
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:58 id=1 googledrivefs32452: Entered event start.
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:28 id=1 Microsoft-Windows-Configuration-Change-Monitor: 
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:28 id=1 Microsoft-Windows-Configuration-Change-Monitor: 
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:28 id=1 Microsoft-Windows-Configuration-Change-Monitor: 
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:23 id=1 Microsoft-Windows-Configuration-Change-Monitor: 
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:23 id=1 Microsoft-Windows-Configuration-Change-Monitor: 
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:23 id=1 Microsoft-Windows-Configuration-Change-Monitor: 
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:23 id=1 Microsoft-Windows-Configuration-Change-Monitor: 
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:23 id=1 Microsoft-Windows-Configuration-Change-Monitor: 
+12-07 18:26:32 이벤트 2026-12-07 오후 6:10:23 id=1 Microsoft-Windows-Configuration-Change-Monitor: 
+12-07 18:26:32 이벤트 2026-12-07 오후 6:09:59 id=1 Microsoft-Windows-IsolatedUserMode: Secure Trustlet \??\C:\WINDOWS\System32\NgcIso.exe Id 6 and Pid 11280 started with status STATUS_SUCCESS.
+12-07 18:26:32 이벤트 2026-12-07 오후 6:09:57 id=1 Microsoft-Windows-FilterManager: File System Filter 'CldFlt' (Version 10.0, ‎1984‎-‎12‎-‎07T03:04:43.000000000Z) unloaded successfully.
+12-07 18:26:32 끝
