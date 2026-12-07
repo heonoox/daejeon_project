@@ -129,8 +129,7 @@ const LAYER_ITEMS = [
   { id: 'localRoad', label: '일반도로', color: '#b8c2cc', group: '도로·지형' },
   { id: 'busway', label: '버스전용차로', color: '#00a9a0', group: '도로·지형' },
 
-  { id: 'elderlyCountOa', label: '노인 수(집계구)', color: '#a78bfa', group: '인구·시설' },
-  { id: 'elderlyCountDong', label: '노인 수(행정동)', color: '#7c3aed', group: '인구·시설' },
+  { id: 'elderlyCountOa', label: '노인 수', color: '#a78bfa', group: '인구·시설' },
   { id: 'hospitals', label: '병원', color: '#60a5fa', group: '인구·시설' },
   { id: 'pharmacies', label: '약국', color: '#4ade80', group: '인구·시설' },
   { id: 'welfareCenters', label: '복지시설', color: '#f472b6', group: '인구·시설' },
