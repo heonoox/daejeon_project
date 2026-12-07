@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T10:52:49
+﻿updated 2026-12-07T10:54:53
 sumo running: True
-    <step time="27744.00" loaded="91169" inserted="82745" running="17148" waiting="6" ended="65597" arrived="65597" collisions="53" teleports="0" halting="6379" stopped="121" meanWaitingTime="0.82" meanTravelTime="1027.55" meanSpeed="8.53" meanSpeedRelative="0.54" discarded="0" duration="1482"/>
-    <step time="27745.00" loaded="91169" inserted="82766" running="17155" waiting="7" ended="65611" arrived="65611" collisions="53" teleports="0" halting="6346" stopped="118" meanWaitingTime="0.82" meanTravelTime="1027.54" meanSpeed="8.51" meanSpeedRelative="0.54" discarded="0" duration="1234"/>
-    <step time="27746.00" loaded="91169" inserted="82779" running="17158" waiting="5" e
+    <step time="27868.00" loaded="91169" inserted="84574" running="17378" waiting="4" ended="67196" arrived="67196" collisions="63" teleports="0" halting="6058" stopped="141" meanWaitingTime="0.82" meanTravelTime="1027.68" meanSpeed="8.83" meanSpeedRelative="0.55" discarded="0" duration="1365"/>
+    <step time="27869.00" loaded="91169" inserted="84587" running="17377" waiting="4" ended="67210" arrived="67210" collisions="63" teleports="0" halting="6082" stopped="135" meanWaitingTime="0.82" meanTravelTime="1027.76" meanSpeed="8.81" meanSpeedRelative="0.55" discarded="0" duration="1380"/>
+    <step time="27870.00" loaded="91169" inserted="84604" running="17377" waiting="4" ended="67227" arrived="67227" collisions="63" teleports="0" halting="6085" stopped="135" meanWaitingTime="0.82" meanTrav
 st_27000.00.xml.gz
-Warning: Vehicle 'bus_30300001.4' performs emergency stop at the end of lane '38141837#19_0' because of a red traffic light (decel=0.00, offset=4.00), time=27746.00.
-Warning: Vehicle 'bus_30300001.4' performs emergency 
+Warning: Vehicle 'h07f_2016'; junction collision with vehicle 'h07f_10298_d14355', lane=':6313645334_2_0', gap=-2.18, time=27847.00, stage=move.
+Warning: Vehicle 'bus_30300046.3'; junction collision with vehicle 'h07f_2016', lane=':63136
