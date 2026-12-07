@@ -120,8 +120,8 @@ const LAYER_ITEMS = [
   { id: 'tram', label: '트램', color: '#00d9c0', group: '대중교통' },
   { id: 'tramTrains', label: '트램 운행', color: '#fdba74', group: '대중교통' },
   { id: 'officialBusStops', label: '버스정류소', color: '#ffb020', group: '대중교통' },
-  { id: 'busRouteLines', label: '버스 노선도', color: '#22d3ee', group: '대중교통' },
-  { id: 'busTrains', label: '버스 운행', color: '#facc15', group: '대중교통' },
+  { id: 'busRouteLines', label: '버스 노선', color: '#22d3ee', group: '대중교통' },
+  { id: 'busTrains', label: '버스 시뮬레이션', color: '#facc15', group: '대중교통' },
 
   { id: 'motorway', label: '고속도로', color: '#e34b4b', group: '도로·지형' },
   { id: 'majorRoad', label: '주요도로', color: '#ed8546', group: '도로·지형' },
