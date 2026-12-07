@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T15:59:47
+﻿updated 2026-12-07T16:01:51
 sumo running: True
-    <step time="53176.00" loaded="395138" inserted="390250" running="13458" waiting="7" ended="376792" arrived="376792" collisions="2916" teleports="0" halting="5182" stopped="165" meanWaitingTime="1.45" meanTravelTime="1181.78" meanSpeed="8.01" meanSpeedRelative="0.51" discarded="0" duration="504"/>
-    <step time="53177.00" loaded="395138" inserted="390260" running="13461" waiting="7" ended="376799" arrived="376799" collisions="2916" teleports="0" halting="5206" stopped="163" meanWaitingTime="1.45" meanTravelTime="1181.79" meanSpeed="8.03" meanSpeedRelative="0.51" discarded="0" duration="437"/>
-    <step time="53178.00" loaded="395138" inserted="390276" running="13472" waiting="7" ended="376804" arrived="376804" collisions="2917" teleports="0" halting="5194" stopped="163" meanWaitingTime="1.4
+    <step time="53434.00" loaded="397474" inserted="393319" running="13298" waiting="8" ended="380021" arrived="380021" collisions="2936" teleports="0" halting="5005" stopped="161" meanWaitingTime="1.45" meanTravelTime="1181.73" meanSpeed="8.30" meanSpeedRelative="0.53" discarded="0" duration="333"/>
+    <step time="53435.00" loaded="397474" inserted="393329" running="13297" waiting="8" ended="380032" arrived="380032" collisions="2936" teleports="0" halting="5040" stopped="159" meanWaitingTime="1.45" meanTravelTime="1181.72" meanSpeed="8.28" meanSpeedRelative="0.53" discarded="0" duration="436"/>
+    <step time="53436.00" loaded="397474" inserted="393336" running="13296" waiting="8" ended="380040" arri
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -17,5 +17,5 @@ st_46800.00.xml.gz
 st_48600.00.xml.gz
 st_50400.00.xml.gz
 st_52200.00.xml.gz
-Warning: Vehicle 'bus_30300043.39' performs emergency stop at the end of lane '481846693#1_0' because of a red traffic light (decel=0.00, offset=4.00), time=53178.00.
-Warning: Vehicle 'h14f_3311_d15998'; junction collision with vehicle 'h14_10
+Warning: No connection between stop 'stop_8001169' and stop 'ts_sw_118_117' found.
+Warning: Vehicle 'h14f_5410_d17152' performs emergency braking on lane '846852011#3_1' with decel=9.00, wished=4.50, severity=1.00,
