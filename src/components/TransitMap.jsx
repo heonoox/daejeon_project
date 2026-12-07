@@ -627,7 +627,12 @@ function getZoneStyle(feature) {
 }
 
 function bindZonePopup(feature, layer) {
-  const p = feature.properties || {}
+  layer.bindPopup(zonePopupHtml(feature.properties || {}))
+  layer.on('mouseover', () => layer.setStyle({ weight: 2.5, color: '#ffffff' }))
+  layer.on('mouseout', () => layer.setStyle(getZoneStyle(feature)))
+}
+
+function zonePopupHtml(p) {
   const od = p.od2024
   const v = zoneVolume(p)
   const odHtml = od
@@ -639,13 +644,11 @@ function bindZonePopup(feature, layer) {
       `목적별 발생: 출근 ${od.producedByPurpose['출근'].toLocaleString()} · 귀가 ${od.producedByPurpose['귀가'].toLocaleString()} · 기타 ${od.producedByPurpose['기타'].toLocaleString()}<br/>` +
       `<span style="color:#888;font-size:11px">KTDB 2025년 전국 여객O/D 보완갱신, 2024년 기준(통행/일)</span>`
     : `<span style="color:#888;font-size:11px">OD 미매칭(외부존)</span>`
-  layer.bindPopup(
+  return (
     `<strong>${p.dong}</strong><br/>` +
       `KTDB 존ID: ${p.zoneId ?? '외부존(없음)'}<br/>` +
       odHtml
   )
-  layer.on('mouseover', () => layer.setStyle({ weight: 2.5, color: '#ffffff' }))
-  layer.on('mouseout', () => layer.setStyle(getZoneStyle(feature)))
 }
 
 // 대중교통 취약지역 - 집계구 중심점에서 가장 가까운 버스정류장/지하철역까지
@@ -814,14 +817,16 @@ function createBetweennessMarkerFactory(percentiles) {
 }
 
 function bindStopCentralityPopup(feature, layer) {
-  const p = feature.properties || {}
+  layer.bindPopup(stopCentralityPopupHtml(feature.properties || {}))
+}
 
-  layer.bindPopup(
-    `<strong>${p.name || '정류소명 미상'}</strong><br/>` +
-      `연결 중심성: ${p.degree}<br/>` +
-      `매개 중심성: ${p.betweenness}<br/>` +
-      `고유벡터 중심성: ${p.eigenvector}`
-  )
+// 매개 중심성 = 다른 정류장 사이 최단 경로가 이 정류장을 지나는 정도(환승 거점일수록 큼)
+function stopCentralityPopupHtml(p, pct) {
+  const b = p.betweenness ?? 0
+  const rank = !pct ? '' : b >= pct.p99 ? '상위 1%' : b >= pct.p95 ? '상위 5%' : b >= pct.p90 ? '상위 10%'
+    : b >= pct.p75 ? '상위 25%' : b >= pct.p50 ? '상위 50%' : '하위 50%'
+  return `<strong>${p.name || '정류소명 미상'}</strong><br/>환승 중심도: 대전 정류장 중 <strong>${rank}</strong>` +
+    `<br/><span style="color:#888;font-size:11px">매개 중심성 ${Math.round(b).toLocaleString()}</span>`
 }
 
 // KRIC 레일포털 "역 편의정보 자료 조사서" 기준 공식 역 좌표는 OSM
@@ -1749,32 +1754,7 @@ function TramRidershipLayer({ data, visible, zoom }) {
             <Popup>
               <strong>{p.name}</strong> ({p.lineType})
               <br />
-              예상 승차인원(성공사례 기준): 약 {p.realisticEstimate.toLocaleString()}명/일
-              {p.feederAdd ? <><br /><span style={{ color: '#E8422E' }}>가상: 지선에서 갈아타는 {p.feederAdd.toLocaleString()}명 포함</span></> : null}
-              <br />
-              낙관적 추정(현실화계수 적용 전): 약 {p.rawEstimate.toLocaleString()}명/일
-              <br />
-              역세권({p.catchmentRadiusM}m, {p.catchmentRadiusM > 500 ? '외곽형' : '도심형'}) 인구+종사자수: {p.catchmentWeight.toLocaleString()}
-              <br />
-              허브(정류장 중심성) 보정: ×{p.hubMultiplier}
-              <br />
-              피크시간(07,08,17,18시) 승차 비중: 약 {(p.boardPeakSharePct * 100).toFixed(1)}%
-              <br />
-              버스 중첩 전환 추정: 약 {p.busOverlapRiders.toLocaleString()}명/일
-              {p.nearbyBusTotalBoarding > 0 && (
-                <>
-                  {' '}
-                  (주변 버스 전체 승차량의 {p.busOverlapSharePct}% · 우이신설선 개통후 감소율 11%와 비교{' '}
-                  {p.busOverlapSanity === '참고범위안' ? '범위 안' : '범위 밖'})
-                </>
-              )}
-              <br />
-              <span style={{ color: '#888', fontSize: 11 }}>
-                ※ 지하철1호선 원단위+허브보정+버스중첩보정(1·2번과 더하지 않고 max) 후 국내 경전철
-                실제/예측 비율(우이신설선46%·신림선29.6%·부산김해경전철27%·용인경전철22% 평균)로 보정 - 검증된 수요예측 아닌 공학적 근사치.
-                버스→트램 전환율은 국내 검증된 수치 없음(비수도권 트램은 버스O/D 자료가 KTDB에 구조적으로
-                없다는 선행연구 지적) - 11% 비교는 참고선일 뿐 계산엔 반영 안 함
-              </span>
+              예상 승차인원: 약 {p.realisticEstimate.toLocaleString()}명/일
             </Popup>
           </CircleMarker>
         )
@@ -2966,15 +2946,41 @@ function pointInFeature(x, y, geom) {
   return polys.some((rings) => pointInRing(x, y, rings[0]) && !rings.slice(1).some((h) => pointInRing(x, y, h)))
 }
 
-// 노인 수(집계구) 팝업: preferCanvas라 위 Pane의 canvas가 클릭을 가로채서,
-// 지도 클릭 위치로 집계구를 직접 찾아 띄운다
-function OaClickPopup({ enabled, data }) {
+// 면 레이어 팝업: preferCanvas라 위 Pane의 canvas가 클릭을 가로채서,
+// 지도 클릭 위치로 면을 직접 찾아 띄운다
+function AreaClickPopup({ enabled, data, html }) {
   const map = useMapEvents({
     click(e) {
       if (!enabled || !data) return
       const { lng, lat } = e.latlng
       const f = data.features.find((ft) => pointInFeature(lng, lat, ft.geometry))
-      if (f) L.popup().setLatLng(e.latlng).setContent(populationPopupHtml(f.properties || {})).openOn(map)
+      if (f) L.popup().setLatLng(e.latlng).setContent(html(f.properties || {})).openOn(map)
+    },
+  })
+  return null
+}
+
+// 점 레이어 팝업: 같은 이유로 클릭 위치에서 12px 안 가장 가까운 점을 찾아 띄운다
+function PointClickPopup({ enabled, data, html }) {
+  const map = useMapEvents({
+    click(e) {
+      if (!enabled || !data) return
+      const c = map.latLngToContainerPoint(e.latlng)
+      let best = null
+      let bestD = 12
+      for (const ft of data.features) {
+        const [lng, lat] = ft.geometry?.coordinates || []
+        if (lat == null) continue
+        const d = c.distanceTo(map.latLngToContainerPoint([lat, lng]))
+        if (d < bestD) {
+          bestD = d
+          best = ft
+        }
+      }
+      if (best) {
+        const [lng, lat] = best.geometry.coordinates
+        L.popup().setLatLng([lat, lng]).setContent(html(best.properties || {})).openOn(map)
+      }
     },
   })
   return null
@@ -4247,7 +4253,7 @@ export default function TransitMap() {
                 style={getElderlyCountOaStyle}
                 onEachFeature={bindPopulationPopup}
               />
-              <OaClickPopup enabled={layers.elderlyCountOa} data={populationData} />
+              <AreaClickPopup enabled={layers.elderlyCountOa} data={populationData} html={populationPopupHtml} />
               <GeoJSONLayer
                 key="elderly-count-dong-layer"
                 visible={layers.elderlyCountDong}
@@ -4272,6 +4278,7 @@ export default function TransitMap() {
               style={getZoneStyle}
               onEachFeature={bindZonePopup}
             />
+            <AreaClickPopup enabled={layers.ktdbZones} data={ktdbZones} html={zonePopupHtml} />
 
             <SimpleLayerPane
               name="transitVulnerabilityPane"
@@ -4569,6 +4576,11 @@ export default function TransitMap() {
               data={stopCentrality}
               pointToLayer={createBetweennessMarkerFactory(stopCentrality?.betweennessPercentiles)}
               onEachFeature={bindStopCentralityPopup}
+            />
+            <PointClickPopup
+              enabled={layers.stopBetweenness && zoom >= POINT_MIN_ZOOM}
+              data={stopCentrality}
+              html={(p) => stopCentralityPopupHtml(p, stopCentrality?.betweennessPercentiles)}
             />
 
             <Pane name="selectedRoutePane" style={{ zIndex: 660 }}>
