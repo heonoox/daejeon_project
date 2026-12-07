@@ -1,9 +1,9 @@
-﻿updated 2026-12-07T19:31:00
+﻿updated 2026-12-07T19:33:04
 sumo running: True
-    <step time="68066.00" loaded="616782" inserted="614339" running="18982" waiting="11" ended="595357" arrived="595357" collisions="565" teleports="0" halting="7825" stopped="132" meanWaitingTime="1.31" meanTravelTime="1174.32" meanSpeed="7.51" meanSpeedRelative="0.49" discarded="0" duration="622"/>
-    <step time="68067.00" loaded="616782" inserted="614351" running="18982" waiting="11" ended="595369" arrived="595369" collisions="565" teleports="0" halting="7864" stopped="129" meanWaitingTime="1.31" meanTravelTime="1174.33" meanSpeed="7.50" meanSpeedRelative="0.49" discarded="0" duration="1206"/>
-    <step time="68068.00" loaded="616782" inserted="614364" running="18985" waiting="11" ended="595379" arrived="595379" collisions="565" teleports="0" halting="7872" stopped="121" meanWaitingT
+    <step time="68188.00" loaded="619882" inserted="616184" running="19002" waiting="11" ended="597182" arrived="597182" collisions="574" teleports="0" halting="7701" stopped="166" meanWaitingTime="1.31" meanTravelTime="1174.64" meanSpeed="7.62" meanSpeedRelative="0.49" discarded="0" duration="991"/>
+    <step time="68189.00" loaded="619882" inserted="616205" running="19006" waiting="10" ended="597199" arrived="597199" collisions="574" teleports="0" halting="7748" stopped="163" meanWaitingTime="1.31" meanTravelTime="1174.63" meanSpeed="7.61" meanSpeedRelative="0.49" discarded="0" duration="825"/>
+    <step time="68190.00" loaded="619882" inserted="616221" running="19001" waiting="10" ended="597220" arrived="597220" collisions="574" teleports="0"
 st_64800.00.xml.gz
 st_66600.00.xml.gz
-Warning: Vehicle 'h18_17650_d13750'; junction collision with vehicle 'h18_2947', lane=':3987517276_4_0', gap=-6.23, time=68061.00, stage=move.
-Warning: No con
+Warning: Vehicle 'h18f_13928'; junction collision with vehicle 'h18_11223', lane=':7045321265_1_0', gap=-6.47, time=68173.00, stage=move.
+Warning: No connection between edge '972224171#1
