@@ -121,8 +121,7 @@ const LAYER_ITEMS = [
   { id: 'tramTrains', label: '트램 운행 시뮬레이션(OSM 공사중 선형 기반)', color: '#fdba74', group: '대중교통' },
   { id: 'officialBusStops', label: '버스정류소(공식)', color: '#ffb020', group: '대중교통' },
   { id: 'busRouteLines', label: '버스 노선(공식)', color: '#22d3ee', group: '대중교통' },
-  { id: 'busTrains', label: '버스 운행 시뮬레이션(선택한 노선)', color: '#facc15', group: '대중교통' },
-  { id: 'railway', label: '철도', color: '#a855f7', group: '대중교통' },
+  { id: 'busTrains', label: '버스 노선', color: '#facc15', group: '대중교통' },
 
   { id: 'motorway', label: '고속도로', color: '#e34b4b', group: '도로·지형' },
   { id: 'majorRoad', label: '주요도로', color: '#ed8546', group: '도로·지형' },
@@ -130,8 +129,6 @@ const LAYER_ITEMS = [
   { id: 'localRoad', label: '일반도로', color: '#b8c2cc', group: '도로·지형' },
   { id: 'busway', label: '버스전용도로', color: '#00a9a0', group: '도로·지형' },
 
-  { id: 'population', label: '고령인구 비율(집계구)', color: '#fb7185', group: '인구·시설' },
-  { id: 'elderlyDong', label: '고령인구 비율(행정동)', color: '#f97316', group: '인구·시설' },
   { id: 'elderlyCountOa', label: '노인 인구수(집계구)', color: '#a78bfa', group: '인구·시설' },
   { id: 'elderlyCountDong', label: '노인 인구수(행정동)', color: '#7c3aed', group: '인구·시설' },
   { id: 'hospitals', label: '병원·의원(공식)', color: '#60a5fa', group: '인구·시설' },
@@ -142,8 +139,6 @@ const LAYER_ITEMS = [
   { id: 'stopBetweenness', label: '정류장 중심성(매개)', color: '#dc2626', group: '분석·기타' },
   { id: 'ktdbZones', label: 'KTDB 교통존별 통행량(2024, 발생+도착)', color: '#0d9488', group: '분석·기타' },
   { id: 'tramRidership', label: '트램 역별 예상 승차인원(추정)', color: '#f472b6', group: '분석·기타' },
-  { id: 'transferCenters', label: '환승센터(계획)', color: '#d946ef', group: '분석·기타' },
-  { id: 'hubCandidates', label: '허브 후보지(자체 스코어링, 상위 20)', color: '#16a34a', group: '분석·기타' },
 ]
 
 // 처음 열 때 전부 켜면 아이콘이 겹쳐 지도가 안 보여서, 기본으로는 핵심 레이어만 켠다
@@ -3203,8 +3198,6 @@ export default function TransitMap() {
   useOptionalGeoJSON(PHARMACIES_URL, '약국(공식)', setPharmacies)
   useOptionalGeoJSON(WELFARE_CENTERS_URL, '복지시설(공식)', setWelfareCenters)
   useOptionalGeoJSON(MARKETS_URL, '전통시장', setMarkets)
-  useOptionalGeoJSON(TRANSFER_CENTERS_URL, '환승센터(계획)', setTransferCenters)
-  useOptionalGeoJSON(HUB_CANDIDATES_URL, '허브 후보지', setHubCandidates)
   useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용도로(공식 구간)', setBuswayOfficial)
   useOptionalGeoJSON(SUBWAY_LINE_SHAPE_URL, '지하철 선형', setSubwayLineShape)
   useOptionalGeoJSON(TRAM_LINE_SHAPE_URL, '트램 선형', setTramLineShape)
