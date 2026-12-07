@@ -1,8 +1,8 @@
-﻿updated 2026-12-07T14:26:22
+﻿updated 2026-12-07T14:28:27
 sumo running: True
-    <step time="42370.00" loaded="269214" inserted="263330" running="11965" waiting="20" ended="251365" arrived="251365" collisions="1831" teleports="0" halting="4496" stopped="189" meanWaitingTime="1.22" meanTravelTime="1177.41" meanSpeed="8.35" meanSpeedRelative="0.53" discarded="0" duration="445"/>
-    <step time="42371.00" loaded="269214" inserted="263342" running="11963" waiting="20" ended="251379" arrived="251379" collisions="1831" teleports="0" halting="4481" stopped="191" meanWaitingTime="1.22" meanTravelTime="1177.39" meanSpeed="8.37" meanSpeedRelative="0.53" discarded="0" duration="498"/>
-    <step time="42372.00" loaded="269214" inserted="263350" running="11968" waiting="21" ended="251382" arrived="251382" collisions="1831" teleports="0" halting="4462" stopped="189" meanWaitingTime="1.22" meanTravelTime="1177.40" meanSpeed="8.38" meanSpeedRelative="0.53" discarded="
+    <step time="42654.00" loaded="271328" inserted="266311" running="11981" waiting="22" ended="254330" arrived="254330" collisions="1858" teleports="0" halting="4368" stopped="168" meanWaitingTime="1.23" meanTravelTime="1177.64" meanSpeed="8.58" meanSpeedRelative="0.54" discarded="0" duration="374"/>
+    <step time="42655.00" loaded="271328" inserted="266320" running="11982" waiting="22" ended="254338" arrived="254338" collisions="1858" teleports="0" halting="4344" stopped="164" meanWaitingTime="1.23" meanTravelTime="1177.66" meanSpeed="8.59" meanSpeedRelative="0.54" discarded="0" duration="470"/>
+    <step time="42656.00" loaded="271328" inserted="266330" running="11982" waiting="22" ended="254348" arrived="254348" collisions="1858" teleports="0" halting="4356" stopped="159" meanWaitingTime="1.23" meanTravelTime="1177.67" meanSpeed="8.60" 
 st_28800.00.xml.gz
 st_30600.00.xml.gz
 st_32400.00.xml.gz
@@ -11,5 +11,5 @@ st_36000.00.xml.gz
 st_37800.00.xml.gz
 st_39600.00.xml.gz
 st_41400.00.xml.gz
-Warning: Vehicle 'h11_8884_d4978'; collision with vehicle 'h11_11976_d10625', lane='1117613942_1', gap=-6.46, time=42349.00, stage=move.
-Warning: Vehicle 'h11_4573_
+Warning: No connection between stop 'stop_8007275' and stop 'stop_8002240' found.
+Warning: Vehicle 'bus_30300108.11' performs emergency stop at the end of lane '53259881#1_0' because of a red traffi
