@@ -1,11 +1,12 @@
 # 3장 지도: 동별 트램역 30분 밖 노인 (실측 도로 · 노선별 실측 속도, ppt/대화_분석/동별_트램접근_실측속도.json). 팀 PPT 범례 색 · 구간과 같게.
-# 실행: python3 ppt/map_30min.py <출력.png>
+# 실행: python3 ppt/map_30min.py <출력.png> [json] [키]  (기본: 트램역 30분. 철도역 20분: ppt/대화_분석/동별_트램접근_실측속도_철도.json 밖20)
 import json, sys, math
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
 J = lambda p: json.load(open(p))
-V = {r["동"]: r["밖30"] for r in J("ppt/대화_분석/동별_트램접근_실측속도.json")}
+JS, KEY = (sys.argv[2:4] + ["ppt/대화_분석/동별_트램접근_실측속도.json", "밖30"][len(sys.argv[2:4]):])[:2]
+V = {r["동"]: r[KEY] for r in J(JS)}
 D = J("public/data/population/daejeon_elderly_dong_gu.json")["dong"]["features"]
 COL = [(0, "#EEEEEE"), (1, "#FCE0B4"), (500, "#F5AF66"), (1500, "#E8812A"), (2500, "#B5531C")]
 col = lambda v: [c for t, c in COL if v >= t][-1]
