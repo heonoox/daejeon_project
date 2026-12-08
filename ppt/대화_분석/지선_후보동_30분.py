@@ -3,7 +3,7 @@
 # 지선 규칙(모든 동 같게): 시작 = 그 동 30분 밖 노인의 무게중심, 끝 = 도로로 가장 가까운 트램역, 최단 도로, 400 m마다 정류장,
 #   8분 배차, 속도 = 전체 노선 실측 중앙값, 필요 대수 = (왕복 + 종점 10분) ÷ 8분 올림
 # shortcut: 지선 하나 · 직선 경로라 실제 설계(석교 · 산성)보다 단순. 실제 설계 값은 FEEDER=1 결과(126번)와 나란히 본다.
-# 20분 기준도 같이 낸다(밖20 · 안으로20).
+# 20분 기준도 같이 낸다(밖20 · 안으로20). 절감_노인분 = 지선으로 줄어든 역까지 시간 × 노인 수(60분 상한).
 # 실행: python3 ppt/대화_분석/지선_후보동_30분.py  (RAIL=1: 목적지 트램역 + 1호선 역, 동별_트램접근_실측속도.py를 RAIL=1로 먼저 실행)
 import os, heapq, math, json
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "동별_트램접근_실측속도.py")
@@ -16,7 +16,7 @@ TN = {node(t)[0] for t in g["TRAM"]}
 RAIL = bool(os.environ.get("RAIL"))
 if RAIL:   # 철도역(트램 + 1호선) 기준: 30분 밖 노인 상위 12개 동 + 진잠
     RK = json.load(open(os.path.join(os.path.dirname(P), "동별_트램접근_실측속도_철도.json")))
-    DONGS = [r["동"] for r in sorted(RK, key=lambda r: -r["밖30"])[:12]] + ["진잠동"]
+    DONGS = list(dict.fromkeys([r["동"] for r in sorted(RK, key=lambda r: -r["밖30"])[:12]] + [r["동"] for r in sorted(RK, key=lambda r: -r["밖20"])[:12]] + ["진잠동"]))
 else:
     DONGS = ["산성동", "노은1동", "석교동", "산내동", "노은3동", "진잠동"]
 OA = {n: [] for n in DONGS}
@@ -63,6 +63,7 @@ for dn in DONGS:
     a30 = sum(o["e"] for o in far if newT(o) <= 30)
     b20 = sum(o["e"] for o in os_ if o["T"] > 20); a20 = sum(o["e"] for o in os_ if o["T"] > 20 and newT(o) <= 20)
     bus = math.ceil((2 * Lm / v + 10) / 8)
-    out.append(dict(동=dn, 노인=round(E), 밖30=round(b30), 지선_km=round(Lm / 1000, 1), 필요_대수=bus, 안으로30=round(a30), 대당=round(a30 / bus), 밖20=round(b20), 안으로20=round(a20), 대당20=round(a20 / bus)))
+    sav = sum(o["e"] * max(0, min(o["T"], 60) - min(newT(o), 60)) for o in os_)  # 동 노인 전체가 줄인 시간(노인·분), 60분 상한
+    out.append(dict(동=dn, 노인=round(E), 밖30=round(b30), 지선_km=round(Lm / 1000, 1), 필요_대수=bus, 안으로30=round(a30), 대당=round(a30 / bus), 밖20=round(b20), 안으로20=round(a20), 대당20=round(a20 / bus), 절감_노인분=round(sav), 대당_절감=round(sav / bus), 노인당_절감=round(sav / E, 1)))
     print(out[-1])
 json.dump(out, open(os.path.join(os.path.dirname(P), "지선_후보동_30분" + ("_철도" if RAIL else "") + ".json"), "w"), ensure_ascii=False, indent=1)
