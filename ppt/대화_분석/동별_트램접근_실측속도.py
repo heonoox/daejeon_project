@@ -1,3 +1,4 @@
+# FEEDER=1: 석교 · 산성 지선(방향별 정류장, 8분, 지선 길 실측 하루 속도)을 노선에 더해 계산 → ..._지선.json
 # 동별_트램접근_실측.py와 같은 계산에서 버스 속도만 14.4 km/h → 노선별 교통포털 평일 실측 속도(구간 속도 05~23시 조화평균, 없는 노선은 전체 중앙값)
 # 걷기: 집계구 중심 → 정류장·트램역 도로 최단거리(노인 0.7 m/s, 걸어서 15분 = 630 m 안 정류장)
 # 버스: 노선 정류장 순서대로 정류장 사이 도로 최단거리 합(14.4 km/h), 트램역까지 걸어서 390 m(=300 m × 1.3) 안 정류장에서 내림, 대기 = 배차 ÷ 2
@@ -46,6 +47,15 @@ def road(a, b):
     if (a, b) not in seg: seg[a, b] = seg[b, a] = dij([(a, 0)], goal=b).get(b, INF)
     return seg[a, b]
 SEG = json.load(open(os.path.join(ROOT, "public/data/bus/route_segment_speed.json")))["routes"]
+FEED = {}
+if os.environ.get("FEEDER"):
+    DIRS = json.load(open(os.path.join(ROOT, "ppt/대화_분석/지선_방향별_경로.json")))["노선"]
+    MS = json.load(open(os.path.join(ROOT, "ppt/대화_분석/지선_실측속도_방향별.json")))
+    for nm, r in DIRS.items():
+        for leg in ("갈때", "올때"):
+            rid = f"F_{nm}_{leg}"; FEED[rid] = MS[nm]["방향"][leg]["시간대"]["하루 05~23시"]["속도"]
+            L["seqs"][rid] = [{"stopId": x["stopId"], "lng": x["lng"], "lat": x["lat"]} for x in r[leg]["정류장"]]
+            L["routes"][rid] = {"intervalMin": 8}
 def hspeed(rid):
     v = [w for sg in SEG.get(rid, {}).get("segments", {}).values() for k, w in (sg.get("평일") or {}).items() if "05" <= k[:2] <= "23" and w]
     return len(v) / sum(1 / x for x in v) if v else None
@@ -53,7 +63,7 @@ SP = {rid: hspeed(rid) for rid in L["seqs"]}
 import statistics
 MED = statistics.median([v for v in SP.values() if v])
 print("실측 속도 노선", sum(1 for v in SP.values() if v), "/", len(SP), "중앙", round(MED, 1), "km/h")
-SP = {k: v or MED for k, v in SP.items()}
+SP = {k: v or MED for k, v in SP.items()}; SP.update(FEED)
 ride, wait = {}, {}
 for rid, seq in L["seqs"].items():
     iv = L["routes"].get(rid, {}).get("intervalMin")
@@ -67,6 +77,9 @@ for rid, seq in L["seqs"].items():
     for s, x in zip(seq, out): best[s["stopId"]] = min(best.get(s["stopId"], INF), x)
     ride[rid], wait[rid] = best, iv / 2
 RIDS = {f["properties"]["stopId"]: f["properties"]["routeIds"] for f in L["STOPS"]}
+RIDS = {k: list(v) for k, v in RIDS.items()}
+for rid in FEED:
+    for x in L["seqs"][rid]: RIDS.setdefault(x["stopId"], []).append(rid)
 rows = {n: [] for n in D}
 for oa in R["oas"]:
     e = oa["properties"]["elderlyPop"] or 0
@@ -96,7 +109,7 @@ for n, rs in rows.items():
                     버스정류장_m=round(sum(r[0] * r[4] for r in rs) / E), 지하철_걸어서=round(100 * sum(r[0] for r in rs if r[3]) / E),
                     평균_분=round(sum(r[0] * min(r[1], 60) for r in rs) / E, 1)))
 assert len(out) > 70 and all(r["밖20"] >= r["밖30"] for r in out)
-json.dump(out, open(os.path.join(ROOT, "ppt/대화_분석/동별_트램접근_실측속도.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(out, open(os.path.join(ROOT, "ppt/대화_분석/동별_트램접근_실측속도" + ("_지선" if FEED else "") + ".json"), "w"), ensure_ascii=False, indent=1)
 B = sorted(out, key=lambda r: -r["밖30"])
 print("대전 노인", sum(r["노인"] for r in out), "30분 밖", sum(r["밖30"] for r in out), "20분 밖", sum(r["밖20"] for r in out), "못감", sum(r["못감"] for r in out))
 print("30분 밖 20% 넘는 동", sum(1 for r in out if r["밖30_비율"] >= 50))
