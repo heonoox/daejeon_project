@@ -4,15 +4,21 @@
 #   8분 배차, 속도 = 전체 노선 실측 중앙값, 필요 대수 = (왕복 + 종점 10분) ÷ 8분 올림
 # shortcut: 지선 하나 · 직선 경로라 실제 설계(석교 · 산성)보다 단순. 실제 설계 값은 FEEDER=1 결과(126번)와 나란히 본다.
 # 20분 기준도 같이 낸다(밖20 · 안으로20).
-# 실행: python3 ppt/대화_분석/지선_후보동_30분.py
+# 실행: python3 ppt/대화_분석/지선_후보동_30분.py  (RAIL=1: 목적지 트램역 + 1호선 역, 동별_트램접근_실측속도.py를 RAIL=1로 먼저 실행)
 import os, heapq, math, json
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "동별_트램접근_실측속도.py")
 s = open(P).read(); s = s[:s.index("rows = {n: [] for n in D}")]
-os.environ.pop("FEEDER", None); g = {"__file__": P, "__name__": "x"}; exec(compile(s, P, "exec"), g)
+os.environ.pop("FEEDER", None)
+g = {"__file__": P, "__name__": "x"}; exec(compile(s, P, "exec"), g)
 G, XY, node, dij, D, R, L, SN, RIDS, ride, wait, SP, MED, DT = (g[k] for k in "G XY node dij D R L SN RIDS ride wait SP MED DT".split())
 WALK, VW, INF = g["WALK"], g["VW"], g["INF"]
 TN = {node(t)[0] for t in g["TRAM"]}
-DONGS = ["산성동", "노은1동", "석교동", "산내동", "노은3동", "진잠동"]
+RAIL = bool(os.environ.get("RAIL"))
+if RAIL:   # 철도역(트램 + 1호선) 기준: 30분 밖 노인 상위 12개 동 + 진잠
+    RK = json.load(open(os.path.join(os.path.dirname(P), "동별_트램접근_실측속도_철도.json")))
+    DONGS = [r["동"] for r in sorted(RK, key=lambda r: -r["밖30"])[:12]] + ["진잠동"]
+else:
+    DONGS = ["산성동", "노은1동", "석교동", "산내동", "노은3동", "진잠동"]
 OA = {n: [] for n in DONGS}
 for oa in R["oas"]:
     e = oa["properties"]["elderlyPop"] or 0
@@ -59,4 +65,4 @@ for dn in DONGS:
     bus = math.ceil((2 * Lm / v + 10) / 8)
     out.append(dict(동=dn, 노인=round(E), 밖30=round(b30), 지선_km=round(Lm / 1000, 1), 필요_대수=bus, 안으로30=round(a30), 대당=round(a30 / bus), 밖20=round(b20), 안으로20=round(a20), 대당20=round(a20 / bus)))
     print(out[-1])
-json.dump(out, open(os.path.join(os.path.dirname(P), "지선_후보동_30분.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(out, open(os.path.join(os.path.dirname(P), "지선_후보동_30분" + ("_철도" if RAIL else "") + ".json"), "w"), ensure_ascii=False, indent=1)

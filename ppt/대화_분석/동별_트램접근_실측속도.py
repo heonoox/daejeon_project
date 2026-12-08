@@ -1,3 +1,4 @@
+# RAIL=1: 목적지를 트램역 + 1호선 역으로 → 파일 이름에 _철도
 # FEEDER=1: 석교 · 산성 지선(방향별 정류장, 8분, 지선 길 실측 하루 속도)을 노선에 더해 계산 → ..._지선.json
 # 동별_트램접근_실측.py와 같은 계산에서 버스 속도만 14.4 km/h → 노선별 교통포털 평일 실측 속도(구간 속도 05~23시 조화평균, 없는 노선은 전체 중앙값)
 # 걷기: 집계구 중심 → 정류장·트램역 도로 최단거리(노인 0.7 m/s, 걸어서 15분 = 630 m 안 정류장)
@@ -16,6 +17,7 @@ WALK, NEAR, VW, BMIN, INF = 630, 390, 0.7 * 60, 60 / 14400, float("inf")
 J = lambda p: json.load(open(os.path.join(ROOT, p)))
 TRAM = [tuple(f["geometry"]["coordinates"]) for f in J("public/data/tram/daejeon_tram_stations.geojson")["features"]]
 SUB = [tuple(f["geometry"]["coordinates"]) for f in J("public/data/subway/daejeon_subway_stations.geojson")["features"]]
+if os.environ.get("RAIL"): TRAM = TRAM + SUB   # RAIL=1: 트램역 + 1호선 역 중 가까운 곳(철도역)
 
 def dij(srcs, cut=INF, goal=None):  # srcs: [(node, 시작거리)]
     dist = {}; pq = [(x, n) for n, x in srcs]; heapq.heapify(pq)
@@ -109,7 +111,7 @@ for n, rs in rows.items():
                     버스정류장_m=round(sum(r[0] * r[4] for r in rs) / E), 지하철_걸어서=round(100 * sum(r[0] for r in rs if r[3]) / E),
                     평균_분=round(sum(r[0] * min(r[1], 60) for r in rs) / E, 1)))
 assert len(out) > 70 and all(r["밖20"] >= r["밖30"] for r in out)
-json.dump(out, open(os.path.join(ROOT, "ppt/대화_분석/동별_트램접근_실측속도" + ("_지선" if FEED else "") + ".json"), "w"), ensure_ascii=False, indent=1)
+json.dump(out, open(os.path.join(ROOT, "ppt/대화_분석/동별_트램접근_실측속도" + ("_철도" if os.environ.get("RAIL") else "") + ("_지선" if FEED else "") + ".json"), "w"), ensure_ascii=False, indent=1)
 B = sorted(out, key=lambda r: -r["밖30"])
 print("대전 노인", sum(r["노인"] for r in out), "30분 밖", sum(r["밖30"] for r in out), "20분 밖", sum(r["밖20"] for r in out), "못감", sum(r["못감"] for r in out))
 print("30분 밖 20% 넘는 동", sum(1 for r in out if r["밖30_비율"] >= 50))
