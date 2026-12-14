@@ -40,6 +40,21 @@ def set_cell(cell, txt):
     for q in cell.paragraphs[1:]: q._p.getparent().remove(q._p)
 t0, t1 = d.tables
 set_cell(t0.rows[0].cells[0], TITLE); set_cell(t0.rows[1].cells[0], SUB)
+# 다크 모드: 제목 글자색이 '자동'이라 흰색으로 바뀌는데 뒤의 빗금 그림은 밝은 채로 남아 글자가 묻힌다.
+# 제목 칸에 옅은 회색 음영을 깔면 다크 모드에서는 음영이 어두워져 글자가 보이고, 밝은 화면에서는 회색 띠로 보인다.
+for row in t0.rows:
+    tcPr = row.cells[0]._tc.get_or_add_tcPr()
+    for x in tcPr.findall(qn('w:shd')): tcPr.remove(x)
+    sh = OxmlElement('w:shd'); sh.set(qn('w:val'), 'clear'); sh.set(qn('w:color'), 'auto'); sh.set(qn('w:fill'), 'F2F2F2'); tcPr.append(sh)
+# 오른쪽 위 흰 사각형(선 끊김 장식)은 흰색 고정이라 다크 모드에서 흰 상자로 보임 → 페이지 배경색(테마 bg1)으로
+from docx.oxml.ns import nsdecls
+for dp in d.element.body.iter(qn('wp:docPr')):
+    if dp.get('name') == 'Rectangle 36':
+        anchor = dp.getparent()
+        for sf in anchor.iter(qn('a:solidFill')):
+            c = sf.find(qn('a:srgbClr'))
+            if c is not None and c.get('val') == 'FFFFFF':
+                sf.remove(c); sc = OxmlElement('a:schemeClr'); sc.set('val', 'bg1'); sf.append(sc)
 for row in t1.rows:
     cs = row.cells
     for k in (0, 3):
