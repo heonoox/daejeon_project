@@ -32,7 +32,7 @@ def ref_doc():
     for name, size in (('Title', 22), ('Subtitle', 13), ('Heading 1', 16), ('Heading 2', 13), ('Heading 3', 11.5), ('Heading 4', 11)):
         st = next((x for x in d.styles if x.name and x.name.lower() == name.lower()), None)
         if st is None: continue
-        st.font.size = Pt(size); st.font.bold = True; st.paragraph_format.page_break_before = name == 'Heading 1'; st.font.color.rgb = RGBColor(0x11, 0x11, 0x11)
+        st.font.size = Pt(size); st.font.bold = True; st.paragraph_format.page_break_before = False; st.font.color.rgb = RGBColor(0x11, 0x11, 0x11)
     for name in ('Normal', 'Body Text', 'First Paragraph', 'Compact'):
         st = next((x for x in d.styles if x.name and x.name.lower() == name.lower()), None)
         if st is not None: st.font.size = Pt(10.5)
@@ -46,7 +46,7 @@ def ref_doc():
     f.add_run(' -'); d.save(REF)
 
 def build(pages):
-    full = body.replace('<!--TOC-->', toc(pages)) + appx  # 장마다 새 쪽: Heading 1 스타일의 '앞에서 쪽 나눔'
+    full = body.replace('<!--TOC-->', toc(pages)) + appx  # 장 사이 쪽 나눔 없이 이어서
     open(MD, 'w').write(full)
     subprocess.run(['pandoc', MD, '-o', OUT, '--reference-doc', REF, '--resource-path', '.', '-f', 'markdown+pipe_tables+tex_math_dollars'], check=True)
     d = Document(OUT)

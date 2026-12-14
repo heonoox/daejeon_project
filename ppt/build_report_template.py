@@ -93,12 +93,10 @@ for el in list(src.element.body):
             e = OxmlElement(f'w:{side}'); e.set(qn('w:val'), 'single'); e.set(qn('w:sz'), '4'); e.set(qn('w:color'), '999999'); b.append(e)
         pr.append(b)
     sectPr.addprevious(el)
-# 식(인용) 문단은 들여쓰기, 1단계 제목은 새 쪽에서
+# 식(인용) 문단은 들여쓰기 (장 사이 쪽 나눔 없이 이어서)
 for p in d.paragraphs:
     if p.text.startswith('식  '):
         p.paragraph_format.left_indent = Cm(1); p.paragraph_format.first_line_indent = Cm(0)
-    if p.style.name == 'Heading 1' and p.text != '목차':
-        p.paragraph_format.page_break_before = True
 # 4. 목차: 양식의 TOC 필드(예시 항목)를 지우고 1 · 2 · 3단계 제목과 쪽번호를 적은 목차로 바꾼다(한글 · LibreOffice에서도 보이게)
 sdt = next(x for x in d.element.body.iter(qn('w:sdtContent')) if '목차' in ''.join(x.itertext()))
 tps = sdt.findall(qn('w:p'))
