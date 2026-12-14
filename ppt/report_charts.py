@@ -53,7 +53,7 @@ hi = [1.59, 1.69, 1.82, 1.73, 1.69, 1.67, 1.69, 1.70, 1.72, 1.77, 1.82, 1.86, 1.
 f, a = plt.subplots(figsize=(8, 3.4)); clean(a)
 a.fill_between(H, lo, hi, color=C1, alpha=0.15, label='구간 가운데 50%'); a.plot(H, md, 'o-', color=C1, label='중앙값')
 a.axhline(1, color=C2, lw=1, ls='--'); a.set_xticks(H, [f'{h}시' for h in H], fontsize=8)
-a.set_title('SUMO 버스 속도 ÷ 교통포털 실측 속도 (같은 정류장 구간, 1 = 같음)', fontsize=11); a.legend(fontsize=9, frameon=False)
+a.set_title('1안 결과 버스 속도 ÷ 교통포털 실측 속도 (같은 정류장 구간, 1 = 같음)', fontsize=11); a.legend(fontsize=9, frameon=False)
 save(f, 'fig_속도검증.png')
 
 # 6. 노약자 시간대 1안: 이동 수 + 노약자 비중 + 20분+ 기다림
@@ -66,7 +66,7 @@ a.bar(hr, trips, color=C1, width=0.6, label='노약자 이동 (회)'); a.set_yla
 b = a.twinx(); b.plot(hr, share, 'o-', color='#F28C28', label='승객 중 노약자 %'); b.plot(hr, w20, 's--', color=C2, label='20분+ 기다린 노약자 %'); b.set_ylim(0, 40)
 for s in ('top',): b.spines[s].set_visible(False)
 a.set_xticks(hr, [f'{h}시' for h in hr], fontsize=8); h1, l1 = a.get_legend_handles_labels(); h2, l2 = b.get_legend_handles_labels()
-a.legend(h1 + h2, l1 + l2, fontsize=8, frameon=False, loc='upper right'); a.set_title('1안(현행): 노약자 시간대별 이동 · 비중 · 20분 넘게 기다림', fontsize=11)
+a.legend(h1 + h2, l1 + l2, fontsize=8, frameon=False, loc='upper right'); a.set_title('1안 결과: 노약자 시간대별 이동 · 비중 · 20분 넘게 기다림', fontsize=11)
 save(f, 'fig_노약자시간대_1안.png')
 
 # 7. 지선 편도 SUMO vs 정적
@@ -74,26 +74,26 @@ D = ['석교로 올 때', '석교로 갈 때', '산성으로 갈 때', '산성�
 st = [11.4, 11.7, 12.1, 10.6]; smin = [16, 15, 18, 19]; smax = [19, 21, 31, 34]
 f, a = plt.subplots(figsize=(8, 3.4)); clean(a); x = np.arange(4)
 a.bar(x - 0.18, st, 0.36, color=G, label='정적 분석 (도로 길이 ÷ 실측 속도)')
-a.bar(x + 0.18, smax, 0.36, color=C2, alpha=0.35, label='SUMO 시간대별 중앙값 최대'); a.bar(x + 0.18, smin, 0.36, color=C1, label='SUMO 시간대별 중앙값 최소')
+a.bar(x + 0.18, smax, 0.36, color=C2, alpha=0.35, label='2안 결과 시간대별 중앙값 최대'); a.bar(x + 0.18, smin, 0.36, color=C1, label='2안 결과 시간대별 중앙값 최소')
 for i in range(4): a.text(x[i] + 0.18, smax[i] + 0.5, f'{smin[i]}~{smax[i]}분', ha='center', fontsize=8); a.text(x[i] - 0.18, st[i] + 0.5, f'{st[i]}분', ha='center', fontsize=8)
-a.set_xticks(x, D); a.set_ylabel('편도 (분)'); a.legend(fontsize=8, frameon=False, loc='upper left'); a.set_title('지선 편도 시간: 정적 분석 vs SUMO (도착 간격 중앙값은 4방향 모두 8분)', fontsize=11)
+a.set_xticks(x, D); a.set_ylabel('편도 (분)'); a.legend(fontsize=8, frameon=False, loc='upper left'); a.set_title('지선 편도 시간: 정적 분석 vs 2안 결과 (도착 간격 중앙값은 4방향 모두 8분)', fontsize=11)
 save(f, 'fig_지선편도.png')
 
 # 8. 1안 vs 2안 핵심
 f, ax = plt.subplots(1, 3, figsize=(11, 3.6))
 def pair(a, t, l, v1, v2):
-    clean(a); x = np.arange(len(l)); b1 = a.bar(x - 0.2, v1, 0.4, color=G, label='1안'); b2 = a.bar(x + 0.2, v2, 0.4, color=C1, label='2안')
+    clean(a); x = np.arange(len(l)); b1 = a.bar(x - 0.2, v1, 0.4, color=G, label='1안 결과'); b2 = a.bar(x + 0.2, v2, 0.4, color=C1, label='2안 결과')
     a.bar_label(b1, [f'{v:,}' for v in v1], fontsize=8); a.bar_label(b2, [f'{v:,}' for v in v2], fontsize=8); a.set_xticks(x, l, fontsize=9); a.set_title(t, fontsize=10)
 pair(ax[0], '트램 탄 노약자 (하루)', ['석교동', '산성동'], [8, 28], [421, 198])
 pair(ax[1], '감차 노선 정류장 포기', ['201', '106', '605', '706'], [565, 746, 875, 780], [678, 1115, 1142, 955])
 pair(ax[2], '기다리다 다른 길 찾은 사람', ['감차 노선 전체', '106번 퇴근 16~20시'], [862, 280], [1280, 400])
-ax[0].legend(fontsize=8, frameon=False); f.suptitle('1안(현행) vs 2안(개편안)', fontsize=12)
+ax[0].legend(fontsize=8, frameon=False); f.suptitle('1안 결과 vs 2안 결과', fontsize=12)
 save(f, 'fig_1안2안.png')
 
 # 9. 정적 예측 vs SUMO
 f, a = plt.subplots(figsize=(8, 3.2)); clean(a)
 L = ['지선 이용 (회/일)', '트램역 이용 증가 (명/일)']; x = np.arange(2)
-b1 = a.bar(x - 0.2, [6276, 3379], 0.4, color=G, label='정적 분석 예측(최대)'); b2 = a.bar(x + 0.2, [1754, 374], 0.4, color=C1, label='SUMO 2안')
-a.bar_label(b1, fontsize=9); a.bar_label(b2, fontsize=9); a.set_xticks(x, L); a.legend(fontsize=9, frameon=False); a.set_title('정적 예측과 SUMO 결과 (방향은 같고 크기는 작음)', fontsize=11)
+b1 = a.bar(x - 0.2, [6276, 3379], 0.4, color=G, label='정적 분석 예측(최대)'); b2 = a.bar(x + 0.2, [1754, 374], 0.4, color=C1, label='2안 결과')
+a.bar_label(b1, fontsize=9); a.bar_label(b2, fontsize=9); a.set_xticks(x, L); a.legend(fontsize=9, frameon=False); a.set_title('정적 예측과 2안 결과 (방향은 같고 크기는 작음)', fontsize=11)
 save(f, 'fig_정적vsSUMO.png')
 print('ok')
