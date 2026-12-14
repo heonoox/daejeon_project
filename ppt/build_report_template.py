@@ -1,6 +1,6 @@
 # 받은 보고서 양식(ppt/보고서_img/보고서_양식_원본.docx)에 같은 보고서 본문을 채움 → ppt/링앤스포크_대전_분석보고서_양식.docx
 # 양식의 표지 · 목차(TOC 필드) · 머리말/꼬리말 · 제목 자동 번호(1. / 1.1 / 1.1.1.)를 그대로 쓰고, 양식의 예시 본문만 지운다.
-# 본문: ppt/보고서_본문.md를 pandoc으로 docx로 바꾼 뒤 문단 · 표 · 그림을 양식에 옮기고 스타일을 양식 것으로 바꾼다.
+# 본문(서론 · 본론 · 결론 · 참고 문헌): ppt/보고서_본문.md를 pandoc으로 docx로 바꾼 뒤 문단 · 표 · 그림을 양식에 옮기고 스타일을 양식 것으로 바꾼다.
 import re, subprocess, copy, io, os, tempfile
 from docx import Document
 from docx.shared import Pt, Cm
@@ -13,13 +13,9 @@ HEADER = ('스마트시티 문제해결', TITLE, '8조 팔팔한도시')
 
 # 1. 본문 마크다운: 표지 · 목차 부분 빼고, 양식이 번호를 붙이므로 손으로 쓴 번호를 지움, 목록은 글머리 문자로(양식에 목록 번호 정의가 없음)
 md = open('ppt/보고서_본문.md').read()
-md = md[md.index('# 들어가며'):]
+md = md[md.index('# 서론'):]
 demote = lambda t: re.sub(r'^(#{1,5}) ', r'#\1 ', t, flags=re.M)
-md += ('\n\n# 부록 A. 예상 질문과 답변\n\n' + demote(open('ppt/예상질문_답변.md').read().split('\n', 1)[1]) +
-       '\n\n# 부록 B. 분석 질문 · 답변 기록\n\n분석 과정에서 나온 질문과 답을 번호 순서대로 그대로 실었다(`ppt/정적분석_질문답변_1204.md`). 앞쪽 기록에는 이후에 고친 숫자가 있으므로, 최종 값은 본문을 기준으로 한다.\n\n'
-       + demote(open('ppt/정적분석_질문답변_1204.md').read().split('\n', 1)[1]))
 md = re.sub(r'^(#{1,4}) (?:\d+\. |\d+\) |\(\d+\) )', r'\1 ', md, flags=re.M)      # 1. / 1) / (1) 번호 제거
-md = re.sub(r'^(#{1,4}) 부록 ([AB])\. ', r'\1 부록 \2 · ', md, flags=re.M)
 md = re.sub(r'^(\s*)[-*] ', lambda m: m.group(1) + '• ', md, flags=re.M)               # 글머리 목록 → 문단
 md = re.sub(r'^(\s*)(\d+)\. ', r'\1\2\\) ', md, flags=re.M)                            # 번호 목록 → 문단
 md = re.sub(r'\n(\s*(?:• |\d+\\\) ))', r'\n\n\1', md)                                    # 줄마다 따로 문단
@@ -103,20 +99,21 @@ for p in d.paragraphs:
         p.paragraph_format.left_indent = Cm(1); p.paragraph_format.first_line_indent = Cm(0)
     if p.style.name == 'Heading 1' and p.text != '목차':
         p.paragraph_format.page_break_before = True
-# 4. 목차: 양식의 TOC 필드(예시 항목)를 지우고 1 · 2단계 제목과 쪽번호를 적은 목차로 바꾼다(한글 · LibreOffice에서도 보이게)
+# 4. 목차: 양식의 TOC 필드(예시 항목)를 지우고 1 · 2 · 3단계 제목과 쪽번호를 적은 목차로 바꾼다(한글 · LibreOffice에서도 보이게)
 sdt = next(x for x in d.element.body.iter(qn('w:sdtContent')) if '목차' in ''.join(x.itertext()))
 tps = sdt.findall(qn('w:p'))
-pPr1, pPr2 = copy.deepcopy(tps[1].find(qn('w:pPr'))), copy.deepcopy(tps[2].find(qn('w:pPr')))  # 예시 1 · 2단계 줄의 모양(탭 · 점선)
+pPr1, pPr2, pPr3 = (copy.deepcopy(tps[i].find(qn('w:pPr'))) for i in (1, 2, 3))  # 예시 1 · 2단계 줄의 모양(탭 · 점선)
 for p in tps[1:]: sdt.remove(p)
 paras = d.paragraphs
-entries, n1, n2 = [], 0, 0
+entries, n1, n2, n3 = [], 0, 0, 0
 for p in paras:
-    if p.style.name == 'Heading 1': n1 += 1; n2 = 0; entries.append((1, f'{n1}.', p.text))
-    elif p.style.name == 'Heading 2': n2 += 1; entries.append((2, f'{n1}.{n2}', p.text))
+    if p.style.name == 'Heading 1': n1 += 1; n2 = n3 = 0; entries.append((1, f'{n1}.', p.text))
+    elif p.style.name == 'Heading 2': n2 += 1; n3 = 0; entries.append((2, f'{n1}.{n2}', p.text))
+    elif p.style.name == 'Heading 3': n3 += 1; entries.append((3, f'{n1}.{n2}.{n3}.', p.text))
 def fill_toc(pages):
     for p in sdt.findall(qn('w:p'))[1:]: sdt.remove(p)
     for (lv, no, t), pg in zip(entries, pages):
-        p = OxmlElement('w:p'); p.append(copy.deepcopy(pPr1 if lv == 1 else pPr2))
+        p = OxmlElement('w:p'); p.append(copy.deepcopy((pPr1, pPr2, pPr3)[lv - 1]))
         for part in (no, None, t, None, str(pg)):
             r = OxmlElement('w:r')
             if part is None: r.append(OxmlElement('w:tab'))

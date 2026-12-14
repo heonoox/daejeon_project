@@ -1,4 +1,4 @@
-# 보고서 빌드: ppt/보고서_본문.md + 부록(예상 질문, 질문 · 답변 기록) → ppt/링앤스포크_대전_분석보고서.docx
+# 보고서 빌드: ppt/보고서_본문.md(서론 · 본론 · 결론 · 참고 문헌) → ppt/링앤스포크_대전_분석보고서.docx
 # 그림: python3 ppt/report_charts.py 로 ppt/보고서_img/fig_*.png 를 먼저 만든다 (PPT 화면 그림은 쓰지 않음).
 # 목차 쪽번호: 한 번 만들어 PDF로 바꾼 뒤 제목이 나오는 쪽을 찾아 다시 만든다(2회).
 import re, subprocess, os, tempfile
@@ -11,11 +11,9 @@ OUT, REF, MD = 'ppt/링앤스포크_대전_분석보고서.docx', 'ppt/보고서
 FONT = 'Malgun Gothic'
 demote = lambda t: re.sub(r'^(#{1,5}) ', r'#\1 ', t, flags=re.M)
 body = open('ppt/보고서_본문.md').read()
-appx = ('\n\n# 부록 A. 예상 질문과 답변\n\n' + demote(open('ppt/예상질문_답변.md').read().split('\n', 1)[1]) +
-        '\n\n# 부록 B. 분석 질문 · 답변 기록\n\n분석 과정에서 나온 질문과 답을 번호 순서대로 그대로 실었다(`ppt/정적분석_질문답변_1204.md`). '
-        '앞쪽 기록에는 이후에 고친 숫자가 있으므로, 최종 값은 본문을 기준으로 한다.\n\n' + demote(open('ppt/정적분석_질문답변_1204.md').read().split('\n', 1)[1]))
+appx = ''
 # 목차 대상: 본문 1단계(#) · 2단계(##) 제목 + 부록 1단계
-heads = [(len(m.group(1)), m.group(2).strip()) for m in re.finditer(r'^(#{1,2}) (.+)$', body, re.M)] + [(1, '부록 A. 예상 질문과 답변'), (1, '부록 B. 분석 질문 · 답변 기록')]
+heads = [(len(m.group(1)), m.group(2).strip()) for m in re.finditer(r'^(#{1,3}) (.+)$', body, re.M)]
 
 def toc(pages):
     out = ['**목차**', '']
