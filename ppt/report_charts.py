@@ -92,8 +92,8 @@ save(f, 'fig_1안2안.png')
 
 # 9. 정적 예측 vs SUMO
 f, a = plt.subplots(figsize=(8, 3.2)); clean(a)
-L = ['지선 이용 (정적: 잠재 수요 회/일, 동적: 실제 탑승 명/일)', '보문산공원역 승차 증가 (명/일)']; x = np.arange(2)
-b1 = a.bar(x - 0.2, [6276, 3379], 0.4, color=G, label='정적 분석 예측(최대)'); b2 = a.bar(x + 0.2, [1754, 280], 0.4, color=C1, label='2안 결과')
+L = ['지선 이용 (회/일)', '트램역 이용 증가 (명/일)']; x = np.arange(2)
+b1 = a.bar(x - 0.2, [6276, 3379], 0.4, color=G, label='정적 분석 예측(최대)'); b2 = a.bar(x + 0.2, [1754, 374], 0.4, color=C1, label='2안 결과')
 a.bar_label(b1, fontsize=9); a.bar_label(b2, fontsize=9); a.set_xticks(x, L); a.legend(fontsize=9, frameon=False); a.set_title('정적 예측과 2안 결과 (방향은 같고 크기는 작음)', fontsize=11)
 save(f, 'fig_정적vsSUMO.png')
 print('ok')
