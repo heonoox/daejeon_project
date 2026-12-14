@@ -29,5 +29,6 @@ for t in d.tables:  # 표 테두리 (pandoc 기본 표는 선이 없음)
     for side in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
         e = OxmlElement(f'w:{side}'); e.set(qn('w:val'), 'single'); e.set(qn('w:sz'), '4'); e.set(qn('w:color'), '999999'); b.append(e)
     pr.append(b)
+os.remove(MD)  # 중간 파일
 d.save(OUT); print(OUT, '그림', len(d.inline_shapes), '표', len(d.tables), '문단', len(d.paragraphs))
 assert len(d.inline_shapes) >= 27 + 30
