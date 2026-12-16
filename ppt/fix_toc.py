@@ -1,5 +1,6 @@
 # 받은(직접 고친) 양식 보고서의 목차만 다시 씀: 제목 1~3단계와 실제 쪽번호(PDF로 찾음)
-# 실행: python3 ppt/fix_toc.py <입력.docx> <출력.docx>
+# 실행: python3 ppt/fix_toc.py <입력.docx> <출력.docx> [--word]
+# --word: Word로 저장된 파일의 쪽 나눔 표시(lastRenderedPageBreak)로 쪽번호를 셈 → Word 화면과 같은 번호
 import sys, re, copy, os, subprocess, tempfile
 from docx import Document
 from docx.oxml import OxmlElement
@@ -49,7 +50,30 @@ def pages_of():
         pg = next((i + 1 for i in range(start - 1, np_) if any(norm(l).endswith(key) and len(norm(l)) <= len(key) + 8 for l in txt[i].splitlines())), None)
         assert pg, t; out.append(pg); start = pg
     return out
-fill(['00'] * len(entries)); d.save(OUT)
-pg = pages_of(); fill(pg); d.save(OUT)
-assert pages_of() == pg
+def word_pages():
+    MC = '{http://schemas.openxmlformats.org/markup-compatibility/2006}'
+    def skip(e):
+        p = e.getparent()
+        while p is not None:
+            if p.tag in (qn('w:txbxContent'), MC + 'Fallback') or p is sdt: return True
+            p = p.getparent()
+        return False
+    heads = [p._p for p in d.paragraphs if p.style.name in ('Heading 1', 'Heading 2', 'Heading 3')]
+    pg, out = 1, []
+    for e in d.element.body.iter(qn('w:lastRenderedPageBreak'), qn('w:sectPr'), qn('w:p')):
+        if e.tag == qn('w:sectPr'): pg += 1; continue  # 표지 뒤 구역 나눔(다음 쪽)
+        if skip(e): continue
+        if e.tag == qn('w:lastRenderedPageBreak'): pg += 1
+        elif any(e is h for h in heads):
+            first = e.find('.//' + qn('w:lastRenderedPageBreak'))  # 제목 첫머리에서 쪽이 바뀌면 그 쪽
+            out.append(pg + (1 if first is not None else 0))
+    return out
+if '--word' in sys.argv:
+    toc_breaks = len([x for x in sdt.iter(qn('w:lastRenderedPageBreak'))])
+    pg = [p + toc_breaks for p in word_pages()]  # 목차 안의 쪽 나눔도 셈
+    fill(pg); d.save(OUT)
+else:
+    fill(['00'] * len(entries)); d.save(OUT)
+    pg = pages_of(); fill(pg); d.save(OUT)
+    assert pages_of() == pg
 print(list(zip([e[1] + ' ' + e[2] for e in entries], pg)))
