@@ -69,13 +69,14 @@ def side_by_side(text_els, img_p, cap, img_cm=7.0):
     for e in text_els[1:]:  # 같이 둘 다음 문단이 떨어져 있으면 첫 문단 바로 뒤로
         if first.getnext() is not e: first.addnext(e); first = e
         else: first = e
+    # 그림 설명 글이 끝나면 그림 아래로 내려감(줄 바꿈 clear=all) → 다음 문단·표는 그림 옆으로 번지지 않음
+    first.append(etree.fromstring('<w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:br w:type="textWrapping" w:clear="all"/></w:r>'))
 # 글 옆에 놓을 그림: 설명 글 앞부분 → (함께 둘 본문 문단 시작 글들)
-SIDE = {'동별 · 버스를 타도 트램역까지': ['30분 넘는 노인 66,518명은'],
-        '배차를 늘린 노선에 오전 승객을': ['감차 후에도 승객이 탈 수 있는지'],
-        '지선 2개 (대전 전체)': ['효과는 집계구에서 정류장까지'],
+# 설명 글이 그림 높이만큼 되는 것만 옆에 둠(짧은 글 옆 그림은 원래대로 가운데)
+SIDE = {'지선 2개 (대전 전체)': ['효과는 집계구에서 정류장까지', '편도 시간 = 도로 길이'],
         '트램을 탄 석교동 · 산성동 노약자': ['석교동 노약자의 트램 이용은', '늘어난 인원의 대부분은'],
         '버스를 기다리다 다른 길을 다시 찾은': ['노선별로는 106번']}
-SIZE = {'동별 · 버스를 타도 트램역까지': 5.0, '배차를 늘린 노선에 오전 승객을': 5.0}  # 세로로 긴 그림은 더 작게 → 쪽 넘김 방지
+SIZE = {'지선 2개 (대전 전체)': 6.0}  # 설명 글 높이에 맞춤
 body = d.element.body
 figs = []
 for e in list(body):
