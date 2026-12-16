@@ -1,6 +1,5 @@
-# KTDB 목적OD(build_matsim_population.py와 같은 원본)를 SUMO trip 파일로
-# 변환 - SUMO Web Wizard가 만드는 랜덤 교통량 대신, 우리가 MATSim에도 쓴
-# 실제 수요로 SUMO를 돌리기 위함(그래야 "허브/노선 바꾸면 혼잡도가
+# KTDB 목적OD를 SUMO trip 파일로
+# 변환 - SUMO Web Wizard가 만드는 랜덤 교통량 대신, 실제 수요로 SUMO를 돌리기 위함(그래야 "허브/노선 바꾸면 혼잡도가
 # 바뀐다"는 비교가 랜덤 노이즈가 아니라 의미 있는 비교가 됨).
 #
 # 필요한 것: SUMO에서 만든 네트워크 파일(osmWebWizard.py로 대전 지역을
@@ -25,7 +24,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PURPOSE_OD_PATH = os.path.join(ROOT, "raw_ktdb_2025/07_목적OD_2024_2030/2024 목적 OD.csv")
 ZONES_PATH = os.path.join(ROOT, "public/data/zones/daejeon_sejong_chungcheong_zones.geojson")
 
-SAMPLE_RATE = 0.01  # build_matsim_population.py와 동일 - MATSim 결과와 규모 비교 가능하게
+SAMPLE_RATE = 0.01  # 전체 통행의 1%만 뽑음
 
 PURPOSE_CONFIG = {
     "출근": (8.0, (6.0, 7.5, 9.5)),

@@ -31,9 +31,6 @@ const MAP_BOUNDS = [
 
 const MAP_DATA_URL = '/data/daejeon_map.geojson'
 
-const TRAFFIC_LINK_URL =
-  '/data/traffic/traffic_links.geojson'
-
 const BUS_STOPS_URL = '/data/bus/bus_stops.geojson'
 
 const BUS_ROUTE_LINES_URL = '/data/bus/bus_route_lines.geojson'
@@ -58,15 +55,9 @@ const SUBWAY_TIMETABLE_OFFICIAL_URL = '/data/subway/subway_timetable_official.js
 const SUBWAY_RIDERSHIP_BY_AGE_URL = '/data/subway/subway_station_ridership_by_age.json'
 
 const POPULATION_URL = '/data/population/daejeon_population_oa.geojson'
-const BUSINESS_URL = '/data/population/daejeon_business_oa.geojson'
-const OD_FLOWS_URL = '/data/population/daejeon_od_flows.json'
 // 행정동(82)·구(5)별 고령인구 합계 - 집계구 인구(SGIS 2024, N/A 2.5명 보정)를 행정동 코드 앞 8자리로 합산
-const ELDERLY_AREA_URL = '/data/population/daejeon_elderly_dong_gu.json'
 // KTDB 교통존 경계(대전세종충청권 467개 행정동, 존ID 포함) - build_dong_zone_boundaries.py
 const KTDB_ZONES_URL = '/data/zones/daejeon_sejong_chungcheong_zones.geojson'
-const TRANSIT_VULNERABILITY_URL = '/data/analysis/transit_vulnerability.geojson'
-const COMMERCIAL_DISTRICTS_URL = '/data/commerce/daejeon_commercial_districts.geojson'
-const HUB_CANDIDATES_URL = '/data/analysis/hub_candidates.geojson'
 
 const STOP_CENTRALITY_URL = '/data/bus/stop_centrality.geojson'
 
@@ -81,40 +72,12 @@ const HOSPITALS_URL = '/data/medical/daejeon_hospitals.geojson'
 
 const PHARMACIES_URL = '/data/medical/daejeon_pharmacies.geojson'
 
-const WELFARE_FACILITIES_URL = '/data/welfare/daejeon_welfare_facilities.geojson'
-
 const WELFARE_CENTERS_URL = '/data/welfare/daejeon_welfare_centers.geojson'
-const PARKS_URL = '/data/park/daejeon_parks.geojson'
-// 타슈(공영자전거) 대여소 위치와 2026년 10월 대여·반납 평균(평일/토/일, 1시간 단위) - build_tashu_ridership.cjs
 // 대전광역시 전통시장 현황(2022.6.30, 공공데이터포털) - 좌표는 OSM 주소/이름 매칭 추정(approx=true면 대략 위치)
-const TASHU_STATIONS_URL = '/data/tashu/tashu_stations.geojson'
-const TASHU_USAGE_URL = '/data/tashu/tashu_station_usage.json'
 
-const SCHOOLS_URL = '/data/facilities/daejeon_schools.geojson'
 const MARKETS_URL = '/data/facilities/daejeon_markets.geojson'
-const GOVERNMENT_OFFICES_URL = '/data/facilities/daejeon_government_offices.geojson'
-const POSTPARTUM_CENTERS_URL = '/data/facilities/daejeon_postpartum_centers.geojson'
-const LARGE_RETAIL_STORES_URL = '/data/facilities/daejeon_large_retail_stores.geojson'
 
-const BUSWAY_OFFICIAL_URL = '/data/bus/busway_official.geojson'
 
-const BUILDINGS_URL = '/data/buildings/daejeon_buildings_official.geojson'
-
-// 2025년 대전광역시 교통현황조사 보고서(2025.10.23 조사) 주요 교차로 68개소
-// 실측 교통량 - build_intersection_traffic_volume.cjs
-const INTERSECTION_TRAFFIC_URL = '/data/traffic/intersection_traffic_volume.geojson'
-// 교통량 조사지점(TVOS, 2010-10-20 단일조사일, 19개 지점) - build_tvos_2010.py
-const TVOS_VOLUME_URL = '/data/traffic/tvos_2010_volume.geojson'
-const ROAD_SEGMENT_VOLUME_URL = '/data/traffic/road_segment_volume.geojson'
-const TG_VOLUME_URL = '/data/traffic/tg_volume.geojson'
-const CAR_SPEED_SURVEY_URL = '/data/traffic/car_speed_survey.geojson'
-// 환승센터 계획 - build_transfer_centers.cjs (2030 대전광역시 도시교통정비 기본계획)
-const TRANSFER_CENTERS_URL = '/data/transit/transfer_centers.geojson'
-// 교통신호 현시(실측) - build_signal_phase_timing.py (UTIC 신호 개방 데이터)
-const SIGNAL_PHASE_TIMING_URL = '/data/traffic/signal_phase_timing.json'
-// 도로 차로수 라벨(최대 확대시) - build_road_lanes.py (표준노드링크)
-const ROAD_LANES_URL = '/data/nodelink/road_lanes.json'
-const SIDEWALKS_URL = '/data/pedestrian/daejeon_sidewalks.geojson'
 const TRAM_RIDERSHIP_ESTIMATE_URL = '/data/tram/tram_ridership_estimate.geojson'
 
 const SUBWAY_LINE_SHAPE_URL = '/data/subway/daejeon_subway_line_shape.json'
@@ -122,6 +85,9 @@ const SUBWAY_LINE_SHAPE_URL = '/data/subway/daejeon_subway_line_shape.json'
 const TRAM_LINE_SHAPE_URL = '/data/tram/daejeon_tram_line_shape.json'
 
 const BUS_LINE_SHAPE_URL = '/data/bus/bus_route_line_shape.json'
+// 가상 시나리오(감차 14대 + 지선 2개) - build_virtual_scenario.py
+const VIRTUAL_SCENARIO_URL = '/data/scenario/virtual_scenario.json'
+const FEEDER_COLORS = { V0001: '#E8422E', V0002: '#2F6FE0' }
 
 // ==========================================
 // 레이어 목록
@@ -130,71 +96,35 @@ const BUS_LINE_SHAPE_URL = '/data/bus/bus_route_line_shape.json'
 const LAYER_GROUPS = ['대중교통', '도로·지형', '인구·시설', '분석·기타']
 
 const LAYER_ITEMS = [
-  { id: 'subway', label: '지하철(OSM 추정, 역 정보 포함)', color: '#2684ff', group: '대중교통' },
-  { id: 'subwayTrains', label: '지하철 운행 시뮬레이션', color: '#60a5fa', group: '대중교통' },
-  { id: 'tram', label: '트램(OSM 태그 기반, 정거장 포함)', color: '#00d9c0', group: '대중교통' },
-  { id: 'tramTrains', label: '트램 운행 시뮬레이션(OSM 공사중 선형 기반)', color: '#fdba74', group: '대중교통' },
-  { id: 'officialBusStops', label: '버스정류소(공식)', color: '#ffb020', group: '대중교통' },
-  { id: 'busRouteLines', label: '버스 노선(공식)', color: '#22d3ee', group: '대중교통' },
-  { id: 'busTrains', label: '버스 운행 시뮬레이션(선택한 노선)', color: '#facc15', group: '대중교통' },
-  { id: 'busTrainsAll', label: '버스 운행 시뮬레이션(전체 노선)', color: '#facc15', group: '대중교통' },
-  { id: 'railway', label: '철도', color: '#a855f7', group: '대중교통' },
+  { id: 'subway', label: '지하철', color: '#2684ff', group: '대중교통' },
+  { id: 'subwayTrains', label: '지하철 운행', color: '#60a5fa', group: '대중교통' },
+  { id: 'tram', label: '트램', color: '#00d9c0', group: '대중교통' },
+  { id: 'tramTrains', label: '트램 운행', color: '#fdba74', group: '대중교통' },
+  { id: 'officialBusStops', label: '버스정류소', color: '#ffb020', group: '대중교통' },
+  { id: 'busRouteLines', label: '버스 노선', color: '#22d3ee', group: '대중교통' },
+  { id: 'busTrains', label: '버스 시뮬레이션', color: '#facc15', group: '대중교통' },
 
   { id: 'motorway', label: '고속도로', color: '#e34b4b', group: '도로·지형' },
   { id: 'majorRoad', label: '주요도로', color: '#ed8546', group: '도로·지형' },
   { id: 'secondaryRoad', label: '보조간선도로', color: '#f2b84b', group: '도로·지형' },
   { id: 'localRoad', label: '일반도로', color: '#b8c2cc', group: '도로·지형' },
-  { id: 'footway', label: '보행로', color: '#e6a4a4', group: '도로·지형' },
-  { id: 'cycleway', label: '자전거도로', color: '#43c77a', group: '도로·지형' },
-  { id: 'busway', label: '버스전용도로', color: '#00a9a0', group: '도로·지형' },
-  { id: 'trafficLinks', label: '소통정보', color: '#f59e0b', group: '도로·지형' },
-  { id: 'waterways', label: '하천', color: '#39a9db', group: '도로·지형' },
 
-  { id: 'population', label: '고령인구 비율(집계구)', color: '#fb7185', group: '인구·시설' },
-  { id: 'elderlyDong', label: '고령인구 비율(행정동)', color: '#f97316', group: '인구·시설' },
-  { id: 'elderlyGu', label: '고령인구 비율(구)', color: '#dc2626', group: '인구·시설' },
-  { id: 'elderlyCountOa', label: '노인 인구수(집계구)', color: '#a78bfa', group: '인구·시설' },
-  { id: 'elderlyCountDong', label: '노인 인구수(행정동)', color: '#7c3aed', group: '인구·시설' },
-  { id: 'elderlyCountGu', label: '노인 인구수(구)', color: '#5b21b6', group: '인구·시설' },
-  { id: 'hospitals', label: '병원·의원(공식)', color: '#60a5fa', group: '인구·시설' },
-  { id: 'pharmacies', label: '약국(공식)', color: '#4ade80', group: '인구·시설' },
-  { id: 'welfareFacilities', label: '장애인 편의시설(공식)', color: '#c084fc', group: '인구·시설' },
-  { id: 'welfareCenters', label: '복지시설(공식)', color: '#f472b6', group: '인구·시설' },
-  { id: 'parks', label: '도시공원(5개구)', color: '#4ade80', group: '인구·시설' },
-  { id: 'tashu', label: '타슈 대여소(공식)', color: '#2dd4bf', group: '인구·시설' },
-  { id: 'schools', label: '학교(공식)', color: '#818cf8', group: '인구·시설' },
-  { id: 'markets', label: '전통시장(공식)', color: '#fb923c', group: '인구·시설' },
-  { id: 'governmentOffices', label: '관공서(공식)', color: '#94a3b8', group: '인구·시설' },
-  { id: 'postpartumCenters', label: '산후조리원(공식)', color: '#fb7185', group: '인구·시설' },
-  { id: 'largeRetailStores', label: '대형마트·백화점·쇼핑몰(공식)', color: '#eab308', group: '인구·시설' },
-  { id: 'buildings', label: '건물(공식)', color: '#aab2bd', group: '인구·시설' },
+  { id: 'elderlyCountOa', label: '노인 수', color: '#a78bfa', group: '인구·시설' },
+  { id: 'hospitals', label: '병원', color: '#60a5fa', group: '인구·시설' },
+  { id: 'pharmacies', label: '약국', color: '#4ade80', group: '인구·시설' },
+  { id: 'welfareCenters', label: '복지시설', color: '#f472b6', group: '인구·시설' },
+  { id: 'markets', label: '전통시장', color: '#fb923c', group: '인구·시설' },
 
-  { id: 'stopCentrality', label: '정류장 중심성(연결)', color: '#a3e635', group: '분석·기타' },
-  { id: 'stopBetweenness', label: '정류장 중심성(매개)', color: '#dc2626', group: '분석·기타' },
-  { id: 'intersectionTraffic', label: '교차로 교통량(실측)', color: '#ef4444', group: '분석·기타' },
-  { id: 'tvos2010', label: '교통량 조사지점(TVOS, 2010-10-20 단일조사일)', color: '#f97316', group: '분석·기타' },
-  { id: 'business', label: '사업체 종사자수(집계구)', color: '#38bdf8', group: '인구·시설' },
-  { id: 'odNodes', label: '동별 통행 발생량(실측)', color: '#a78bfa', group: '분석·기타' },
-  { id: 'ktdbZones', label: 'KTDB 교통존별 통행량(2024, 발생+도착)', color: '#0d9488', group: '분석·기타' },
-  { id: 'transitVulnerability', label: '대중교통 취약지역(집계구 중심 500m 안에 버스·지하철 없음)', color: '#dc2626', group: '분석·기타' },
-  { id: 'commercialDistricts', label: '주요상권(소상공인시장진흥공단)', color: '#f59e0b', group: '인구·시설' },
-  { id: 'odFlows', label: '주요 통행 흐름(실측 상위 300)', color: '#facc15', group: '분석·기타' },
-  { id: 'roadSegmentVolume', label: '간선·시계유출입 도로 교통량(실측)', color: '#dc2626', group: '분석·기타' },
-  { id: 'tgVolume', label: '고속도로 TG 교통량(실측)', color: '#0ea5e9', group: '분석·기타' },
-  { id: 'carSpeed', label: '승용차 통행속도(실측, 8개 도로)', color: '#22c55e', group: '분석·기타' },
-  { id: 'tramRidership', label: '트램 역별 예상 승차인원(추정)', color: '#f472b6', group: '분석·기타' },
-  { id: 'transferCenters', label: '환승센터(계획)', color: '#d946ef', group: '분석·기타' },
-  { id: 'hubCandidates', label: '허브 후보지(자체 스코어링, 상위 20)', color: '#16a34a', group: '분석·기타' },
-  { id: 'signalPhases', label: '교통신호 현시(실측, 1,463개 교차로)', color: '#16a34a', group: '분석·기타' },
-  { id: 'roadLanes', label: '도로 차로(표준노드링크, 줌 18+)', color: '#0ea5e9', group: '분석·기타' },
-  { id: 'sidewalks', label: '인도(국토지리정보원, 줌 17+)', color: '#a855f7', group: '분석·기타' },
+  { id: 'stopBetweenness', label: '환승 중심 정류장', color: '#dc2626', group: '분석·기타' },
+  { id: 'ktdbZones', label: '교통존 통행량', color: '#0d9488', group: '분석·기타' },
+  { id: 'tramRidership', label: '트램역 예상 승차', color: '#f472b6', group: '분석·기타' },
 ]
 
 // 처음 열 때 전부 켜면 아이콘이 겹쳐 지도가 안 보여서, 기본으로는 핵심 레이어만 켠다
 // (나머지는 오른쪽 패널에서 켜면 됨)
 const DEFAULT_ON_LAYERS = new Set([
-  'subway', 'subwayTrains', 'tram', 'tramTrains', 'busTrainsAll',
-  'motorway', 'majorRoad', 'secondaryRoad', 'waterways',
+  'subway', 'subwayTrains', 'tram', 'tramTrains', 'busTrains',
+  'motorway', 'majorRoad', 'secondaryRoad',
 ])
 const INITIAL_LAYER_STATE = Object.fromEntries(
   LAYER_ITEMS.map((item) => [item.id, DEFAULT_ON_LAYERS.has(item.id)])
@@ -328,24 +258,6 @@ function shouldDisplaySubway(feature) {
     isSubway(feature.properties || {})
 }
 
-function shouldDisplayRailway(feature) {
-  const p = feature.properties || {}
-
-  return (
-    isLineFeature(feature) &&
-    isRailway(p) &&
-    !isTram(p) &&
-    !isSubway(p)
-  )
-}
-
-function shouldDisplayWaterway(feature) {
-  return (
-    isLineFeature(feature) &&
-    Boolean(feature.properties?.waterway)
-  )
-}
-
 // ==========================================
 // 지도 스타일
 // ==========================================
@@ -420,55 +332,6 @@ function getSubwayStyle() {
   }
 }
 
-function getRailwayStyle() {
-  return {
-    color: '#a855f7',
-    weight: 4,
-    opacity: 0.95,
-    dashArray: '8 5',
-  }
-}
-
-function getWaterwayStyle() {
-  return {
-    color: '#39a9db',
-    weight: 2,
-    opacity: 0.85,
-  }
-}
-
-// 혼잡코드 정의 - data.go.kr "대전광역시_대전교통정보"(getTrafficInfoAll) API 문서 기준
-// (0:정보없음 1:소통원활 2:지체 3:정체)
-const CONGESTION_META = {
-  1: { color: '#4ade80', label: '소통원활' },
-  2: { color: '#f59e0b', label: '지체' },
-  3: { color: '#e34b4b', label: '정체' },
-}
-
-function getTrafficLinkStyle(feature) {
-  const congestion = feature.properties?.congestion
-
-  return {
-    color: CONGESTION_META[congestion]?.color || '#64748b',
-    weight: 3,
-    opacity: congestion ? 0.95 : 0.4,
-    lineCap: 'round',
-    lineJoin: 'round',
-  }
-}
-
-function bindTrafficLinkPopup(feature, layer) {
-  const p = feature.properties || {}
-
-  layer.bindPopup(
-    `<strong>${p.roadName || '도로명 미상'}</strong><br/>` +
-      `소통 상태: ${CONGESTION_META[p.congestion]?.label || '정보 없음'}<br/>` +
-      `속도: ${p.speed != null ? `${p.speed}km/h` : '정보 없음'}<br/>` +
-      `통행시간: ${p.travelT != null ? `${p.travelT}초` : '정보 없음'}<br/>` +
-      `linkID: ${p.linkId}`
-  )
-}
-
 // 대전시 공식 노선정보 API(getStaionByRouteAll)에서 받은 실제 좌표 기반 정류소
 function createOfficialBusStopMarker(feature, latlng) {
   return L.circleMarker(latlng, {
@@ -535,54 +398,6 @@ function makeBindOfficialBusStopPopup(idx) {
   }
 }
 
-// SGIS 2024 집계구 성연령별인구 기반. N/A(1~4명 비공개)는 2.5명으로 추정, 총인구는 공식 총괄값
-function getPopulationStyle(feature) {
-  const ratio = feature.properties?.elderlyRatio
-
-  const color =
-    ratio == null ? '#334155' :
-    ratio < 10 ? '#1e3a8a' :
-    ratio < 15 ? '#2563eb' :
-    ratio < 20 ? '#f59e0b' :
-    ratio < 25 ? '#f97316' :
-    '#dc2626'
-
-  return {
-    color: '#1e293b',
-    weight: 0.5,
-    fillColor: color,
-    fillOpacity: 0.55,
-  }
-}
-
-// 행정동·구 고령인구 비율 색(집계구 레이어와 같은 구간 + 30% 이상 한 단계 추가)
-const ELDERLY_BINS = [
-  { max: 10, color: '#1e3a8a', label: '10% 미만' },
-  { max: 15, color: '#2563eb', label: '10~15%' },
-  { max: 20, color: '#f59e0b', label: '15~20%' },
-  { max: 25, color: '#f97316', label: '20~25%' },
-  { max: 30, color: '#dc2626', label: '25~30%' },
-  { max: Infinity, color: '#7f1d1d', label: '30% 이상' },
-]
-
-function elderlyAreaRatio(p) {
-  return p?.t ? (p.e / p.t) * 100 : null
-}
-
-function elderlyColor(ratio) {
-  if (ratio == null) return '#334155'
-  return ELDERLY_BINS.find((b) => ratio < b.max).color
-}
-
-function getElderlyAreaStyle(feature) {
-  return {
-    color: '#0f172a',
-    weight: feature.properties?.dong ? 0.8 : 2,
-    fillColor: elderlyColor(elderlyAreaRatio(feature.properties)),
-    fillOpacity: 0.6,
-  }
-}
-
 // 65세 이상 인구수(명) 색 구간 - 단위마다 크기가 달라 구간을 따로 둔다
 const COUNT_COLORS = ['#ede9fe', '#c4b5fd', '#a78bfa', '#7c3aed', '#5b21b6', '#3b0764']
 function countBins(edges) {
@@ -610,48 +425,6 @@ function getElderlyCountOaStyle(feature) {
     fillOpacity: 0.7,
   }
 }
-function getElderlyCountAreaStyle(feature) {
-  const isDong = !!feature.properties?.dong
-  return {
-    color: '#0f172a',
-    weight: isDong ? 0.8 : 2,
-    fillColor: countColor(feature.properties?.e, isDong ? ELDERLY_COUNT_BINS.dong : ELDERLY_COUNT_BINS.gu),
-    fillOpacity: 0.7,
-  }
-}
-
-function makeBindElderlyAreaPopup(collection, isGu, mode = 'ratio') {
-  // 비율 높은 순 순위
-  const ranked = [...(collection?.features || [])].sort(
-    (a, b) => (elderlyAreaRatio(b.properties) ?? -1) - (elderlyAreaRatio(a.properties) ?? -1)
-  )
-  const rankOf = new Map(ranked.map((f, i) => [f, i + 1]))
-  const countRanked = [...(collection?.features || [])].sort((a, b) => (b.properties?.e ?? 0) - (a.properties?.e ?? 0))
-  const countRankOf = new Map(countRanked.map((f, i) => [f, i + 1]))
-  const styleFn = mode === 'count' ? getElderlyCountAreaStyle : getElderlyAreaStyle
-  return (feature, layer) => {
-    const p = feature.properties || {}
-    const r = elderlyAreaRatio(p)
-    const n = ranked.length
-    const title = isGu ? p.gu : `${p.dong} <span style="color:#888">${p.gu}</span>`
-    layer.bindPopup(
-      `<strong>${title}</strong><br/>` +
-        `65세 이상: <strong>${p.e?.toLocaleString() ?? '-'}명</strong> (${n}곳 중 ${countRankOf.get(feature)}위)<br/>` +
-        `고령인구 비율: <strong>${r != null ? r.toFixed(1) : '-'}%</strong> (${n}곳 중 ${rankOf.get(feature)}위)<br/>` +
-        `총인구: ${p.t?.toLocaleString() ?? '-'}명<br/>` +
-        `<span style="color:#888;font-size:11px">SGIS 2024, 1~4명 비공개 칸은 2.5명으로 추정</span>`
-    )
-    if (isGu) {
-      layer.bindTooltip(mode === 'count' ? `${p.gu} ${(p.e / 10000).toFixed(1)}만 명` : `${p.gu} ${r != null ? r.toFixed(1) : '-'}%`, {
-        permanent: true,
-        direction: 'center',
-        className: 'elderly-gu-label',
-      })
-    }
-    layer.on('mouseover', () => layer.setStyle({ weight: 3, color: '#ffffff' }))
-    layer.on('mouseout', () => layer.setStyle(styleFn(feature)))
-  }
-}
 
 // KTDB 교통존(대전세종충청권) - build_dong_zone_boundaries.py가 행정동
 // 경계(admdongkor)에 KTDB 존ID를 붙이고, build_ktdb_od_zones.py가 KTDB
@@ -677,7 +450,12 @@ function getZoneStyle(feature) {
 }
 
 function bindZonePopup(feature, layer) {
-  const p = feature.properties || {}
+  layer.bindPopup(zonePopupHtml(feature.properties || {}))
+  layer.on('mouseover', () => layer.setStyle({ weight: 2.5, color: '#ffffff' }))
+  layer.on('mouseout', () => layer.setStyle(getZoneStyle(feature)))
+}
+
+function zonePopupHtml(p) {
   const od = p.od2024
   const v = zoneVolume(p)
   const odHtml = od
@@ -689,148 +467,26 @@ function bindZonePopup(feature, layer) {
       `목적별 발생: 출근 ${od.producedByPurpose['출근'].toLocaleString()} · 귀가 ${od.producedByPurpose['귀가'].toLocaleString()} · 기타 ${od.producedByPurpose['기타'].toLocaleString()}<br/>` +
       `<span style="color:#888;font-size:11px">KTDB 2025년 전국 여객O/D 보완갱신, 2024년 기준(통행/일)</span>`
     : `<span style="color:#888;font-size:11px">OD 미매칭(외부존)</span>`
-  layer.bindPopup(
+  return (
     `<strong>${p.dong}</strong><br/>` +
       `KTDB 존ID: ${p.zoneId ?? '외부존(없음)'}<br/>` +
       odHtml
   )
-  layer.on('mouseover', () => layer.setStyle({ weight: 2.5, color: '#ffffff' }))
-  layer.on('mouseout', () => layer.setStyle(getZoneStyle(feature)))
-}
-
-// 대중교통 취약지역 - 집계구 중심점에서 가장 가까운 버스정류장/지하철역까지
-// 직선거리가 500m 넘으면 "취약"(build_transit_vulnerability.cjs). 취약한
-// 곳만 인구 비례 빨간색 음영, 나머지는 투명 처리(비취약 지역까지 칠하면
-// 지도가 지저분해짐 - 취약지역만 두드러지게 보여주는 게 목적).
-const VULNERABILITY_POP_BINS = [
-  { max: 400, color: '#fecaca' },
-  { max: 600, color: '#f87171' },
-  { max: 1000, color: '#ef4444' },
-  { max: Infinity, color: '#b91c1c' },
-]
-function getTransitVulnerabilityStyle(feature) {
-  const p = feature.properties || {}
-  if (!p.vulnerable) return { color: '#0f172a', weight: 0, fillOpacity: 0 }
-  const color = VULNERABILITY_POP_BINS.find((b) => p.totalPop < b.max).color
-  return { color: '#7f1d1d', weight: 0.8, fillColor: color, fillOpacity: 0.75 }
-}
-
-function bindTransitVulnerabilityPopup(feature, layer) {
-  const p = feature.properties || {}
-  if (!p.vulnerable) return
-  const tramNote = p.vulnerableWithTram
-    ? '트램(45개 정류장) 개통 후에도 여전히 취약 - 트램 노선이 이 지역을 지나지 않음'
-    : `트램 개통 시 해소됨(정류장까지 ${p.nearestStopWithTramM}m로 단축)`
-  layer.bindPopup(
-    `<strong>집계구 ${p.oaCode}</strong> - 대중교통 취약<br/>` +
-      `인구 ${p.totalPop.toLocaleString()}명(65세이상 ${p.elderlyPop.toLocaleString()}명)<br/>` +
-      `가장 가까운 버스·지하철역: ${p.nearestStopM}m<br/>` +
-      `<span style="font-size:11px">${tramNote}</span>`
-  )
-}
-
-// 소상공인시장진흥공단 주요상권 현황(공공데이터포털, 전국) - 대전 37개만
-// 추출(build_commercial_districts.py). 상권 하나가 여러 블록으로 나뉜
-// 경우 MultiPolygon.
-function getCommercialDistrictStyle() {
-  return { color: '#b45309', weight: 1, fillColor: '#fbbf24', fillOpacity: 0.25 }
-}
-
-function bindCommercialDistrictPopup(feature, layer) {
-  const p = feature.properties || {}
-  layer.bindPopup(`<strong>${p.name}</strong> (${p.type.trim()}, ${p.district})`)
-  layer.on('mouseover', () => layer.setStyle({ fillOpacity: 0.5 }))
-  layer.on('mouseout', () => layer.setStyle(getCommercialDistrictStyle()))
-}
-
-// 허브 후보지 자체 스코어링(build_hub_candidates.py) - 순위가 높을수록 크고
-// 진하게. "환승센터(계획)" 레이어(대전시 계획을 그대로 가져온 것)와 달리
-// 우리 데이터(정류장 중심성/인구/생활시설/대중교통 취약지역/고령인구)로
-// 직접 계산한 새 후보지 - 이미 계획된 환승센터·지하철역 300m 안은 제외됨.
-function hubCandidateRadius(rank) {
-  return Math.max(7, 16 - rank * 0.4)
-}
-
-function createHubCandidateMarker(feature, latlng) {
-  const rank = feature.properties?.rank || 20
-  return L.circleMarker(latlng, {
-    radius: hubCandidateRadius(rank),
-    color: '#14532d',
-    weight: 1.5,
-    fillColor: '#16a34a',
-    fillOpacity: 0.85,
-  })
-}
-
-function bindHubCandidatePopup(feature, layer) {
-  const p = feature.properties || {}
-  const b = p.scoreBreakdown || {}
-  layer.bindPopup(
-    `<strong>#${p.rank} ${p.name}</strong> - 종합점수 ${p.score}<br/>` +
-      `버스 ${p.routeCount}개 노선 · 인구 ${p.totalPop.toLocaleString()}명(65세이상 ${p.elderlyPop.toLocaleString()}명) · ` +
-      `생활시설 ${p.facilityCount}개 · 취약지역 인구 ${p.vulnerablePopNearby.toLocaleString()}명<br/>` +
-      `<span style="font-size:11px">세부점수(0~1): 연결성 ${b.connectivity} · 인구 ${b.population} · ` +
-      `시설 ${b.facilities} · 형평성 ${b.equity} · 고령인구 ${b.elderly}<br/>` +
-      `반경 500m 집계, 기존 환승센터·지하철역 300m 안 제외 - 검증된 가중치 아닌 1차 근사</span>`
-  )
-}
-
-// 집계구 종사자수(2024 SGIS) 색 구간 - 분포가 많이 치우쳐 있어서(중앙값 36명,
-// 상위 1%는 3,789명↑) 고령인구 비율처럼 균등 구간이 아니라 분위수 기준으로 나눔
-const BUSINESS_BINS = [
-  { max: 25, color: '#1e3a8a', label: '25명 미만' },
-  { max: 100, color: '#2563eb', label: '25~100명' },
-  { max: 300, color: '#38bdf8', label: '100~300명' },
-  { max: 800, color: '#f59e0b', label: '300~800명' },
-  { max: 2000, color: '#f97316', label: '800~2,000명' },
-  { max: Infinity, color: '#dc2626', label: '2,000명 이상' },
-]
-
-function getBusinessStyle(feature) {
-  const employeeCount = feature.properties?.employeeCount
-  const color = employeeCount == null ? '#334155' : BUSINESS_BINS.find((b) => employeeCount < b.max).color
-  return {
-    color: '#1e293b',
-    weight: 0.5,
-    fillColor: color,
-    fillOpacity: 0.55,
-  }
-}
-
-function bindBusinessPopup(feature, layer) {
-  const p = feature.properties || {}
-  layer.bindPopup(
-    `집계구 ${p.oaCode}<br/>` +
-      `사업체수: ${p.businessCount != null ? p.businessCount.toLocaleString() : '정보 없음'}개<br/>` +
-      `종사자수: ${p.employeeCount != null ? p.employeeCount.toLocaleString() : '정보 없음'}명<br/>` +
-      `사업체당 평균 종사자: ${p.employeesPerBusiness ?? '정보 없음'}명`
-  )
 }
 
 function bindPopulationPopup(feature, layer) {
-  const p = feature.properties || {}
+  layer.bindPopup(populationPopupHtml(feature.properties || {}))
+}
 
-  layer.bindPopup(
-    `집계구 ${p.oaCode}<br/>` +
+function populationPopupHtml(p) {
+  return (
+    `<strong>${p.gu ? `${p.gu} ${p.dong}` : '행정동 정보 없음'}</strong><br/>` +
+      `집계구 ${p.oaCode}<br/>` +
       `총인구: ${p.totalPop != null ? p.totalPop.toLocaleString() : '정보 없음'}명<br/>` +
       `65세 이상: ${p.elderlyPop != null ? p.elderlyPop.toLocaleString() : '정보 없음'}명<br/>` +
       `고령인구 비율: ${p.elderlyRatio != null ? `${p.elderlyRatio}%` : '정보 없음'}` +
       (p.suppressedBins > 0 ? `<br/><span style="color:#888;font-size:11px">※ 1~4명 비공개 칸 ${p.suppressedBins}개는 2.5명으로 추정</span>` : '')
   )
-}
-
-// 연결 중심성(이 정류장과 바로 연결된 정류장 수) 기준 크기/색 - 값이 클수록
-// 여러 노선이 모이는 교통 거점. 매개/고유벡터 중심성은 팝업에서 확인
-function createStopCentralityMarker(feature, latlng) {
-  const degree = feature.properties?.degree || 0
-
-  return L.circleMarker(latlng, {
-    radius: Math.min(4 + degree, 16),
-    color: '#1a2e05',
-    weight: 1,
-    fillColor: '#a3e635',
-    fillOpacity: Math.min(0.3 + degree * 0.06, 0.9),
-  })
 }
 
 // 매개중심성은 분포가 심하게 치우쳐 있어서 백분위수 기준으로 색칠한다
@@ -860,14 +516,16 @@ function createBetweennessMarkerFactory(percentiles) {
 }
 
 function bindStopCentralityPopup(feature, layer) {
-  const p = feature.properties || {}
+  layer.bindPopup(stopCentralityPopupHtml(feature.properties || {}))
+}
 
-  layer.bindPopup(
-    `<strong>${p.name || '정류소명 미상'}</strong><br/>` +
-      `연결 중심성: ${p.degree}<br/>` +
-      `매개 중심성: ${p.betweenness}<br/>` +
-      `고유벡터 중심성: ${p.eigenvector}`
-  )
+// 매개 중심성 = 다른 정류장 사이 최단 경로가 이 정류장을 지나는 정도(환승 거점일수록 큼)
+function stopCentralityPopupHtml(p, pct) {
+  const b = p.betweenness ?? 0
+  const rank = !pct ? '' : b >= pct.p99 ? '상위 1%' : b >= pct.p95 ? '상위 5%' : b >= pct.p90 ? '상위 10%'
+    : b >= pct.p75 ? '상위 25%' : b >= pct.p50 ? '상위 50%' : '하위 50%'
+  return `<strong>${p.name || '정류소명 미상'}</strong><br/>환승 중심도: 대전 정류장 중 <strong>${rank}</strong>` +
+    `<br/><span style="color:#888;font-size:11px">매개 중심성 ${Math.round(b).toLocaleString()}</span>`
 }
 
 // KRIC 레일포털 "역 편의정보 자료 조사서" 기준 공식 역 좌표는 OSM
@@ -953,55 +611,6 @@ function bindFacilityPopup(feature, layer) {
   layer.bindPopup(`<strong>${p.name}</strong>${extra && extra !== p.name ? ` (${extra})` : ''}${official}${area}`)
 }
 
-const TRANSFER_CENTER_STAGE_COLOR = { 복합환승센터: '#c026d3', 도심환승센터: '#e879f9', 광역환승센터: '#a21caf' }
-
-function createTransferCenterMarker(feature, latlng) {
-  const color = TRANSFER_CENTER_STAGE_COLOR[feature.properties?.stage] || '#d946ef'
-  return L.circleMarker(latlng, { radius: 6, color: '#1e293b', weight: 1.5, fillColor: color, fillOpacity: 0.9 })
-}
-
-function accessSurveyHtml(label, pctMap, n) {
-  if (!pctMap) return ''
-  const breakdown = Object.entries(pctMap)
-    .map(([mode, pct]) => `${mode} ${pct}%`)
-    .join(' · ')
-  return `${label}(표본 ${n}건): ${breakdown}<br/>`
-}
-
-function gtfsIntercityHtml(g) {
-  if (!g) return ''
-  const byType = {}
-  g.routes.forEach((r) => {
-    byType[r.typeLabel] = byType[r.typeLabel] || []
-    byType[r.typeLabel].push(r)
-  })
-  const lines = Object.entries(byType)
-    .map(([type, routes]) => {
-      const names = routes
-        .slice(0, 3)
-        .map((r) => `${r.shortName || r.longName}(${r.dailyTrips}회)`)
-        .join(', ')
-      const more = routes.length > 3 ? ` 외 ${routes.length - 3}개` : ''
-      return `${type} ${routes.length}개: ${names}${more}`
-    })
-    .join('<br/>')
-  return (
-    `<br/><span style="font-size:11px">가장 가까운 시외/철도 정류장 "${g.nearestStop}"(${g.distanceM}m) ` +
-    `기준 ${g.routeCount}개 노선(왕복 합산, 상행·하행 각각 별도 집계 아님)<br/>${lines}<br/>※ KTDB GTFS(2025년 3월 평일 기준)</span>`
-  )
-}
-
-function bindTransferCenterPopup(feature, layer) {
-  const p = feature.properties || {}
-  const approx = p.approx ? '<br/><em>(정확한 위치 미정 - 근사치)</em>' : ''
-  const s = p.accessSurvey
-  const surveyHtml = s
-    ? `<br/><span style="font-size:11px">${accessSurveyHtml('접근수단(올 때)', s.arrivingAccessModePct, s.arrivingSampleN)}${accessSurveyHtml('이탈수단(갈 때)', s.leavingAccessModePct, s.leavingSampleN)}※ KTDB 2021년 여객교통시설물 이용실태조사 실측(전국조사 중 이 지점 표본만)</span>`
-    : ''
-  const gtfsHtml = gtfsIntercityHtml(p.gtfsIntercity)
-  layer.bindPopup(`<strong>${p.name}</strong> (${p.stage})<br/>${p.note || ''}${approx}${surveyHtml}${gtfsHtml}`)
-}
-
 function createHospitalMarker(feature, latlng) {
   return L.circleMarker(latlng, {
     radius: 4,
@@ -1018,29 +627,6 @@ function bindHospitalPopup(feature, layer) {
     `<strong>${p.name}</strong> (${p.type})<br/>` +
       `${p.address || ''}<br/>` +
       `${p.phone || '전화번호 정보 없음'}`
-  )
-}
-
-// 대전장애인단체총연합회 정보드림(djid.or.kr) 편의시설 목록 - 공식 데이터
-// (좌표는 원본에 없어서 카카오 로컬 API로 지오코딩함, 882건 중 874건 성공)
-function createWelfareFacilityMarker(feature, latlng) {
-  return L.circleMarker(latlng, {
-    radius: 4,
-    color: '#1e293b',
-    weight: 1,
-    fillColor: '#c084fc',
-    fillOpacity: 0.9,
-  })
-}
-
-function bindWelfareFacilityPopup(feature, layer) {
-  const p = feature.properties || {}
-  const amenities = (p.amenities || []).join(', ')
-  layer.bindPopup(
-    `<strong>${p.name}</strong> (${p.facilityType})<br/>` +
-      `${p.address || ''}<br/>` +
-      `${p.phone || '전화번호 정보 없음'}` +
-      (amenities ? `<br/>편의시설: ${amenities}` : '')
   )
 }
 
@@ -1064,91 +650,6 @@ function bindWelfareCenterPopup(feature, layer) {
       `${p.address || ''}<br/>` +
       `${p.phone || '전화번호 정보 없음'}`
   )
-}
-
-// 지방행정인허가데이터개방시스템(LOCALDATA) 산후조리업 현황 - 영업중인 7개만
-function bindPostpartumCenterPopup(feature, layer) {
-  const p = feature.properties || {}
-  const capacity =
-    p.capacityInfants != null || p.capacityMothers != null
-      ? `<br/>정원: 영유아 ${p.capacityInfants ?? '-'}명 · 산모 ${p.capacityMothers ?? '-'}명`
-      : ''
-  layer.bindPopup(
-    `<strong>${p.name}</strong><br/>${p.address || ''}<br/>${p.phone || '전화번호 정보 없음'}${capacity}`
-  )
-}
-
-// 지방행정인허가데이터개방시스템(LOCALDATA) 대규모점포 현황 - 전통시장
-// 레이어와 겹치는 건 뺌(build_large_retail_stores.py)
-function bindLargeRetailStorePopup(feature, layer) {
-  const p = feature.properties || {}
-  const approx = p.approx ? ' <em>(위치 근사치)</em>' : ''
-  layer.bindPopup(
-    `<strong>${p.name}</strong> (${p.storeType})<br/>${p.address || ''}${approx}<br/>${p.phone || '전화번호 정보 없음'}`
-  )
-}
-
-// 대전 5개 구청 도시공원 현황(전국도시공원정보표준데이터) - 구별로 받아 합침.
-// 폴리곤 경계는 없고 점 좌표+면적만 있음(스코어링엔 점으로 충분).
-function createParkMarker(feature, latlng) {
-  return L.circleMarker(latlng, {
-    radius: 4,
-    color: '#166534',
-    weight: 1,
-    fillColor: '#4ade80',
-    fillOpacity: 0.85,
-  })
-}
-
-function bindParkPopup(feature, layer) {
-  const p = feature.properties || {}
-  const facilities = (p.facilities || []).join(', ')
-  const area = p.areaM2 ? `${p.areaM2.toLocaleString()}㎡` : '면적 정보 없음'
-  layer.bindPopup(
-    `<strong>${p.name}</strong> (${p.parkType}, ${p.district})<br/>` +
-      `${area}<br/>` +
-      `${p.address || ''}` +
-      (facilities ? `<br/>보유시설: ${facilities}` : '')
-  )
-}
-
-function createTashuMarker(feature, latlng) {
-  return L.circleMarker(latlng, {
-    radius: 4,
-    color: '#134e4a',
-    weight: 1,
-    fillColor: '#2dd4bf',
-    fillOpacity: 0.85,
-  })
-}
-
-// 대여소 팝업: 2026년 10월 평균(평일/토/일)으로 출근(07~09시)·퇴근(17~19시)·하루 대여/반납 건수
-function makeBindTashuPopup(usage) {
-  const sumHours = (byHour, hours, key) =>
-    hours.reduce((acc, h) => acc + (byHour?.[h]?.[key] || 0), 0)
-  const fmt = (v) => (Math.round(v * 10) / 10).toString()
-  const ALL = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, '0')}:00`)
-  const AM = ['07:00', '08:00']
-  const PM = ['17:00', '18:00']
-  return (feature, layer) => {
-    const p = feature.properties || {}
-    const u = usage?.stations?.[p.stationId]
-    let html = `<strong>${p.name || p.stationId}</strong><br/>${p.gu || ''} ${p.dong || ''}`
-    if (u) {
-      for (const day of ['평일', '토', '일']) {
-        const d = u[day]
-        if (!d) continue
-        html +=
-          `<br/><b>${day}</b> 출근(07~09시) 대여 ${fmt(sumHours(d, AM, 'rentals'))} / 반납 ${fmt(sumHours(d, AM, 'returns'))}` +
-          `, 퇴근(17~19시) 대여 ${fmt(sumHours(d, PM, 'rentals'))} / 반납 ${fmt(sumHours(d, PM, 'returns'))}` +
-          `, 하루 대여 ${fmt(sumHours(d, ALL, 'rentals'))}건`
-      }
-      html += '<br/><span style="color:#888">2026년 10월 하루 평균</span>'
-    } else {
-      html += '<br/>이용 기록 없음'
-    }
-    layer.bindPopup(html)
-  }
 }
 
 function createPharmacyMarker(feature, latlng) {
@@ -1237,38 +738,6 @@ function bindBusRouteLinePopup(feature, layer, idx) {
     layer.bringToFront()
   })
   layer.on('mouseout', () => layer.setStyle(getBusRouteLineStyle()))
-}
-
-// data.go.kr 대전광역시_버스전용차로 현황(15081423) 공식 구간표 기반(가로변만) -
-// 좌표가 없어서 교차로명을 지오코딩 후 같은 도로명 OSM 선형으로 추적.
-// 추적 거리가 공식 거리와 5% 넘게 다르거나 경로를 못 찾은 건 뺐음
-// (build_busway_official.cjs 참고) - 일부만 있음. 버스전용도로(OSM)
-// 레이어와 같은 토글로 묶어서 보여줌.
-function getBuswayOfficialStyle() {
-  return {
-    color: '#00a9a0',
-    weight: 4,
-    opacity: 0.8,
-  }
-}
-
-function bindBuswayOfficialPopup(feature, layer) {
-  const p = feature.properties || {}
-  layer.bindPopup(
-    `<strong>${p.name}</strong> (${p.category})<br/>` +
-      `${p.section}<br/>` +
-      `공식 거리: ${p.officialKm}km<br/>` +
-      `${p.note || ''}`
-  )
-}
-
-function getBuildingStyle() {
-  return {
-    color: '#777f89',
-    weight: 0.6,
-    fillColor: '#aab2bd',
-    fillOpacity: 0.55,
-  }
 }
 
 // ==========================================
@@ -1478,13 +947,6 @@ function SubwayTrainSimulation({ zoom = 15, stations, lineShape, headway, timeta
 // 기준, 역간 소요시간은 표정속도를 거리비례로 배분한 추정치)
 // ==========================================
 
-const tramTrainIcon = L.divIcon({
-  className: 'traffic-car-container',
-  html: '<div class="traffic-car">🚊</div>',
-  iconSize: [20, 20],
-  iconAnchor: [10, 10],
-})
-
 const TRAM_SERVICE_START_MIN = 330 // 05:30
 const TRAM_SERVICE_END_MIN = 1470 // 다음날 00:30
 // 대전도시철도 2호선 기본계획(변경, 2024.05) <표 40> 열차편성수 산정 기준.
@@ -1644,7 +1106,7 @@ function TramTrainSimulation({ lineShape, clockMin, visible, subwayRidership, tr
             <br />
             속도: 약 {t.speedKmh}km/h (계획 배차 기반 추정)
             <br />
-            탑승 인원: {t.occupancy != null ? `약 ${t.occupancy}명 (정원 ${TRAM_CAPACITY}명, 최대 ${TRAM_MAX_CAPACITY}명 기준 추정)` : `정원 ${TRAM_CAPACITY}명 (최대 ${TRAM_MAX_CAPACITY}명)`}
+            탑승 인원: {t.occupancy != null ? `약 ${t.occupancy}명 (정원 ${TRAM_CAPACITY}명 기준 추정)` : `정원 ${TRAM_CAPACITY}명`}
             <br />
             <span style={{ color: '#888', fontSize: 11 }}>
               ※ 개통 전이라 실측 없음 - 트램 역별 예상 승차인원(tram_ridership_estimate) × 지하철1호선
@@ -1669,15 +1131,14 @@ function TramTrainSimulation({ lineShape, clockMin, visible, subwayRidership, tr
 // 있어 stopId로 구분) 트램 본선 루프와 같은 방식(영구 순환)으로 돈다.
 // ==========================================
 
-// 대전 시내버스 주력 차종인 현대 뉴 슈퍼 에어로시티 초저상(CNG) 공식 카탈로그
-// 승차정원 47명(좌석 24 + 입석 22 + 운전석 1)을 '만차' 기준으로 쓴다.
-const BUS_CAPACITY = 47
+// 버스 1대 '만차' 기준 57명 (팀 확정 값, 정적 분석·SUMO와 같은 값).
+// 참고: 현대 뉴 슈퍼 에어로시티 초저상(CNG) 카탈로그 승차정원은 47명(좌석 24 + 입석 22 + 운전석 1).
+const BUS_CAPACITY = 57
 
 // 대전 1호선 4량 1편성 승객 정원 474명(대전교통공사 차량 제원)을 '만차'(100%) 기준으로 쓴다.
 const SUBWAY_CAPACITY = 474
-// 대전 트램(2호선) 차량 1편성 승차정원 225명, 최대 승차인원 305명
-const TRAM_CAPACITY = 225
-const TRAM_MAX_CAPACITY = 305
+// 대전 트램(2호선) 1편성 최대 승차인원 305명을 '만차' 기준으로 쓴다 (팀 확정 값, 참고: 승차정원 225명).
+const TRAM_CAPACITY = 305
 
 function occupancyColor(count, capacity) {
   if (count == null) return '#9aa3ad' // 승하차 데이터 없는 노선/구간(회색)
@@ -1689,535 +1150,14 @@ function occupancyColor(count, capacity) {
   return `rgb(${r},${g},${b})`
 }
 
-// 교차로 교통량 실측(2025.10.23 조사)은 07/08/12/13/17/18시 6개 시점만 있어서
-// 그 사이는 선형보간, 범위 밖(자정~새벽 등)은 가장 가까운 끝값으로 고정.
-const INTERSECTION_VOLUME_SAMPLE_HOURS = [7, 8, 12, 13, 17, 18]
-function interpolateIntersectionVolume(hourlyVolume, clockMin) {
-  if (!hourlyVolume) return null
-  const hour = (((clockMin % 1440) + 1440) % 1440) / 60
-  const pts = INTERSECTION_VOLUME_SAMPLE_HOURS.map((h) => [h, hourlyVolume[String(h).padStart(2, '0')]])
-  if (hour <= pts[0][0]) return pts[0][1]
-  if (hour >= pts[pts.length - 1][0]) return pts[pts.length - 1][1]
-  for (let i = 0; i < pts.length - 1; i++) {
-    const [h0, v0] = pts[i]
-    const [h1, v1] = pts[i + 1]
-    if (hour >= h0 && hour <= h1) return Math.round(v0 + (v1 - v0) * ((hour - h0) / (h1 - h0)))
-  }
-  return null
-}
-
-// 혼잡도 색상 정규화용 대략적 용량 기준(지선 수 기준 체감치 - 실측 최댓값 범위에 맞춤)
-function intersectionCapacity(type) {
-  if (type?.startsWith('5지')) return 7500
-  if (type?.startsWith('3지')) return 4500
-  return 6000
-}
-
-// 교차로 실측 범위(1,003~9,632대/시)에 맞춰 반지름을 제곱근 스케일로 키움 -
-// 점 크기 자체가 "그 지점에 몇 대가 몰리는지" 가늠할 기준이 되도록
-function intersectionRadius(volume) {
-  if (volume == null) return 5
-  return Math.max(5, Math.min(22, Math.sqrt(volume) * 0.23))
-}
-
-function IntersectionCongestionLayer({ data, clockMin, visible, zoom }) {
-  if (!visible || !data || zoom < 12) return null
-  return (
-    <>
-      {data.features.map((f) => {
-        const p = f.properties
-        const [lng, lat] = f.geometry.coordinates
-        const volume = interpolateIntersectionVolume(p.hourlyVolume, clockMin)
-        const capacity = intersectionCapacity(p.type)
-        const color = occupancyColor(volume, capacity)
-        return (
-          <CircleMarker
-            key={`intersection-traffic-${p.no}`}
-            center={[lat, lng]}
-            radius={intersectionRadius(volume)}
-            color="#1e293b"
-            weight={1}
-            fillColor={color}
-            fillOpacity={0.85}
-          >
-            <Popup>
-              <strong>{p.name}</strong> ({p.gu}, {p.type})
-              <br />
-              인접도로: {p.adjacentRoads}
-              <br />
-              현재 추정 교통량: 약 {volume != null ? volume.toLocaleString() : '?'}대/시
-              <br />
-              오전첨두(08시대) 계: {p.amPeak?.total?.toLocaleString() ?? '?'}대/시 (중차량비 {p.amPeak?.heavyRatioPct ?? '?'}%)
-              <br />
-              오후첨두(17시대) 계: {p.pmPeak?.total?.toLocaleString() ?? '?'}대/시 (중차량비 {p.pmPeak?.heavyRatioPct ?? '?'}%)
-              <br />
-              <span style={{ color: '#888', fontSize: 11 }}>
-                ※ 2025.10.23(목) 실측(영상촬영·스마트교차로) - 07/08/12/13/17/18시 샘플 선형보간. 용량은 교차로
-                유형별 추정치, 지연배수는 BPR 표준계수(α=0.15,β=4) 적용 - 둘 다 검증된 수치 아닌 공학적 근사치
-              </span>
-            </Popup>
-          </CircleMarker>
-        )
-      })}
-    </>
-  )
-}
-
-// TVOS 엑셀의 시간대 표기("00~01")를 지금 시뮬레이션 시각(clockMin)에서 구함
-function tvosHourLabel(clockMin) {
-  const h = Math.floor((((clockMin % 1440) + 1440) % 1440) / 60)
-  return `${String(h).padStart(2, '0')}~${String((h + 1) % 24).padStart(2, '0')}`
-}
-
-// TVOS LANES는 양방향 합(표준노드링크 LANES는 편도)인 게 가까운 링크와
-// 대조해서 확인됨 - 1,800대/시/차로(편도 기준과 동일 가정) × 양방향
-// 차로수 그대로 곱하면 "그 지점 양방향 합산 용량"이 나옴
-function tvosCapacity(lanesFromShapefile) {
-  return (lanesFromShapefile || 2) * 1800
-}
-
-function TvosVolumeLayer({ data, clockMin, visible, zoom }) {
-  if (!visible || !data || zoom < 11) return null
-  const hourLabel = tvosHourLabel(clockMin)
-  return (
-    <>
-      {data.features.map((f) => {
-        const p = f.properties
-        const [lng, lat] = f.geometry.coordinates
-        const dirEntries = Object.entries(p.byDirection)
-        const hourByDir = dirEntries.map(([dir, hours]) => hours[hourLabel])
-        const hourTotal = hourByDir.reduce((sum, h) => sum + (h?.total || 0), 0)
-        const dayTotal = dirEntries.reduce(
-          (sum, [, hours]) => sum + Object.values(hours).reduce((s, h) => s + h.total, 0),
-          0
-        )
-        // 시간대별 양방향 합계 중 최댓값(당일 첨두시)
-        const hourTotals = {}
-        dirEntries.forEach(([, hours]) => {
-          Object.entries(hours).forEach(([hr, h]) => {
-            hourTotals[hr] = (hourTotals[hr] || 0) + h.total
-          })
-        })
-        const peakHour = Object.entries(hourTotals).sort((a, b) => b[1] - a[1])[0]
-        const capacity = tvosCapacity(p.lanesFromShapefile)
-        const color = occupancyColor(hourTotal, capacity)
-        const heavyCount = hourByDir.reduce((sum, h) => sum + (h ? h.truckS + h.truckM + h.truckL + h.trailer : 0), 0)
-        const heavyPct = hourTotal > 0 ? Math.round((heavyCount / hourTotal) * 100) : 0
-        return (
-          <CircleMarker
-            key={`tvos-${p.stationNo}`}
-            center={[lat, lng]}
-            radius={intersectionRadius(hourTotal)}
-            color="#1e293b"
-            weight={1}
-            fillColor={color}
-            fillOpacity={0.85}
-          >
-            <Popup>
-              <strong>{p.roadName || `지점 ${p.no}`}</strong> (TVOS {p.stationNo})
-              <br />
-              현재 시간대({hourLabel}시) 교통량: 약 {hourTotal.toLocaleString()}대/시 (양방향 합, 용량 {capacity.toLocaleString()}대/시 가정, 중차량비 {heavyPct}%)
-              <br />
-              당일 최고시간대: {peakHour?.[0]}시 약 {peakHour?.[1]?.toLocaleString()}대
-              <br />
-              당일(24시간) 총 통행량: 약 {dayTotal.toLocaleString()}대
-              <br />
-              차로수(TVOS, 양방향): {p.lanesFromShapefile}차로
-              <br />
-              <span style={{ color: '#888', fontSize: 11 }}>
-                ※ 2010-10-20(수) 단 하루 24시간 실측 - 평균/보간 없이 그 날짜 그 시각 숫자 그대로(요일·연도
-                상관없이 지금 시뮬레이션 시각의 시간대만 가져옴). Shapefile에 좌표계 정의가 없어 "한밭대로
-                (한밭대교)" 실좌표로 역산 보정한 좌표라 오차가 있을 수 있음.
-              </span>
-            </Popup>
-          </CircleMarker>
-        )
-      })}
-    </>
-  )
-}
-
-// 공식 PLAN_DY 코드(1=월~7=일, UTIC 신호 개방 데이터 코드정의서 확인)
-const DAY_TO_PLAN_DY = { 월: 1, 화: 2, 수: 3, 목: 4, 금: 5, 토: 6, 일: 7 }
-const SIGNAL_MOVEMENT_COLOR = { through: '#16a34a', left: '#f59e0b', ped: '#38bdf8' }
-const SIGNAL_MOVEMENT_LABEL = { through: '직진', left: '좌회전', ped: '보행', unknown: '미상' }
-const BEARING_NAME = ['북', '북동', '동', '남동', '남', '남서', '서', '북서']
-function bearingLabel(deg) {
-  return BEARING_NAME[Math.round(deg / 45) % 8]
-}
-
-// 요일×시간대별 현시 테이블(build_signal_phase_timing.py)에서 "지금 이 순간"의
-// 듀얼링 현시 상태를 찾는다 - 평균 없이 원본 운영계획 그대로 따라감.
-function findActiveSignalPeriod(periods, clockMin) {
-  let active = periods[periods.length - 1]
-  for (const p of periods) {
-    if (p.startMin <= clockMin) active = p
-    else break
-  }
-  return active
-}
-
-function findActiveRingPhase(ringDurations, elapsedSec) {
-  let acc = 0
-  for (let i = 0; i < ringDurations.length; i++) {
-    const d = ringDurations[i]
-    if (d <= 0) continue
-    acc += d
-    if (elapsedSec < acc) return { index: i, remainingSec: Math.round(acc - elapsedSec), durationSec: d }
-  }
-  return null
-}
-
-// capacityVehPerHour는 build_signal_phase_timing.py가 매칭된 링크의
-// (도로등급,차로수)로 KTDB EMME 네트워크 공식 용량표를 조회해 미리 계산해둔
-// 값(veh/h) - 차로당 1,800대/시 가정보다 도로등급별 실제 차이를 반영함.
-// 그 표에 없는 조합만 lanes×1800으로 대체(둘 다 없으면 null).
-const SATURATION_FLOW_PER_LANE_FALLBACK = 1800
-function phaseCapacityPerHour(lanes, capacityVehPerHour, durationSec, cycleSec) {
-  if (!lanes || !cycleSec) return null
-  return lanes.map((l, i) => {
-    const base = capacityVehPerHour?.[i] ?? (l == null ? null : l * SATURATION_FLOW_PER_LANE_FALLBACK)
-    return base == null ? null : Math.round(base * (durationSec / cycleSec))
-  })
-}
-
-function getSignalState(feature, day, clockMin) {
-  const dayNum = DAY_TO_PLAN_DY[day]
-  const planNo = feature.weekdayPlan[dayNum]
-  const periods = planNo != null ? feature.plans[planNo] : null
-  if (!periods || !periods.length) return null
-  const period = findActiveSignalPeriod(periods, clockMin)
-  if (!period.cycleSec) return null
-  const secSinceMidnight = clockMin * 60
-  const elapsed = (((secSinceMidnight - period.offsetSec) % period.cycleSec) + period.cycleSec) % period.cycleSec
-  const ringA = findActiveRingPhase(period.ringA, elapsed)
-  const ringB = findActiveRingPhase(period.ringB, elapsed)
-  return {
-    cycleSec: period.cycleSec,
-    movA: ringA ? { ...feature.ringMeaning.ringA[ringA.index], remainingSec: ringA.remainingSec, durationSec: ringA.durationSec } : null,
-    movB: ringB ? { ...feature.ringMeaning.ringB[ringB.index], remainingSec: ringB.remainingSec, durationSec: ringB.durationSec } : null,
-  }
-}
-
-function describeMovement(mov, cycleSec) {
-  if (!mov) return '전환/정보없음'
-  const label = SIGNAL_MOVEMENT_LABEL[mov.type] || '미상'
-  const capacities = phaseCapacityPerHour(mov.lanes, mov.capacityVehPerHour, mov.durationSec, cycleSec)
-  const bearings = (mov.bearings || [])
-    .map((b, i) => {
-      const lanes = mov.lanes?.[i]
-      const cap = capacities?.[i]
-      const laneTxt = lanes != null ? `${lanes}차로` : '차로미상'
-      const capTxt = cap != null ? `, 용량 약 ${cap.toLocaleString()}대/시` : ''
-      return `${bearingLabel(b)}(${b}°) ${laneTxt}${capTxt}`
-    })
-    .join(' / ')
-  return `${label} - ${bearings} - 약 ${mov.remainingSec}초 후 전환`
-}
-
-function SignalPhaseLayer({ data, day, clockMin, visible, zoom }) {
-  if (!visible || !data || zoom < 14) return null
-  return (
-    <>
-      {data.features.map((f) => {
-        const state = getSignalState(f, day, clockMin)
-        const color = state?.movA ? SIGNAL_MOVEMENT_COLOR[state.movA.type] || '#9aa3ad' : '#9aa3ad'
-        return (
-          <CircleMarker
-            key={`signal-${f.intNo}`}
-            center={[f.lat, f.lng]}
-            radius={5}
-            color="#1e293b"
-            weight={1}
-            fillColor={color}
-            fillOpacity={0.9}
-          >
-            <Popup>
-              <strong>{f.name}</strong> (교차로 번호 {f.intNo})
-              <br />
-              주기: {state?.cycleSec ?? '?'}초
-              <br />
-              A링: {describeMovement(state?.movA, state?.cycleSec)}
-              <br />
-              B링: {describeMovement(state?.movB, state?.cycleSec)}
-              <br />
-              <span style={{ color: '#888', fontSize: 11 }}>
-                ※ UTIC 신호 개방 데이터(대전) 교차로 운영계획 원본 그대로(평균 없음) - 현시 방향
-                해석은 공식 문서 없이 데이터 패턴(직진=180도 차이 접근로 쌍)으로 추정한 것. 차로수는
-                표준노드링크(국가교통정보센터) 40m 반경 방향매칭(95.3% 매칭), 용량은 매칭된
-                도로등급·차로수로 KTDB EMME 네트워크 공식 용량표 조회 × 초록시간 비율 - 추정치
-              </span>
-            </Popup>
-          </CircleMarker>
-        )
-      })}
-    </>
-  )
-}
-
 // 위경도 1도당 미터(대전 위도 36.35도 기준) - 차로 offset 계산용
 const LANE_KX = 111320 * Math.cos((36.35 * Math.PI) / 180)
 const LANE_KY = 110540
-const LANE_WIDTH_M = 3.2 // 국내 도로 설계기준 표준 차로폭 가정
-
-// coords([lng,lat] 배열)를 각 점의 국소 진행방향에 수직으로 offsetM만큼
-// 민 좌표열을 만든다 - 차로 1개 폭만큼씩 옆으로 민 선을 차로수만큼 그려서
-// "2차로/3차로"를 실제 나란한 줄로 보여주는 용도.
-function offsetLineCoords(coords, offsetM) {
-  if (!offsetM) return coords
-  const n = coords.length
-  return coords.map((c, i) => {
-    const [lngA, latA] = coords[Math.max(0, i - 1)]
-    const [lngB, latB] = coords[Math.min(n - 1, i + 1)]
-    const dx = (lngB - lngA) * LANE_KX
-    const dy = (latB - latA) * LANE_KY
-    const len = Math.hypot(dx, dy) || 1
-    const px = -dy / len
-    const py = dx / len
-    return [c[0] + (px * offsetM) / LANE_KX, c[1] + (py * offsetM) / LANE_KY]
-  })
-}
-
-// 표준노드링크(daejeon_link.geojson) 48,752개 전부를 한꺼번에 그리면 무거워서,
-// 최대 확대(줌 18 이상)일 때 현재 화면 범위 안에 걸치는 것만 차로수만큼
-// 나란한 선으로 그려준다.
-const ROAD_LANE_MIN_ZOOM = 18
-function RoadLaneLines({ data, visible, zoom, bounds }) {
-  if (!visible || !data || zoom < ROAD_LANE_MIN_ZOOM || !bounds) return null
-  return (
-    <>
-      {data
-        .filter((r) => r.coords.some(([lng, lat]) => bounds.contains([lat, lng])))
-        .flatMap((r, i) => {
-          const lanes = r.lanes || 1
-          return Array.from({ length: lanes }, (_, laneIdx) => {
-            const offsetM = (laneIdx - (lanes - 1) / 2) * LANE_WIDTH_M
-            const positions = offsetLineCoords(r.coords, offsetM).map(([lng, lat]) => [lat, lng])
-            return <Polyline key={`lane-${i}-${laneIdx}`} positions={positions} color="#0ea5e9" weight={2.5} opacity={0.85} />
-          })
-        })}
-    </>
-  )
-}
-
-// 국토지리정보원 연속수치지형도 인도(build_sidewalk_data.py, 24,214개) -
-// 도로 차로수 레이어(RoadLaneLines)와 같은 이유로(피처가 많음) 줌·현재
-// 화면 범위 안에서만 그림. MultiLineString이라 positions을 중첩 배열로
-// 넘기면 Leaflet이 알아서 여러 선으로 그려줌.
-const SIDEWALK_MIN_ZOOM = 17
-function SidewalkLines({ data, visible, zoom, bounds }) {
-  if (!visible || !data || zoom < SIDEWALK_MIN_ZOOM || !bounds) return null
-  return (
-    <>
-      {data
-        .filter((f) => f.geometry.coordinates.some((line) => line.some(([lng, lat]) => bounds.contains([lat, lng]))))
-        .map((f, i) => (
-          <Polyline
-            key={`sidewalk-${i}`}
-            positions={f.geometry.coordinates.map((line) => line.map(([lng, lat]) => [lat, lng]))}
-            color="#a855f7"
-            weight={2}
-            opacity={0.7}
-          />
-        ))}
-    </>
-  )
-}
-
-// 요일 버튼(subwayDay, '월'~'일')이 토/일이면 주말 평균, 아니면 평일 평균을 씀 -
-// OD 데이터 자체 날짜 평균(평일 10일/주말 4일, build_od_flows.cjs)과 그대로 연결
-function isWeekendDay(day) {
-  return day === '토' || day === '일'
-}
 
 // 통행 발생량(출발+도착 합) 크기를 반지름에 비례(면적 아님)시키면 큰 값이
 // 과하게 튀어서, 제곱근 스케일로 완만하게 키운다
 function odNodeRadius(total) {
   return Math.max(4, Math.min(22, Math.sqrt(total) * 0.6))
-}
-
-// 도착이 많으면(업무/상업지 성격) 파랑, 출발이 많으면(주거지 성격) 주황
-function odNodeColor(out, inVol) {
-  const total = out + inVol
-  if (total === 0) return '#9aa3ad'
-  const inRatio = inVol / total
-  if (inRatio > 0.58) return '#2563eb'
-  if (inRatio < 0.42) return '#f97316'
-  return '#a78bfa'
-}
-
-function OdNodeLayer({ data, day, visible, zoom }) {
-  if (!visible || !data || zoom < 11) return null
-  const weekend = isWeekendDay(day)
-  return (
-    <>
-      {data.nodes.features.map((f, idx) => {
-        const p = f.properties
-        const [lng, lat] = f.geometry.coordinates
-        const out = weekend ? p.outWeekendAvg : p.outWeekdayAvg
-        const inVol = weekend ? p.inWeekendAvg : p.inWeekdayAvg
-        const total = out + inVol
-        return (
-          <CircleMarker
-            key={`od-node-${idx}`}
-            center={[lat, lng]}
-            radius={odNodeRadius(total)}
-            color="#1e293b"
-            weight={1}
-            fillColor={odNodeColor(out, inVol)}
-            fillOpacity={0.7}
-          >
-            <Popup>
-              <strong>
-                {p.gu} {p.dong}
-              </strong>
-              <br />
-              {weekend ? '주말' : '평일'} 평균 출발: 약 {out.toLocaleString()}통행/일
-              <br />
-              {weekend ? '주말' : '평일'} 평균 도착: 약 {inVol.toLocaleString()}통행/일
-              <br />
-              <span style={{ color: '#888', fontSize: 11 }}>
-                ※ 대전 OD 실측(2026.10.10~10.23) - 파랑: 도착 우세(업무·상업), 주황: 출발 우세(주거)
-              </span>
-            </Popup>
-          </CircleMarker>
-        )
-      })}
-    </>
-  )
-}
-
-function OdFlowLayer({ data, day, visible, zoom }) {
-  if (!visible || !data || zoom < 11) return null
-  const weekend = isWeekendDay(day)
-  const maxVolume = Math.max(1, ...data.flows.features.map((f) => (weekend ? f.properties.weekendAvg : f.properties.weekdayAvg)))
-  return (
-    <>
-      {data.flows.features.map((f, idx) => {
-        const p = f.properties
-        const volume = weekend ? p.weekendAvg : p.weekdayAvg
-        if (volume <= 0) return null
-        const ratio = volume / maxVolume
-        const coords = f.geometry.coordinates.map(([lng, lat]) => [lat, lng])
-        return (
-          <Polyline
-            key={`od-flow-${idx}`}
-            positions={coords}
-            color="#facc15"
-            weight={Math.max(1, ratio * 6)}
-            opacity={Math.max(0.15, ratio * 0.75)}
-          >
-            <Popup>
-              {p.originGu} {p.originDong} → {p.destGu} {p.destDong}
-              <br />
-              {weekend ? '주말' : '평일'} 평균 통행량: 약 {volume.toLocaleString()}통행/일
-            </Popup>
-          </Polyline>
-        )
-      })}
-    </>
-  )
-}
-
-// 간선도로/시계유출입도로 구간 - 같은 구간의 상행/하행 쪽 명칭을 전사가
-// 다르게 읽은 경우(예: "일머리네거리" vs "밀머리네거리")가 있어 둘 다
-// 못 묶인 구간은 한쪽 방향 값만 있음 - 있는 쪽을 그대로 씀(추정 안 함)
-function roadSegmentVolume(p, day) {
-  const weekend = isWeekendDay(day)
-  const up = weekend ? p.upWeekendAvg : p.upWeekdayAvg
-  const down = weekend ? p.downWeekendAvg : p.downWeekdayAvg
-  return up ?? down ?? null
-}
-
-function RoadSegmentVolumeLayer({ data, day, visible, zoom }) {
-  if (!visible || !data || zoom < 11) return null
-  const maxVolume = Math.max(1, ...data.features.map((f) => roadSegmentVolume(f.properties, day) || 0))
-  return (
-    <>
-      {data.features.map((f, idx) => {
-        const p = f.properties
-        const volume = roadSegmentVolume(p, day)
-        if (volume == null) return null
-        const ratio = volume / maxVolume
-        const coords = f.geometry.coordinates.map(([lng, lat]) => [lat, lng])
-        return (
-          <Polyline key={`road-seg-${idx}`} positions={coords} color="#dc2626" weight={Math.max(4, ratio * 10)} opacity={Math.max(0.4, ratio * 0.85)}>
-            <Popup>
-              {p.from} ↔ {p.to}
-              <br />
-              {isWeekendDay(day) ? '주말' : '평일'} 평균 교통량: 약 {volume.toLocaleString()}대/일
-              <br />
-              <span style={{ color: '#888', fontSize: 11 }}>
-                ※ 실측(2025.10.20~26) - 한쪽 방향만 확보된 구간은 그 방향 값. 차로수(용량) 정보가 없어 속도/지연 추정은 안 함
-              </span>
-            </Popup>
-          </Polyline>
-        )
-      })}
-    </>
-  )
-}
-
-function TgVolumeLayer({ data, day, visible, zoom }) {
-  if (!visible || !data || zoom < 10) return null
-  const weekend = isWeekendDay(day)
-  return (
-    <>
-      {data.features.map((f) => {
-        const p = f.properties
-        const [lng, lat] = f.geometry.coordinates
-        const inflow = weekend ? p.inflowWeekendAvg : p.inflowWeekdayAvg
-        const outflow = weekend ? p.outflowWeekendAvg : p.outflowWeekdayAvg
-        const total = (inflow || 0) + (outflow || 0)
-        return (
-          <CircleMarker key={`tg-${p.name}`} center={[lat, lng]} radius={odNodeRadius(total)} color="#1e293b" weight={1} fillColor="#0ea5e9" fillOpacity={0.75}>
-            <Popup>
-              <strong>{p.name}</strong>
-              <br />
-              {weekend ? '주말' : '평일'} 평균 유입(고속도로→시내): 약 {inflow?.toLocaleString() ?? '?'}대/일
-              <br />
-              {weekend ? '주말' : '평일'} 평균 유출(시내→고속도로): 약 {outflow?.toLocaleString() ?? '?'}대/일
-            </Popup>
-          </CircleMarker>
-        )
-      })}
-    </>
-  )
-}
-
-// 승용차 실측 평균속도(km/h) 색 - 느릴수록 빨강, 빠를수록 초록(혼잡도와 반대 방향)
-function carSpeedColor(speed) {
-  if (speed == null) return '#9aa3ad'
-  const ratio = Math.max(0, Math.min(1, (speed - 15) / (45 - 15)))
-  const r = Math.round(220 - (220 - 37) * ratio)
-  const g = Math.round(38 + (170 - 38) * ratio)
-  const b = Math.round(38 + (80 - 38) * ratio)
-  return `rgb(${r},${g},${b})`
-}
-
-function CarSpeedLayer({ data, day, visible, zoom }) {
-  if (!visible || !data || zoom < 13) return null
-  const weekend = isWeekendDay(day)
-  return (
-    <>
-      {data.features.map((f, idx) => {
-        const p = f.properties
-        const speed = weekend ? (p.upWeekendSpeed + p.downWeekendSpeed) / 2 : (p.upWeekdaySpeed + p.downWeekdaySpeed) / 2
-        const coords = f.geometry.coordinates[0].map(([lng, lat]) => [lat, lng])
-        return (
-          <Polyline key={`car-speed-${idx}`} positions={coords} color={carSpeedColor(speed)} weight={4} opacity={0.85}>
-            <Popup>
-              <strong>{p.roadName}</strong>
-              <br />
-              {weekend ? '주말' : '평일'} 평균 통행속도: 약 {speed.toFixed(1)}km/h
-              <br />
-              <span style={{ color: '#888', fontSize: 11 }}>※ 실측(2025.10.20~26, DSRC-RSE) - 상행/하행 평균, 8개 도로만 확보(25개 중)</span>
-            </Popup>
-          </Polyline>
-        )
-      })}
-    </>
-  )
 }
 
 // 현실화 계수 적용한 추정 승차인원(명/일) 색 - 많을수록 진한 분홍
@@ -2249,31 +1189,7 @@ function TramRidershipLayer({ data, visible, zoom }) {
             <Popup>
               <strong>{p.name}</strong> ({p.lineType})
               <br />
-              예상 승차인원(성공사례 기준): 약 {p.realisticEstimate.toLocaleString()}명/일
-              <br />
-              낙관적 추정(현실화계수 적용 전): 약 {p.rawEstimate.toLocaleString()}명/일
-              <br />
-              역세권({p.catchmentRadiusM}m, {p.catchmentRadiusM > 500 ? '외곽형' : '도심형'}) 인구+종사자수: {p.catchmentWeight.toLocaleString()}
-              <br />
-              허브(정류장 중심성) 보정: ×{p.hubMultiplier}
-              <br />
-              피크시간(07,08,17,18시) 승차 비중: 약 {(p.boardPeakSharePct * 100).toFixed(1)}%
-              <br />
-              버스 중첩 전환 추정: 약 {p.busOverlapRiders.toLocaleString()}명/일
-              {p.nearbyBusTotalBoarding > 0 && (
-                <>
-                  {' '}
-                  (주변 버스 전체 승차량의 {p.busOverlapSharePct}% · 우이신설선 개통후 감소율 11%와 비교{' '}
-                  {p.busOverlapSanity === '참고범위안' ? '범위 안' : '범위 밖'})
-                </>
-              )}
-              <br />
-              <span style={{ color: '#888', fontSize: 11 }}>
-                ※ 지하철1호선 원단위+허브보정+버스중첩보정(1·2번과 더하지 않고 max) 후 국내 경전철
-                실제/예측 비율(우이신설선46%·신림선29.6%·부산김해경전철27%·용인경전철22% 평균)로 보정 - 검증된 수요예측 아닌 공학적 근사치.
-                버스→트램 전환율은 국내 검증된 수치 없음(비수도권 트램은 버스O/D 자료가 KTDB에 구조적으로
-                없다는 선행연구 지적) - 11% 비교는 참고선일 뿐 계산엔 반영 안 함
-              </span>
+              예상 승차인원: 약 {p.realisticEstimate.toLocaleString()}명/일
             </Popup>
           </CircleMarker>
         )
@@ -2375,6 +1291,20 @@ function getBusPosition(lineCoords, shape, elapsedMin) {
     const rawPosition = pointAtDistanceAlong(segment, distM * frac)
     const position = offsetRightOfTravel(rawPosition, segment[0], segment[segment.length - 1], BUS_LANE_OFFSET_M)
     return { position, fromStopId, toStopId, stopSeqIndex: i, estSpeedKmh }
+  }
+  // 정류소 목록이 선형 끝까지 안 가는 노선(704 · B2 · A2 등 12개)은 마지막
+  // 정류소 뒤 선형(회차 후 돌아오는 길)에서 버스가 사라졌음 - 남은 시간 동안
+  // 선형 끝까지 거리 비례로 이어서 움직인다
+  const last = stopOffsetMin.length - 1
+  const lastIdx = stopIndex[last]
+  const tailSpan = shape.totalMin - stopOffsetMin[last]
+  if (elapsedMin > stopOffsetMin[last] && elapsedMin <= shape.totalMin && tailSpan > 0 && lastIdx < lineCoords.length - 1) {
+    const segment = lineCoords.slice(lastIdx)
+    const distM = pathLengthMeters(segment)
+    const frac = (elapsedMin - stopOffsetMin[last]) / tailSpan
+    const position = offsetRightOfTravel(pointAtDistanceAlong(segment, distM * frac), segment[0], segment[segment.length - 1], BUS_LANE_OFFSET_M)
+    const estSpeedKmh = Math.round((distM / 1000 / (tailSpan / 60)) * 10) / 10
+    return { position, fromStopId: stopIds[last], toStopId: stopIds[0], stopSeqIndex: last, estSpeedKmh }
   }
   return null
 }
@@ -2741,7 +1671,7 @@ function BusSimulation({ zoom = 15, routeLine, route, shape, day, clockMin, visi
               <br />
               속도: 약 {speedKmh}km/h ({isReal ? '실측' : '배차표 기반 추정'})
               <br />
-              탑승 인원: {occupancy != null ? `약 ${occupancy}명 (정원 ${BUS_CAPACITY}명 기준 ${occIsReal ? '실측' : '추정'})` : '승하차 데이터 없음'}
+              탑승 인원: {occupancy != null ? `약 ${occupancy}명 (정원 ${BUS_CAPACITY}명 기준 ${occIsReal ? (route.virtual || route.virtualCut ? '가상 추정' : '실측') : '추정'})` : '승하차 데이터 없음'}
               <br />
               <span style={{ color: '#888', fontSize: 11 }}>※ 정류소마다 탄 인원을 이후 정류소 하차 비중대로 나눠 추정(회차점에서 왕복 분리)</span>
             </Popup>
@@ -2752,58 +1682,39 @@ function BusSimulation({ zoom = 15, routeLine, route, shape, day, clockMin, visi
   )
 }
 
-// 전체 노선(141개) 동시 운행 - 노선마다 배차간격이 다 달라서 몇 대가
-// 뜰진 미리 알 수 없음(배차 짧은 노선은 많이, 긴 노선은 적게).
-function AllBusSimulation({ zoom = 15, routeLines, routeList, lineShapeMap, day, clockMin, visible, routeStops, routeSegmentSpeed, routeStopRidership, routeStopOnboardReal, onlyRouteId = null }) {
-  if (!visible || !routeLines || !lineShapeMap) return null
-
-  const lineById = new Map(routeLines.features.map((f) => [f.properties.routeId, f]))
-  const routeById = new Map(routeList.map((r) => [r.routeId, r]))
-  const timeLabel = timeSlotLabel(clockMin)
-
-  const buses = []
-  for (const routeId of Object.keys(lineShapeMap)) {
-    if (onlyRouteId && routeId !== onlyRouteId) continue // 노선을 고르면 그 노선 버스만
-    const route = routeById.get(routeId)
-    const shape = lineShapeMap[routeId]
-    const infos = getBusPositionsForRoute(lineById.get(routeId), route, shape, day, clockMin, routeSegmentSpeed)
-    const headwayMin = route ? getBusHeadwayMin(route, day) : null
-    const stopNameById = new Map((routeStops?.[routeId] || []).map((s) => [s.stopId, s.name]))
-    infos.forEach((info) => {
-      const { speedKmh, isReal } = resolveBusSpeed(routeId, info, routeSegmentSpeed, day, timeLabel)
-      const { occupancy, isReal: occIsReal } = resolveBusOccupancy(routeId, shape.stopIds, shape.stopOffsetMin, info.stopSeqIndex, info.entryTime, routeStopRidership, day, headwayMin, getBusTurnIndex(shape, lineById.get(routeId)?.geometry?.coordinates), routeStopOnboardReal)
-      buses.push({
-        key: `${routeId}-${info.trainId}`,
-        position: info.position,
-        routeNo: route?.routeNo,
-        routeName: routeDisplayName(route),
-        nextStopName: stopNameById.get(info.toStopId) || info.toStopId,
-        speedKmh,
-        isReal,
-        occupancy,
-        occIsReal,
-      })
-    })
-  }
-
+// 가상 시나리오에서 바뀐 수치(정적 분석 결과) 요약
+function ScenarioSummary({ data }) {
+  const cuts = Object.values(data.cuts)
+  const [open, setOpen] = useState(true)
+  if (!open) return <button className="scenario-summary scenario-open" onClick={() => setOpen(true)}>가상 시나리오 수치 보기 ▾</button>
   return (
-    <>
-      {buses.map((b) => (
-        <Marker key={b.key} position={b.position} icon={getVehicleIcon('🚌', occupancyColor(b.occupancy, BUS_CAPACITY), zoom < 14)} interactive pane="busTrainPane">
-          <Popup>
-            {b.routeName || `${b.routeNo}번`} 버스
-            <br />
-            다음 정류장: {b.nextStopName}
-            <br />
-            속도: 약 {b.speedKmh}km/h ({b.isReal ? '실측' : '배차표 기반 추정'})
-            <br />
-            탑승 인원: {b.occupancy != null ? `약 ${b.occupancy}명 (정원 ${BUS_CAPACITY}명 기준 ${b.occIsReal ? '실측' : '추정'})` : '승하차 데이터 없음'}
-            <br />
-            <span style={{ color: '#888', fontSize: 11 }}>※ 정류소마다 탄 인원을 이후 정류소 하차 비중대로 나눠 추정(회차점에서 왕복 분리)</span>
-          </Popup>
-        </Marker>
+    <div className="scenario-summary">
+      <button className="scenario-close" onClick={() => setOpen(false)} aria-label="접기">▴ 접기</button>
+      <div className="sc-block">
+        <div className="sc-title">감차 {cuts.reduce((a, c) => a + c.busesCut, 0)}대 (버스가 덜 다님)</div>
+        {cuts.map((c) => (
+          <div className="sc-row" key={c.routeNo}>
+            {c.routeNo}번 <b>{c.intervalMin[0]}→{c.intervalMin[1]}분</b> · −{c.busesCut}대 · 최대 {c.maxOnboard[0]}→<b>{c.maxOnboard[1]}명</b>
+          </div>
+        ))}
+      </div>
+      {data.feeders.map((f) => (
+        <div className="sc-block" key={f.route.routeId}>
+          <div className="sc-title" style={{ color: FEEDER_COLORS[f.route.routeId] }}>{f.route.routeNo} (+{f.route.buses}대 · 8분)</div>
+          <div className="sc-row">갈 때 {f.route.runDistKm} km · 올 때 {f.route.backDistKm} km · 정류장 {f.route.stopsGo}·{f.route.stopsBack}곳</div>
+          <div className="sc-row">더 빨리 가는 노인 <b>{f.effect.faster.toLocaleString()}명</b> (1명당 {f.effect.minPer}분)</div>
+          <div className="sc-row">트램에 처음 닿는 노인 <b>{f.effect.newReach.toLocaleString()}명</b></div>
+          <div className="sc-row">하루 승차 {(f.effect.tramDaily + f.effect.lifeDaily).toLocaleString()}회 · 1대 최대 약 {f.effect.peakOnboard}명</div>
+        </div>
       ))}
-    </>
+      <div className="sc-block">
+        <div className="sc-title">트램역 승차 (+지선 환승)</div>
+        {Object.entries(data.tramAdd).map(([k, v]) => (
+          <div className="sc-row" key={k}>{k.replace(/\(.*\)/, '')} <b>+{v.toLocaleString()}명/일</b></div>
+        ))}
+        <div className="sc-row">예비차 {data.spare}대 · 새 버스 0대</div>
+      </div>
+    </div>
   )
 }
 
@@ -2910,7 +1821,7 @@ function MapLegend({
         </div>
 
         <div className="legend-note">
-          정류소·시설·타슈는 확대 레벨 14, 건물은 15부터 표시됩니다.
+          정류소·시설은 확대 레벨 14부터 표시됩니다.
         </div>
       </div>
     </div>
@@ -3080,6 +1991,7 @@ const DUPLICATE_ROUTE_IDS = new Set(['69690138'])
 const ROUTE_TYPE_PREFIX = { 1: '급행', 5: '마을', 6: '첨단' }
 function routeDisplayName(route) {
   if (!route) return ''
+  if (route.virtual) return `${route.routeNo}(가상)`
   return `${ROUTE_TYPE_PREFIX[route.routeType] || ''}${route.routeNo}번`
 }
 
@@ -3412,6 +2324,61 @@ function useOptionalGeoJSON(url, label, setData) {
 
 // 레이어 켜짐(visible) + 데이터 로드됨(data) 조건을 한 번에 처리 -
 // 지도 곳곳에서 반복되던 {visible && data && (<GeoJSON .../>)}를 압축
+// 점이 GeoJSON 폴리곤(Polygon/MultiPolygon) 안에 있는지 - 레이캐스팅
+function pointInRing(x, y, ring) {
+  let inside = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i]
+    const [xj, yj] = ring[j]
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside
+  }
+  return inside
+}
+function pointInFeature(x, y, geom) {
+  const polys = geom?.type === 'Polygon' ? [geom.coordinates] : geom?.type === 'MultiPolygon' ? geom.coordinates : []
+  return polys.some((rings) => pointInRing(x, y, rings[0]) && !rings.slice(1).some((h) => pointInRing(x, y, h)))
+}
+
+// 면 레이어 팝업: preferCanvas라 위 Pane의 canvas가 클릭을 가로채서,
+// 지도 클릭 위치로 면을 직접 찾아 띄운다
+function AreaClickPopup({ enabled, data, html }) {
+  const map = useMapEvents({
+    click(e) {
+      if (!enabled || !data) return
+      const { lng, lat } = e.latlng
+      const f = data.features.find((ft) => pointInFeature(lng, lat, ft.geometry))
+      if (f) L.popup().setLatLng(e.latlng).setContent(html(f.properties || {})).openOn(map)
+    },
+  })
+  return null
+}
+
+// 점 레이어 팝업: 같은 이유로 클릭 위치에서 12px 안 가장 가까운 점을 찾아 띄운다
+function PointClickPopup({ enabled, data, html }) {
+  const map = useMapEvents({
+    click(e) {
+      if (!enabled || !data) return
+      const c = map.latLngToContainerPoint(e.latlng)
+      let best = null
+      let bestD = 12
+      for (const ft of data.features) {
+        const [lng, lat] = ft.geometry?.coordinates || []
+        if (lat == null) continue
+        const d = c.distanceTo(map.latLngToContainerPoint([lat, lng]))
+        if (d < bestD) {
+          bestD = d
+          best = ft
+        }
+      }
+      if (best) {
+        const [lng, lat] = best.geometry.coordinates
+        L.popup().setLatLng([lat, lng]).setContent(html(best.properties || {})).openOn(map)
+      }
+    },
+  })
+  return null
+}
+
 function GeoJSONLayer({ visible, data, ...props }) {
   if (!visible || !data) return null
   return <GeoJSON data={data} {...props} />
@@ -3433,15 +2400,11 @@ function SimpleLayerPane({ name, zIndex, layerKey, visible, data, ...props }) {
 
 export default function TransitMap() {
   const [mapData, setMapData] = useState(null)
-  const [trafficLinkData, setTrafficLinkData] = useState(null)
   const [officialBusStops, setOfficialBusStops] = useState(null)
-  const [busRouteLines, setBusRouteLines] = useState(null)
+  const [busRouteLinesBase, setBusRouteLines] = useState(null)
   const [busRouteListRaw, setBusRouteListRaw] = useState(null)
   const [populationData, setPopulationData] = useState(null)
-  const [elderlyArea, setElderlyArea] = useState(null)
   const [ktdbZones, setKtdbZones] = useState(null)
-  const [transitVulnerability, setTransitVulnerability] = useState(null)
-  const [commercialDistricts, setCommercialDistricts] = useState(null)
   const [stopCentrality, setStopCentrality] = useState(null)
   const [subwayStationsOfficial, setSubwayStationsOfficial] = useState(null)
   const [subwayRouteOfficial, setSubwayRouteOfficial] = useState(null)
@@ -3449,43 +2412,21 @@ export default function TransitMap() {
   const [tramStationsOfficial, setTramStationsOfficial] = useState(null)
   const [hospitals, setHospitals] = useState(null)
   const [pharmacies, setPharmacies] = useState(null)
-  const [welfareFacilities, setWelfareFacilities] = useState(null)
   const [welfareCenters, setWelfareCenters] = useState(null)
-  const [parks, setParks] = useState(null)
-  const [tashuStations, setTashuStations] = useState(null)
-  const [tashuUsage, setTashuUsage] = useState(null)
-  const [schools, setSchools] = useState(null)
   const [markets, setMarkets] = useState(null)
-  const [transferCenters, setTransferCenters] = useState(null)
-  const [hubCandidates, setHubCandidates] = useState(null)
-  const [signalPhaseData, setSignalPhaseData] = useState(null)
-  const [roadLanes, setRoadLanes] = useState(null)
-  const [sidewalks, setSidewalks] = useState(null)
-  const [intersectionTraffic, setIntersectionTraffic] = useState(null)
-  const [tvosVolume, setTvosVolume] = useState(null)
-  const [businessData, setBusinessData] = useState(null)
-  const [odFlows, setOdFlows] = useState(null)
-  const [roadSegmentVolumeData, setRoadSegmentVolumeData] = useState(null)
-  const [tgVolumeData, setTgVolumeData] = useState(null)
-  const [carSpeedData, setCarSpeedData] = useState(null)
-  const [tramRidershipData, setTramRidershipData] = useState(null)
-  const [governmentOffices, setGovernmentOffices] = useState(null)
-  const [postpartumCenters, setPostpartumCenters] = useState(null)
-  const [largeRetailStores, setLargeRetailStores] = useState(null)
-  const [buswayOfficial, setBuswayOfficial] = useState(null)
-  const [buildingsOfficial, setBuildingsOfficial] = useState(null)
+  const [tramRidershipBase, setTramRidershipData] = useState(null)
   const [subwayDay, setSubwayDay] = useState('월')
   const [subwayClockMin, setSubwayClockMin] = useState(8 * 60)
   const [subwayLineShape, setSubwayLineShape] = useState(null)
   const [tramLineShape, setTramLineShape] = useState(null)
-  const [busLineShape, setBusLineShape] = useState(null)
+  const [busLineShapeBase, setBusLineShape] = useState(null)
   const [subwaySpeed, setSubwaySpeed] = useState(60)
   const [subwayStartTime, setSubwayStartTime] = useState('08:00')
   const [subwayRunning, setSubwayRunning] = useState(false)
-  const [busRouteStops, setBusRouteStops] = useState({})
+  const [busRouteStopsBase, setBusRouteStops] = useState({})
   const [routeSegmentSpeed, setRouteSegmentSpeed] = useState(null)
   const [routeStopRidership, setRouteStopRidership] = useState(null)
-  const [routeStopOnboardReal, setRouteStopOnboardReal] = useState(null)
+  const [routeStopOnboardBase, setRouteStopOnboardReal] = useState(null)
   const [subwayRidership, setSubwayRidership] = useState(null)
   const [subwayRidershipByAge, setSubwayRidershipByAge] = useState(null)
   const [busPanelOpen, setBusPanelOpen] = useState(false)
@@ -3511,6 +2452,44 @@ export default function TransitMap() {
   const [mapBounds, setMapBounds] = useState(null)
 
   const [layers, setLayers] = useState(INITIAL_LAYER_STATE)
+
+  // 현재 / 가상: 가상은 201·106·605·706 배차를 늘려 14대를 빼고(버스가 덜 다님),
+  // 석교(6대)·산성(7대) 지선 2개(8분, 방향별 도로)를 더한다. 나머지 화면 구조는 현재와 같다.
+  const [scenario, setScenario] = useState('현재')
+  const [virtualScenario, setVirtualScenario] = useState(null)
+  const V = scenario === '가상' ? virtualScenario : null
+  const busRouteLines = useMemo(
+    () => (V && busRouteLinesBase ? { ...busRouteLinesBase, features: [...busRouteLinesBase.features, ...V.feeders.map((f) => f.line)] } : busRouteLinesBase),
+    [V, busRouteLinesBase]
+  )
+  const busLineShape = useMemo(
+    () => (V && busLineShapeBase ? { ...busLineShapeBase, ...Object.fromEntries(V.feeders.map((f) => [f.route.routeId, f.shape])) } : busLineShapeBase),
+    [V, busLineShapeBase]
+  )
+  const busRouteStops = useMemo(
+    () => (V ? { ...busRouteStopsBase, ...Object.fromEntries(V.feeders.map((f) => [f.route.routeId, f.stops])) } : busRouteStopsBase),
+    [V, busRouteStopsBase]
+  )
+  // 감차 노선은 같은 승객이 더 적은 버스에 타므로 1대 차 안 인원 × (새 배차 ÷ 지금 배차)
+  const routeStopOnboardReal = useMemo(() => {
+    if (!V || !routeStopOnboardBase) return routeStopOnboardBase
+    const scale = (obj, k) => Object.fromEntries(Object.entries(obj).map(([key, v]) => [key, typeof v === 'number' ? Math.round(v * k) : v && typeof v === 'object' ? scale(v, k) : v]))
+    const routes = { ...routeStopOnboardBase.routes }
+    for (const [rid, c] of Object.entries(V.cuts)) if (routes[rid]) routes[rid] = scale(routes[rid], c.ratio)
+    for (const f of V.feeders) routes[f.route.routeId] = f.onboard
+    return { ...routeStopOnboardBase, routes }
+  }, [V, routeStopOnboardBase])
+  // 지선에서 트램으로 갈아타는 하루 승차를 그 트램역 예상 승차에 더한다
+  const tramRidershipData = useMemo(() => {
+    if (!V || !tramRidershipBase) return tramRidershipBase
+    return {
+      ...tramRidershipBase,
+      features: tramRidershipBase.features.map((f) => {
+        const add = V.tramAdd[f.properties.name]
+        return add ? { ...f, properties: { ...f.properties, realisticEstimate: f.properties.realisticEstimate + add, feederAdd: add } } : f
+      }),
+    }
+  }, [V, tramRidershipBase])
 
   // ========================================
   // 레이어 제어
@@ -3590,7 +2569,6 @@ export default function TransitMap() {
   // 보조 레이어 로딩 (실패해도 기본 지도는 계속 표시)
   // ========================================
 
-  useOptionalGeoJSON(TRAFFIC_LINK_URL, '소통정보', setTrafficLinkData)
   useOptionalGeoJSON(BUS_STOPS_URL, '공식 버스정류소', setOfficialBusStops)
   useOptionalGeoJSON(BUS_ROUTE_LINES_URL, '버스 노선', setBusRouteLines)
   useOptionalGeoJSON(BUS_ROUTE_LIST_URL, '버스 노선 목록', setBusRouteListRaw)
@@ -3626,44 +2604,20 @@ export default function TransitMap() {
   useOptionalGeoJSON(SUBWAY_TIMETABLE_OFFICIAL_URL, '지하철 공식 열차시각표', setSubwayTimetableOfficial)
   useOptionalGeoJSON(SUBWAY_RIDERSHIP_BY_AGE_URL, '지하철역 연령별 승하차 인원', setSubwayRidershipByAge)
   useOptionalGeoJSON(POPULATION_URL, '고령인구 분포', setPopulationData)
-  useOptionalGeoJSON(ELDERLY_AREA_URL, '행정동·구 고령인구', setElderlyArea)
   useOptionalGeoJSON(KTDB_ZONES_URL, 'KTDB 교통존 경계', setKtdbZones)
-  useOptionalGeoJSON(TRANSIT_VULNERABILITY_URL, '대중교통 취약지역', setTransitVulnerability)
-  useOptionalGeoJSON(COMMERCIAL_DISTRICTS_URL, '주요상권', setCommercialDistricts)
   useOptionalGeoJSON(STOP_CENTRALITY_URL, '정류장 중심성', setStopCentrality)
-  useOptionalGeoJSON(INTERSECTION_TRAFFIC_URL, '교차로 교통량(실측)', setIntersectionTraffic)
-  useOptionalGeoJSON(TVOS_VOLUME_URL, '교통량 조사지점(TVOS 2010)', setTvosVolume)
-  useOptionalGeoJSON(BUSINESS_URL, '사업체 종사자수', setBusinessData)
-  useOptionalGeoJSON(OD_FLOWS_URL, '동별 통행 흐름(OD)', setOdFlows)
-  useOptionalGeoJSON(ROAD_SEGMENT_VOLUME_URL, '간선·시계유출입 도로 교통량', setRoadSegmentVolumeData)
-  useOptionalGeoJSON(TG_VOLUME_URL, '고속도로 TG 교통량', setTgVolumeData)
-  useOptionalGeoJSON(CAR_SPEED_SURVEY_URL, '승용차 통행속도(실측)', setCarSpeedData)
   useOptionalGeoJSON(TRAM_RIDERSHIP_ESTIMATE_URL, '트램 역별 예상 승차인원(추정)', setTramRidershipData)
   useOptionalGeoJSON(SUBWAY_STATIONS_URL, '지하철역(공식)', setSubwayStationsOfficial)
   useOptionalGeoJSON(SUBWAY_ROUTE_URL, '지하철 노선(공식)', setSubwayRouteOfficial)
   useOptionalGeoJSON(TRAM_STATIONS_URL, '트램 정거장(계획)', setTramStationsOfficial)
   useOptionalGeoJSON(HOSPITALS_URL, '병원·의원(공식)', setHospitals)
   useOptionalGeoJSON(PHARMACIES_URL, '약국(공식)', setPharmacies)
-  useOptionalGeoJSON(WELFARE_FACILITIES_URL, '장애인 편의시설(공식)', setWelfareFacilities)
   useOptionalGeoJSON(WELFARE_CENTERS_URL, '복지시설(공식)', setWelfareCenters)
-  useOptionalGeoJSON(PARKS_URL, '도시공원(5개구)', setParks)
-  useOptionalGeoJSON(TASHU_STATIONS_URL, '타슈 대여소', setTashuStations)
-  useOptionalGeoJSON(TASHU_USAGE_URL, '타슈 대여·반납', setTashuUsage)
-  useOptionalGeoJSON(SCHOOLS_URL, '학교', setSchools)
   useOptionalGeoJSON(MARKETS_URL, '전통시장', setMarkets)
-  useOptionalGeoJSON(TRANSFER_CENTERS_URL, '환승센터(계획)', setTransferCenters)
-  useOptionalGeoJSON(HUB_CANDIDATES_URL, '허브 후보지', setHubCandidates)
-  useOptionalGeoJSON(SIGNAL_PHASE_TIMING_URL, '교통신호 현시(실측)', setSignalPhaseData)
-  useOptionalGeoJSON(ROAD_LANES_URL, '도로 차로수', setRoadLanes)
-  useOptionalGeoJSON(SIDEWALKS_URL, '인도', setSidewalks)
-  useOptionalGeoJSON(GOVERNMENT_OFFICES_URL, '행정기관', setGovernmentOffices)
-  useOptionalGeoJSON(POSTPARTUM_CENTERS_URL, '산후조리원', setPostpartumCenters)
-  useOptionalGeoJSON(LARGE_RETAIL_STORES_URL, '대형마트·백화점·쇼핑몰', setLargeRetailStores)
-  useOptionalGeoJSON(BUSWAY_OFFICIAL_URL, '버스전용도로(공식 구간)', setBuswayOfficial)
-  useOptionalGeoJSON(BUILDINGS_URL, '건물(공식)', setBuildingsOfficial)
   useOptionalGeoJSON(SUBWAY_LINE_SHAPE_URL, '지하철 선형', setSubwayLineShape)
   useOptionalGeoJSON(TRAM_LINE_SHAPE_URL, '트램 선형', setTramLineShape)
   useOptionalGeoJSON(BUS_LINE_SHAPE_URL, '버스 노선 선형 인덱스', setBusLineShape)
+  useOptionalGeoJSON(VIRTUAL_SCENARIO_URL, '가상 시나리오(감차·지선)', setVirtualScenario)
 
   // 지하철/트램/버스 공용 시뮬레이션 시계 - speed=1이면 실제 시간과
   // 똑같이(1분/분), speed=240이면 240배 빠르게. 100ms마다 (speed/600)분씩 전진.
@@ -3726,10 +2680,18 @@ export default function TransitMap() {
   // 대전 BIS에 같은 노선이 코드만 다르게 두 번 들어 있는 경우(302번: 30300158 대전 등록 / 69690138 계룡 경유 등록,
   // 정류소 83개·시간표 모두 동일)는 화면과 시뮬레이션에서 한 번만 쓴다. 원본 데이터 파일은 그대로 둔다.
   const busRouteList = useMemo(
-    () => (busRouteListRaw?.routes || []).filter((r) => !DUPLICATE_ROUTE_IDS.has(r.routeId)),
-    [busRouteListRaw]
+    () => {
+      const list = (busRouteListRaw?.routes || []).filter((r) => !DUPLICATE_ROUTE_IDS.has(r.routeId))
+      if (!V) return list
+      const cut = list.map((r) => {
+        const c = V.cuts[r.routeId]
+        return c ? { ...r, intervalMin: c.intervalMin[1], intervalMinSat: c.intervalMinSat[1], intervalMinSun: c.intervalMinSun[1], virtualCut: true } : r
+      })
+      return [...cut, ...V.feeders.map((f) => f.route)]
+    },
+    [busRouteListRaw, V]
   )
-  const routeIndex = useMemo(() => buildRouteIndex(busRouteList, busRouteStops), [busRouteListRaw, busRouteStops])
+  const routeIndex = useMemo(() => buildRouteIndex(busRouteList, busRouteStops), [busRouteList, busRouteStops])
   const routeIndexKey = `${routeIndex.ids.size}-${Object.keys(busRouteStops || {}).length}`
 
   // ========================================
@@ -3798,6 +2760,17 @@ export default function TransitMap() {
           letter-spacing: 0.01em;
         }
 
+        .scenario-tabs { display: flex; gap: 4px; margin-left: 14px; padding: 3px; border-radius: 9px; background: rgba(255,255,255,0.06); }
+        .scenario-tabs button { border: 0; border-radius: 7px; padding: 5px 16px; font: inherit; font-size: 13px; color: var(--text-secondary); background: transparent; cursor: pointer; }
+        .scenario-tabs button.active { background: var(--accent); color: #fff; }
+        .scenario-hint { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+        .scenario-summary { position: absolute; z-index: 1300; top: 62px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--panel-bg); border: 1px solid var(--panel-border); color: var(--text-primary); font-size: 12px; max-width: calc(100vw - 560px); flex-wrap: wrap; }
+        .scenario-summary .sc-block { min-width: 170px; }
+        .scenario-open { cursor: pointer; font: inherit; font-size: 12px; }
+        .scenario-close { position: absolute; right: 8px; bottom: 6px; border: 0; background: transparent; color: var(--text-secondary); font: inherit; font-size: 11px; cursor: pointer; }
+        .scenario-summary .sc-title { font-weight: 700; margin-bottom: 4px; }
+        .scenario-summary .sc-row { color: var(--text-secondary); line-height: 1.55; }
+        .scenario-summary b { color: var(--text-primary); }
         .app-navbar-mark {
           width: 24px;
           height: 24px;
@@ -4439,7 +3412,16 @@ export default function TransitMap() {
           </svg>
         </div>
         대전 교통 시뮬레이션
+        <div className="scenario-tabs" role="tablist">
+          {['현재', '가상'].map((sc) => (
+            <button key={sc} role="tab" aria-selected={scenario === sc} className={scenario === sc ? 'active' : ''} onClick={() => setScenario(sc)}>
+              {sc}
+            </button>
+          ))}
+        </div>
+        {scenario === '가상' && <span className="scenario-hint">감차 14대(201·106·605·706) + 석교·산성 지선</span>}
       </div>
+      {V && <ScenarioSummary data={V} />}
 
       {loading && (
         <div className="map-status">
@@ -4538,7 +3520,7 @@ export default function TransitMap() {
               day={subwayDay}
               clockMin={subwayClockMin}
               onClose={() => setRailPanel(null)}
-              note={`개통 전이라 실측 자료 없음 · 첨두(07~09, 18~20시) 8분(2호선 기본계획 공식값), 그 외 10분(공식값 없어 1호선 비첨두 배차로 추정) · 1편성 정원 ${TRAM_CAPACITY}명(최대 ${TRAM_MAX_CAPACITY}명)`}
+              note={`개통 전이라 실측 자료 없음 · 첨두(07~09, 18~20시) 8분(2호선 기본계획 공식값), 그 외 10분(공식값 없어 1호선 비첨두 배차로 추정) · 1편성 정원 ${TRAM_CAPACITY}명`}
               lines={computeTramLive({
                 lineShape: tramLineShape,
                 clockMin: subwayClockMin,
@@ -4621,47 +3603,13 @@ export default function TransitMap() {
 
             <Pane name="populationPane" style={{ zIndex: 405 }}>
               <GeoJSONLayer
-                key="population-layer"
-                visible={layers.population}
-                data={populationData}
-                style={getPopulationStyle}
-                onEachFeature={bindPopulationPopup}
-              />
-              <GeoJSONLayer
-                key="elderly-dong-layer"
-                visible={layers.elderlyDong}
-                data={elderlyArea?.dong}
-                style={getElderlyAreaStyle}
-                onEachFeature={makeBindElderlyAreaPopup(elderlyArea?.dong, false)}
-              />
-              <GeoJSONLayer
-                key="elderly-gu-layer"
-                visible={layers.elderlyGu}
-                data={elderlyArea?.gu}
-                style={getElderlyAreaStyle}
-                onEachFeature={makeBindElderlyAreaPopup(elderlyArea?.gu, true)}
-              />
-              <GeoJSONLayer
                 key="elderly-count-oa-layer"
                 visible={layers.elderlyCountOa}
                 data={populationData}
                 style={getElderlyCountOaStyle}
                 onEachFeature={bindPopulationPopup}
               />
-              <GeoJSONLayer
-                key="elderly-count-dong-layer"
-                visible={layers.elderlyCountDong}
-                data={elderlyArea?.dong}
-                style={getElderlyCountAreaStyle}
-                onEachFeature={makeBindElderlyAreaPopup(elderlyArea?.dong, false, 'count')}
-              />
-              <GeoJSONLayer
-                key="elderly-count-gu-layer"
-                visible={layers.elderlyCountGu}
-                data={elderlyArea?.gu}
-                style={getElderlyCountAreaStyle}
-                onEachFeature={makeBindElderlyAreaPopup(elderlyArea?.gu, true, 'count')}
-              />
+              <AreaClickPopup enabled={layers.elderlyCountOa} data={populationData} html={populationPopupHtml} />
             </Pane>
 
             <SimpleLayerPane
@@ -4672,24 +3620,9 @@ export default function TransitMap() {
               style={getZoneStyle}
               onEachFeature={bindZonePopup}
             />
+            <AreaClickPopup enabled={layers.ktdbZones} data={ktdbZones} html={zonePopupHtml} />
 
-            <SimpleLayerPane
-              name="transitVulnerabilityPane"
-              zIndex={406}
-              visible={layers.transitVulnerability}
-              data={transitVulnerability}
-              style={getTransitVulnerabilityStyle}
-              onEachFeature={bindTransitVulnerabilityPopup}
-            />
 
-            <SimpleLayerPane
-              name="commercialDistrictsPane"
-              zIndex={407}
-              visible={layers.commercialDistricts}
-              data={commercialDistricts}
-              style={getCommercialDistrictStyle}
-              onEachFeature={bindCommercialDistrictPopup}
-            />
 
             <Pane name="roadPane" style={{ zIndex: 410 }}>
               {ROAD_LAYER_TYPES.map((type) => (
@@ -4703,28 +3636,12 @@ export default function TransitMap() {
               ))}
             </Pane>
 
-            <SimpleLayerPane
-              name="buswayOfficialPane"
-              zIndex={417}
-              visible={layers.busway}
-              data={buswayOfficial}
-              style={getBuswayOfficialStyle}
-              onEachFeature={bindBuswayOfficialPopup}
-            />
 
-            <SimpleLayerPane
-              name="trafficLinkPane"
-              zIndex={415}
-              visible={layers.trafficLinks}
-              data={trafficLinkData}
-              style={getTrafficLinkStyle}
-              onEachFeature={bindTrafficLinkPopup}
-            />
 
             <SimpleLayerPane
               name="busRouteLinePane"
               zIndex={416}
-              layerKey={`bus-route-line-layer-${routeIndexKey}`}
+              layerKey={`bus-route-line-layer-${routeIndexKey}-${scenario}`}
               visible={layers.busRouteLines}
               data={busRouteLines}
               filter={(f) => routeIndex.ids.has(f.properties?.routeId)}
@@ -4732,23 +3649,22 @@ export default function TransitMap() {
               onEachFeature={makeBindBusRouteLinePopup(routeIndex)}
             />
 
-            <SimpleLayerPane
-              name="waterPane"
-              zIndex={420}
-              visible={layers.waterways}
-              data={mapData}
-              filter={shouldDisplayWaterway}
-              style={getWaterwayStyle}
-            />
+            {V && (
+              <Pane name="virtualFeederPane" style={{ zIndex: 640 }}>
+                {V.feeders.map((f) => (
+                  <Polyline key={f.route.routeId} positions={f.line.geometry.coordinates.map(([x, y]) => [y, x])} color={FEEDER_COLORS[f.route.routeId]} weight={6} opacity={0.9}>
+                    <Tooltip sticky>{f.route.routeNo} · {f.route.buses}대 · 8분 · 갈 때 {f.route.runDistKm} km · 올 때 {f.route.backDistKm} km</Tooltip>
+                  </Polyline>
+                ))}
+                {V.feeders.flatMap((f) => f.stops.map((st) => (
+                  <CircleMarker key={`${f.route.routeId}-${st.seq}`} center={[st.lat, st.lng]} radius={5} color={FEEDER_COLORS[f.route.routeId]} weight={2} fillColor="#fff" fillOpacity={1}>
+                    <Tooltip>{f.route.routeNo} · {st.name}</Tooltip>
+                  </CircleMarker>
+                )))}
+              </Pane>
+            )}
 
-            <SimpleLayerPane
-              name="railwayPane"
-              zIndex={430}
-              visible={layers.railway}
-              data={mapData}
-              filter={shouldDisplayRailway}
-              style={getRailwayStyle}
-            />
+
 
             <SimpleLayerPane
               name="subwayPane"
@@ -4825,14 +3741,6 @@ export default function TransitMap() {
               onEachFeature={bindPharmacyPopup}
             />
 
-            <SimpleLayerPane
-              name="welfareFacilitiesPane"
-              zIndex={456}
-              visible={layers.welfareFacilities && zoom >= POINT_MIN_ZOOM}
-              data={welfareFacilities}
-              pointToLayer={createWelfareFacilityMarker}
-              onEachFeature={bindWelfareFacilityPopup}
-            />
 
             <SimpleLayerPane
               name="welfareCentersPane"
@@ -4843,33 +3751,6 @@ export default function TransitMap() {
               onEachFeature={bindWelfareCenterPopup}
             />
 
-            <SimpleLayerPane
-              name="parksPane"
-              zIndex={458}
-              visible={layers.parks && zoom >= POINT_MIN_ZOOM}
-              data={parks}
-              pointToLayer={createParkMarker}
-              onEachFeature={bindParkPopup}
-            />
-
-            <SimpleLayerPane
-              name="tashuPane"
-              zIndex={457}
-              layerKey={`tashu-layer-${tashuUsage ? 'u' : 'n'}`}
-              visible={layers.tashu && zoom >= POINT_MIN_ZOOM}
-              data={tashuStations}
-              pointToLayer={createTashuMarker}
-              onEachFeature={makeBindTashuPopup(tashuUsage)}
-            />
-
-            <SimpleLayerPane
-              name="schoolsPane"
-              zIndex={458}
-              visible={layers.schools && zoom >= POINT_MIN_ZOOM}
-              data={schools}
-              pointToLayer={createFacilityMarker('#818cf8')}
-              onEachFeature={bindFacilityPopup}
-            />
 
             <SimpleLayerPane
               name="marketsPane"
@@ -4880,124 +3761,17 @@ export default function TransitMap() {
               onEachFeature={bindFacilityPopup}
             />
 
-            <SimpleLayerPane
-              name="transferCentersPane"
-              zIndex={470}
-              visible={layers.transferCenters}
-              data={transferCenters}
-              pointToLayer={createTransferCenterMarker}
-              onEachFeature={bindTransferCenterPopup}
-            />
 
-            <SimpleLayerPane
-              name="hubCandidatesPane"
-              zIndex={473}
-              visible={layers.hubCandidates}
-              data={hubCandidates}
-              pointToLayer={createHubCandidateMarker}
-              onEachFeature={bindHubCandidatePopup}
-            />
 
-            <Pane name="signalPhasePane" style={{ zIndex: 471 }}>
-              <SignalPhaseLayer
-                data={signalPhaseData}
-                day={subwayDay}
-                clockMin={subwayClockMin}
-                visible={layers.signalPhases}
-                zoom={zoom}
-              />
-            </Pane>
 
-            <Pane name="roadLanesPane" style={{ zIndex: 472 }}>
-              <RoadLaneLines data={roadLanes} visible={layers.roadLanes} zoom={zoom} bounds={mapBounds} />
-              <SidewalkLines data={sidewalks?.features} visible={layers.sidewalks} zoom={zoom} bounds={mapBounds} />
-            </Pane>
 
-            <Pane name="intersectionTrafficPane" style={{ zIndex: 464 }}>
-              <IntersectionCongestionLayer
-                data={intersectionTraffic}
-                clockMin={subwayClockMin}
-                visible={layers.intersectionTraffic}
-                zoom={zoom}
-              />
-            </Pane>
 
-            <Pane name="tvosVolumePane" style={{ zIndex: 465 }}>
-              <TvosVolumeLayer data={tvosVolume} clockMin={subwayClockMin} visible={layers.tvos2010} zoom={zoom} />
-            </Pane>
-
-            <SimpleLayerPane
-              name="businessPane"
-              zIndex={406}
-              visible={layers.business}
-              data={businessData}
-              style={getBusinessStyle}
-              onEachFeature={bindBusinessPopup}
-            />
-
-            <Pane name="odFlowPane" style={{ zIndex: 465 }}>
-              <OdFlowLayer data={odFlows} day={subwayDay} visible={layers.odFlows} zoom={zoom} />
-            </Pane>
-
-            <Pane name="odNodePane" style={{ zIndex: 466 }}>
-              <OdNodeLayer data={odFlows} day={subwayDay} visible={layers.odNodes} zoom={zoom} />
-            </Pane>
-
-            <Pane name="roadSegmentVolumePane" style={{ zIndex: 467 }}>
-              <RoadSegmentVolumeLayer
-                data={roadSegmentVolumeData}
-                day={subwayDay}
-                visible={layers.roadSegmentVolume}
-                zoom={zoom}
-              />
-            </Pane>
-
-            <Pane name="tgVolumePane" style={{ zIndex: 468 }}>
-              <TgVolumeLayer data={tgVolumeData} day={subwayDay} visible={layers.tgVolume} zoom={zoom} />
-            </Pane>
-
-            <Pane name="carSpeedPane" style={{ zIndex: 469 }}>
-              <CarSpeedLayer data={carSpeedData} day={subwayDay} visible={layers.carSpeed} zoom={zoom} />
-            </Pane>
 
             <Pane name="tramRidershipPane" style={{ zIndex: 470 }}>
               <TramRidershipLayer data={tramRidershipData} visible={layers.tramRidership} zoom={zoom} />
             </Pane>
 
-            <SimpleLayerPane
-              name="governmentOfficesPane"
-              zIndex={460}
-              visible={layers.governmentOffices && zoom >= POINT_MIN_ZOOM}
-              data={governmentOffices}
-              pointToLayer={createFacilityMarker('#94a3b8')}
-              onEachFeature={bindFacilityPopup}
-            />
 
-            <SimpleLayerPane
-              name="postpartumCentersPane"
-              zIndex={461}
-              visible={layers.postpartumCenters && zoom >= POINT_MIN_ZOOM}
-              data={postpartumCenters}
-              pointToLayer={createFacilityMarker('#fb7185')}
-              onEachFeature={bindPostpartumCenterPopup}
-            />
-
-            <SimpleLayerPane
-              name="largeRetailStoresPane"
-              zIndex={462}
-              visible={layers.largeRetailStores && zoom >= POINT_MIN_ZOOM}
-              data={largeRetailStores}
-              pointToLayer={createFacilityMarker('#eab308')}
-              onEachFeature={bindLargeRetailStorePopup}
-            />
-
-            <SimpleLayerPane
-              name="buildingPane"
-              zIndex={455}
-              visible={layers.buildings && zoom >= 15}
-              data={buildingsOfficial}
-              style={getBuildingStyle}
-            />
 
             <SimpleLayerPane
               name="officialBusStopPane"
@@ -5010,14 +3784,6 @@ export default function TransitMap() {
               onEachFeature={makeBindOfficialBusStopPopup(routeIndex)}
             />
 
-            <SimpleLayerPane
-              name="stopCentralityPane"
-              zIndex={462}
-              visible={layers.stopCentrality && zoom >= POINT_MIN_ZOOM}
-              data={stopCentrality}
-              pointToLayer={createStopCentralityMarker}
-              onEachFeature={bindStopCentralityPopup}
-            />
 
             <SimpleLayerPane
               name="stopBetweennessPane"
@@ -5026,6 +3792,11 @@ export default function TransitMap() {
               data={stopCentrality}
               pointToLayer={createBetweennessMarkerFactory(stopCentrality?.betweennessPercentiles)}
               onEachFeature={bindStopCentralityPopup}
+            />
+            <PointClickPopup
+              enabled={layers.stopBetweenness && zoom >= POINT_MIN_ZOOM}
+              data={stopCentrality}
+              html={(p) => stopCentralityPopupHtml(p, stopCentrality?.betweennessPercentiles)}
             />
 
             <Pane name="selectedRoutePane" style={{ zIndex: 660 }}>
@@ -5112,30 +3883,13 @@ export default function TransitMap() {
                 routeStopRidership={routeStopRidershipMapped}
                 routeStopOnboardReal={routeStopOnboardReal}
               />
-              <AllBusSimulation
-                zoom={zoom}
-                routeLines={busRouteLines}
-                routeList={busRouteList}
-                lineShapeMap={busLineShape}
-                day={subwayDay}
-                clockMin={subwayClockMin}
-                visible={layers.busTrainsAll && !(layers.busTrains && busPanelOpen && selectedRouteId)}
-                onlyRouteId={busPanelOpen ? selectedRouteId : null}
-                routeStops={busRouteStops}
-                routeSegmentSpeed={routeSegmentSpeed}
-                routeStopRidership={routeStopRidershipMapped}
-                routeStopOnboardReal={routeStopOnboardReal}
-              />
             </Pane>
 
           </MapContainer>
 
           {(() => {
             const legends = []
-            if (layers.elderlyDong || layers.elderlyGu) legends.push({ title: '고령인구 비율 (65세+)', bins: ELDERLY_BINS, note: '대전 평균 17.8%' })
             if (layers.elderlyCountOa) legends.push({ title: '노인 인구수 · 집계구', bins: ELDERLY_COUNT_BINS.oa })
-            if (layers.elderlyCountDong) legends.push({ title: '노인 인구수 · 행정동', bins: ELDERLY_COUNT_BINS.dong })
-            if (layers.elderlyCountGu) legends.push({ title: '노인 인구수 · 구', bins: ELDERLY_COUNT_BINS.gu, note: '대전 전체 260,971명' })
             if (!legends.length) return null
             return (
               <div className="elderly-legend">
