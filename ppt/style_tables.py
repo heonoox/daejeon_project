@@ -36,8 +36,8 @@ def set_borders(t):
     for tc in t._tbl.iter(qn('w:tc')):  # 셀 단위 테두리 · 음영 지움(표 전체 규칙만 쓰게)
         tp = tc.get_or_add_tcPr()
         for x in tp.findall(qn('w:tcBorders')) + tp.findall(qn('w:shd')): tp.remove(x)
-def shade(cell, fill):
-    tp = cell._tc.get_or_add_tcPr(); tp.append(W('shd', val='clear', color='auto', fill=fill))
+def shade(cell, fill):  # 표 색 없앰(사용자 요청) — 머리행 · 선정 행은 굵게만
+    return
 def style_text(t, center):
     for i, row in enumerate(t.rows):
         for j, cell in enumerate(row.cells):
