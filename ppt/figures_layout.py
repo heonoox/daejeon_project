@@ -1,4 +1,4 @@
-# 그림 번호("그림 N.")를 붙이고, 세로로 긴 그림은 작게 줄여 글 옆에 놓음(테두리 없는 2칸 표: 왼쪽 글 · 오른쪽 그림+설명)
+# 그림 번호("그림 N.")를 붙이고, 세로로 긴 그림은 작게 줄여 글 옆에 띄움(글 감싸기 틀, 표 안 씀)
 # 실행: python3 ppt/figures_layout.py <입력.docx> <출력.docx>
 import sys
 from docx import Document
@@ -29,33 +29,53 @@ def set_cap(cap, n, new=None):
     x = OxmlElement('w:t'); x.text = f'그림 {n}. {t}'; x.set(qn('xml:space'), 'preserve'); rs[0].append(x)
     p = Paragraph(cap, d); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     for r in p.runs: r.font.size = Pt(9); r.font.bold = True
-def side_by_side(text_els, img_p, cap, img_cm=7.0, total_cm=16.0):
-    t = d.add_table(rows=1, cols=2)._tbl
-    pr = t.tblPr
-    b = OxmlElement('w:tblBorders')
-    for s in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
-        e = OxmlElement('w:' + s); e.set(qn('w:val'), 'nil'); b.append(e)
-    pr.append(b)
-    lay = OxmlElement('w:tblLayout'); lay.set(qn('w:type'), 'fixed'); pr.append(lay)
-    tw = [int((total_cm - img_cm - 0.4) * 567), int((img_cm + 0.4) * 567)]
-    for g, w in zip(t.find(qn('w:tblGrid')).findall(qn('w:gridCol')), tw): g.set(qn('w:w'), str(w))
-    cells = t.findall('.//' + qn('w:tc'))
-    for tc, w in zip(cells, tw):
-        tp = tc.get_or_add_tcPr(); W = OxmlElement('w:tcW'); W.set(qn('w:w'), str(w)); W.set(qn('w:type'), 'dxa'); tp.append(W)
-        va = OxmlElement('w:vAlign'); va.set(qn('w:val'), 'center'); tp.append(va)
-    anchor = text_els[0]
-    anchor.addprevious(t)
-    left, right = cells
-    for p in left.findall(qn('w:p')) + right.findall(qn('w:p')): p.getparent().remove(p)
-    for e in text_els: left.append(e)
-    scale(img_p, img_cm); right.append(img_p); right.append(cap)
+_ID = [9000]
+def side_by_side(text_els, img_p, cap, img_cm=7.0):
+    # 그림+설명을 테두리 없는 글상자 하나에 넣어 첫 문단 안에 띄움(오른쪽, 네모 감싸기) → 글이 그림 옆으로 흐름. 표 안 씀.
+    from lxml import etree
+    scale(img_p, img_cm)
+    ext = img_p.find('.//' + WP + 'extent'); w, h = int(ext.get('cx')), int(ext.get('cy'))
+    H = h + int(Cm(1.7))  # 설명 두 줄까지
+    _ID[0] += 1
+    NS = ('xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+          'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" '
+          'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" '
+          'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+          'xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"')
+    xml = f'''<w:r {NS}><mc:AlternateContent><mc:Choice Requires="wps"><w:drawing>
+<wp:anchor distT="0" distB="72000" distL="180000" distR="0" simplePos="0" relativeHeight="{_ID[0]}" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="0">
+<wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="margin"><wp:align>right</wp:align></wp:positionH>
+<wp:positionV relativeFrom="paragraph"><wp:posOffset>0</wp:posOffset></wp:positionV>
+<wp:extent cx="{w}" cy="{H}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapSquare wrapText="bothSides"/>
+<wp:docPr id="{_ID[0]}" name="그림 상자 {_ID[0]}"/><wp:cNvGraphicFramePr/>
+<a:graphic><a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><wps:wsp><wps:cNvSpPr txBox="1"/>
+<wps:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{w}" cy="{H}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln><a:noFill/></a:ln></wps:spPr>
+<wps:txbx><w:txbxContent/></wps:txbx><wps:bodyPr rot="0" wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="t"><a:noAutofit/></wps:bodyPr>
+</wps:wsp></a:graphicData></a:graphic></wp:anchor></w:drawing></mc:Choice></mc:AlternateContent></w:r>'''
+    run = etree.fromstring(xml)
+    box = run.find('.//' + qn('w:txbxContent'))
+    for p in (img_p, cap):
+        p.getparent().remove(p); box.append(p)
+        pPr = p.find(qn('w:pPr'))
+        if pPr is not None:
+            for x in pPr.findall(qn('w:ind')) + pPr.findall(qn('w:framePr')): pPr.remove(x)
     Paragraph(img_p, d).alignment = WD_ALIGN_PARAGRAPH.CENTER
+    first = text_els[0]
+    prev = first.getprevious()
+    if prev is not None and prev.tag == qn('w:tbl'):  # 표 바로 뒤 문단이면 빈 문단 하나(1pt) 끼움: LibreOffice가 앞 표를 그림 옆으로 좁히는 것 방지
+        first.addprevious(etree.fromstring('<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>'))
+    pPr = first.find(qn('w:pPr'))
+    (pPr.addnext(run) if pPr is not None else first.insert(0, run))
+    for e in text_els[1:]:  # 같이 둘 다음 문단이 떨어져 있으면 첫 문단 바로 뒤로
+        if first.getnext() is not e: first.addnext(e); first = e
+        else: first = e
 # 글 옆에 놓을 그림: 설명 글 앞부분 → (함께 둘 본문 문단 시작 글들)
 SIDE = {'동별 · 버스를 타도 트램역까지': ['30분 넘는 노인 66,518명은'],
         '배차를 늘린 노선에 오전 승객을': ['감차 후에도 승객이 탈 수 있는지'],
         '지선 2개 (대전 전체)': ['효과는 집계구에서 정류장까지'],
         '트램을 탄 석교동 · 산성동 노약자': ['석교동 노약자의 트램 이용은', '늘어난 인원의 대부분은'],
-        '버스를 기다리다 다른 길을 다시 찾은': ['배차를 늘린 노선에서 기다리다', '노선별로는 106번']}
+        '버스를 기다리다 다른 길을 다시 찾은': ['노선별로는 106번']}
+SIZE = {'동별 · 버스를 타도 트램역까지': 5.0, '배차를 늘린 노선에 오전 승객을': 5.0}  # 세로로 긴 그림은 더 작게 → 쪽 넘김 방지
 body = d.element.body
 figs = []
 for e in list(body):
@@ -67,5 +87,5 @@ for n, (img, cap) in enumerate(figs, 1):
     if not k: continue
     els = [p._p for s in SIDE[k] for p in d.paragraphs if p.text.startswith(s)][:len(SIDE[k])]
     assert len(els) == len(SIDE[k]), (k, SIDE[k])
-    side_by_side(els, img, cap)
+    side_by_side(els, img, cap, SIZE.get(k, 7.0))
 d.save(OUT); print('그림', len(figs))
